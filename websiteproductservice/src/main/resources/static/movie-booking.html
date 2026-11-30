@@ -419,6 +419,7 @@ function renderShows(shows) {
             }));
 
             localStorage.setItem("hem_selected_show", JSON.stringify({
+                ...show,
                 showId: id,
                 movieTitle: title,
                 theatre: theatre,
