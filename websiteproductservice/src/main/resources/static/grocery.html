@@ -573,13 +573,31 @@ function getProductId(product) {
 }
 
 function getProductImage(product) {
-    if (Array.isArray(product.images)) {
-        return product.images.find(
-            image => typeof image === "string" && image.trim()
-        ) || "";
-    }
+    const candidates = [];
+    const add = value => {
+        if (typeof value === "string" && value.trim()) {
+            candidates.push(value.trim());
+        }
+    };
 
-    return product.imageUrl || "";
+    const images = Array.isArray(product.images)
+        ? product.images
+        : (product.images ? [product.images] : []);
+
+    images.forEach(image => {
+        if (typeof image === "string") {
+            add(image);
+        } else if (image && typeof image === "object") {
+            add(image.url || image.imageUrl || image.src || image.path ||
+                image.imagePath || image.location);
+        }
+    });
+
+    [product.imageUrl, product.image, product.mainImage,
+        product.photoUrl, product.thumbnailUrl, product.thumbnail]
+        .forEach(add);
+
+    return [...new Set(candidates)][0] || "";
 }
 
 function getPrice(product) {
