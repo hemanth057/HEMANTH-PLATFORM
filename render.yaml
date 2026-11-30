@@ -47,26 +47,6 @@ services:
         value: https://websiteproductservice.onrender.com
 
   - type: web
-    name: websitepaymentservice
-    runtime: docker
-    rootDir: websitepaymentservice
-    plan: free
-    dockerfilePath: ./Dockerfile
-    envVars:
-      - key: PAYMENT_MONGODB_URI
-        sync: false
-      - key: EUREKA_SERVER_URL
-        value: https://websiteeurekaserver.onrender.com/eureka/
-      - key: JWT_SECRET
-        sync: false
-      - key: INTERNAL_SERVICE_KEY
-        sync: false
-      - key: ORDER_SERVICE_URL
-        value: https://websiteorderservice.onrender.com
-      - key: PRODUCT_SERVICE_URL
-        value: https://websiteproductservice.onrender.com
-
-  - type: web
     name: websiteproductservice
     runtime: docker
     rootDir: websiteproductservice
@@ -92,16 +72,4 @@ services:
       - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
         value: https://websiteeurekaserver.onrender.com/eureka/
       - key: KAFKA_BOOTSTRAP_SERVERS
-        sync: false
-
-  - type: web
-    name: website-stone-delivery
-    runtime: docker
-    rootDir: website-stone-delivery
-    plan: free
-    dockerfilePath: ./Dockerfile
-    envVars:
-      - key: MONGODB_URI
-        sync: false
-      - key: OWNER_PASSWORD
         sync: false
