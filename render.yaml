@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: websiteeurekaserver
+    runtime: docker
+    rootDir: websiteeurekaserver
+    plan: free
+    dockerfilePath: ./Dockerfile
