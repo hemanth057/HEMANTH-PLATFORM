@@ -233,8 +233,24 @@ async function loadShow() {
             return String(show.id || show._id || show.showId) === String(showId);
         });
 
+        // The listing page stores the selected show as a fallback. This handles
+        // APIs that return a paged/wrapped list or omit the selected record.
         if (!currentShow) {
-            throw new Error("Selected movie show was not found.");
+            try {
+                const savedShow = JSON.parse(
+                    localStorage.getItem("hem_selected_show") || "null"
+                );
+                if (savedShow &&
+                    String(savedShow.showId || savedShow.id || savedShow._id) === String(showId)) {
+                    currentShow = savedShow;
+                }
+            } catch (e) {
+                console.warn("Saved show details could not be read.");
+            }
+        }
+
+        if (!currentShow) {
+            throw new Error("Selected movie show was not found. Return to shows and select it again.");
         }
 
         ticketPricePaise = Number(currentShow.ticketPricePaise || 0);
