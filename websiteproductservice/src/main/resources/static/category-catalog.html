@@ -1563,7 +1563,7 @@ function renderProducts() {
 
 
     $("products").innerHTML =
-        visibleProducts.slice(0, renderedProductCount).map(function(p) {
+        visibleProducts.slice(0, renderedProductCount).map(function(p, index) {
 
             const id = productId(p);
 
@@ -1578,7 +1578,7 @@ function renderProducts() {
 
             const photo = images.length
                 ? (
-                    '<img class="product-image" loading="lazy" src="' + escapeHtml(images[0]) +
+                    '<img class="product-image" loading="" + (index < 4 ? "eager" : "lazy") + "" decoding="async" fetchpriority="" + (index < 4 ? "high" : "low") + "" src="' + escapeHtml(images[0]) +
                     '" data-image-candidates="' + escapeHtml(JSON.stringify(images.slice(1))) +
                     '" alt="' + escapeHtml(p.name || "Product") + '">' +
                     '<div class="no-photo" style="display:none">Product image unavailable</div>'
