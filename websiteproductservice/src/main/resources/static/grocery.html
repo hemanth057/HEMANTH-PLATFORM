@@ -667,10 +667,19 @@ function applyFilters() {
         const matchesCity =
             !city || product.city === city;
 
+        const normalizeCategory = value =>
+            String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+        const productCategories = [
+            product.subcategory,
+            product.productType,
+            product.productCategory,
+            product.categoryName
+        ].map(normalizeCategory).filter(Boolean);
+
         const matchesCategory =
             !category ||
-            String(product.subcategory || "").toLowerCase() ===
-            category.toLowerCase();
+            productCategories.includes(normalizeCategory(category));
 
         return matchesSearch &&
                matchesState &&
