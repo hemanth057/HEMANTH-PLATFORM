@@ -2124,6 +2124,8 @@ searchProducts();
       if(!lookup.ok)throw new Error('Could not load order (HTTP '+lookup.status+')');
       const order=await lookup.json();
       const estimate=await deliveryEstimate(order.pickupAddress,order.deliveryAddress);
+      // Reject clearly invalid geocoding results before persisting a delivery assignment.
+      if(!Number.isFinite(estimate.distanceKm)||estimate.distanceKm<=0||estimate.distanceKm>100){throw new Error('Calculated route is '+estimate.distanceKm+' km. Please verify the pickup and delivery addresses; delivery was not accepted.');}
       const r=await fetch('/api/local-delivery/marketplace-orders/'+encodeURIComponent(orderId)+'/accept',{method:'PUT',headers:deliveryApiHeaders(),body:JSON.stringify({deliveryPartnerId:'HEMANTH_DEMO_PARTNER',distanceKm:String(estimate.distanceKm),deliveryCharge:String(estimate.deliveryCharge)})});
       if(!r.ok)throw new Error('Accept failed HTTP '+r.status);
       await renderLocalDeliveryOrders();
