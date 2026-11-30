@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HEMANTH - Grocery Demo Payment</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7f5;
+            color: #18251d;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            margin: 45px auto;
+            padding: 28px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .brand {
+            color: #16834a;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            margin: 12px 0 8px;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            color: #68756d;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .demo-notice {
+            margin: 22px 0;
+            padding: 13px;
+            border-radius: 9px;
+            background: #fff7df;
+            color: #755000;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .summary {
+            margin-top: 20px;
+            padding: 18px;
+            background: #f5f8f6;
+            border-radius: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .summary-row span:first-child {
+            color: #66736a;
+        }
+
+        .total {
+            padding-top: 14px;
+            border-top: 1px solid #dce5df;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .total span:last-child {
+            color: #16834a;
+        }
+
+        .payment-option {
+            margin-top: 22px;
+            padding: 16px;
+            border: 1px solid #dce5df;
+            border-radius: 10px;
+        }
+
+        .payment-option strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .payment-option p {
+            margin: 0;
+            color: #68756d;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #16834a;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #9eaaa2;
+            cursor: not-allowed;
+        }
+
+        .secondary {
+            background: #26382d;
+        }
+
+        #message {
+            display: none;
+            margin-top: 18px;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        #message.success {
+            display: block;
+            background: #e8f7ed;
+            color: #176c39;
+        }
+
+        #message.error {
+            display: block;
+            background: #fff0ef;
+            color: #b42318;
+        }
+
+        #message.info {
+            display: block;
+            background: #edf4ff;
+            color: #24558a;
+        }
+
+        .small {
+            margin-top: 20px;
+            color: #89938d;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        a {
+            color: #16834a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">HEMANTH GROCERY</div>
+
+    <h1>Complete your order</h1>
+
+    <p class="subtitle">
+        Review your grocery order and confirm the demo payment.
+    </p>
+
+    <div class="demo-notice">
+        <strong>Demo payment only</strong><br>
+        This is a simulated payment for testing.
+        No real money will be charged.
+        No UPI PIN, card number or bank details are required.
+    </div>
+
+    <div class="summary">
+
+        <div class="summary-row">
+            <span>Order ID</span>
+            <strong id="orderId">Loading...</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Payment method</span>
+            <strong>Demo payment</strong>
+        </div>
+
+        <div class="summary-row total">
+            <span>Total amount</span>
+            <span id="totalAmount">₹0.00</span>
+        </div>
+
+    </div>
+
+    <div class="payment-option">
+        <strong>Simulated payment confirmation</strong>
+        <p>
+            Press the button below to simulate a successful payment.
+            Your grocery order will be confirmed after the Payment
+            Service successfully updates the Order Service.
+        </p>
+    </div>
+
+    <button
+        id="createButton"
+        type="button"
+        onclick="createDemoPayment()">
+        Continue to demo payment
+    </button>
+
+    <button
+        id="confirmButton"
+        class="secondary hidden"
+        type="button"
+        onclick="confirmDemoPayment()">
+        Confirm demo payment
+    </button>
+
+    <div id="message"></div>
+
+    <p class="small">
+        HEMANTH Grocery Marketplace<br>
+        Demo mode — no actual financial transaction takes place.
+    </p>
+
+</div>
+
+<script>
+
+    // =====================================================
+    // CONFIGURATION
+    // =====================================================
+
+    const PAYMENT_SERVICE = "http://localhost:8086";
+
+    const CREATE_PAYMENT_URL =
+        PAYMENT_SERVICE + "/api/marketplace-payments/create";
+
+    const CONFIRM_PAYMENT_URL =
+        PAYMENT_SERVICE + "/api/marketplace-payments";
+
+
+    // =====================================================
+    // PAGE STATE
+    // =====================================================
+
+    let marketplaceOrder = null;
+    let paymentRecordId = null;
+    let orderId = null;
+    let amountPaise = 0;
+    let authToken = "";
+
+
+    // =====================================================
+    // ELEMENTS
+    // =====================================================
+
+    const createButton =
+        document.getElementById("createButton");
+
+    const confirmButton =
+        document.getElementById("confirmButton");
+
+    const messageElement =
+        document.getElementById("message");
+
+
+    // =====================================================
+    // TOKEN
+    // =====================================================
+
+    function findToken() {
+
+        const possibleKeys = [
+            "accessToken",
+            "token",
+            "jwt",
+            "authToken",
+            "hemanth_access_token"
+        ];
+
+        for (const key of possibleKeys) {
+
+            const value = localStorage.getItem(key);
+
+            if (value && value.trim()) {
+                return value.trim();
+            }
+        }
+
+        return "";
+    }
+
+
+    // =====================================================
+    // MESSAGE
+    // =====================================================
+
+    function showMessage(message, type) {
+
+        messageElement.textContent = message;
+        messageElement.className = type;
+    }
+
+
+    // =====================================================
+    // AMOUNT FORMATTING
+    // =====================================================
+
+    function formatRupees(paise) {
+
+        return new Intl.NumberFormat(
+            "en-IN",
+            {
+                style: "currency",
+                currency: "INR",
+                minimumFractionDigits: 2
+            }
+        ).format(paise / 100);
+    }
+
+
+    // =====================================================
+    // LOAD SAVED MARKETPLACE ORDER
+    // =====================================================
+
+    function loadOrder() {
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        orderId =
+            params.get("orderId");
+
+        const storedOrder =
+            localStorage.getItem("hemanth_marketplace_order");
+
+        if (storedOrder) {
+
+            try {
+                marketplaceOrder = JSON.parse(storedOrder);
+            } catch (error) {
+                marketplaceOrder = null;
+            }
+        }
+
+        if (!orderId && marketplaceOrder) {
+            orderId =
+                marketplaceOrder.id ||
+                marketplaceOrder.orderId;
+        }
+
+        if (!orderId) {
+
+            showMessage(
+                "Grocery order ID is missing. Please return to checkout and place your order again.",
+                "error"
+            );
+
+            createButton.disabled = true;
+            return false;
+        }
+
+        if (!marketplaceOrder) {
+
+            showMessage(
+                "Saved grocery order details are missing. Please return to checkout and open the payment page again.",
+                "error"
+            );
+
+            createButton.disabled = true;
+            return false;
+        }
+
+        const savedAmount =
+            marketplaceOrder.totalPaise ??
+            marketplaceOrder.totalAmountPaise;
+
+        if (
+            savedAmount === undefined ||
+            savedAmount === null ||
+            !Number.isFinite(Number(savedAmount)) ||
+            Number(savedAmount) <= 0
+        ) {
+
+            showMessage(
+                "The saved order does not contain a valid total amount. Payment cannot continue.",
+                "error"
+            );
+
+            createButton.disabled = true;
+            return false;
+        }
+
+        amountPaise = Number(savedAmount);
+
+        document.getElementById("orderId").textContent =
+            orderId;
+
+        document.getElementById("totalAmount").textContent =
+            formatRupees(amountPaise);
+
+        return true;
+    }
+
+
+    // =====================================================
+    // AUTHENTICATED API REQUEST
+    // =====================================================
+
+    async function apiRequest(url, method, body) {
+
+        const headers = {
+            "Authorization": "Bearer " + authToken,
+            "Content-Type": "application/json"
+        };
+
+        const options = {
+            method: method,
+            headers: headers
+        };
+
+        if (body !== undefined) {
+            options.body = JSON.stringify(body);
+        }
+
+        const response =
+            await fetch(url, options);
+
+        let data = {};
+
+        try {
+            data = await response.json();
+        } catch (error) {
+            data = {};
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                data.error ||
+                "Request failed with HTTP " + response.status
+            );
+        }
+
+        return data;
+    }
+
+
+    // =====================================================
+    // CREATE DEMO PAYMENT
+    // =====================================================
+
+    async function createDemoPayment() {
+
+        if (!orderId || !amountPaise) {
+            showMessage(
+                "Order details are incomplete.",
+                "error"
+            );
+            return;
+        }
+
+        if (!authToken) {
+
+            showMessage(
+                "Login session not found. Please log in again.",
+                "error"
+            );
+
+            return;
+        }
+
+        createButton.disabled = true;
+
+        showMessage(
+            "Creating your demo payment...",
+            "info"
+        );
+
+        try {
+
+            const result = await apiRequest(
+                CREATE_PAYMENT_URL,
+                "POST",
+                {
+                    orderId: orderId,
+                    amountPaise: amountPaise
+                }
+            );
+
+            if (!result.paymentRecordId) {
+
+                throw new Error(
+                    "Payment Service did not return a payment record ID."
+                );
+            }
+
+            paymentRecordId =
+                result.paymentRecordId;
+
+            localStorage.setItem(
+                "hemanth_marketplace_payment_id",
+                paymentRecordId
+            );
+
+            localStorage.setItem(
+                "hemanth_marketplace_order_id",
+                orderId
+            );
+
+            localStorage.setItem(
+                "hemanth_marketplace_order_status",
+                "PENDING_PAYMENT"
+            );
+
+            createButton.classList.add("hidden");
+            confirmButton.classList.remove("hidden");
+
+            showMessage(
+                "Demo payment created successfully.\n\n" +
+                "Order: " + orderId + "\n" +
+                "Amount: " + formatRupees(amountPaise) + "\n\n" +
+                "No money has been charged. Press Confirm demo payment to simulate payment success.",
+                "success"
+            );
+
+        } catch (error) {
+
+            createButton.disabled = false;
+
+            showMessage(
+                "Could not create demo payment.\n\n" +
+                error.message,
+                "error"
+            );
+        }
+    }
+
+
+    // =====================================================
+    // CONFIRM DEMO PAYMENT
+    // =====================================================
+
+    async function confirmDemoPayment() {
+
+        if (!paymentRecordId) {
+
+            showMessage(
+                "Payment record is missing. Create the demo payment first.",
+                "error"
+            );
+
+            return;
+        }
+
+        confirmButton.disabled = true;
+
+        showMessage(
+            "Confirming demo payment and updating your grocery order...",
+            "info"
+        );
+
+        try {
+
+            const result = await apiRequest(
+                CONFIRM_PAYMENT_URL +
+                "/" + encodeURIComponent(paymentRecordId) +
+                "/confirm",
+                "POST"
+            );
+
+            if (
+                result.paymentStatus !== "MOCK_CONFIRMED" ||
+                result.orderStatus !== "CONFIRMED"
+            ) {
+
+                throw new Error(
+                    "The server did not confirm both the payment and the grocery order."
+                );
+            }
+
+            localStorage.setItem(
+                "hemanth_marketplace_order_status",
+                "CONFIRMED"
+            );
+
+            localStorage.setItem(
+                "hemanth_marketplace_payment_status",
+                "MOCK_CONFIRMED"
+            );
+
+            localStorage.setItem(
+                "hemanth_marketplace_payment_method",
+                "DEMO"
+            );
+
+            localStorage.setItem(
+                "hemanth_marketplace_payment",
+                JSON.stringify(result)
+            );
+
+            confirmButton.classList.add("hidden");
+
+            showMessage(
+                "GROCERY ORDER CONFIRMED!\n\n" +
+                "Order ID: " + orderId + "\n" +
+                "Amount: " + formatRupees(amountPaise) + "\n" +
+                "Payment: DEMO\n" +
+                "Payment status: MOCK_CONFIRMED\n\n" +
+                "No real money was charged.",
+                "success"
+            );
+
+            const successButton =
+                document.createElement("button");
+
+            successButton.type = "button";
+            successButton.textContent = "Continue shopping";
+
+            successButton.onclick = function () {
+                window.location.href = "/marketplace.html";
+            };
+
+            document.querySelector(".container")
+                .appendChild(successButton);
+
+        } catch (error) {
+
+            confirmButton.disabled = false;
+
+            showMessage(
+                "Demo payment confirmation could not be completed.\n\n" +
+                error.message +
+                "\n\nPlease retry. Do not create another grocery order.",
+                "error"
+            );
+        }
+    }
+
+
+    // =====================================================
+    // INITIALIZE PAGE
+    // =====================================================
+
+    window.addEventListener("DOMContentLoaded", function () {
+
+        authToken = findToken();
+
+        const orderLoaded = loadOrder();
+
+        if (!authToken) {
+
+            createButton.disabled = true;
+
+            showMessage(
+                "Your login session was not found. Please log in and reopen this payment page.",
+                "error"
+            );
+
+            return;
+        }
+
+        if (!orderLoaded) {
+            createButton.disabled = true;
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

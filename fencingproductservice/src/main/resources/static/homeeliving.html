@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEMANTH | Home & Living</title>
+<style>
+
+/* ==========================================
+   HEMANTH HOME & LIVING — VISUAL DESIGN UPDATE
+   CSS ONLY — existing HTML and JS unchanged
+========================================== */
+
+body {
+    background: #f3f1ed;
+    color: #20251f;
+}
+
+header {
+    background: #10271f;
+    box-shadow: 0 5px 24px rgba(0,0,0,.17);
+}
+
+.top {
+    max-width: 1650px;
+    min-height: 78px;
+}
+
+nav a {
+    border: 1px solid rgba(255,255,255,.14);
+    transition: .25s ease;
+}
+
+nav a:hover {
+    background: #426d58;
+    transform: translateY(-2px);
+}
+
+/* Full-width interior design campaign */
+.hero {
+    width: 100%;
+    min-height: clamp(500px, 74vh, 760px);
+    display: flex;
+    align-items: center;
+    padding: clamp(45px, 7vw, 100px) 25px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #172a21;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(14,35,27,.96) 0%,
+            rgba(14,35,27,.83) 37%,
+            rgba(14,35,27,.27) 70%,
+            rgba(14,35,27,.05) 100%
+        ),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90");
+    background-size: cover;
+    background-position: center right;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 82% 35%,
+            rgba(218,178,119,.2),
+            transparent 40%
+        );
+}
+
+.hero-inner {
+    width: 100%;
+    max-width: 1500px;
+    min-height: inherit;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.hero small {
+    color: #eed5ad;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 800;
+}
+
+.hero h1 {
+    max-width: 760px;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 1.04;
+    letter-spacing: -2px;
+    font-weight: 900;
+    margin: 18px 0;
+    text-shadow: 0 5px 22px rgba(0,0,0,.3);
+}
+
+.hero p {
+    max-width: 650px;
+    font-size: clamp(14px, 1.4vw, 18px);
+    line-height: 1.85;
+    color: #f1eee6;
+}
+
+.hero a {
+    margin-top: 19px;
+    padding: 15px 29px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 800;
+    background: #e9bd79;
+    color: #253328;
+    box-shadow: 0 9px 24px rgba(0,0,0,.2);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.hero a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0,0,0,.3);
+}
+
+/* Photo-led Home & Living categories */
+.categories {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 17px;
+    margin: 25px 0 30px;
+}
+
+.cat {
+    min-height: 165px;
+    padding: 18px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    text-align: left;
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-shadow: 0 2px 10px rgba(0,0,0,.85);
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 17px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 9px 25px rgba(38,48,36,.14);
+    transition: transform .3s ease, box-shadow .3s ease,
+                background-position .5s ease;
+    overflow: hidden;
+}
+
+/* Hide the existing emoji; the category photographs become the visual */
+.cat span {
+    display: none;
+}
+
+.cat:nth-child(1) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=85");
+}
+
+.cat:nth-child(2) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=85");
+}
+
+.cat:nth-child(3) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=85");
+}
+
+.cat:nth-child(4) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1499933374294-4584851497cc?w=800&q=85");
+}
+
+.cat:nth-child(5) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1503602642458-232111445657?w=800&q=85");
+}
+
+.cat:nth-child(6) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=85");
+}
+
+.cat:nth-child(7) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=85");
+}
+
+.cat:nth-child(8) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=85");
+}
+
+.cat:nth-child(9) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=85");
+}
+
+.cat:nth-child(10) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&q=85");
+}
+
+.cat:nth-child(11) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=85");
+}
+
+.cat:nth-child(12) {
+    background-image: linear-gradient(0deg,#14251ddc,transparent 80%),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=85");
+}
+
+.cat:hover {
+    transform: translateY(-7px) perspective(900px) rotateX(2deg);
+    box-shadow: 0 18px 35px rgba(38,48,36,.25);
+    background-position: center 45%;
+}
+
+.cat.active {
+    border: 3px solid #e9bd79;
+    background-color: #284c39;
+}
+
+/* Refined catalogue and filter panel */
+main {
+    max-width: 1650px;
+    padding-left: clamp(14px,3vw,35px);
+    padding-right: clamp(14px,3vw,35px);
+}
+
+.panel {
+    border-radius: 17px;
+    border: 1px solid #e3ded4;
+    box-shadow: 0 8px 26px rgba(42,48,37,.07);
+    padding: 22px;
+}
+
+input,
+select {
+    border-radius: 9px;
+    min-height: 42px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #b18b58;
+    border-color: #b18b58;
+}
+
+/* Product cards receive a subtle raised 3D effect */
+.grid {
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 17px;
+}
+
+.card {
+    border-radius: 16px;
+    border: 1px solid #e5e0d7;
+    box-shadow: 0 7px 22px rgba(42,48,37,.08);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px) perspective(1000px) rotateX(1deg);
+    box-shadow: 0 20px 38px rgba(42,48,37,.18);
+}
+
+.photo {
+    height: 255px;
+    background: linear-gradient(135deg,#f8f5ef,#e8e2d7);
+    overflow: hidden;
+}
+
+.photo img {
+    transition: transform .45s ease;
+}
+
+.card:hover .photo img {
+    transform: scale(1.06);
+}
+
+.info {
+    padding: 15px;
+}
+
+.price {
+    color: #183e2c;
+    font-size: 21px;
+}
+
+.buttons button {
+    border-radius: 10px;
+    font-weight: 800;
+    transition: transform .2s, filter .2s;
+}
+
+.buttons button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+footer {
+    background: #10271f;
+}
+
+/* Responsive design */
+@media(max-width:1100px) {
+    .categories {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width:700px) {
+    .hero {
+        min-height: 560px;
+        padding: 45px 18px;
+        background-position: 62% center;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px,10vw,58px);
+        max-width: 95%;
+    }
+
+    .hero p {
+        max-width: 95%;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 11px;
+    }
+
+    .cat {
+        min-height: 130px;
+        font-size: 13px;
+        padding: 13px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .photo {
+        height: 175px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+}
+
+@media(max-width:390px) {
+    .categories,
+    .grid,
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .cat {
+        min-height: 150px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .cat,
+    .card,
+    .photo img,
+    .buttons button,
+    .hero a {
+        transition: none;
+    }
+}
+:root{--dark:#17251e;--green:#087a4b;--gold:#e8a72d;--bg:#f5f7f5;--line:#e1e8e3;--muted:#68766e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17231d;font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}button,input,select{font:inherit}button{cursor:pointer}
+header{background:#102019;color:white;position:sticky;top:0;z-index:10}
+.top{max-width:1450px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900}.logo span{color:var(--gold)}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{background:#263a30;padding:10px 12px;border-radius:8px;font-size:13px}
+.hero{padding:62px 6%;background:linear-gradient(110deg,#183a2d,#47775c 55%,#c5a77a);color:white}
+.hero-inner{max-width:1400px;margin:auto}.hero small{letter-spacing:2px;font-weight:bold;color:#ffe7b7}
+.hero h1{font-size:clamp(34px,5vw,58px);margin:14px 0}.hero p{max-width:690px;line-height:1.7;color:#f1f5ef}
+.hero a{display:inline-block;background:white;color:#183a2d;padding:13px 18px;border-radius:8px;font-weight:bold}
+main{max-width:1450px;margin:28px auto;padding:0 20px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:15px}
+.head h2{margin:0 0 5px}.muted{font-size:13px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
+.cat{background:white;border:1px solid var(--line);border-radius:12px;padding:17px 10px;text-align:center;font-weight:bold}
+.cat span{display:block;font-size:27px;margin-bottom:8px}.cat:hover,.cat.active{border-color:var(--green);background:#edf7f0}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin:16px 0}
+.filters{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:12px}
+label{display:block;font-size:11px;font-weight:bold;color:var(--muted);margin-bottom:7px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:white;min-width:0}
+.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:8px;padding:11px 15px;background:var(--green);color:white;font-weight:bold}
+.btn.light{background:#edf2ee;color:#17231d}.btn:disabled{opacity:.45}
+.status{padding:12px 0;color:var(--muted);font-size:13px}.error{color:#b42318}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.photo{height:215px;background:#f0f2f0;display:flex;align-items:center;justify-content:center}
+.photo img{width:100%;height:100%;object-fit:contain}.no-photo{font-size:13px;color:#7b887f;text-align:center;padding:15px}
+.info{padding:13px;display:flex;flex-direction:column;flex:1}.brand{font-size:11px;color:var(--green);font-weight:bold;text-transform:uppercase}
+.name{font-size:14px;font-weight:bold;line-height:1.4;margin:7px 0;min-height:38px}
+.meta{font-size:12px;color:var(--muted);line-height:1.6}.price{font-size:19px;font-weight:800;margin-top:10px}
+.stock{font-size:11px;color:var(--muted);margin:8px 0}.buttons{display:flex;gap:7px;margin-top:auto;padding-top:10px}
+.buttons button{flex:1;padding:9px 5px;font-size:12px}.heart{background:#fff0f0;color:#a52c39}
+.pagination{display:flex;justify-content:center;align-items:center;gap:14px;padding:25px}
+.empty{background:white;text-align:center;padding:35px;border:1px dashed var(--line);border-radius:12px}
+footer{background:#102019;color:#cbd5ce;text-align:center;padding:28px;margin-top:40px;font-size:13px}
+.toast{display:none;position:fixed;right:18px;bottom:18px;background:#102019;color:white;padding:13px 18px;border-radius:9px;z-index:30}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.categories{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){main{padding:0 12px}.hero{padding:40px 20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:155px}.info{padding:10px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.categories{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:390px){.grid,.filters{grid-template-columns:1fr}.photo{height:220px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<a class="logo" href="/marketplace.html">HEMANTH<span>.</span></a>
+<nav>
+<a href="/marketplace.html">Marketplace</a><a href="/grocery.html">Grocery</a>
+<a href="/fashion.html">Fashion</a><a href="/electronics.html">Electronics</a>
+<a href="/homeeliving.html">Home & Living</a><a href="/customer-account.html">My Account</a>
+<a href="/customer-wishlist.html">Wishlist</a><a href="/customer-cart.html">Cart</a>
+</nav></div></header>
+
+<section class="hero"><div class="hero-inner">
+<small>HEMANTH HOME & LIVING</small>
+<h1>Make every space feel like home.</h1>
+<p>Explore furniture, home décor, storage, kitchen essentials and home-cleaning products listed by HEMANTH marketplace sellers. Compare images, dimensions, materials, prices and availability.</p>
+<a href="#catalogue">Explore Home & Living ↓</a>
+</div></section>
+
+<main id="catalogue">
+<div class="head"><div><h2>Explore Home & Living</h2><div class="muted">Choose a department to filter products</div></div></div>
+<div class="categories" id="categories">
+<button class="cat active" data-sub=""><span>🏠</span>All Home</button>
+<button class="cat" data-sub="Sofas"><span>🛋️</span>Sofas</button>
+<button class="cat" data-sub="Beds"><span>🛏️</span>Beds</button>
+<button class="cat" data-sub="Tables"><span>🪑</span>Tables</button>
+<button class="cat" data-sub="Chairs"><span>💺</span>Chairs</button>
+<button class="cat" data-sub="Cupboards"><span>🗄️</span>Storage</button>
+<button class="cat" data-sub="Home Decor"><span>🖼️</span>Home Décor</button>
+<button class="cat" data-sub="Kitchen"><span>🍽️</span>Kitchen</button>
+<button class="cat" data-sub="Home Cleaning"><span>🧹</span>Home Cleaning</button>
+<button class="cat" data-sub="Office Furniture"><span>🏢</span>Office</button>
+<button class="cat" data-sub="Lighting"><span>💡</span>Lighting</button>
+<button class="cat" data-sub="Home Furniture"><span>🪴</span>Home Furniture</button>
+</div>
+
+<section class="panel">
+<div class="head"><div><h2>Search and refine</h2><div class="muted">Filters use seller-provided product information</div></div></div>
+<div class="filters">
+<div><label for="search">SEARCH PRODUCTS</label><input id="search" placeholder="Search furniture, cleaning..."></div>
+<div><label for="subcategory">CATEGORY</label><select id="subcategory"><option value="">All categories</option><option>Sofas</option><option>Beds</option><option>Tables</option><option>Chairs</option><option>Cupboards</option><option>Office Furniture</option><option>Home Furniture</option><option>Home Decor</option><option>Kitchen</option><option>Home Cleaning</option><option>Lighting</option></select></div>
+<div><label for="room">ROOM / USE</label><select id="room"><option value="">Any room / use</option><option>Living Room</option><option>Bedroom</option><option>Kitchen</option><option>Bathroom</option><option>Office</option><option>Outdoor</option></select></div>
+<div><label for="material">MATERIAL</label><select id="material"><option value="">All materials</option></select></div>
+<div><label for="brand">BRAND</label><select id="brand"><option value="">All brands</option></select></div>
+<div><label for="minPrice">MIN PRICE (₹)</label><input id="minPrice" type="number" min="0" placeholder="0"></div>
+<div><label for="maxPrice">MAX PRICE (₹)</label><input id="maxPrice" type="number" min="0" placeholder="No limit"></div>
+<div><label for="availability">AVAILABILITY</label><select id="availability"><option value="">All products</option><option value="stock">In stock</option><option value="delivery">Delivery available</option></select></div>
+<div><label for="sort">SORT BY</label><select id="sort"><option value="relevance">Relevance</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="newest">Newest first</option><option value="name">Name</option><option value="stock">Stock available</option></select></div>
+<div><label for="style">STYLE / KEYWORD</label><input id="style" placeholder="Modern, classic, minimal..."></div>
+</div>
+<div class="actions"><button class="btn" id="apply">Apply filters</button><button class="btn light" id="clear">Clear filters</button><span class="muted" id="count">Loading catalogue…</span></div>
+</section>
+
+<div class="head"><div><h2>Home & Living products</h2><div class="muted">Real product records from marketplace sellers</div></div></div>
+<div id="status" class="status">Loading products…</div>
+<section id="products" class="grid"></section>
+<div class="pagination"><button class="btn light" id="prev">Previous</button><span id="pageInfo" class="muted">Page 1</span><button class="btn light" id="next">Next</button></div>
+</main>
+<footer>© HEMANTH · Home & Living Marketplace · Seller-confirmed product details and availability apply.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const CATEGORY="Furniture & Home",PAGE_SIZE=30;
+let allProducts=[],filteredProducts=[],currentPage=1,selectedSub="";
+const $=id=>document.getElementById(id);
+function token(){return localStorage.getItem("hemanth_token")||localStorage.getItem("token")||localStorage.getItem("jwt")||localStorage.getItem("accessToken")||localStorage.getItem("jwtToken")||localStorage.getItem("authToken")||sessionStorage.getItem("token")||sessionStorage.getItem("jwt")||""}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function price(p){if(p.price!=null)return Number(p.price);if(p.pricePaise!=null)return Number(p.pricePaise)/100;return 0}
+function money(v){return Number(v||0).toLocaleString("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2})}
+function image(p){const a=Array.isArray(p.images)?p.images:[];const x=a.find(Boolean);return x?(/^(https?:\/\/|\/)/i.test(x)?x:"/"+x):""}
+function notify(s){const e=$("toast");e.textContent=s;e.style.display="block";clearTimeout(notify.t);notify.t=setTimeout(()=>e.style.display="none",2800)}
+function fill(id,key){const vals=[...new Set(allProducts.map(p=>String(p[key]||"").trim()).filter(Boolean))].sort();$(id).innerHTML='<option value="">All '+key+'</option>'+vals.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("")}
+async function loadProducts(){
+ $("status").textContent="Loading Home & Living products…";
+ try{
+  const r=await fetch("/api/products/category/"+encodeURIComponent(CATEGORY),{headers:{Accept:"application/json"},cache:"no-store"});
+  if(!r.ok)throw new Error("Product API returned HTTP "+r.status);
+  const data=await r.json();allProducts=Array.isArray(data)?data:[];
+  fill("material","material");fill("brand","brand");
+  $("status").textContent=allProducts.length+" product record(s) loaded.";
+  apply();
+ }catch(e){
+  console.error(e);$("status").className="status error";$("status").textContent="Could not load Home & Living products. Check Product Service and API Gateway.";
+  $("products").innerHTML='<div class="empty"><h3>Catalogue unavailable</h3><p>'+esc(e.message)+'</p><button class="btn" onclick="loadProducts()">Try again</button></div>';
+  $("count").textContent="Catalogue unavailable";
+ }
+}
+function apply(){
+ const q=$("search").value.trim().toLowerCase(),sub=($("subcategory").value||selectedSub).toLowerCase();
+ const room=$("room").value.toLowerCase(),mat=$("material").value.toLowerCase(),brand=$("brand").value.toLowerCase();
+ const style=$("style").value.trim().toLowerCase();
+ const min=$("minPrice").value===""?0:Number($("minPrice").value),max=$("maxPrice").value===""?Number.MAX_SAFE_INTEGER:Number($("maxPrice").value);
+ const av=$("availability").value;
+ filteredProducts=allProducts.filter(p=>{
+  const specs=JSON.stringify(p.specifications||{}).toLowerCase();
+  const text=[p.name,p.description,p.subcategory,p.productType,p.brand,p.material,p.dimensions,p.sellerName,specs].join(" ").toLowerCase();
+  return(!q||text.includes(q))&&(!sub||String(p.subcategory||p.productType||"").toLowerCase()===sub)&&
+  (!room||text.includes(room))&&(!mat||String(p.material||"").toLowerCase()===mat)&&
+  (!brand||String(p.brand||"").toLowerCase()===brand)&&(!style||text.includes(style))&&
+  price(p)>=min&&price(p)<=max&&(av!=="stock"||Number(p.stock||0)>0)&&(av!=="delivery"||p.deliveryAvailable===true);
+ });
+ const s=$("sort").value;
+ if(s==="price-low")filteredProducts.sort((a,b)=>price(a)-price(b));
+ if(s==="price-high")filteredProducts.sort((a,b)=>price(b)-price(a));
+ if(s==="name")filteredProducts.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
+ if(s==="newest")filteredProducts.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+ if(s==="stock")filteredProducts.sort((a,b)=>Number(b.stock||0)-Number(a.stock||0));
+ currentPage=1;render();
+}
+function render(){
+ const pages=Math.max(1,Math.ceil(filteredProducts.length/PAGE_SIZE));currentPage=Math.min(currentPage,pages);
+ const items=filteredProducts.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE);
+ $("count").textContent=filteredProducts.length+" product(s) found";$("pageInfo").textContent="Page "+currentPage+" of "+pages;
+ $("prev").disabled=currentPage<=1;$("next").disabled=currentPage>=pages;
+ if(!items.length){$("products").innerHTML='<div class="empty"><h3>No matching products</h3><p>Try different filters. Products are added through the existing seller catalogue.</p></div>';return}
+ $("products").innerHTML=items.map(p=>{
+  const id=p.id||p.productId||p._id||"",img=image(p),name=p.name||"Unnamed product",mrp=Number(p.mrp||p.mrpPrice||0);
+  const specs=[p.subcategory||p.productType,p.dimensions,p.material,p.color].filter(Boolean).join(" · ");
+  return '<article class="card"><div class="photo">'+(img?'<img src="'+esc(img)+'" alt="'+esc(name)+'" loading="lazy" onerror="this.remove();this.parentElement.innerHTML=\'<div class=no-photo>Product image unavailable</div>\'">':'<div class="no-photo">Seller photo not available</div>')+'</div><div class="info"><div class="brand">'+esc(p.brand||"Marketplace seller")+'</div><div class="name">'+esc(name)+'</div><div class="meta">'+esc(specs||p.description||"Home & Living product")+'</div><div class="price">'+money(price(p))+'</div>'+(mrp>price(p)?'<div class="meta"><s>MRP '+money(mrp)+'</s></div>':'')+'<div class="stock">'+(Number(p.stock||0)>0?"Seller-reported stock: "+Number(p.stock):"Stock not confirmed")+' · '+esc([p.city,p.state].filter(Boolean).join(", ")||"Location not specified")+'</div><div class="buttons"><button class="btn" '+(!id?'disabled':'')+' onclick="cart(\''+esc(id)+'\',this)">Add to cart</button><button class="btn heart" '+(!id?'disabled':'')+' onclick="wishlist(\''+esc(id)+'\')">♡</button></div></div></article>';
+ }).join("");
+}
+async function cart(id,b){
+ const t=token();if(!t){location.href="/customer-auth.html?redirect=customer-cart.html";return}
+ const old=b.textContent;b.disabled=true;b.textContent="Adding…";
+ try{const r=await fetch("/api/cart/"+encodeURIComponent(id),{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json","Authorization":"Bearer "+t},body:JSON.stringify({quantity:1})});if(!r.ok)throw new Error(await r.text()||"Cart request failed");notify("Added to cart")}
+ catch(e){console.error(e);notify("Could not add to cart: "+e.message)}
+ finally{b.disabled=false;b.textContent=old}
+}
+async function wishlist(id){
+ const t=token();if(!t){location.href="/customer-auth.html?redirect=customer-wishlist.html";return}
+ try{const r=await fetch("/api/customers/wishlist/"+encodeURIComponent(id),{method:"POST",headers:{Accept:"application/json",Authorization:"Bearer "+t}});if(!r.ok)throw new Error(await r.text()||"Wishlist request failed");notify("Added to wishlist")}
+ catch(e){console.error(e);notify("Could not add to wishlist: "+e.message)}
+}
+$("apply").onclick=apply;
+$("clear").onclick=()=>{["search","subcategory","room","material","brand","minPrice","maxPrice","availability","style"].forEach(id=>$(id).value="");$("sort").value="relevance";selectedSub="";document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",!b.dataset.sub));apply()};
+["search","style","minPrice","maxPrice"].forEach(id=>$(id).addEventListener("input",apply));
+["subcategory","room","material","brand","availability","sort"].forEach(id=>$(id).addEventListener("change",apply));
+$("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-sub]");if(!b)return;selectedSub=b.dataset.sub;$("subcategory").value=selectedSub;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));apply()});
+$("prev").onclick=()=>{if(currentPage>1){currentPage--;render()}};
+$("next").onclick=()=>{if(currentPage<Math.ceil(filteredProducts.length/PAGE_SIZE)){currentPage++;render()}};
+loadProducts();
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEMANTH Demo Payment</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    color: #1e293b;
+}
+
+header {
+    background: #111827;
+    color: white;
+    padding: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #0001;
+}
+
+h2 { text-align: center; }
+
+.notice {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 13px;
+    border-radius: 7px;
+    text-align: center;
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 16px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.confirm { background: #16a34a; }
+.history { background: #475569; }
+
+#result {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+pre { white-space: pre-wrap; }
+
+.success { color: #15803d; }
+.error { color: #dc2626; }
+</style>
+</head>
+
+<body>
+
+<header>HEMANTH PLATFORM</header>
+
+<div class="container">
+
+<h2>Demo Payment Gateway</h2>
+
+<div class="notice">
+DEMO ONLY — NO REAL MONEY WILL BE CHARGED
+</div>
+
+<label>Login JWT Token</label>
+<input id="token" type="password"
+       placeholder="Paste your login token">
+
+<label>Order ID</label>
+<input id="orderId" type="text"
+       placeholder="Example: ORDER1001">
+
+<label>Amount (INR)</label>
+<input id="amount" type="number"
+       min="1" step="0.01"
+       placeholder="Example: 500">
+
+<button id="createBtn" onclick="createPayment()">
+CREATE DEMO PAYMENT
+</button>
+
+<label>Payment Record ID</label>
+<input id="paymentId" type="text"
+       placeholder="Generated payment ID" readonly>
+
+<button id="confirmBtn" class="confirm"
+        onclick="confirmPayment()" disabled>
+CONFIRM DEMO PAYMENT
+</button>
+
+<button class="history" onclick="getHistory()">
+VIEW PAYMENT HISTORY
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+const API = "/api/demo-payments";
+
+function showResult(data, success = true) {
+    const box = document.getElementById("result");
+    box.style.display = "block";
+
+    const heading = document.createElement("h3");
+    heading.className = success ? "success" : "error";
+    heading.textContent = success ? "SUCCESS" : "ERROR";
+
+    const pre = document.createElement("pre");
+    pre.textContent = JSON.stringify(data, null, 2);
+
+    box.replaceChildren(heading, pre);
+}
+
+async function request(url, method, body) {
+    const token = document.getElementById("token").value.trim();
+
+    if (!token) {
+        throw new Error("Please enter your login JWT token.");
+    }
+
+    const options = {
+        method,
+        headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        }
+    };
+
+    if (body !== undefined) {
+        options.body = JSON.stringify(body);
+    }
+
+    const response = await fetch(url, options);
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data.message || "HTTP " + response.status);
+    }
+
+    return data;
+}
+
+async function createPayment() {
+    const button = document.getElementById("createBtn");
+    button.disabled = true;
+
+    try {
+        const orderId =
+            document.getElementById("orderId").value.trim();
+
+        const amount =
+            Number(document.getElementById("amount").value);
+
+        if (!orderId) throw new Error("Enter an order ID.");
+        if (!Number.isFinite(amount) || amount < 1) {
+            throw new Error("Enter a valid amount.");
+        }
+
+        const data = await request(
+            API + "/create",
+            "POST",
+            { orderId, amount }
+        );
+
+        document.getElementById("paymentId").value =
+            data.paymentRecordId;
+
+        document.getElementById("confirmBtn").disabled = false;
+
+        showResult(data);
+
+    } catch (error) {
+        showResult({ message: error.message }, false);
+    } finally {
+        button.disabled = false;
+    }
+}
+
+async function confirmPayment() {
+    const button = document.getElementById("confirmBtn");
+    button.disabled = true;
+
+    try {
+        const id =
+            document.getElementById("paymentId").value.trim();
+
+        if (!id) throw new Error("Create a payment first.");
+
+        const data = await request(
+            API + "/" + encodeURIComponent(id) + "/confirm",
+            "POST"
+        );
+
+        showResult(data);
+
+    } catch (error) {
+        showResult({ message: error.message }, false);
+        button.disabled = false;
+    }
+}
+
+async function getHistory() {
+    try {
+        const data = await request(API + "/my", "GET");
+        showResult(data);
+    } catch (error) {
+        showResult({ message: error.message }, false);
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo Payment | HEMANTH CINEMAS</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #090a12;
+            color: #f7f7fc;
+            font: 16px Arial, sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+        }
+
+        .panel {
+            width: min(560px, calc(100% - 36px));
+            box-sizing: border-box;
+            background: #171927;
+            border: 1px solid #303347;
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        h1 { margin-top: 0; }
+        .muted { color: #a8adc1; }
+
+        .notice {
+            background: #28243b;
+            border: 1px solid #6a528d;
+            border-radius: 9px;
+            padding: 12px;
+            margin: 18px 0;
+        }
+
+        .btn {
+            background: #ed3e6b;
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            padding: 13px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .error { color: #ff9aa9; }
+        .success { color: #8ee6b1; }
+        a { color: #c8a7ff; }
+    </style>
+</head>
+
+<body>
+<main class="panel">
+    <p class="muted">HEMANTH CINEMAS · CHECKOUT</p>
+    <h1>Demo payment</h1>
+
+    <div class="notice">
+        <strong>Demo mode only.</strong>
+        No real money will be charged and no payment provider is contacted.
+    </div>
+
+    <p id="summary" class="muted">Loading booking…</p>
+
+    <button id="pay" class="btn" type="button" disabled>
+        Complete demo payment
+    </button>
+
+    <p id="message" class="error" role="alert"></p>
+
+    <p><a href="/movie-seat-selection.html">Back to seat selection</a></p>
+</main>
+
+<script>
+(() => {
+    "use strict";
+
+    const bookingId = new URLSearchParams(window.location.search)
+        .get("bookingId");
+
+    const token =
+        localStorage.getItem("token") ||
+        localStorage.getItem("jwtToken") ||
+        localStorage.getItem("accessToken") ||
+        localStorage.getItem("jwt");
+
+    const summary = document.getElementById("summary");
+    const payButton = document.getElementById("pay");
+    const message = document.getElementById("message");
+
+    function headers() {
+        const result = { "Content-Type": "application/json" };
+
+        if (token) {
+            result.Authorization = "Bearer " + token;
+        }
+
+        return result;
+    }
+
+    async function readResponse(response) {
+        const responseText = await response.text();
+        let data = {};
+
+        try {
+            data = responseText ? JSON.parse(responseText) : {};
+        } catch (_) {
+            // Response may be plain text.
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                data.message ||
+                data.error ||
+                responseText ||
+                `Request failed (HTTP ${response.status})`
+            );
+        }
+
+        return data;
+    }
+
+    async function loadBooking() {
+        try {
+            if (!bookingId) {
+                throw new Error("Missing booking ID in the page URL.");
+            }
+
+            if (!token) {
+                throw new Error("Please log in, then select your seats again.");
+            }
+
+            const response = await fetch(
+                "/api/movie-bookings/" + encodeURIComponent(bookingId),
+                {
+                    method: "GET",
+                    headers: headers()
+                }
+            );
+
+            const booking = await readResponse(response);
+
+            const seats = Array.isArray(booking.selectedSeats)
+                ? booking.selectedSeats.join(", ")
+                : "Seats not listed";
+
+            const amountPaise = Number(
+                booking.totalAmountPaise || 0
+            );
+
+            summary.textContent =
+                `Booking ${booking.bookingNumber || booking.id || bookingId}` +
+                ` · ${booking.movieTitle || "Movie"}` +
+                ` · ${seats}` +
+                ` · ₹${(amountPaise / 100).toFixed(2)}`;
+
+            const status = String(
+                booking.bookingStatus || ""
+            ).toUpperCase();
+
+            if (status === "CONFIRMED" || status === "PAID") {
+                window.location.href =
+                    "/movie-booking-confirmation.html?bookingId=" +
+                    encodeURIComponent(bookingId);
+                return;
+            }
+
+            payButton.disabled = false;
+        } catch (error) {
+            summary.textContent = "Unable to load booking.";
+            message.textContent = error.message || "Unable to load booking.";
+            payButton.disabled = true;
+        }
+    }
+
+    async function completeDemoPayment() {
+        if (!bookingId) {
+            message.textContent = "Missing booking ID.";
+            return;
+        }
+
+        payButton.disabled = true;
+        payButton.textContent = "Processing demo payment…";
+        message.className = "error";
+        message.textContent = "";
+
+        try {
+            const response = await fetch(
+                "/api/movie-bookings/" +
+                    encodeURIComponent(bookingId) +
+                    "/demo-payment",
+                {
+                    method: "POST",
+                    headers: headers(),
+                    body: JSON.stringify({})
+                }
+            );
+
+            await readResponse(response);
+
+            message.className = "success";
+            message.textContent = "Demo payment completed. Opening confirmation…";
+
+            window.location.href =
+                "/movie-booking-confirmation.html?bookingId=" +
+                encodeURIComponent(bookingId);
+        } catch (error) {
+            message.className = "error";
+            message.textContent = error.message || "Demo payment failed.";
+
+            payButton.disabled = false;
+            payButton.textContent = "Complete demo payment";
+        }
+    }
+
+    payButton.addEventListener("click", completeDemoPayment);
+
+    loadBooking();
+})();
+</script>
+</body>
+</html>

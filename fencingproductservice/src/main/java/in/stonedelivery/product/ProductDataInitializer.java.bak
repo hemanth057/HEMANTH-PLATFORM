@@ -1,0 +1,214 @@
+package in.stonedelivery.product;
+
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+@Component
+public class ProductDataInitializer implements CommandLineRunner {
+
+    private final ProductRepository productRepository;
+
+    public ProductDataInitializer(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
+
+    @Override
+    public void run(String... args) {
+
+        System.out.println("Starting product initialization...");
+
+        createFencingStoneIfMissing(
+                "Fencing Stone - 5ft",
+                "5 Feet",
+                200.0
+        );
+
+        createFencingStoneIfMissing(
+                "Fencing Stone - 6ft",
+                "6 Feet",
+                240.0
+        );
+
+        createFencingStoneIfMissing(
+                "Fencing Stone - 7ft",
+                "7 Feet",
+                300.0
+        );
+
+        createFencingStoneIfMissing(
+                "Fencing Stone - 8ft / Custom",
+                "8 Feet / Custom",
+                300.0
+        );
+
+        System.out.println(
+                "Product initialization complete. Existing product data was preserved."
+        );
+    }
+
+    private void createFencingStoneIfMissing(
+            String productName,
+            String size,
+            double priceRupees) {
+
+        boolean exists =
+                productRepository.findAll()
+                        .stream()
+                        .anyMatch(product ->
+                                productName.equals(product.getName()));
+
+        if (exists) {
+            System.out.println(
+                    "Existing product preserved: " + productName
+            );
+            return;
+        }
+
+        Product product = new Product();
+
+        // ---------------------------------------------------------
+        // BASIC PRODUCT INFORMATION
+        // ---------------------------------------------------------
+
+        product.setId(null);
+
+        product.setName(productName);
+
+        product.setDescription(
+                "Quality stone fencing post suitable for agricultural land, "
+                + "property boundaries, farm fencing and local construction use."
+        );
+
+        product.setSize(size);
+
+        // IMPORTANT:
+        // Product.setPrice(...) expects double.
+        // Do NOT use BigDecimal here.
+        product.setPrice(priceRupees);
+
+        // ---------------------------------------------------------
+        // MARKETPLACE CATEGORY
+        // ---------------------------------------------------------
+
+        product.setCategory("Construction & Fencing");
+
+        product.setSubcategory("Fencing Stones");
+
+        product.setProductType("fencing-stone");
+
+        product.setUnit("piece");
+
+        // ---------------------------------------------------------
+        // ORDER / STOCK
+        // ---------------------------------------------------------
+
+        product.setMinimumOrder(1);
+
+        product.setStock(0);
+
+        product.setActive(true);
+
+        product.setFeatured(true);
+
+        product.setDeliveryAvailable(true);
+
+        // ---------------------------------------------------------
+        // SELLER
+        // ---------------------------------------------------------
+
+        product.setSellerId("hemanth-fencing-stones");
+
+        product.setSellerName("Hemanth Fencing Stones");
+
+        product.setSellerType("BUSINESS");
+
+        // ---------------------------------------------------------
+        // LOCATION
+        // ---------------------------------------------------------
+
+        product.setLocation("Tirupati");
+
+        product.setCity("Tirupati");
+
+        product.setState("Andhra Pradesh");
+
+        product.setDeliveryArea(
+                "Local and nearby delivery"
+        );
+
+        // ---------------------------------------------------------
+        // SPECIFICATIONS
+        // ---------------------------------------------------------
+
+        Map<String, String> specifications =
+                new HashMap<>();
+
+        specifications.put(
+                "productCategory",
+                "Construction & Fencing"
+        );
+
+        specifications.put(
+                "productType",
+                "Fencing Stone"
+        );
+
+        specifications.put(
+                "size",
+                size
+        );
+
+        specifications.put(
+                "startingPrice",
+                "₹" + priceRupees + " per piece"
+        );
+
+        specifications.put(
+                "deliveryPricing",
+                "Calculated based on quantity and road distance"
+        );
+
+        specifications.put(
+                "material",
+                "Stone"
+        );
+
+        specifications.put(
+                "application",
+                "Agricultural and property fencing"
+        );
+
+        product.setSpecifications(specifications);
+
+        // ---------------------------------------------------------
+        // DELIVERY
+        // ---------------------------------------------------------
+
+        product.setEstimatedDeliveryMinutes(120);
+
+        // ---------------------------------------------------------
+        // DATES
+        // ---------------------------------------------------------
+
+        Instant now = Instant.now();
+
+        product.setCreatedAt(now);
+
+        product.setUpdatedAt(now);
+
+        // ---------------------------------------------------------
+        // SAVE
+        // ---------------------------------------------------------
+
+        productRepository.save(product);
+
+        System.out.println(
+                "Created fencing stone product: "
+                        + productName
+        );
+    }
+}

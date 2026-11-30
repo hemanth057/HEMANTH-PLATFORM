@@ -1,0 +1,43 @@
+
+[
+  {
+    "name": "Product name from supplier",
+    "description": "Genuine product description",
+    "sku": "SUPPLIER-SKU-001",
+    "brand": "Actual brand",
+    "category": "Fashion",
+    "subcategory": "Women",
+    "productType": "Dress",
+    "size": "M",
+    "color": "Black",
+    "material": "Cotton",
+    "price": 1299.00,
+    "mrp": 1599.00,
+    "stock": 25,
+    "minimumOrder": 1,
+    "active": true,
+    "featured": false,
+    "images": [
+      "https://your-authorized-image-host.com/product-front.jpg",
+      "https://your-authorized-image-host.com/product-back.jpg",
+      "https://your-authorized-image-host.com/product-detail.jpg"
+    ],
+    "bulletPoints": [
+      "Supplier-confirmed product feature",
+      "Supplier-confirmed material information"
+    ],
+    "searchKeywords": [
+      "women",
+      "dress",
+      "cotton"
+    ],
+    "specifications": {
+      "gender": "Women",
+      "fit": "Regular",
+      "pattern": "As supplied",
+      "occasion": "As supplied",
+      "careInstructions": "As supplied",
+      "sizeChart": "Supplier size chart reference"
+    }
+  }
+]

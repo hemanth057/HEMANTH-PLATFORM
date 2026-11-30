@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEMANTH SHOP — Buy Products</title>
+<meta name="description" content="HEMANTH Shopping — products from local sellers and businesses.">
+<style>
+:root{
+    --navy:#111827;
+    --navy2:#182235;
+    --navy3:#0b1220;
+    --orange:#ff9f00;
+    --orange2:#ffb52e;
+    --bg:#f5f6f8;
+    --card:#fff;
+    --text:#111827;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --green:#087f5b;
+    --red:#dc2626;
+    --shadow:0 10px 28px rgba(15,23,42,.08);
+    --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.topbar{background:#0b1220;color:#dbe3ee;font-size:12px}
+.topbar-inner{
+    max-width:1400px;margin:auto;padding:0 20px;min-height:34px;
+    display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.top-links{display:flex;gap:18px;flex-wrap:wrap}
+.top-links a:hover{color:#fff}
+
+.header{
+    position:sticky;top:0;z-index:1000;
+    background:var(--navy);color:#fff;
+    box-shadow:0 4px 18px rgba(0,0,0,.18);
+}
+.header-main{
+    max-width:1400px;margin:auto;padding:10px 20px;min-height:72px;
+    display:flex;align-items:center;gap:16px;
+}
+.brand{min-width:300px}
+.brand-title{font-size:22px;font-weight:950;letter-spacing:-.5px}
+.brand-title span{color:var(--orange)}
+.brand-sub{font-size:10px;color:#9ca3af;letter-spacing:1.1px;text-transform:uppercase;margin-top:4px}
+
+.search{
+    flex:1;display:flex;min-width:250px;max-width:760px;margin:auto;
+}
+.search input{
+    flex:1;height:46px;border:0;padding:0 16px;
+    border-radius:10px 0 0 10px;outline:none;background:#fff;color:#111827;
+}
+.search button{
+    width:54px;border:0;border-radius:0 10px 10px 0;
+    background:var(--orange);font-size:20px;font-weight:900;color:#111827;
+}
+.header-actions{display:flex;gap:8px;align-items:center}
+.hbtn{
+    height:42px;padding:0 13px;border:1px solid #475569;
+    background:var(--navy2);color:#fff;border-radius:9px;font-weight:850;
+    white-space:nowrap;
+}
+.hbtn.primary{background:var(--orange);border-color:var(--orange);color:#111827}
+.cart-count{
+    display:inline-grid;place-items:center;min-width:19px;height:19px;
+    padding:0 5px;border-radius:20px;background:#ef4444;color:#fff;font-size:10px;
+    margin-left:3px;
+}
+
+.nav{border-top:1px solid #273244;border-bottom:1px solid #273244;background:#0d1420}
+.nav-inner{
+    max-width:1400px;margin:auto;padding:0 20px;min-height:44px;
+    display:flex;align-items:center;gap:4px;overflow:auto;
+}
+.nav a{padding:12px 11px;font-size:12px;font-weight:800;color:#d7dde7;white-space:nowrap;border-radius:7px}
+.nav a:hover,.nav a.active{background:#263246;color:#fff}
+
+.profile-wrap{position:relative;display:none}
+.profile-btn{
+    display:flex;align-items:center;gap:7px;padding:4px 9px 4px 4px;
+    border:1px solid #475569;background:var(--navy2);color:#fff;border-radius:24px;
+    font-weight:850;
+}
+.avatar{
+    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--orange),#ffd166);color:#111827;font-weight:950;
+}
+.profile-menu{
+    display:none;position:absolute;right:0;top:calc(100% + 9px);width:315px;
+    background:#fff;color:#111827;border:1px solid var(--line);border-radius:15px;
+    box-shadow:0 18px 45px rgba(0,0,0,.2);overflow:hidden;
+}
+.profile-menu.open{display:block}
+.profile-head{padding:17px;background:#f8fafc;border-bottom:1px solid var(--line);display:flex;gap:11px;align-items:center}
+.profile-head .avatar{width:44px;height:44px}
+.profile-head strong{display:block}.profile-head small{display:block;color:var(--muted);margin-top:2px}
+.profile-menu a,.profile-menu button{
+    display:block;width:100%;padding:12px 16px;border:0;background:#fff;text-align:left;
+    font-weight:750;color:#111827;
+}
+.profile-menu a:hover,.profile-menu button:hover{background:#f3f4f6}
+.profile-divider{height:1px;background:var(--line)}
+.logout{color:var(--red)!important}
+
+.container{max-width:1400px;margin:auto;padding:20px}
+.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:13px}
+.breadcrumb a{color:#b66b00;font-weight:800}
+
+.shop-hero{
+    border-radius:22px;overflow:hidden;background:
+    radial-gradient(circle at 85% 30%,rgba(255,159,0,.25),transparent 30%),
+    linear-gradient(120deg,#101827,#1c293d 55%,#0f172a);
+    color:#fff;padding:34px 38px;display:flex;align-items:center;justify-content:space-between;
+    gap:30px;box-shadow:var(--shadow);min-height:210px;
+}
+.hero-copy{max-width:760px}
+.hero-badge{
+    display:inline-flex;background:var(--orange);color:#111827;padding:7px 11px;
+    border-radius:20px;font-size:10px;font-weight:950;letter-spacing:.8px;
+}
+.shop-hero h1{margin:13px 0 8px;font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:-2px}
+.shop-hero h1 span{color:var(--orange)}
+.shop-hero p{margin:0;color:#dbe4ef;line-height:1.55;max-width:700px}
+.hero-art{display:grid;grid-template-columns:repeat(3,88px);gap:10px;transform:rotate(-4deg)}
+.art-card{
+    height:105px;border:1px solid rgba(255,255,255,.18);border-radius:15px;
+    background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.04));
+    display:grid;place-items:center;font-size:36px;box-shadow:0 18px 35px rgba(0,0,0,.25);
+}
+.art-card:nth-child(2){transform:translateY(16px)}
+.art-card:nth-child(3){transform:translateY(-8px)}
+
+.toolbar{
+    margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 14px rgba(15,23,42,.04);
+}
+.toolbar label{font-size:11px;color:var(--muted);font-weight:800}
+.toolbar select{
+    height:39px;border:1px solid #d1d5db;border-radius:8px;background:#fff;padding:0 10px;
+    color:#111827;outline:none;min-width:160px;
+}
+.toolbar .count{margin-left:auto;font-size:12px;color:var(--muted);font-weight:800}
+
+.category-row{
+    display:flex;gap:8px;overflow:auto;padding:2px 0 4px;margin-top:18px;
+}
+.cat-chip{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#374151;
+    padding:9px 13px;border-radius:22px;font-size:11px;font-weight:850;
+}
+.cat-chip:hover,.cat-chip.active{background:#111827;color:#fff;border-color:#111827}
+
+.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;margin-top:18px}
+.sidebar{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;
+    align-self:start;position:sticky;top:145px;
+}
+.sidebar h3{margin:0 0 14px;font-size:16px}
+.filter-group{padding:14px 0;border-top:1px solid var(--line)}
+.filter-group:first-of-type{border-top:0;padding-top:0}
+.filter-title{font-size:11px;font-weight:900;margin-bottom:9px}
+.filter-option{display:flex;align-items:center;gap:8px;font-size:12px;margin:9px 0;color:#4b5563}
+.filter-option input{accent-color:var(--orange)}
+.clear-btn{
+    width:100%;height:37px;border:1px solid #d1d5db;background:#fff;border-radius:8px;
+    font-weight:850;font-size:11px;
+}
+.clear-btn:hover{background:#f3f4f6}
+
+.results-head{
+    display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px;
+}
+.results-head h2{margin:0;font-size:24px;letter-spacing:-.5px}
+.results-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.status{font-size:11px;color:var(--muted);font-weight:800}
+
+.product-grid{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+}
+.product{
+    background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;
+    box-shadow:0 3px 12px rgba(15,23,42,.04);transition:.2s;position:relative;
+}
+.product:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d1d5db}
+.product-image{height:235px;background:#f0f2f5;position:relative;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;display:block}
+.placeholder{
+    width:100%;height:100%;display:grid;place-items:center;font-size:66px;
+    background:radial-gradient(circle at 30% 25%,#fff,transparent 30%),linear-gradient(135deg,#eef2f7,#dbe3ee);
+}
+.badge{
+    position:absolute;top:10px;left:10px;background:#111827;color:#fff;
+    border-radius:20px;padding:5px 8px;font-size:9px;font-weight:900;
+}
+.wish{
+    position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;
+    border:0;background:rgba(255,255,255,.92);font-size:17px;
+}
+.product-body{padding:14px}
+.product-title{font-size:14px;font-weight:900;line-height:1.3;min-height:37px}
+.product-seller{font-size:10px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rating{margin-top:7px;font-size:11px;color:#b66b00;font-weight:900}
+.price{font-size:20px;font-weight:950;margin-top:8px}
+.meta{font-size:10px;color:var(--muted);margin-top:3px;min-height:16px}
+.actions{display:flex;gap:7px;margin-top:12px}
+.actions button{
+    flex:1;height:37px;border-radius:8px;border:1px solid #d1d5db;background:#fff;
+    font-size:10px;font-weight:900;
+}
+.actions .cart{background:#fff7e6;border-color:#fed7aa}
+.actions .view{background:#111827;color:#fff;border-color:#111827}
+
+.empty{
+    grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:55px 20px;text-align:center;color:var(--muted);
+}
+.empty .icon{font-size:45px;margin-bottom:10px}
+
+.info-strip{
+    margin-top:25px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.info{
+    background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;
+    display:flex;gap:11px;
+}
+.info-icon{font-size:25px}.info strong{display:block;font-size:13px}.info p{margin:4px 0 0;font-size:10px;color:var(--muted);line-height:1.5}
+
+.footer{margin-top:45px;background:#111827;color:#cbd5e1}
+.footer-inner{
+    max-width:1400px;margin:auto;padding:35px 20px;display:grid;
+    grid-template-columns:2fr repeat(4,1fr);gap:28px;
+}
+.footer h3,.footer h4{margin:0 0 10px;color:#fff}
+.footer p,.footer a{font-size:11px;line-height:1.7;color:#9ca3af}
+.footer a{display:block;margin:5px 0}.footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #273244;padding:15px 20px;max-width:1400px;margin:auto;font-size:10px;color:#7f8da1}
+
+.toast{
+    position:fixed;right:20px;bottom:20px;z-index:3000;background:#111827;color:#fff;
+    padding:12px 15px;border-radius:10px;box-shadow:0 15px 40px rgba(0,0,0,.25);
+    display:none;font-size:12px;
+}
+.toast.show{display:block}
+
+.modal{
+    display:none;position:fixed;inset:0;z-index:2500;background:rgba(2,6,23,.72);
+    backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px;
+}
+.modal.open{display:flex}
+.modal-box{width:min(470px,100%);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 25px 80px rgba(0,0,0,.35)}
+.modal-head{background:#111827;color:#fff;padding:19px 21px;display:flex;justify-content:space-between;align-items:center}
+.modal-head h2{margin:0;font-size:20px}.close{border:0;background:transparent;color:#fff;font-size:25px}
+.modal-body{padding:22px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tab{flex:1;border:0;background:#fff;padding:11px;font-weight:900;color:var(--muted);border-bottom:3px solid transparent}
+.tab.active{color:#111827;border-bottom-color:var(--orange)}
+.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:850;margin-bottom:6px}
+.field input{width:100%;height:43px;border:1px solid #d1d5db;border-radius:9px;padding:0 12px;outline:none}
+.auth-btn{width:100%;height:44px;border:0;border-radius:9px;background:var(--orange);font-weight:950}
+.auth-message{display:none;margin-top:12px;padding:10px;border-radius:8px;font-size:12px;background:#fff7ed;color:#9a3412}
+.auth-message.show{display:block}
+
+@media(max-width:1150px){
+    .brand{min-width:245px}
+    .product-grid{grid-template-columns:repeat(3,1fr)}
+    .layout{grid-template-columns:205px 1fr}
+    .info-strip{grid-template-columns:repeat(2,1fr)}
+    .hero-art{opacity:.55}
+}
+@media(max-width:820px){
+    .header-main{flex-wrap:wrap}
+    .brand{flex:1;min-width:0}
+    .search{order:3;flex-basis:100%;max-width:none}
+    .nav-inner{padding:0 10px}
+    .layout{grid-template-columns:1fr}
+    .sidebar{position:static}
+    .product-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-art{display:none}
+    .shop-hero{padding:28px}
+    .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+    .container{padding:12px}
+    .topbar-links{display:none}
+    .header-main{padding:9px 12px}
+    .header-actions .orders{display:none}
+    .profile-btn span.name{display:none}
+    .shop-hero h1{font-size:35px}
+    .shop-hero{min-height:260px}
+    .product-grid{grid-template-columns:1fr 1fr;gap:9px}
+    .product-image{height:175px}
+    .product-body{padding:10px}
+    .actions{flex-direction:column}
+    .info-strip{grid-template-columns:1fr}
+    .footer-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="topbar-inner">
+        <div>HEMANTH — BUY • SELL • MOVE • PAY • BOOK</div>
+        <div class="top-links">
+            <a href="index.html">Home</a>
+            <a href="my-orders.html">Orders</a>
+            <a href="seller-dashboard.html">Sell on HEMANTH</a>
+        </div>
+    </div>
+</div>
+
+<header class="header">
+    <div class="header-main">
+        <a class="brand" href="index.html">
+            <div class="brand-title">HEMANTH — <span>SHOP</span></div>
+            <div class="brand-sub">Products • Local Sellers • Everyday Shopping</div>
+        </a>
+
+        <div class="search">
+            <input id="searchInput" type="search" placeholder="Search products, categories, sellers..." autocomplete="off">
+            <button id="searchBtn" aria-label="Search">⌕</button>
+        </div>
+
+        <div class="header-actions">
+            <button class="hbtn orders" id="ordersBtn">Orders</button>
+            <button class="hbtn" id="cartBtn">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+            <button class="hbtn primary" id="loginBtn">LOGIN</button>
+
+            <div class="profile-wrap" id="profileWrap">
+                <button class="profile-btn" id="profileBtn">
+                    <span class="avatar" id="headerAvatar">C</span>
+                    <span class="name" id="headerName">Customer</span> ▾
+                </button>
+                <div class="profile-menu" id="profileMenu">
+                    <div class="profile-head">
+                        <span class="avatar" id="menuAvatar">C</span>
+                        <div>
+                            <strong id="menuName">Customer</strong>
+                            <small id="menuEmail">HEMANTH customer</small>
+                        </div>
+                    </div>
+                    <a href="my-orders.html">📦 My Orders</a>
+                    <a href="cart.html">🛒 My Cart</a>
+                    <a href="index.html#account">👤 My Account</a>
+                    <a href="seller-dashboard.html">🏪 Seller Center</a>
+                    <div class="profile-divider"></div>
+                    <button class="logout" id="logoutBtn">↪ Sign out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <div class="nav-inner">
+            <a class="active" href="shop.html">🛍 Shop</a>
+            <a href="index.html">Home</a>
+            <a href="shop.html?category=Grocery%20%26%20Daily%20Needs">🥦 Grocery</a>
+            <a href="shop.html?category=Furniture%20%26%20Home">🏠 Home</a>
+            <a href="shop.html?category=Agriculture%20%26%20Farm%20Produce">🌾 Agriculture</a>
+            <a href="shop.html?category=Food%20%26%20Restaurants">🍱 Food</a>
+            <a href="shop.html?category=Healthcare">💊 Healthcare</a>
+            <a href="shop.html?category=Tools%20%26%20Machinery">🛠 Tools</a>
+            <a href="shop.html?category=Vehicles">🚜 Vehicles</a>
+            <a href="seller-dashboard.html">🏪 Sell</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="breadcrumb">
+        <a href="index.html">HEMANTH</a> &nbsp;›&nbsp; Shop
+    </div>
+
+    <section class="shop-hero">
+        <div class="hero-copy">
+            <span class="hero-badge">HEMANTH SHOP</span>
+            <h1>Find what you need.<br><span>From local sellers.</span></h1>
+            <p>
+                Browse products across construction, agriculture, grocery, food,
+                healthcare, furniture, tools and vehicles — all in one marketplace.
+            </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="art-card">🛍️</div>
+            <div class="art-card">📦</div>
+            <div class="art-card">🚚</div>
+        </div>
+    </section>
+
+    <div class="category-row" id="categoryRow">
+        <button class="cat-chip active" data-category="">All Products</button>
+    </div>
+
+    <div class="toolbar">
+        <label>Sort</label>
+        <select id="sortSelect">
+            <option value="relevance">Recommended</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+            <option value="stock">Stock Available</option>
+        </select>
+
+        <label>Location</label>
+        <select id="citySelect">
+            <option value="">All locations</option>
+        </select>
+
+        <label>Availability</label>
+        <select id="availabilitySelect">
+            <option value="">All products</option>
+            <option value="delivery">Delivery available</option>
+            <option value="stock">In stock</option>
+        </select>
+
+        <span class="count" id="toolbarCount">Loading products...</span>
+    </div>
+
+    <section class="layout">
+
+        <aside class="sidebar">
+            <h3>Shop Filters</h3>
+
+            <div class="filter-group">
+                <div class="filter-title">Product Type</div>
+                <label class="filter-option"><input type="radio" name="typeFilter" value="" checked> All types</label>
+                <label class="filter-option"><input type="radio" name="typeFilter" value="fencing-stone"> Construction / Fencing</label>
+                <label class="filter-option"><input type="radio" name="typeFilter" value="tomato"> Farm Produce</label>
+                <label class="filter-option"><input type="radio" name="typeFilter" value="paddy"> Paddy</label>
+                <label class="filter-option"><input type="radio" name="typeFilter" value="furniture"> Furniture</label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Seller</div>
+                <label class="filter-option"><input type="checkbox" id="sellerFilter"> Local sellers only</label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Featured</div>
+                <label class="filter-option"><input type="checkbox" id="featuredFilter"> Featured products</label>
+            </div>
+
+            <div class="filter-group">
+                <button class="clear-btn" id="clearFilters">Clear all filters</button>
+            </div>
+        </aside>
+
+        <section>
+            <div class="results-head">
+                <div>
+                    <h2>All Products</h2>
+                    <p id="resultsDescription">Products available on HEMANTH.</p>
+                </div>
+                <span class="status" id="status">Loading...</span>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <div class="empty">
+                    <div class="icon">⏳</div>
+                    Loading HEMANTH products...
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <section class="info-strip">
+        <div class="info"><div class="info-icon">🔐</div><div><strong>One HEMANTH account</strong><p>Login once and use your customer account across the platform.</p></div></div>
+        <div class="info"><div class="info-icon">🏪</div><div><strong>Local sellers</strong><p>Discover products from businesses and sellers on HEMANTH.</p></div></div>
+        <div class="info"><div class="info-icon">📦</div><div><strong>Product details</strong><p>Open the full product page to view images, specifications and seller information.</p></div></div>
+        <div class="info"><div class="info-icon">🚚</div><div><strong>Delivery ready</strong><p>Products marked for delivery can be connected to the HEMANTH delivery flow.</p></div></div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div>
+            <h3>HEMANTH SHOP</h3>
+            <p>BUY • SELL • MOVE • PAY • BOOK</p>
+            <p>One professional marketplace for local products and sellers.</p>
+        </div>
+        <div>
+            <h4>Shop</h4>
+            <a href="shop.html">All Products</a>
+            <a href="shop.html?category=Grocery%20%26%20Daily%20Needs">Grocery</a>
+            <a href="shop.html?category=Furniture%20%26%20Home">Furniture</a>
+        </div>
+        <div>
+            <h4>Categories</h4>
+            <a href="shop.html?category=Construction%20%26%20Fencing">Construction</a>
+            <a href="shop.html?category=Agriculture%20%26%20Farm%20Produce">Agriculture</a>
+            <a href="shop.html?category=Vehicles">Vehicles</a>
+        </div>
+        <div>
+            <h4>Account</h4>
+            <a href="my-orders.html">My Orders</a>
+            <a href="cart.html">My Cart</a>
+            <a href="index.html#account">My Account</a>
+        </div>
+        <div>
+            <h4>Sell</h4>
+            <a href="seller-dashboard.html">Seller Center</a>
+            <a href="seller-dashboard.html">Manage Products</a>
+            <a href="seller-product-images.html">Product Photos</a>
+        </div>
+    </div>
+    <div class="footer-bottom">© 2026 HEMANTH. Professional local commerce platform.</div>
+</footer>
+
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h2>Welcome to HEMANTH</h2>
+            <button class="close" id="closeLogin">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="tabs">
+                <button class="tab active" id="loginTab">Login</button>
+                <button class="tab" id="registerTab">Create account</button>
+            </div>
+
+            <div class="field" id="registerNameField" style="display:none">
+                <label>Full name</label>
+                <input id="authName" type="text" placeholder="Your full name">
+            </div>
+
+            <div class="field">
+                <label>Email address</label>
+                <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
+            </div>
+
+            <button class="auth-btn" id="authSubmit">Login to HEMANTH</button>
+            <div class="auth-message" id="authMessage"></div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+const API = "http://localhost:8082";
+let token = localStorage.getItem("hemanthAccessToken") || "";
+let products = [];
+let filteredProducts = [];
+let authMode = "login";
+
+const $ = id => document.getElementById(id);
+
+function toast(message){
+    const t=$("toast");
+    t.textContent=message;
+    t.classList.add("show");
+    clearTimeout(window.__toast);
+    window.__toast=setTimeout(()=>t.classList.remove("show"),2800);
+}
+
+function money(value){
+    const n=Number(value);
+    if(!Number.isFinite(n)) return "Price unavailable";
+    return new Intl.NumberFormat("en-IN",{
+        style:"currency",currency:"INR",maximumFractionDigits:2
+    }).format(n);
+}
+
+function productPrice(p){
+    if(p.pricePaise!=null) return Number(p.pricePaise)/100;
+    return Number(p.price || 0);
+}
+
+function imageUrl(url){
+    if(!url) return "";
+    const s=String(url);
+    if(s.startsWith("http://") || s.startsWith("https://")) return s;
+    if(s.startsWith("/uploads/")) return "http://localhost:8084"+s;
+    return s;
+}
+
+function jwtPayload(){
+    if(!token) return {};
+    try{
+        const part=token.split(".");
+        if(part.length!==3) return {};
+        const b=part[1].replace(/-/g,"+").replace(/_/g,"/");
+        return JSON.parse(decodeURIComponent(
+            atob(b).split("").map(c =>
+                "%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)
+            ).join("")
+        ));
+    }catch(e){return {}}
+}
+
+function customer(){
+    const p=jwtPayload();
+    const email=String(p.email || p.sub || "");
+    const name=String(p.fullName || p.name || p.username || email.split("@")[0] || "Customer");
+    return {name,email};
+}
+
+function initials(name){
+    const a=String(name||"Customer").trim().split(/\s+/).filter(Boolean);
+    return a.length===1 ? a[0][0].toUpperCase() : (a[0][0]+a[a.length-1][0]).toUpperCase();
+}
+
+function updateAuthUI(){
+    const logged=Boolean(token);
+    $("loginBtn").style.display=logged ? "none" : "inline-flex";
+    $("profileWrap").style.display=logged ? "block" : "none";
+
+    if(!logged) return;
+
+    const c=customer();
+    const ini=initials(c.name);
+    $("headerAvatar").textContent=ini;
+    $("menuAvatar").textContent=ini;
+    $("headerName").textContent=c.name.length>15 ? c.name.slice(0,15)+"…" : c.name;
+    $("menuName").textContent=c.name;
+    $("menuEmail").textContent=c.email || "HEMANTH customer";
+}
+
+async function api(path,options={}){
+    const headers={...(options.headers||{})};
+    if(options.body!==undefined) headers["Content-Type"]="application/json";
+    if(token) headers.Authorization="Bearer "+token;
+
+    const response=await fetch(API+path,{...options,headers});
+    const text=await response.text();
+
+    let data=null;
+    try{data=text ? JSON.parse(text) : null}catch(e){data=text}
+
+    if(!response.ok){
+        throw new Error(
+            (data && data.message) ||
+            (data && data.error) ||
+            data ||
+            ("HTTP "+response.status)
+        );
+    }
+    return data;
+}
+
+function updateCart(){
+    let count=0;
+    try{
+        const cart=JSON.parse(localStorage.getItem("cart")||"[]");
+        if(Array.isArray(cart)){
+            count=cart.reduce((n,x)=>n+Number(x.quantity||1),0);
+        }
+    }catch(e){}
+    $("cartCount").textContent=count;
+}
+
+function addToCart(p){
+    let cart=[];
+    try{cart=JSON.parse(localStorage.getItem("cart")||"[]")}catch(e){}
+    if(!Array.isArray(cart)) cart=[];
+
+    const existing=cart.find(x=>String(x.productId||x.id)===String(p.id));
+
+    if(existing){
+        existing.quantity=Number(existing.quantity||1)+1;
+    }else{
+        cart.push({
+            productId:p.id,
+            id:p.id,
+            name:p.name,
+            price:productPrice(p),
+            quantity:1
+        });
+    }
+
+    localStorage.setItem("cart",JSON.stringify(cart));
+    updateCart();
+    toast("Added to your HEMANTH cart.");
+}
+
+function openProduct(p){
+    if(!p.id){
+        toast("This product does not have a valid product ID.");
+        return;
+    }
+    window.location.href="marketplace-product.html?id="+encodeURIComponent(p.id);
+}
+
+function renderProducts(list){
+    const grid=$("productGrid");
+    grid.replaceChildren();
+
+    $("status").textContent=list.length+" products";
+    $("toolbarCount").textContent=list.length+" products";
+
+    if(!list.length){
+        grid.innerHTML=`
+            <div class="empty">
+                <div class="icon">🔎</div>
+                <strong>No products found</strong>
+                <div style="margin-top:6px">Try another search, category or filter.</div>
+            </div>`;
+        return;
+    }
+
+    list.forEach(p=>{
+        const card=document.createElement("article");
+        card.className="product";
+
+        const image=document.createElement("div");
+        image.className="product-image";
+
+        const src=Array.isArray(p.images) && p.images.length ? imageUrl(p.images[0]) : "";
+
+        if(src){
+            const img=document.createElement("img");
+            img.src=src;
+            img.alt=p.name || "HEMANTH product";
+            img.loading="lazy";
+            img.onerror=()=>{
+                image.innerHTML='<div class="placeholder">🛍️</div>';
+                image.appendChild(badge);
+                image.appendChild(wish);
+            };
+            image.appendChild(img);
+        }else{
+            image.innerHTML='<div class="placeholder">🛍️</div>';
+        }
+
+        const badge=document.createElement("span");
+        badge.className="badge";
+        badge.textContent=p.featured ? "FEATURED" : "HEMANTH";
+        image.appendChild(badge);
+
+        const wish=document.createElement("button");
+        wish.className="wish";
+        wish.type="button";
+        wish.textContent="♡";
+        wish.title="Add to wishlist";
+        wish.onclick=(e)=>{
+            e.stopPropagation();
+            let list=[];
+            try{list=JSON.parse(localStorage.getItem("hemanthWishlist")||"[]")}catch(x){}
+            if(!Array.isArray(list)) list=[];
+            if(!list.some(x=>String(x)===String(p.id))){
+                list.push(p.id);
+                localStorage.setItem("hemanthWishlist",JSON.stringify(list));
+                wish.textContent="♥";
+                toast("Saved to wishlist.");
+            }else{
+                toast("Already in wishlist.");
+            }
+        };
+        image.appendChild(wish);
+
+        const body=document.createElement("div");
+        body.className="product-body";
+
+        const title=document.createElement("div");
+        title.className="product-title";
+        title.textContent=p.name || "HEMANTH Product";
+
+        const seller=document.createElement("div");
+        seller.className="product-seller";
+        seller.textContent=(p.sellerName || "HEMANTH Seller")+(p.city ? " • "+p.city : "");
+
+        const rating=document.createElement("div");
+        rating.className="rating";
+        rating.textContent="★ Trusted marketplace listing";
+
+        const price=document.createElement("div");
+        price.className="price";
+        price.textContent=money(productPrice(p));
+
+        const meta=document.createElement("div");
+        meta.className="meta";
+        meta.textContent=
+            (p.category || "Marketplace")+
+            (p.stock!=null ? " • "+p.stock+" in stock" : "")+
+            (p.deliveryAvailable ? " • Delivery" : "");
+
+        const actions=document.createElement("div");
+        actions.className="actions";
+
+        const view=document.createElement("button");
+        view.className="view";
+        view.textContent="View product";
+        view.onclick=()=>openProduct(p);
+
+        const cart=document.createElement("button");
+        cart.className="cart";
+        cart.textContent="Add to cart";
+        cart.onclick=()=>addToCart(p);
+
+        actions.append(view,cart);
+        body.append(title,seller,rating,price,meta,actions);
+        card.append(image,body);
+        grid.appendChild(card);
+    });
+}
+
+function buildCategories(){
+    const row=$("categoryRow");
+    row.querySelectorAll(".dynamic-category").forEach(x=>x.remove());
+
+    const names=[...new Set(
+        products.map(p=>p.category).filter(Boolean)
+    )].sort();
+
+    names.forEach(name=>{
+        const b=document.createElement("button");
+        b.className="cat-chip dynamic-category";
+        b.dataset.category=name;
+        b.textContent=name;
+        b.onclick=()=>selectCategory(name,b);
+        row.appendChild(b);
+    });
+}
+
+function buildCities(){
+    const select=$("citySelect");
+    const current=select.value;
+
+    const cities=[...new Set(products.map(p=>p.city).filter(Boolean))].sort();
+    select.innerHTML='<option value="">All locations</option>';
+
+    cities.forEach(city=>{
+        const o=document.createElement("option");
+        o.value=city;
+        o.textContent=city;
+        select.appendChild(o);
+    });
+
+    if(cities.includes(current)) select.value=current;
+}
+
+function currentCategoryFromUrl(){
+    const params=new URLSearchParams(window.location.search);
+    return params.get("category") || "";
+}
+
+function selectCategory(category,button){
+    document.querySelectorAll(".cat-chip").forEach(x=>x.classList.remove("active"));
+    if(button) button.classList.add("active");
+
+    const result=products.filter(p=>{
+        if(!category) return true;
+        return String(p.category||"").toLowerCase()===category.toLowerCase();
+    });
+
+    filteredProducts=result;
+    applyFilters(false);
+}
+
+function applyFilters(updateUrl=true){
+    const search=$("searchInput").value.trim().toLowerCase();
+    const categoryActive=document.querySelector(".cat-chip.active");
+    const category=categoryActive ? String(categoryActive.dataset.category||"") : "";
+    const city=$("citySelect").value;
+    const availability=$("availabilitySelect").value;
+    const type=document.querySelector('input[name="typeFilter"]:checked')?.value || "";
+    const sellerOnly=$("sellerFilter").checked;
+    const featured=$("featuredFilter").checked;
+    const sort=$("sortSelect").value;
+
+    let result=products.filter(p=>{
+        const hay=[
+            p.name,p.description,p.category,p.subcategory,p.productType,
+            p.sellerName,p.city,p.state
+        ].join(" ").toLowerCase();
+
+        if(search && !hay.includes(search)) return false;
+        if(category && String(p.category||"").toLowerCase()!==category.toLowerCase()) return false;
+        if(city && String(p.city||"").toLowerCase()!==city.toLowerCase()) return false;
+        if(type && String(p.productType||"").toLowerCase()!==type.toLowerCase()) return false;
+        if(sellerOnly && !p.sellerId) return false;
+        if(featured && !p.featured) return false;
+        if(availability==="delivery" && !p.deliveryAvailable) return false;
+        if(availability==="stock" && !(Number(p.stock)>0)) return false;
+
+        return true;
+    });
+
+    if(sort==="price-low") result.sort((a,b)=>productPrice(a)-productPrice(b));
+    if(sort==="price-high") result.sort((a,b)=>productPrice(b)-productPrice(a));
+    if(sort==="name") result.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
+    if(sort==="stock") result.sort((a,b)=>Number(b.stock||0)-Number(a.stock||0));
+    if(sort==="relevance") result.sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured)));
+
+    filteredProducts=result;
+    renderProducts(result);
+
+    $("resultsDescription").textContent =
+        category ? "Showing products in "+category+"." :
+        search ? 'Showing results for "'+search+'".' :
+        "Products available on HEMANTH.";
+
+    if(updateUrl && category){
+        history.replaceState(null,"","shop.html?category="+encodeURIComponent(category));
+    }
+}
+
+async function loadProducts(){
+    try{
+        $("status").textContent="Loading...";
+        const data=await api("/api/products",{method:"GET"});
+        products=(Array.isArray(data)?data:[]).filter(p=>p.active!==false);
+
+        buildCategories();
+        buildCities();
+
+        const urlCategory=currentCategoryFromUrl();
+
+        if(urlCategory){
+            const button=[...document.querySelectorAll(".cat-chip")]
+                .find(x=>String(x.dataset.category||"").toLowerCase()===urlCategory.toLowerCase());
+
+            document.querySelectorAll(".cat-chip").forEach(x=>x.classList.remove("active"));
+            if(button){
+                button.classList.add("active");
+            }else{
+                const b=document.createElement("button");
+                b.className="cat-chip dynamic-category active";
+                b.dataset.category=urlCategory;
+                b.textContent=urlCategory;
+                $("categoryRow").appendChild(b);
+            }
+        }
+
+        applyFilters(false);
+    }catch(e){
+        $("status").textContent="Catalogue unavailable";
+        $("toolbarCount").textContent="Unable to load products";
+        $("productGrid").innerHTML=`
+            <div class="empty">
+                <div class="icon">⚠️</div>
+                <strong>HEMANTH marketplace is temporarily unavailable.</strong>
+                <div style="margin-top:7px">Please make sure the API Gateway and Product Service are running.</div>
+                <div style="margin-top:7px;font-size:11px">API: ${API}/api/products</div>
+            </div>`;
+    }
+}
+
+function openLogin(mode="login"){
+    authMode=mode;
+    $("loginModal").classList.add("open");
+    $("loginTab").classList.toggle("active",mode==="login");
+    $("registerTab").classList.toggle("active",mode==="register");
+    $("registerNameField").style.display=mode==="register" ? "block" : "none";
+    $("authSubmit").textContent=mode==="register" ? "Create HEMANTH account" : "Login to HEMANTH";
+    $("authMessage").classList.remove("show");
+}
+
+function closeLogin(){
+    $("loginModal").classList.remove("open");
+}
+
+async function authenticate(){
+    const email=$("authEmail").value.trim();
+    const password=$("authPassword").value;
+    const name=$("authName").value.trim();
+
+    if(!email || !password){
+        $("authMessage").textContent="Enter your email and password.";
+        $("authMessage").classList.add("show");
+        return;
+    }
+
+    try{
+        if(authMode==="register"){
+            if(!name) throw new Error("Enter your full name.");
+            await api("/api/auth/register",{
+                method:"POST",
+                body:JSON.stringify({fullName:name,email,password})
+            });
+        }
+
+        const login=await api("/api/auth/login",{
+            method:"POST",
+            body:JSON.stringify({email,password})
+        });
+
+        if(!login || !login.accessToken){
+            throw new Error("Login response did not contain an access token.");
+        }
+
+        token=login.accessToken;
+        localStorage.setItem("hemanthAccessToken",token);
+        updateAuthUI();
+        closeLogin();
+        toast("Welcome to HEMANTH, "+customer().name+"!");
+        $("authPassword").value="";
+    }catch(e){
+        $("authMessage").textContent=e.message || "Authentication failed.";
+        $("authMessage").classList.add("show");
+    }
+}
+
+function logout(){
+    token="";
+    localStorage.removeItem("hemanthAccessToken");
+    $("profileMenu").classList.remove("open");
+    updateAuthUI();
+    toast("You have been signed out.");
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+    updateAuthUI();
+    updateCart();
+    loadProducts();
+
+    $("loginBtn").onclick=()=>openLogin("login");
+    $("closeLogin").onclick=closeLogin;
+    $("loginTab").onclick=()=>openLogin("login");
+    $("registerTab").onclick=()=>openLogin("register");
+    $("authSubmit").onclick=authenticate;
+    $("logoutBtn").onclick=logout;
+
+    $("profileBtn").onclick=e=>{
+        e.stopPropagation();
+        $("profileMenu").classList.toggle("open");
+    };
+
+    document.addEventListener("click",e=>{
+        if(!$("profileWrap").contains(e.target)){
+            $("profileMenu").classList.remove("open");
+        }
+    });
+
+    $("searchBtn").onclick=()=>applyFilters(false);
+    $("searchInput").addEventListener("keydown",e=>{
+        if(e.key==="Enter") applyFilters(false);
+    });
+
+    $("sortSelect").onchange=()=>applyFilters(false);
+    $("citySelect").onchange=()=>applyFilters(false);
+    $("availabilitySelect").onchange=()=>applyFilters(false);
+    $("sellerFilter").onchange=()=>applyFilters(false);
+    $("featuredFilter").onchange=()=>applyFilters(false);
+
+    document.querySelectorAll('input[name="typeFilter"]').forEach(x=>{
+        x.onchange=()=>applyFilters(false);
+    });
+
+    $("clearFilters").onclick=()=>{
+        $("searchInput").value="";
+        $("citySelect").value="";
+        $("availabilitySelect").value="";
+        $("sortSelect").value="relevance";
+        $("sellerFilter").checked=false;
+        $("featuredFilter").checked=false;
+
+        const all=document.querySelector('.cat-chip[data-category=""]');
+        document.querySelectorAll(".cat-chip").forEach(x=>x.classList.remove("active"));
+        if(all) all.classList.add("active");
+
+        document.querySelector('input[name="typeFilter"][value=""]').checked=true;
+
+        history.replaceState(null,"","shop.html");
+        applyFilters(false);
+    };
+
+    $("cartBtn").onclick=()=>window.location.href="cart.html";
+    $("ordersBtn").onclick=()=>{
+        if(!token){openLogin("login");return}
+        window.location.href="my-orders.html";
+    };
+
+    document.querySelectorAll(".cat-chip[data-category]").forEach(x=>{
+        x.onclick=()=>selectCategory(x.dataset.category,x);
+    });
+
+    $("loginModal").addEventListener("click",e=>{
+        if(e.target===$("loginModal")) closeLogin();
+    });
+});
+</script>
+</body>
+</html>

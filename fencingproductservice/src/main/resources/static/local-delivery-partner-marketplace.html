@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>HEMANTH Local Delivery</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 15px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #f59e0b;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        nav a:hover {
+            background: #374151;
+        }
+
+        .hero {
+            background: linear-gradient(
+                135deg,
+                #1d4ed8,
+                #2563eb
+            );
+
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: 40px;
+        }
+
+        .hero p {
+            margin: 0;
+            font-size: 18px;
+            color: #dbeafe;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow:
+                0 0 0 2px rgba(
+                    37,
+                    99,
+                    235,
+                    0.15
+                );
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #1d4ed8;
+        }
+
+        .secondary {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        .danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .success {
+            background: #059669;
+            color: white;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .quote-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .quote-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 8px 0;
+            border-bottom: 1px solid #dbeafe;
+        }
+
+        .quote-row:last-child {
+            border-bottom: none;
+        }
+
+        .quote-total {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        .message {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success-message {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+
+        .message.error-message {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .booking-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .booking-id {
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .booking-details {
+            margin-top: 12px;
+            color: #4b5563;
+            line-height: 1.7;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #6b7280;
+        }
+
+        .info {
+            background: #f9fafb;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        footer {
+            margin-top: 40px;
+            background: #111827;
+            color: #d1d5db;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            header {
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        HEMANTH <span>Local Delivery</span>
+    </div>
+
+    <nav>
+
+        <a href="/index.html">
+            Home
+        </a>
+
+        <a href="/marketplace.html">
+            Marketplace
+        </a>
+
+        <a href="/customer-account.html">
+            Account
+        </a>
+
+        <a href="/customer-cart.html">
+            Cart
+        </a>
+
+        <a href="/customer-dashboard.html">
+            Dashboard
+        </a>
+
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>
+        🚚 Local Delivery
+    </h1>
+
+    <p>
+        Send products from one location to another
+        with HEMANTH.
+    </p>
+
+</section>
+
+
+<div class="container">
+
+
+    <div
+        id="message"
+        class="message">
+    </div>
+
+
+    <!-- =====================================================
+         DELIVERY REQUEST
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>
+            Request Local Delivery
+        </h2>
+
+        <div class="info">
+
+            Enter the order ID, pickup address,
+            delivery address and distance.
+
+            First we calculate the delivery quotation.
+            After you review the quotation, you can
+            create the delivery booking.
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <div class="field">
+
+                <label for="orderId">
+                    Order ID
+                </label>
+
+                <input
+                    id="orderId"
+                    type="text"
+                    placeholder="Enter your order ID">
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="distanceKm">
+                    Distance (KM)
+                </label>
+
+                <input
+                    id="distanceKm"
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    placeholder="Calculated from route"
+                    readonly>
+
+            </div>
+
+
+            <div class="field full">
+                <label for="restaurantSelect">Restaurant / Pickup location</label>
+                <select id="restaurantSelect" onchange="selectRestaurantPickup()">
+                    <option value="">Choose a restaurant</option>
+                    <option value="Royal Biryani House, Indiranagar, Bengaluru, Karnataka, India">Royal Biryani House — Indiranagar, Bengaluru</option>
+                    <option value="Andhra Spice Kitchen, Whitefield, Bengaluru, Karnataka, India">Andhra Spice Kitchen — Whitefield, Bengaluru</option>
+                    <option value="Italian Oven, Koramangala, Bengaluru, Karnataka, India">Italian Oven — Koramangala, Bengaluru</option>
+                    <option value="Pizza Palace, Jayanagar, Bengaluru, Karnataka, India">Pizza Palace — Jayanagar, Bengaluru</option>
+                    <option value="Burger Street, HSR Layout, Bengaluru, Karnataka, India">Burger Street — HSR Layout, Bengaluru</option>
+                    <option value="Grill House, Marathahalli, Bengaluru, Karnataka, India">Grill House — Marathahalli, Bengaluru</option>
+                    <option value="Dosa Darbar, Malleshwaram, Bengaluru, Karnataka, India">Dosa Darbar — Malleshwaram, Bengaluru</option>
+                    <option value="Udupi Grand, Basavanagudi, Bengaluru, Karnataka, India">Udupi Grand — Basavanagudi, Bengaluru</option>
+                    <option value="Wok Express, Electronic City, Bengaluru, Karnataka, India">Wok Express — Electronic City, Bengaluru</option>
+                    <option value="Dragon Bowl, BTM Layout, Bengaluru, Karnataka, India">Dragon Bowl — BTM Layout, Bengaluru</option>
+                    <option value="Hyderabad Dum Point, Madhapur, Hyderabad, Telangana, India">Hyderabad Dum Point — Madhapur, Hyderabad</option>
+                    <option value="Paradise Food Corner, Gachibowli, Hyderabad, Telangana, India">Paradise Food Corner — Gachibowli, Hyderabad</option>
+                    <option value="Cheese Crust Cafe, Kondapur, Hyderabad, Telangana, India">Cheese Crust Cafe — Kondapur, Hyderabad</option>
+                    <option value="Urban Burger Hub, Kukatpally, Hyderabad, Telangana, India">Urban Burger Hub — Kukatpally, Hyderabad</option>
+                    <option value="Dakshin Tiffin House, Ameerpet, Hyderabad, Telangana, India">Dakshin Tiffin House — Ameerpet, Hyderabad</option>
+                    <option value="Noodle Garden, Begumpet, Hyderabad, Telangana, India">Noodle Garden — Begumpet, Hyderabad</option>
+                    <option value="Chocolate Factory, Madhapur, Hyderabad, Telangana, India">Chocolate Factory — Madhapur, Hyderabad</option>
+                    <option value="Green Plate, Gachibowli, Hyderabad, Telangana, India">Green Plate — Gachibowli, Hyderabad</option>
+                    <option value="Cool Sip Cafe, Kondapur, Hyderabad, Telangana, India">Cool Sip Cafe — Kondapur, Hyderabad</option>
+                    <option value="Royal Tandoor Pizza, Kukatpally, Hyderabad, Telangana, India">Royal Tandoor Pizza — Kukatpally, Hyderabad</option>
+                    <option value="Dessert Delight, Ameerpet, Hyderabad, Telangana, India">Dessert Delight — Ameerpet, Hyderabad</option>
+                </select>
+                <small>Restaurant choices mirror the demo restaurant catalogue. Choose one to fill its pickup locality.</small>
+            </div>
+
+            <div class="field full">
+                <label for="pickupAddress">Pickup Address</label>
+                <textarea id="pickupAddress" placeholder="Choose a restaurant or enter pickup address"></textarea>
+            </div>
+
+
+            <div class="field full">
+
+                <label for="deliveryAddress">
+                    Delivery Address
+                </label>
+
+                <textarea
+                    id="deliveryAddress"
+                    placeholder="Enter delivery address">
+                </textarea>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                class="primary"
+                id="quoteButton"
+                onclick="getQuote()">
+
+                Calculate Delivery Charge
+
+            </button>
+
+            <button
+                class="secondary"
+                onclick="clearForm()">
+
+                Clear
+
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             QUOTE
+             ================================================= -->
+
+        <div
+            id="quoteBox"
+            class="quote-box">
+
+            <h3>
+                Delivery Quotation
+            </h3>
+
+
+            <div class="quote-row">
+
+                <span>
+                    Distance
+                </span>
+
+                <strong id="quoteDistance">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="quote-row">
+
+                <span>
+                    Base Charge
+                </span>
+
+                <strong id="quoteBase">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="quote-row">
+
+                <span>
+                    Distance Charge
+                </span>
+
+                <strong id="quoteDistanceCharge">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="quote-row">
+
+                <span>
+                    Total Delivery Charge
+                </span>
+
+                <strong
+                    id="quoteTotal"
+                    class="quote-total">
+
+                    -
+
+                </strong>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button
+                    id="bookButton"
+                    class="success"
+                    onclick="createBooking()">
+
+                    Confirm Delivery Booking
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MY BOOKINGS
+         ===================================================== -->
+
+    <div class="card">
+
+        <div class="booking-header">
+
+            <h2>
+                My Delivery Bookings
+            </h2>
+
+            <button
+                class="secondary"
+                onclick="loadMyBookings()">
+
+                Refresh
+
+            </button>
+
+        </div>
+
+
+        <div id="bookingsContainer">
+
+            <div class="empty">
+                Login to view your delivery bookings.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Marketplace orders linked to Local Delivery are shown separately.
+         Grocery/Fashion/Electronics order histories remain in their own services. -->
+    <div class="card">
+        <div class="booking-header">
+            <h2>Marketplace Deliveries</h2>
+            <button class="secondary" onclick="loadMarketplaceDeliveries()">Refresh</button>
+        </div>
+        <p class="info">Restaurant checkout orders appear here for the delivery agent to accept and update. Grocery, Fashion, and Electronics orders remain in their own service histories.</p>
+        <div id="marketplaceDeliveriesContainer">
+            <div class="empty">Login to view marketplace deliveries.</div>
+        </div>
+    </div>
+
+</div>
+
+
+<footer>
+
+    <div>
+        © 2026 HEMANTH
+    </div>
+
+    <div style="margin-top:8px;">
+        BUY • SELL • MOVE • PAY • BOOK
+    </div>
+
+</footer>
+
+
+<script>
+
+
+    // =========================================================
+    // JWT
+    // =========================================================
+
+    function getToken() {
+
+        return (
+            localStorage.getItem("token") ||
+            sessionStorage.getItem("token") ||
+            localStorage.getItem("jwtToken") ||
+            sessionStorage.getItem("jwtToken") ||
+            ""
+        );
+
+    }
+
+
+    // =========================================================
+    // API REQUEST
+    // =========================================================
+
+    async function apiRequest(
+        url,
+        options = {}
+    ) {
+
+        const token =
+            getToken();
+
+
+        const headers = {
+            ...(options.headers || {})
+        };
+
+
+        if (
+            options.body &&
+            !headers["Content-Type"]
+        ) {
+
+            headers["Content-Type"] =
+                "application/json";
+
+        }
+
+
+        if (token) {
+
+            headers["Authorization"] =
+                "Bearer " + token;
+
+        }
+
+
+        const response =
+            await fetch(
+                url,
+                {
+                    ...options,
+                    headers: headers
+                }
+            );
+
+
+        if (
+            response.status === 401 ||
+            response.status === 403
+        ) {
+
+            throw new Error(
+                "Your login session is missing or expired."
+            );
+
+        }
+
+
+        if (!response.ok) {
+
+            let message =
+                "Request failed: " +
+                response.status;
+
+
+            try {
+
+                const text =
+                    await response.text();
+
+                if (text) {
+
+                    message = text;
+
+                }
+
+            } catch (error) {
+
+                // Keep default message.
+
+            }
+
+
+            throw new Error(
+                message
+            );
+
+        }
+
+
+        const contentType =
+            response.headers.get(
+                "content-type"
+            );
+
+
+        if (
+            contentType &&
+            contentType.includes(
+                "application/json"
+            )
+        ) {
+
+            return await response.json();
+
+        }
+
+
+        return null;
+
+    }
+
+
+    // =========================================================
+    // MESSAGE
+    // =========================================================
+
+    function showMessage(
+        message,
+        type
+    ) {
+
+        const element =
+            document.getElementById(
+                "message"
+            );
+
+
+        element.textContent =
+            message;
+
+
+        element.className =
+            "message " +
+            (
+                type === "success"
+                    ? "success-message"
+                    : "error-message"
+            );
+
+
+        element.style.display =
+            "block";
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    function hideMessage() {
+
+        const element =
+            document.getElementById(
+                "message"
+            );
+
+
+        element.style.display =
+            "none";
+
+    }
+
+
+    // Restaurant selection and route-distance helpers.
+    function selectRestaurantPickup() {
+        const selected = document.getElementById("restaurantSelect").value;
+        if (selected) {
+            document.getElementById("pickupAddress").value = selected;
+            document.getElementById("distanceKm").value = "";
+            currentQuote = null;
+            document.getElementById("quoteBox").style.display = "none";
+        }
+    }
+
+    async function geocodeAddress(address) {
+        const url = "https://photon.komoot.io/api/?q=" + encodeURIComponent(address) + "&limit=1";
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Address lookup failed (" + response.status + ")");
+        const data = await response.json();
+        const coordinates = data && data.features && data.features[0] && data.features[0].geometry && data.features[0].geometry.coordinates;
+        if (!coordinates || coordinates.length < 2) throw new Error("Could not locate this address. Please enter a more complete address.");
+        return { longitude: Number(coordinates[0]), latitude: Number(coordinates[1]) };
+    }
+
+    async function calculateRoadDistance(pickupAddress, deliveryAddress) {
+        const [pickup, delivery] = await Promise.all([
+            geocodeAddress(pickupAddress),
+            geocodeAddress(deliveryAddress)
+        ]);
+        const routeUrl = "https://router.project-osrm.org/route/v1/driving/" +
+            pickup.longitude + "," + pickup.latitude + ";" +
+            delivery.longitude + "," + delivery.latitude + "?overview=false";
+        const response = await fetch(routeUrl);
+        if (!response.ok) throw new Error("Road route lookup failed (" + response.status + ")");
+        const routeData = await response.json();
+        if (routeData.code !== "Ok" || !routeData.routes || !routeData.routes.length) {
+            throw new Error("No driving route was found between these locations.");
+        }
+        return {
+            distanceKm: Number(routeData.routes[0].distance) / 1000,
+            pickup,
+            delivery
+        };
+    }
+
+    // =========================================================
+    // VALIDATION
+    // =========================================================
+
+    function getFormData() {
+
+        const orderId =
+            document
+                .getElementById("orderId")
+                .value
+                .trim();
+
+
+        const pickupAddress =
+            document
+                .getElementById("pickupAddress")
+                .value
+                .trim();
+
+
+        const deliveryAddress =
+            document
+                .getElementById("deliveryAddress")
+                .value
+                .trim();
+
+
+        const distanceKm =
+            Number(
+                document
+                    .getElementById("distanceKm")
+                    .value
+            );
+
+
+        if (!orderId) {
+
+            throw new Error(
+                "Please enter the Order ID."
+            );
+
+        }
+
+
+        if (!pickupAddress) {
+
+            throw new Error(
+                "Please enter the pickup address."
+            );
+
+        }
+
+
+        if (!deliveryAddress) {
+
+            throw new Error(
+                "Please enter the delivery address."
+            );
+
+        }
+
+
+        if (
+            !Number.isFinite(distanceKm) ||
+            distanceKm < 0
+        ) {
+
+            throw new Error(
+                "Please enter a valid distance."
+            );
+
+        }
+
+
+        return {
+            orderId,
+            pickupAddress,
+            deliveryAddress,
+            distanceKm
+        };
+
+    }
+
+
+    // =========================================================
+    // GET DELIVERY QUOTE
+    // =========================================================
+
+    let currentQuote =
+        null;
+
+
+    async function getQuote() {
+
+        hideMessage();
+
+
+        if (!getToken()) {
+
+            showMessage(
+                "Please login before requesting local delivery.",
+                "error"
+            );
+
+            setTimeout(
+                function() {
+
+                    window.location.href =
+                        "/customer-auth.html";
+
+                },
+                1200
+            );
+
+            return;
+
+        }
+
+
+        let form;
+
+
+        try {
+
+            form =
+                getFormData();
+
+        } catch (error) {
+
+            showMessage(
+                error.message,
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        try {
+            showMessage("Finding road distance between restaurant and delivery address...", "info");
+            const route = await calculateRoadDistance(form.pickupAddress, form.deliveryAddress);
+            form.distanceKm = Math.round(route.distanceKm * 100) / 100;
+            document.getElementById("distanceKm").value = form.distanceKm.toFixed(2);
+            form.pickupLatitude = route.pickup.latitude;
+            form.pickupLongitude = route.pickup.longitude;
+            form.deliveryLatitude = route.delivery.latitude;
+            form.deliveryLongitude = route.delivery.longitude;
+        } catch (routeError) {
+            showMessage("Could not calculate route: " + routeError.message, "error");
+            return;
+        }
+
+        const button =
+            document.getElementById(
+                "quoteButton"
+            );
+
+
+        button.disabled =
+            true;
+
+
+        button.textContent =
+            "Calculating...";
+
+
+        try {
+
+            /*
+             * The existing backend DeliveryController
+             * expects these fields.
+             */
+
+            const request = {
+
+                orderId:
+                    form.orderId,
+
+                pickupAddress:
+                    form.pickupAddress,
+
+                deliveryAddress:
+                    form.deliveryAddress,
+
+                distanceKm:
+                    form.distanceKm,
+
+                pickupLatitude:
+                    form.pickupLatitude || 0,
+
+                pickupLongitude:
+                    form.pickupLongitude || 0,
+
+                deliveryLatitude:
+                    form.deliveryLatitude || 0,
+
+                deliveryLongitude:
+                    form.deliveryLongitude || 0
+
+            };
+
+
+            const quote =
+                await apiRequest(
+                    "/api/delivery/quote",
+                    {
+                        method: "POST",
+                        body:
+                            JSON.stringify(
+                                request
+                            )
+                    }
+                );
+
+
+            currentQuote =
+                quote;
+
+
+            document.getElementById(
+                "quoteDistance"
+            ).textContent =
+                Number(
+                    quote.distanceKm
+                ).toFixed(1) +
+                " km";
+
+
+            document.getElementById(
+                "quoteBase"
+            ).textContent =
+                formatPaise(
+                    quote.baseChargePaise
+                );
+
+
+            document.getElementById(
+                "quoteDistanceCharge"
+            ).textContent =
+                formatPaise(
+                    quote.distanceChargePaise
+                );
+
+
+            document.getElementById(
+                "quoteTotal"
+            ).textContent =
+                formatPaise(
+                    quote.deliveryChargePaise
+                );
+
+
+            document.getElementById(
+                "quoteBox"
+            ).style.display =
+                "block";
+
+
+            showMessage(
+                "Delivery quotation calculated successfully.",
+                "success"
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Quote error:",
+                error
+            );
+
+
+            showMessage(
+                "Unable to calculate delivery quotation: " +
+                error.message,
+                "error"
+            );
+
+
+        } finally {
+
+            button.disabled =
+                false;
+
+            button.textContent =
+                "Calculate Delivery Charge";
+
+        }
+
+    }
+
+
+    // =========================================================
+    // CREATE BOOKING
+    // =========================================================
+
+    async function createBooking() {
+
+        hideMessage();
+
+
+        if (!getToken()) {
+
+            showMessage(
+                "Please login before creating a delivery booking.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (!currentQuote) {
+
+            showMessage(
+                "Please calculate the delivery quotation first.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        let form;
+
+
+        try {
+
+            form =
+                getFormData();
+
+        } catch (error) {
+
+            showMessage(
+                error.message,
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        const button =
+            document.getElementById(
+                "bookButton"
+            );
+
+
+        button.disabled =
+            true;
+
+
+        button.textContent =
+            "Creating Booking...";
+
+
+        try {
+
+            /*
+             * The existing CustomerProfileController
+             * identifies the customer using the authenticated
+             * JWT email.
+             *
+             * We use that same identity as customerId.
+             */
+
+            const profile =
+                await apiRequest(
+                    "/api/customers/profile"
+                );
+
+
+            const customerId =
+                profile.email ||
+                profile.id;
+
+
+            if (!customerId) {
+
+                throw new Error(
+                    "Customer identity could not be determined."
+                );
+
+            }
+
+
+            const booking = {
+
+                orderId:
+                    form.orderId,
+
+                customerId:
+                    customerId,
+
+                pickupAddress:
+                    form.pickupAddress,
+
+                deliveryAddress:
+                    form.deliveryAddress,
+
+                pickupLatitude:
+                    0,
+
+                pickupLongitude:
+                    0,
+
+                deliveryLatitude:
+                    0,
+
+                deliveryLongitude:
+                    0,
+
+                distanceKm:
+                    form.distanceKm,
+
+                deliveryChargePaise:
+                    Number(
+                        currentQuote
+                            .deliveryChargePaise ||
+                        0
+                    )
+
+            };
+
+
+            const saved =
+                await apiRequest(
+                    "/api/delivery/bookings",
+                    {
+                        method: "POST",
+                        body:
+                            JSON.stringify(
+                                booking
+                            )
+                    }
+                );
+
+
+            currentQuote =
+                null;
+
+
+            document.getElementById(
+                "quoteBox"
+            ).style.display =
+                "none";
+
+
+            showMessage(
+                "Delivery booking created successfully. Booking ID: " +
+                saved.id,
+                "success"
+            );
+
+
+            await loadMyBookings();
+
+
+        } catch (error) {
+
+            console.error(
+                "Booking error:",
+                error
+            );
+
+
+            showMessage(
+                "Unable to create delivery booking: " +
+                error.message,
+                "error"
+            );
+
+
+        } finally {
+
+            button.disabled =
+                false;
+
+            button.textContent =
+                "Confirm Delivery Booking";
+
+        }
+
+    }
+
+
+    // =========================================================
+    // LOAD MY BOOKINGS
+    // =========================================================
+
+    async function loadMyBookings() {
+
+        const container =
+            document.getElementById(
+                "bookingsContainer"
+            );
+
+
+        if (!getToken()) {
+
+            container.innerHTML = `
+                <div class="empty">
+                    Please login to view your delivery bookings.
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        container.innerHTML = `
+            <div class="empty">
+                Loading bookings...
+            </div>
+        `;
+
+
+        try {
+
+            const profile =
+                await apiRequest(
+                    "/api/customers/profile"
+                );
+
+
+            const customerId =
+                profile.email ||
+                profile.id;
+
+
+            if (!customerId) {
+
+                throw new Error(
+                    "Customer identity could not be determined."
+                );
+
+            }
+
+
+            const bookings =
+                await apiRequest(
+                    "/api/delivery/bookings/customer/" +
+                    encodeURIComponent(
+                        customerId
+                    )
+                );
+
+
+            renderBookings(
+                bookings
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Booking loading error:",
+                error
+            );
+
+
+            container.innerHTML = `
+                <div class="empty">
+                    Unable to load bookings.
+                    <br><br>
+                    ${escapeHtml(
+                        error.message
+                    )}
+                </div>
+            `;
+
+        }
+
+    }
+
+
+    // =========================================================
+    // MARKETPLACE DELIVERIES (delivery-agent view)
+    // =========================================================
+
+    const LOCAL_DELIVERY_PARTNER_ID = "HEMANTH_DEMO_PARTNER";
+
+    async function loadMarketplaceDeliveries() {
+        const container = document.getElementById("marketplaceDeliveriesContainer");
+        if (!getToken()) {
+            container.innerHTML = '<div class="empty">Please login as a Local Delivery agent to view marketplace deliveries.</div>';
+            return;
+        }
+        container.innerHTML = '<div class="empty">Loading marketplace delivery orders...</div>';
+        try {
+            const [available, assigned] = await Promise.all([
+                apiRequest("/api/local-delivery/marketplace-orders/available"),
+                apiRequest("/api/local-delivery/marketplace-orders/partner/" + encodeURIComponent(LOCAL_DELIVERY_PARTNER_ID))
+            ]);
+            const ordersById = new Map();
+            [...(Array.isArray(available) ? available : []), ...(Array.isArray(assigned) ? assigned : [])]
+                .filter(order => ["RESTAURANT", "GROCERY", "FASHION", "ELECTRONICS", "HOME LIVING", "HOME_LIVING"].includes(String(order.serviceType || "").toUpperCase()))
+                .forEach(order => ordersById.set(order.orderId, order));
+            const orders = [...ordersById.values()].sort((a, b) =>
+                String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+            renderMarketplaceDeliveries(orders);
+        } catch (error) {
+            console.error("Marketplace delivery loading error:", error);
+            container.innerHTML = '<div class="empty">Marketplace delivery orders could not be loaded.<br><br>' + escapeHtml(error.message) + '</div>';
+        }
+    }
+
+    function renderMarketplaceDeliveries(deliveries) {
+        const container = document.getElementById("marketplaceDeliveriesContainer");
+        if (!Array.isArray(deliveries) || deliveries.length === 0) {
+            container.innerHTML = '<div class="empty">No Grocery, Fashion, Electronics, Home Living, or Restaurant delivery orders are available or assigned to this agent yet.</div>';
+            return;
+        }
+        container.innerHTML = "";
+        deliveries.forEach(delivery => {
+            const card = document.createElement("div");
+            card.className = "booking-card";
+            const items = Array.isArray(delivery.items) ? delivery.items.map(item =>
+                escapeHtml(item.name || item.productName || "Item") + " × " + escapeHtml(item.quantity == null ? 1 : item.quantity)
+            ).join(", ") : "-";
+            const accepted = String(delivery.status || "").toUpperCase() !== "REQUESTED";
+            const statusOptions = [
+                ["PICKED_UP", "Picked up"],
+                ["OUT_FOR_DELIVERY", "On the way"],
+                ["DELIVERED", "Delivered"],
+                ["NOT_DELIVERED", "Not delivered"]
+            ];
+            const statusControl = accepted && !["DELIVERED", "NOT_DELIVERED", "CANCELLED"].includes(String(delivery.status).toUpperCase())
+                ? `<label>Update status: <select data-order-id="${escapeAttribute(delivery.orderId)}" onchange="updateMarketplaceDeliveryStatus(this)"><option value="">Choose status</option>${statusOptions.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}</select></label>`
+                : "";
+            card.innerHTML = `
+                <div class="booking-header">
+                    <div class="booking-id">Marketplace Order: ${escapeHtml(delivery.orderId || "-")}</div>
+                    <div class="status">${escapeHtml(delivery.status || "UNKNOWN")}</div>
+                </div>
+                <div class="booking-details">
+                    <strong>Items:</strong> ${items}<br>
+                    <strong>Customer:</strong> ${escapeHtml(delivery.customerName || "-")} · ${escapeHtml(delivery.phone || "-")}<br>
+                    <strong>Pickup store/restaurant/address:</strong> ${escapeHtml(delivery.pickupAddress || "-")}<br>
+                    <strong>Delivery address:</strong> ${escapeHtml(delivery.deliveryAddress || "-")}<br>
+                    <strong>Delivery partner:</strong> ${escapeHtml(delivery.deliveryPartnerName || delivery.deliveryPartnerId || "Not assigned")}<br>
+                    <strong>Created:</strong> ${escapeHtml(formatDate(delivery.createdAt))}
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;">
+                    ${!accepted ? `<button type="button" onclick="acceptMarketplaceDelivery('${escapeAttribute(delivery.orderId)}')">Accept delivery</button>` : ""}
+                    ${statusControl}
+                </div>`;
+            container.appendChild(card);
+        });
+    }
+
+    async function acceptMarketplaceDelivery(orderId) {
+        try {
+            const response = await apiRequest("/api/local-delivery/marketplace-orders/" + encodeURIComponent(orderId) + "/accept", {
+                method: "PUT",
+                body: JSON.stringify({ deliveryPartnerId: LOCAL_DELIVERY_PARTNER_ID })
+            });
+            await loadMarketplaceDeliveries();
+        } catch (error) {
+            alert("Could not accept marketplace delivery: " + error.message);
+        }
+    }
+
+    async function updateMarketplaceDeliveryStatus(select) {
+        if (!select.value) return;
+        try {
+            await apiRequest("/api/local-delivery/marketplace-orders/" + encodeURIComponent(select.dataset.orderId) + "/status", {
+                method: "PUT",
+                body: JSON.stringify({ status: select.value })
+            });
+            await loadMarketplaceDeliveries();
+        } catch (error) {
+            alert("Could not update delivery status: " + error.message);
+        }
+    }
+
+
+    // =========================================================
+    // RENDER BOOKINGS
+    // =========================================================
+
+    function renderBookings(
+        bookings
+    ) {
+
+        const container =
+            document.getElementById(
+                "bookingsContainer"
+            );
+
+
+        if (
+            !Array.isArray(bookings) ||
+            bookings.length === 0
+        ) {
+
+            container.innerHTML = `
+                <div class="empty">
+                    You do not have any delivery bookings yet.
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        container.innerHTML = "";
+
+
+        bookings.forEach(
+            booking => {
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "booking-card";
+
+
+                card.innerHTML = `
+
+                    <div class="booking-header">
+
+                        <div class="booking-id">
+                            Booking ID:
+                            ${escapeHtml(
+                                booking.id ||
+                                "-"
+                            )}
+                        </div>
+
+                        <div class="status">
+                            ${escapeHtml(
+                                booking.status ||
+                                "UNKNOWN"
+                            )}
+                        </div>
+
+                    </div>
+
+                    <div class="booking-details">
+
+                        <strong>
+                            Order ID:
+                        </strong>
+
+                        ${escapeHtml(
+                            booking.orderId ||
+                            "-"
+                        )}
+
+                        <br>
+
+                        <strong>
+                            Pickup:
+                        </strong>
+
+                        ${escapeHtml(
+                            booking.pickupAddress ||
+                            "-"
+                        )}
+
+                        <br>
+
+                        <strong>
+                            Delivery:
+                        </strong>
+
+                        ${escapeHtml(
+                            booking.deliveryAddress ||
+                            "-"
+                        )}
+
+                        <br>
+
+                        <strong>
+                            Distance:
+                        </strong>
+
+                        ${Number(
+                            booking.distanceKm ||
+                            0
+                        ).toFixed(1)}
+                        km
+
+                        <br>
+
+                        <strong>
+                            Delivery Charge:
+                        </strong>
+
+                        ${formatPaise(
+                            booking.deliveryChargePaise
+                        )}
+
+                        <br>
+
+                        <strong>
+                            Created:
+                        </strong>
+
+                        ${formatDate(
+                            booking.createdAt
+                        )}
+
+                    </div>
+
+                    ${
+                        booking.status !==
+                        "CANCELLED"
+                        ? `
+                            <div class="buttons">
+
+                                <button
+                                    class="danger"
+                                    onclick="cancelBooking(
+                                        '${escapeAttribute(
+                                            booking.id
+                                        )}'
+                                    )">
+
+                                    Cancel Booking
+
+                                </button>
+
+                            </div>
+                          `
+                        : ""
+                    }
+
+                `;
+
+
+                container.appendChild(
+                    card
+                );
+
+            }
+        );
+
+    }
+
+
+    // =========================================================
+    // CANCEL BOOKING
+    // =========================================================
+
+    async function cancelBooking(
+        bookingId
+    ) {
+
+        if (!bookingId) {
+
+            return;
+
+        }
+
+
+        const confirmed =
+            confirm(
+                "Are you sure you want to cancel this delivery booking?"
+            );
+
+
+        if (!confirmed) {
+
+            return;
+
+        }
+
+
+        try {
+
+            await apiRequest(
+                "/api/delivery/bookings/" +
+                encodeURIComponent(
+                    bookingId
+                ),
+                {
+                    method: "DELETE"
+                }
+            );
+
+
+            showMessage(
+                "Delivery booking cancelled successfully.",
+                "success"
+            );
+
+
+            await loadMyBookings();
+
+
+        } catch (error) {
+
+            console.error(
+                "Cancel error:",
+                error
+            );
+
+
+            showMessage(
+                "Unable to cancel booking: " +
+                error.message,
+                "error"
+            );
+
+        }
+
+    }
+
+
+    // =========================================================
+    // CLEAR FORM
+    // =========================================================
+
+    function clearForm() {
+
+        document.getElementById(
+            "orderId"
+        ).value = "";
+
+
+        document.getElementById(
+            "distanceKm"
+        ).value = "";
+
+
+        document.getElementById(
+            "pickupAddress"
+        ).value = "";
+
+
+        document.getElementById(
+            "deliveryAddress"
+        ).value = "";
+
+
+        document.getElementById(
+            "quoteBox"
+        ).style.display =
+            "none";
+
+
+        currentQuote =
+            null;
+
+
+        hideMessage();
+
+    }
+
+
+    // =========================================================
+    // MONEY
+    // =========================================================
+
+    function formatPaise(
+        paise
+    ) {
+
+        const value =
+            Number(
+                paise || 0
+            );
+
+
+        return "₹" +
+            (
+                value / 100
+            ).toLocaleString(
+                "en-IN",
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            );
+
+    }
+
+
+    // =========================================================
+    // DATE
+    // =========================================================
+
+    function formatDate(
+        value
+    ) {
+
+        if (!value) {
+
+            return "-";
+
+        }
+
+
+        try {
+
+            return new Date(
+                value
+            ).toLocaleString(
+                "en-IN"
+            );
+
+        } catch (error) {
+
+            return String(
+                value
+            );
+
+        }
+
+    }
+
+
+    // =========================================================
+    // ESCAPE HTML
+    // =========================================================
+
+    function escapeHtml(
+        value
+    ) {
+
+        return String(
+            value ?? ""
+        )
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+    }
+
+
+    function escapeAttribute(
+        value
+    ) {
+
+        return escapeHtml(
+            value
+        );
+
+    }
+
+
+    // =========================================================
+    // PAGE LOAD
+    // =========================================================
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            loadMyBookings();
+            loadMarketplaceDeliveries();
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

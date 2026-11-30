@@ -1,0 +1,1443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>Bus Tickets | HEMANTH Super App</title>
+
+<style>
+:root {
+    --navy: #101d35;
+    --navy2: #192b49;
+    --orange: #ff7a24;
+    --orange-dark: #ed6413;
+    --bg: #f4f6fa;
+    --text: #17243a;
+    --muted: #738096;
+    --border: #e5eaf1;
+    --green: #16865b;
+    --white: #ffffff;
+    --red: #d64545;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.topbar {
+    background: var(--navy);
+    color: white;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: 900;
+    text-decoration: none;
+    color: white;
+}
+
+.brand span {
+    color: var(--orange);
+}
+
+.top-links {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.top-links a {
+    color: #dce5f2;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(115deg, #101d35, #243d61);
+    color: white;
+    padding: 43px 5% 85px;
+}
+
+.hero-inner {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: #ffb17e;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #c8d3e3;
+}
+
+.search-wrap {
+    max-width: 1200px;
+    margin: -48px auto 0;
+    padding: 0 20px;
+    position: relative;
+}
+
+.search-panel {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 12px 40px #14233b18;
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 1fr .8fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.field select {
+    width: 100%;
+    min-width: 0;
+    height: 49px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+    padding: 0 10px;
+    outline: none;
+}
+
+.field select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px #ff7a2418;
+}
+
+.swap-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.swap-btn {
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    height: 35px;
+    width: 35px;
+    background: white;
+    color: var(--orange-dark);
+    font-size: 18px;
+}
+
+.search-btn {
+    height: 49px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--orange);
+    color: white;
+    font-weight: 800;
+    padding: 0 22px;
+    white-space: nowrap;
+}
+
+.search-btn:hover,
+.select-btn:hover {
+    background: var(--orange-dark);
+}
+
+.search-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px 60px;
+}
+
+.development-note {
+    padding: 13px 16px;
+    background: #fff8ee;
+    border: 1px solid #ffe4c8;
+    border-radius: 10px;
+    color: #87501e;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.benefit {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.benefit strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.benefit small {
+    color: var(--muted);
+}
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.results-heading h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.results-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.sort-select {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 20px;
+}
+
+.filters {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 19px;
+}
+
+.filters h3 {
+    margin-top: 0;
+}
+
+.filter-group {
+    border-top: 1px solid var(--border);
+    padding: 15px 0;
+}
+
+.filter-group h4 {
+    margin-top: 0;
+}
+
+.filter-option {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    margin: 10px 0;
+    color: #59677c;
+    font-size: 13px;
+}
+
+.filter-option input {
+    accent-color: var(--orange);
+}
+
+.clear-btn {
+    background: none;
+    border: 0;
+    color: var(--orange-dark);
+    font-weight: bold;
+}
+
+.bus-list {
+    display: grid;
+    gap: 16px;
+}
+
+.bus-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.bus-main {
+    padding: 19px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 145px;
+    gap: 18px;
+    align-items: center;
+}
+
+.bus-name {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.bus-type {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.route-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.route-time {
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.route-city {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.route-track {
+    height: 2px;
+    width: 55px;
+    background: #cbd3df;
+}
+
+.duration {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.bus-price {
+    text-align: right;
+}
+
+.price-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.price {
+    font-size: 25px;
+    font-weight: 900;
+    margin: 6px 0;
+}
+
+.seats-left {
+    color: var(--green);
+    font-size: 12px;
+}
+
+.select-btn {
+    margin-top: 14px;
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    background: var(--orange);
+    color: white;
+    padding: 12px 8px;
+    font-weight: 800;
+}
+
+.bus-meta {
+    border-top: 1px solid var(--border);
+    padding: 13px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: #647187;
+    font-size: 12px;
+}
+
+.message {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--muted);
+    grid-column: 1 / -1;
+}
+
+.message strong {
+    display: block;
+    color: var(--text);
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.message a {
+    display: inline-block;
+    margin-top: 13px;
+    color: var(--orange-dark);
+    font-weight: bold;
+}
+
+.error-text {
+    color: var(--red);
+}
+
+.spinner {
+    width: 25px;
+    height: 25px;
+    border: 3px solid #e6eaf0;
+    border-top-color: var(--orange);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    margin: 0 auto 12px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.footer {
+    background: var(--navy);
+    color: #bdc9da;
+    padding: 25px;
+    text-align: center;
+    font-size: 12px;
+}
+
+@media(max-width: 950px) {
+    .search-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 15px;
+    }
+
+    .filters h3 {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width: 600px) {
+    .topbar {
+        padding: 13px 4%;
+    }
+
+    .top-links {
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 32px 5% 70px;
+    }
+
+    .search-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        display: block;
+    }
+
+    .bus-main {
+        grid-template-columns: 1fr;
+    }
+
+    .bus-price {
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+        text-align: left;
+    }
+
+    .select-btn {
+        max-width: 180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="/index.html">
+        HEMANTH<span>.</span>
+    </a>
+
+    <nav class="top-links">
+        <a href="/index.html">Home</a>
+        <a href="/marketplace.html">Marketplace</a>
+        <a href="/customer-account.html">My Account</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div class="eyebrow">HEMANTH Travel</div>
+        <h1>Find and book your bus journey</h1>
+        <p>Choose your cities, compare bus services and select your seats.</p>
+    </div>
+</section>
+
+<div class="search-wrap">
+
+    <form class="search-panel" id="searchForm">
+
+        <div class="field">
+            <label for="fromCity">FROM CITY</label>
+
+            <select id="fromCity" required>
+                <option value="">Select departure city</option>
+
+                <optgroup label="Andhra Pradesh">
+                    <option>Vijayawada</option>
+                    <option>Visakhapatnam</option>
+                    <option>Guntur</option>
+                    <option>Tirupati</option>
+                    <option>Nellore</option>
+                    <option>Kurnool</option>
+                    <option>Rajahmundry</option>
+                    <option>Kakinada</option>
+                    <option>Anantapur</option>
+                    <option>Kadapa</option>
+                    <option>Eluru</option>
+                    <option>Ongole</option>
+                </optgroup>
+
+                <optgroup label="Telangana">
+                    <option>Hyderabad</option>
+                    <option>Warangal</option>
+                    <option>Karimnagar</option>
+                    <option>Nizamabad</option>
+                    <option>Khammam</option>
+                </optgroup>
+
+                <optgroup label="Karnataka">
+                    <option>Bengaluru</option>
+                    <option>Mysuru</option>
+                    <option>Mangaluru</option>
+                    <option>Hubballi</option>
+                    <option>Belagavi</option>
+                    <option>Davangere</option>
+                </optgroup>
+
+                <optgroup label="Tamil Nadu">
+                    <option>Chennai</option>
+                    <option>Coimbatore</option>
+                    <option>Madurai</option>
+                    <option>Salem</option>
+                    <option>Tiruchirappalli</option>
+                    <option>Tirunelveli</option>
+                    <option>Vellore</option>
+                </optgroup>
+            </select>
+
+            <div class="swap-wrap">
+                <button class="swap-btn" id="swapButton"
+                        type="button" title="Swap cities">⇅</button>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="toCity">TO CITY</label>
+
+            <select id="toCity" required>
+                <option value="">Select destination city</option>
+
+                <optgroup label="Andhra Pradesh">
+                    <option>Vijayawada</option>
+                    <option>Visakhapatnam</option>
+                    <option>Guntur</option>
+                    <option>Tirupati</option>
+                    <option>Nellore</option>
+                    <option>Kurnool</option>
+                    <option>Rajahmundry</option>
+                    <option>Kakinada</option>
+                    <option>Anantapur</option>
+                    <option>Kadapa</option>
+                    <option>Eluru</option>
+                    <option>Ongole</option>
+                </optgroup>
+
+                <optgroup label="Telangana">
+                    <option>Hyderabad</option>
+                    <option>Warangal</option>
+                    <option>Karimnagar</option>
+                    <option>Nizamabad</option>
+                    <option>Khammam</option>
+                </optgroup>
+
+                <optgroup label="Karnataka">
+                    <option>Bengaluru</option>
+                    <option>Mysuru</option>
+                    <option>Mangaluru</option>
+                    <option>Hubballi</option>
+                    <option>Belagavi</option>
+                    <option>Davangere</option>
+                </optgroup>
+
+                <optgroup label="Tamil Nadu">
+                    <option>Chennai</option>
+                    <option>Coimbatore</option>
+                    <option>Madurai</option>
+                    <option>Salem</option>
+                    <option>Tiruchirappalli</option>
+                    <option>Tirunelveli</option>
+                    <option>Vellore</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="journeyDate">JOURNEY DATE</label>
+            <input id="journeyDate" type="date" required>
+        </div>
+
+        <div class="field">
+            <label for="passengers">PASSENGERS</label>
+            <select id="passengers">
+                <option value="1">1 Passenger</option>
+                <option value="2">2 Passengers</option>
+                <option value="3">3 Passengers</option>
+                <option value="4">4 Passengers</option>
+                <option value="5">5 Passengers</option>
+                <option value="6">6 Passengers</option>
+            </select>
+        </div>
+
+        <button class="search-btn" id="searchButton"
+                type="submit">Search Buses</button>
+
+    </form>
+</div>
+
+<main class="page">
+
+    <section class="benefits">
+        <div class="benefit">
+            <strong>🚌 Compare bus services</strong>
+            <small>View available development inventory.</small>
+        </div>
+
+        <div class="benefit">
+            <strong>💺 Choose your seats</strong>
+            <small>Continue to the selected bus seat layout.</small>
+        </div>
+
+        <div class="benefit">
+            <strong>🔒 Secure checkout</strong>
+            <small>Customer authentication and reservation.</small>
+        </div>
+    </section>
+
+    <div class="development-note">
+        <strong>Development mode:</strong>
+        The current bus provider returns sample schedules and fares.
+        These are not live RTC or private operator services.
+        Real operator availability requires an authorised supplier API.
+    </div>
+
+    <div class="results-heading">
+        <div>
+            <h2 id="resultsTitle">Search for your journey</h2>
+            <p id="resultsSubtitle">
+                Select your departure, destination and date.
+            </p>
+        </div>
+
+        <select id="sortBy" class="sort-select">
+            <option value="departure">Sort: Departure</option>
+            <option value="price">Lowest fare</option>
+            <option value="seats">Most available seats</option>
+        </select>
+    </div>
+
+    <div class="content-grid">
+
+        <aside class="filters">
+            <h3>
+                Filter buses
+                <button class="clear-btn" id="clearFilters"
+                        type="button">Clear all</button>
+            </h3>
+
+            <div class="filter-group">
+                <h4>Bus type</h4>
+
+                <label class="filter-option">
+                    <input type="checkbox" value="AC" class="type-filter">
+                    AC
+                </label>
+
+                <label class="filter-option">
+                    <input type="checkbox" value="NON_AC" class="type-filter">
+                    Non-AC
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Seat type</h4>
+
+                <label class="filter-option">
+                    <input type="checkbox" value="SLEEPER" class="seat-filter">
+                    Sleeper
+                </label>
+
+                <label class="filter-option">
+                    <input type="checkbox" value="SEATER" class="seat-filter">
+                    Seater
+                </label>
+            </div>
+        </aside>
+
+        <section>
+            <div id="results" class="bus-list">
+
+                <div class="message">
+                    <strong>Your next journey starts here</strong>
+                    Select two cities and your journey date, then
+                    click Search Buses.
+                </div>
+
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    © <span id="year"></span> HEMANTH Super App.
+    Travel smarter. Travel better.
+</footer>
+
+<script>
+"use strict";
+
+/*
+ * Exact Order Service API endpoint.
+ * API Gateway must route /api/bus/** to Order Service port 8085.
+ */
+const BUS_API = "/api/bus/search";
+
+const SEAT_SELECTION_PAGE = "/bus-seat-selection.html";
+
+const $ = id => document.getElementById(id);
+
+const resultsElement = $("results");
+
+let allTrips = [];
+let currentSearch = null;
+
+/*
+ * Read the token saved by HEMANTH customer login.
+ * Never display or log the token.
+ */
+function getToken() {
+
+    const tokenKeys = [
+        "hemanth_token",
+        "token",
+        "jwt",
+        "JWT_TOKEN",
+        "jwtToken",
+        "accessToken",
+        "access_token"
+    ];
+
+    for (const key of tokenKeys) {
+
+        const value =
+            localStorage.getItem(key) ||
+            sessionStorage.getItem(key);
+
+        if (value && value.trim()) {
+
+            const token = value.trim();
+
+            return token.startsWith("Bearer ")
+                ? token.substring(7).trim()
+                : token;
+        }
+    }
+
+    return null;
+}
+
+function getLocalDate() {
+
+    const now = new Date();
+
+    const offset = now.getTimezoneOffset() * 60000;
+
+    return new Date(now.getTime() - offset)
+        .toISOString()
+        .slice(0, 10);
+}
+
+function initializePage() {
+
+    const today = getLocalDate();
+
+    $("journeyDate").min = today;
+    $("journeyDate").value = today;
+
+    $("year").textContent = new Date().getFullYear();
+}
+
+function escapeHtml(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+
+    })[character]);
+}
+
+function formatTime(value) {
+
+    if (!value) return "--:--";
+
+    return String(value).slice(0, 5);
+}
+
+function formatFare(farePaise) {
+
+    const paise = Number(farePaise);
+
+    if (!Number.isFinite(paise) || paise < 0) {
+        return "Not provided";
+    }
+
+    return "₹" + (paise / 100).toLocaleString("en-IN", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+    });
+}
+
+function isAC(busType) {
+
+    const value = String(busType || "").toUpperCase();
+
+    if (value.includes("NON-AC") ||
+        value.includes("NON AC") ||
+        value.includes("NON_AC")) {
+        return false;
+    }
+
+    return value.includes("AC");
+}
+
+function isSleeper(busType) {
+
+    return String(busType || "")
+        .toUpperCase()
+        .includes("SLEEPER");
+}
+
+function showMessage(title, detail, isError = false) {
+
+    resultsElement.innerHTML = "";
+
+    const box = document.createElement("div");
+
+    box.className = "message";
+
+    const heading = document.createElement("strong");
+
+    heading.textContent = title;
+
+    if (isError) {
+        heading.classList.add("error-text");
+    }
+
+    const paragraph = document.createElement("div");
+
+    paragraph.textContent = detail;
+
+    box.append(heading, paragraph);
+
+    resultsElement.appendChild(box);
+}
+
+function addLoginLink() {
+
+    const box = resultsElement.querySelector(".message");
+
+    if (!box) return;
+
+    const link = document.createElement("a");
+
+    link.href = "/customer-auth.html";
+
+    link.textContent = "Open HEMANTH Login";
+
+    box.appendChild(link);
+}
+
+function makeSeatUrl(bus) {
+
+    if (!currentSearch) return null;
+
+    if (!bus.providerTripId) {
+
+        alert("This bus result has no provider trip ID.");
+
+        return null;
+    }
+
+    const parameters = new URLSearchParams({
+
+        tripId: String(bus.providerTripId),
+
+        from: currentSearch.from,
+
+        to: currentSearch.to,
+
+        journeyDate: currentSearch.date,
+
+        passengers: String(currentSearch.passengers),
+
+        farePaise: String(bus.farePaise),
+
+        operatorName: String(bus.operatorName || ""),
+
+        busType: String(bus.busType || ""),
+
+        departureTime: String(bus.departureTime || ""),
+
+        arrivalTime: String(bus.arrivalTime || ""),
+
+        source: String(bus.source || "MOCK")
+
+    });
+
+    return SEAT_SELECTION_PAGE + "?" + parameters.toString();
+}
+
+function renderBus(bus) {
+
+    const operator = bus.operatorName || "Bus operator";
+
+    const busType = bus.busType || "Bus service";
+
+    const departure = formatTime(bus.departureTime);
+
+    const arrival = formatTime(bus.arrivalTime);
+
+    const duration = bus.duration || "Not provided";
+
+    const fare = formatFare(bus.farePaise);
+
+    const seats = Number(bus.availableSeats || 0);
+
+    const ac = isAC(busType);
+
+    const sleeper = isSleeper(busType);
+
+    const source = String(bus.source || "MOCK").toUpperCase();
+
+    const development =
+        source === "MOCK" || source === "DEVELOPMENT";
+
+    const article = document.createElement("article");
+
+    article.className = "bus-card";
+
+    article.dataset.ac = ac ? "AC" : "NON_AC";
+
+    article.dataset.seat = sleeper ? "SLEEPER" : "SEATER";
+
+    article.dataset.price = Number(bus.farePaise || 0);
+
+    article.dataset.seats = seats;
+
+    article.dataset.departure = departure;
+
+    const seatUrl = makeSeatUrl(bus);
+
+    article.innerHTML = `
+
+        <div class="bus-main">
+
+            <div>
+
+                <div class="bus-name">
+                    🚌 ${escapeHtml(operator)}
+                </div>
+
+                <div class="bus-type">
+                    ${escapeHtml(busType)}
+                </div>
+
+                <div class="route-line">
+
+                    <div>
+                        <div class="route-time">
+                            ${escapeHtml(departure)}
+                        </div>
+
+                        <div class="route-city">
+                            ${escapeHtml(currentSearch.from)}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="duration">
+                            ${escapeHtml(duration)}
+                        </div>
+
+                        <div class="route-track"></div>
+                    </div>
+
+                    <div>
+                        <div class="route-time">
+                            ${escapeHtml(arrival)}
+                        </div>
+
+                        <div class="route-city">
+                            ${escapeHtml(currentSearch.to)}
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="bus-price">
+
+                <div class="price-label">
+                    Fare per passenger
+                </div>
+
+                <div class="price">
+                    ${escapeHtml(fare)}
+                </div>
+
+                <div class="seats-left">
+                    ${escapeHtml(seats)} seats reported
+                </div>
+
+                <button class="select-btn"
+                        type="button"
+                        ${seatUrl ? "" : "disabled"}>
+                    Select Seats
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="bus-meta">
+
+            <span>${ac ? "❄ AC" : "Non-AC"}</span>
+
+            <span>${sleeper ? "🛏 Sleeper" : "💺 Seater"}</span>
+
+            <span>
+                Board: ${escapeHtml(bus.boardingPoint || "Not provided")}
+            </span>
+
+            <span>
+                Drop: ${escapeHtml(bus.droppingPoint || "Not provided")}
+            </span>
+
+            <span>
+                Trip: ${escapeHtml(bus.providerTripId)}
+            </span>
+
+            <strong>
+                ${development
+                    ? "DEVELOPMENT INVENTORY · NOT LIVE"
+                    : "Provider inventory"}
+            </strong>
+
+        </div>
+    `;
+
+    article.querySelector(".select-btn")
+        .addEventListener("click", () => {
+
+            const nextUrl = makeSeatUrl(bus);
+
+            if (nextUrl) {
+                window.location.href = nextUrl;
+            }
+        });
+
+    return article;
+}
+
+function applyFilters() {
+
+    const acFilters = [
+        ...document.querySelectorAll(".type-filter:checked")
+    ].map(element => element.value);
+
+    const seatFilters = [
+        ...document.querySelectorAll(".seat-filter:checked")
+    ].map(element => element.value);
+
+    const sort = $("sortBy").value;
+
+    let filtered = [...allTrips].filter(bus => {
+
+        const acType = isAC(bus.busType) ? "AC" : "NON_AC";
+
+        const seatType = isSleeper(bus.busType)
+            ? "SLEEPER"
+            : "SEATER";
+
+        return (
+            (!acFilters.length || acFilters.includes(acType)) &&
+            (!seatFilters.length || seatFilters.includes(seatType))
+        );
+    });
+
+    if (sort === "price") {
+
+        filtered.sort((a, b) =>
+            Number(a.farePaise) - Number(b.farePaise)
+        );
+
+    } else if (sort === "seats") {
+
+        filtered.sort((a, b) =>
+            Number(b.availableSeats) - Number(a.availableSeats)
+        );
+
+    } else {
+
+        filtered.sort((a, b) =>
+            String(a.departureTime).localeCompare(
+                String(b.departureTime)
+            )
+        );
+    }
+
+    resultsElement.innerHTML = "";
+
+    if (!filtered.length) {
+
+        showMessage(
+            "No buses match your filters",
+            "Clear the filters or try another route."
+        );
+
+        return;
+    }
+
+    filtered.forEach(bus => {
+
+        resultsElement.appendChild(renderBus(bus));
+
+    });
+}
+
+async function searchBuses(event) {
+
+    event.preventDefault();
+
+    const from = $("fromCity").value.trim();
+
+    const to = $("toCity").value.trim();
+
+    const date = $("journeyDate").value;
+
+    const passengers = Number($("passengers").value);
+
+    if (!from || !to || !date) {
+
+        showMessage(
+            "Complete your journey details",
+            "Select departure city, destination city and journey date.",
+            true
+        );
+
+        return;
+    }
+
+    if (from.toLowerCase() === to.toLowerCase()) {
+
+        showMessage(
+            "Invalid route",
+            "Departure and destination must be different cities.",
+            true
+        );
+
+        return;
+    }
+
+    if (date < getLocalDate()) {
+
+        showMessage(
+            "Invalid journey date",
+            "Please select today or a future date.",
+            true
+        );
+
+        return;
+    }
+
+    const token = getToken();
+
+    if (!token) {
+
+        showMessage(
+            "Please log in to search buses",
+            "Your HEMANTH account login is required to access bus inventory.",
+            true
+        );
+
+        addLoginLink();
+
+        return;
+    }
+
+    currentSearch = {
+        from,
+        to,
+        date,
+        passengers
+    };
+
+    $("resultsTitle").textContent = from + " → " + to;
+
+    $("resultsSubtitle").textContent =
+        "Journey: " + date + " · " +
+        passengers + " passenger(s)";
+
+    $("searchButton").disabled = true;
+
+    $("searchButton").textContent = "Searching...";
+
+    showMessage(
+        "Searching available buses",
+        "Connecting to HEMANTH bus inventory..."
+    );
+
+    const spinner = document.createElement("div");
+
+    spinner.className = "spinner";
+
+    resultsElement.querySelector(".message").prepend(spinner);
+
+    const parameters = new URLSearchParams({
+
+        from: from,
+
+        to: to,
+
+        date: date,
+
+        passengers: String(passengers)
+
+    });
+
+    try {
+
+        const response = await fetch(
+            BUS_API + "?" + parameters.toString(),
+            {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                credentials: "same-origin"
+            }
+        );
+
+        if (response.status === 401 || response.status === 403) {
+
+            showMessage(
+                "Login authentication failed",
+                "Please sign in again to HEMANTH and retry your search.",
+                true
+            );
+
+            addLoginLink();
+
+            return;
+        }
+
+        if (!response.ok) {
+
+            const detail = await response.text();
+
+            console.error(
+                "Bus search HTTP error:",
+                response.status,
+                detail
+            );
+
+            showMessage(
+                "Bus search service error",
+                "HTTP " + response.status +
+                ". Check API Gateway routing and Order Service logs.",
+                true
+            );
+
+            return;
+        }
+
+        const payload = await response.json();
+
+        if (!Array.isArray(payload)) {
+
+            showMessage(
+                "Unexpected API response",
+                "The bus search API did not return the expected trip list.",
+                true
+            );
+
+            return;
+        }
+
+        allTrips = payload;
+
+        if (!allTrips.length) {
+
+            showMessage(
+                "No development buses found",
+                "Try another route or increase the journey date."
+            );
+
+            return;
+        }
+
+        applyFilters();
+
+    } catch (error) {
+
+        console.error("Bus search request failed:", error);
+
+        showMessage(
+            "Unable to connect to bus search",
+            "Check API Gateway on 8082 and Order Service on 8085.",
+            true
+        );
+
+    } finally {
+
+        $("searchButton").disabled = false;
+
+        $("searchButton").textContent = "Search Buses";
+    }
+}
+
+/* Swap departure and destination cities. */
+$("swapButton").addEventListener("click", () => {
+
+    const from = $("fromCity");
+
+    const to = $("toCity");
+
+    const oldFrom = from.value;
+
+    from.value = to.value;
+
+    to.value = oldFrom;
+});
+
+/* Search submission. */
+$("searchForm").addEventListener("submit", searchBuses);
+
+/* Sorting. */
+$("sortBy").addEventListener("change", () => {
+
+    if (allTrips.length) {
+        applyFilters();
+    }
+});
+
+/* Filters. */
+document.querySelectorAll(".type-filter, .seat-filter")
+    .forEach(input => {
+
+        input.addEventListener("change", () => {
+
+            if (allTrips.length) {
+                applyFilters();
+            }
+        });
+    });
+
+/* Clear filters. */
+$("clearFilters").addEventListener("click", () => {
+
+    document.querySelectorAll(".type-filter, .seat-filter")
+        .forEach(input => {
+            input.checked = false;
+        });
+
+    if (allTrips.length) {
+        applyFilters();
+    }
+});
+
+initializePage();
+
+</script>
+
+</body>
+</html>

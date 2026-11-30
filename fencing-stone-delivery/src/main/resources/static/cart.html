@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Shopping Cart - Hemanth Fencing Stones</title>
+
+    <style>
+        :root {
+            --green: #073b2f;
+            --green2: #087f5b;
+            --green3: #0b9b70;
+            --dark: #1d211f;
+            --dark2: #111111;
+            --card: #121212;
+            --line: #303632;
+            --white: #ffffff;
+            --muted: #aeb7b2;
+            --sand: #e7c98c;
+            --danger: #ff5c4d;
+            --warning: #332b17;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--dark);
+            color: var(--white);
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            height: 64px;
+
+            background: var(--green);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            box-shadow:
+                0 2px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .brand {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .brand span {
+            color: var(--sand);
+        }
+
+        .continue-shopping {
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .continue-shopping:hover {
+            color: var(--sand);
+        }
+
+        .page {
+            width: min(1100px, 92%);
+            margin: 35px auto 80px;
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin-bottom: 20px;
+        }
+
+        .page-title h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 1fr)
+                330px;
+
+            gap: 20px;
+
+            align-items: start;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid #191919;
+            border-radius: 14px;
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.18);
+        }
+
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-items h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .cart-item {
+            display: grid;
+
+            grid-template-columns:
+                76px
+                minmax(0, 1fr)
+                auto;
+
+            gap: 18px;
+
+            padding: 18px 0;
+
+            border-bottom: 1px solid var(--line);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-image {
+            width: 76px;
+            height: 76px;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #313631,
+                    #1b1e1c
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 2rem;
+
+            border: 1px solid #3b423e;
+        }
+
+        .item-details h3 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+        }
+
+        .item-size {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            color: var(--green3);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .quantity-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity-button {
+            width: 32px;
+            height: 32px;
+
+            border: 1px solid #414944;
+
+            background: #171a18;
+            color: white;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .quantity-button:hover {
+            background: var(--green);
+        }
+
+        .quantity-value {
+            min-width: 38px;
+
+            text-align: center;
+
+            font-weight: 700;
+        }
+
+        .remove-button {
+            margin-top: 9px;
+
+            border: none;
+            background: transparent;
+
+            color: var(--danger);
+
+            padding: 0;
+
+            cursor: pointer;
+
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .remove-button:hover {
+            text-decoration: underline;
+        }
+
+        .item-total {
+            text-align: right;
+            font-size: 1.05rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .cart-actions {
+            margin-top: 20px;
+
+            display: flex;
+            justify-content: space-between;
+
+            gap: 15px;
+        }
+
+        .clear-cart {
+            border: none;
+            background: transparent;
+            color: var(--danger);
+
+            cursor: pointer;
+
+            font-weight: 700;
+        }
+
+        .clear-cart:hover {
+            text-decoration: underline;
+        }
+
+        .summary {
+            padding: 20px;
+
+            position: sticky;
+            top: 84px;
+        }
+
+        .summary h2 {
+            margin-top: 0;
+            margin-bottom: 22px;
+            font-size: 1.2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin: 14px 0;
+
+            color: #e3e8e5;
+        }
+
+        .summary-row small {
+            color: var(--muted);
+        }
+
+        .summary-divider {
+            border: none;
+            border-top: 1px solid var(--line);
+            margin: 18px 0;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+
+            font-size: 1.35rem;
+            font-weight: 800;
+
+            margin-bottom: 20px;
+        }
+
+        .primary-button {
+            width: 100%;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: var(--green2);
+            color: white;
+
+            padding: 13px 16px;
+
+            cursor: pointer;
+
+            font-weight: 800;
+        }
+
+        .primary-button:hover {
+            background: var(--green3);
+        }
+
+        .secondary-button {
+            width: 100%;
+
+            border: 1px solid var(--green2);
+
+            border-radius: 8px;
+
+            background: transparent;
+            color: #8fe0c2;
+
+            padding: 12px 16px;
+
+            cursor: pointer;
+
+            font-weight: 700;
+
+            margin-top: 10px;
+        }
+
+        .secondary-button:hover {
+            background: var(--green);
+        }
+
+        .notice {
+            margin-top: 14px;
+
+            background: var(--warning);
+
+            color: #e9cf87;
+
+            border-radius: 8px;
+
+            padding: 12px;
+
+            font-size: 0.82rem;
+
+            line-height: 1.45;
+        }
+
+        .empty-cart {
+            padding: 65px 25px;
+
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart h2 {
+            margin-bottom: 8px;
+        }
+
+        .empty-cart p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .empty-cart-button {
+            display: inline-block;
+
+            background: var(--green2);
+            color: white;
+
+            padding: 12px 22px;
+
+            border-radius: 8px;
+
+            font-weight: 800;
+        }
+
+        .empty-cart-button:hover {
+            background: var(--green3);
+        }
+
+        .message {
+            display: none;
+
+            margin-bottom: 15px;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            background: #18352d;
+
+            color: #b8f0dc;
+
+            border: 1px solid #28614e;
+        }
+
+        @media (max-width: 800px) {
+
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .summary {
+                position: static;
+            }
+
+            .cart-item {
+                grid-template-columns:
+                    65px
+                    minmax(0, 1fr);
+            }
+
+            .item-total {
+                grid-column: 2;
+                text-align: left;
+            }
+
+            .product-image {
+                width: 65px;
+                height: 65px;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .topbar {
+                padding: 0 4%;
+            }
+
+            .brand {
+                font-size: 0.9rem;
+            }
+
+            .continue-shopping {
+                font-size: 0.8rem;
+            }
+
+            .page {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .page-title h1 {
+                font-size: 1.5rem;
+            }
+
+            .cart-items,
+            .summary {
+                padding: 15px;
+            }
+
+            .cart-item {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a
+        class="brand"
+        href="index.html#products"
+    >
+        ◆ HEMANTH FENCING STONES
+    </a>
+
+    <!-- IMPORTANT:
+         This goes directly to the Products section,
+         not just index.html -->
+    <a
+        class="continue-shopping"
+        href="index.html#products"
+    >
+        ← Continue Shopping
+    </a>
+
+</header>
+
+
+<main class="page">
+
+    <div class="page-title">
+        <span>🛒</span>
+        <h1>Shopping Cart</h1>
+    </div>
+
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+
+    <!-- EMPTY CART -->
+
+    <section
+        id="emptyCart"
+        class="card empty-cart"
+        style="display: none;"
+    >
+
+        <div class="empty-icon">
+            🛒
+        </div>
+
+        <h2>
+            Your cart is empty
+        </h2>
+
+        <p>
+            Add some fencing stones to continue shopping.
+        </p>
+
+        <a
+            class="empty-cart-button"
+            href="index.html#products"
+        >
+            Continue Shopping
+        </a>
+
+    </section>
+
+
+    <!-- CART -->
+
+    <section
+        id="cartContent"
+        class="cart-layout"
+        style="display: none;"
+    >
+
+        <!-- LEFT SIDE -->
+
+        <div class="card cart-items">
+
+            <h2>
+                Cart Items
+            </h2>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-actions">
+
+                <a
+                    href="index.html#products"
+                    class="continue-shopping"
+                >
+                    ← Continue Shopping
+                </a>
+
+                <button
+                    type="button"
+                    class="clear-cart"
+                    id="clearCartButton"
+                >
+                    Clear Cart
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <aside class="card summary">
+
+            <h2>
+                Price Details
+            </h2>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Total Items
+                </span>
+
+                <strong id="totalItems">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong id="subtotal">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Delivery
+                </span>
+
+                <strong>
+                    To be calculated
+                </strong>
+
+            </div>
+
+
+            <hr class="summary-divider">
+
+
+            <div class="summary-total">
+
+                <span>
+                    Total
+                </span>
+
+                <span id="grandTotal">
+                    ₹0.00
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="primary-button"
+                id="checkoutButton"
+            >
+                Proceed to Checkout
+            </button>
+
+
+            <a
+                href="index.html#products"
+                class="secondary-button"
+                style="
+                    display: block;
+                    text-align: center;
+                    text-decoration: none;
+                "
+            >
+                Continue Shopping
+            </a>
+
+
+            <div class="notice">
+
+                Final fencing-stone pricing may depend on
+                quantity and delivery distance.
+
+                Delivery charges will be calculated during
+                checkout.
+
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+
+<script>
+
+"use strict";
+
+
+/*
+ * ============================================================
+ * HEMANTH FENCING STONES
+ * SHOPPING CART
+ * ============================================================
+ *
+ * Cart storage:
+ *
+ * localStorage key:
+ *     hemanthCart
+ *
+ * Product page also uses the same key.
+ *
+ * Therefore:
+ *
+ * Product
+ *    ↓
+ * Add to Cart
+ *    ↓
+ * localStorage
+ *    ↓
+ * Cart
+ *
+ * ============================================================
+ */
+
+
+const CART_KEY = "hemanthCart";
+
+
+/*
+ * ============================================================
+ * GET CART
+ * ============================================================
+ */
+
+function getCart() {
+
+    try {
+
+        const saved =
+            localStorage.getItem(CART_KEY);
+
+        if (!saved) {
+            return [];
+        }
+
+        const cart =
+            JSON.parse(saved);
+
+        if (!Array.isArray(cart)) {
+            return [];
+        }
+
+        return cart;
+
+    } catch (error) {
+
+        console.error(
+            "Could not read cart:",
+            error
+        );
+
+        return [];
+    }
+}
+
+
+/*
+ * ============================================================
+ * SAVE CART
+ * ============================================================
+ */
+
+function saveCart(cart) {
+
+    localStorage.setItem(
+        CART_KEY,
+        JSON.stringify(cart)
+    );
+}
+
+
+/*
+ * ============================================================
+ * MONEY FORMAT
+ * ============================================================
+ */
+
+function money(value) {
+
+    const amount =
+        Number(value);
+
+    if (!Number.isFinite(amount)) {
+
+        return "₹0.00";
+    }
+
+    return new Intl.NumberFormat(
+        "en-IN",
+        {
+            style: "currency",
+            currency: "INR",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    ).format(amount);
+}
+
+
+/*
+ * ============================================================
+ * SHOW MESSAGE
+ * ============================================================
+ */
+
+function showMessage(message) {
+
+    const element =
+        document.getElementById("message");
+
+    element.textContent =
+        message;
+
+    element.style.display =
+        "block";
+
+
+    setTimeout(() => {
+
+        element.style.display =
+            "none";
+
+    }, 2500);
+}
+
+
+/*
+ * ============================================================
+ * CHANGE QUANTITY
+ * ============================================================
+ */
+
+function changeQuantity(
+    productId,
+    change
+) {
+
+    const cart =
+        getCart();
+
+
+    const item =
+        cart.find(
+            product =>
+                String(product.productId) ===
+                String(productId)
+        );
+
+
+    if (!item) {
+        return;
+    }
+
+
+    const currentQuantity =
+        Number(item.quantity) || 1;
+
+
+    const newQuantity =
+        currentQuantity + change;
+
+
+    /*
+     * Minimum quantity = 1
+     */
+
+    if (newQuantity < 1) {
+
+        return;
+    }
+
+
+    /*
+     * Maximum quantity
+     */
+
+    if (newQuantity > 10000) {
+
+        showMessage(
+            "Maximum quantity is 10,000 stones."
+        );
+
+        return;
+    }
+
+
+    item.quantity =
+        newQuantity;
+
+
+    saveCart(cart);
+
+    renderCart();
+}
+
+
+/*
+ * ============================================================
+ * REMOVE ITEM
+ * ============================================================
+ */
+
+function removeItem(productId) {
+
+    let cart =
+        getCart();
+
+
+    cart =
+        cart.filter(
+            item =>
+                String(item.productId) !==
+                String(productId)
+        );
+
+
+    saveCart(cart);
+
+    renderCart();
+
+    showMessage(
+        "Item removed from cart."
+    );
+}
+
+
+/*
+ * ============================================================
+ * CLEAR CART
+ * ============================================================
+ */
+
+function clearCart() {
+
+    const cart =
+        getCart();
+
+
+    if (cart.length === 0) {
+        return;
+    }
+
+
+    const confirmed =
+        window.confirm(
+            "Are you sure you want to clear your cart?"
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    localStorage.removeItem(
+        CART_KEY
+    );
+
+
+    renderCart();
+
+    showMessage(
+        "Your cart has been cleared."
+    );
+}
+
+
+/*
+ * ============================================================
+ * RENDER CART
+ * ============================================================
+ */
+
+function renderCart() {
+
+    const cart =
+        getCart();
+
+
+    const emptyCart =
+        document.getElementById(
+            "emptyCart"
+        );
+
+
+    const cartContent =
+        document.getElementById(
+            "cartContent"
+        );
+
+
+    const cartItems =
+        document.getElementById(
+            "cartItems"
+        );
+
+
+    /*
+     * EMPTY CART
+     */
+
+    if (cart.length === 0) {
+
+        emptyCart.style.display =
+            "block";
+
+        cartContent.style.display =
+            "none";
+
+        return;
+    }
+
+
+    /*
+     * CART HAS ITEMS
+     */
+
+    emptyCart.style.display =
+        "none";
+
+    cartContent.style.display =
+        "grid";
+
+
+    cartItems.replaceChildren();
+
+
+    let totalItems = 0;
+
+    let subtotal = 0;
+
+
+    /*
+     * ========================================================
+     * CREATE EACH CART ITEM
+     * ========================================================
+     */
+
+    cart.forEach(item => {
+
+        const quantity =
+            Number(item.quantity) || 1;
+
+
+        const price =
+            Number(item.price) || 0;
+
+
+        const itemSubtotal =
+            price * quantity;
+
+
+        totalItems +=
+            quantity;
+
+
+        subtotal +=
+            itemSubtotal;
+
+
+        /*
+         * ITEM
+         */
+
+        const article =
+            document.createElement(
+                "article"
+            );
+
+        article.className =
+            "cart-item";
+
+
+        /*
+         * PRODUCT IMAGE
+         */
+
+        const image =
+            document.createElement(
+                "div"
+            );
+
+        image.className =
+            "product-image";
+
+        image.textContent =
+            "🧱";
+
+
+        /*
+         * DETAILS
+         */
+
+        const details =
+            document.createElement(
+                "div"
+            );
+
+        details.className =
+            "item-details";
+
+
+        /*
+         * PRODUCT NAME
+         */
+
+        const title =
+            document.createElement(
+                "h3"
+            );
+
+        title.textContent =
+            item.name ||
+            "Fencing Stone";
+
+
+        /*
+         * SIZE
+         */
+
+        const size =
+            document.createElement(
+                "div"
+            );
+
+        size.className =
+            "item-size";
+
+        size.textContent =
+            "Size: " +
+            (
+                item.size ||
+                "Standard"
+            );
+
+
+        /*
+         * PRICE
+         */
+
+        const priceElement =
+            document.createElement(
+                "div"
+            );
+
+        priceElement.className =
+            "item-price";
+
+        priceElement.textContent =
+            money(price) +
+            " per stone";
+
+
+        /*
+         * QUANTITY ROW
+         */
+
+        const quantityRow =
+            document.createElement(
+                "div"
+            );
+
+        quantityRow.className =
+            "quantity-row";
+
+
+        /*
+         * MINUS BUTTON
+         */
+
+        const minusButton =
+            document.createElement(
+                "button"
+            );
+
+        minusButton.type =
+            "button";
+
+        minusButton.className =
+            "quantity-button";
+
+        minusButton.textContent =
+            "−";
+
+        minusButton.title =
+            "Decrease quantity";
+
+
+        minusButton.addEventListener(
+            "click",
+            () => {
+
+                changeQuantity(
+                    item.productId,
+                    -1
+                );
+
+            }
+        );
+
+
+        /*
+         * QUANTITY
+         */
+
+        const quantityValue =
+            document.createElement(
+                "span"
+            );
+
+        quantityValue.className =
+            "quantity-value";
+
+        quantityValue.textContent =
+            quantity;
+
+
+        /*
+         * PLUS BUTTON
+         */
+
+        const plusButton =
+            document.createElement(
+                "button"
+            );
+
+        plusButton.type =
+            "button";
+
+        plusButton.className =
+            "quantity-button";
+
+        plusButton.textContent =
+            "+";
+
+        plusButton.title =
+            "Increase quantity";
+
+
+        plusButton.addEventListener(
+            "click",
+            () => {
+
+                changeQuantity(
+                    item.productId,
+                    1
+                );
+
+            }
+        );
+
+
+        quantityRow.append(
+            minusButton,
+            quantityValue,
+            plusButton
+        );
+
+
+        /*
+         * REMOVE
+         */
+
+        const removeButton =
+            document.createElement(
+                "button"
+            );
+
+        removeButton.type =
+            "button";
+
+        removeButton.className =
+            "remove-button";
+
+        removeButton.textContent =
+            "Remove";
+
+
+        removeButton.addEventListener(
+            "click",
+            () => {
+
+                removeItem(
+                    item.productId
+                );
+
+            }
+        );
+
+
+        /*
+         * ADD DETAILS
+         */
+
+        details.append(
+            title,
+            size,
+            priceElement,
+            quantityRow,
+            removeButton
+        );
+
+
+        /*
+         * ITEM TOTAL
+         */
+
+        const itemTotal =
+            document.createElement(
+                "div"
+            );
+
+        itemTotal.className =
+            "item-total";
+
+        itemTotal.textContent =
+            money(itemSubtotal);
+
+
+        /*
+         * ADD ITEM
+         */
+
+        article.append(
+            image,
+            details,
+            itemTotal
+        );
+
+
+        cartItems.append(
+            article
+        );
+
+    });
+
+
+    /*
+     * ========================================================
+     * UPDATE SUMMARY
+     * ========================================================
+     */
+
+    document.getElementById(
+        "totalItems"
+    ).textContent =
+        totalItems;
+
+
+    document.getElementById(
+        "subtotal"
+    ).textContent =
+        money(subtotal);
+
+
+    document.getElementById(
+        "grandTotal"
+    ).textContent =
+        money(subtotal);
+
+}
+
+
+/*
+ * ============================================================
+ * CHECKOUT
+ * ============================================================
+ */
+
+function goToCheckout() {
+
+    const cart =
+        getCart();
+
+
+    if (cart.length === 0) {
+
+        showMessage(
+            "Your cart is empty."
+        );
+
+        return;
+    }
+
+
+    /*
+     * Continue to checkout.
+     */
+
+    window.location.href =
+        "checkout.html";
+}
+
+
+/*
+ * ============================================================
+ * CLEAR CART BUTTON
+ * ============================================================
+ */
+
+document
+    .getElementById(
+        "clearCartButton"
+    )
+    .addEventListener(
+        "click",
+        clearCart
+    );
+
+
+/*
+ * ============================================================
+ * CHECKOUT BUTTON
+ * ============================================================
+ */
+
+document
+    .getElementById(
+        "checkoutButton"
+    )
+    .addEventListener(
+        "click",
+        goToCheckout
+    );
+
+
+/*
+ * ============================================================
+ * INITIAL LOAD
+ * ============================================================
+ */
+
+renderCart();
+
+</script>
+
+</body>
+</html>

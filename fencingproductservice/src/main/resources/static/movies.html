@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEMANTH CINEMAS | Movies</title>
+<style>
+:root{--bg:#090a12;--panel:#171927;--panel2:#202437;--pink:#f04469;--purple:#b76cff;--text:#f8f9ff;--muted:#a6abc0;--border:#303347}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+nav{height:66px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#11131e;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.brand{font-size:20px;font-weight:900}.brand span{color:var(--purple)}
+.navlinks{display:flex;gap:20px;font-size:13px;font-weight:bold}
+.navlinks a:hover{color:var(--pink)}
+.hero{padding:55px 7%;background:radial-gradient(ellipse at 80% 20%,#4b1c68 0,transparent 48%),linear-gradient(110deg,#11101d,#1b1028);min-height:260px}
+.hero small{color:#ff8ca8;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(32px,5vw,56px);margin:14px 0 10px;max-width:650px}
+.hero h1 span{color:var(--purple)}
+.hero p{color:#d0cddd;line-height:1.7;max-width:620px}
+.btn{border:0;border-radius:8px;padding:12px 17px;font-weight:bold;background:var(--pink);color:white}
+.btn.secondary{background:#292d40;border:1px solid #44485d}
+main{max-width:1450px;margin:auto;padding:32px 5% 55px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.heading h2{margin:0 0 18px}
+.muted{color:var(--muted);font-size:13px}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:13px;padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:13px}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+input,select{width:100%;padding:13px;background:#0d0f18;color:white;border:1px solid #3b3e50;border-radius:8px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.tab{background:#22263a;color:#e9eaf2;border:1px solid var(--border);padding:9px 15px;border-radius:30px;font-size:12px;font-weight:bold}
+.tab.active{background:var(--pink);border-color:var(--pink)}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.card{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 12px 30px #0008}
+.posterbox{height:320px;background:#222437;position:relative}
+.poster{width:100%;height:100%;object-fit:cover;display:block}
+.no-poster{height:100%;display:grid;place-items:center;text-align:center;padding:20px;color:#d3c3f4;background:linear-gradient(140deg,#35214c,#151725);font-weight:bold}
+.rating{position:absolute;top:9px;left:9px;background:#000c;color:#ffd66b;padding:6px 8px;border-radius:6px;font-size:12px;font-weight:bold}
+.cardbody{padding:13px}
+.cardbody h3{font-size:15px;margin:0 0 8px;min-height:36px}
+.meta{font-size:11px;color:var(--muted);margin-bottom:9px}
+.overview{font-size:12px;color:#c5c7d4;line-height:1.5;height:54px;overflow:hidden;margin-bottom:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.actions button{border:0;border-radius:7px;padding:10px 5px;font-size:11px;font-weight:bold;color:white}
+.trailer{background:#30354b}.book{background:var(--pink)}
+.status{padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-align:center;color:var(--muted);margin:15px 0}
+.status.error{color:#ff9cae;border-color:#793d4c}
+.pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px 0}
+.pagination button{background:#25293b;color:white;border:1px solid var(--border);border-radius:8px;padding:11px 17px}
+.pagination button:disabled{opacity:.35;cursor:not-allowed}
+#trailerModal{display:none;position:fixed;inset:0;background:#000d;z-index:30;place-items:center;padding:20px}
+.modal{width:min(850px,100%);background:var(--panel);padding:16px;border-radius:14px}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}
+.notice{margin-top:22px;padding:14px;background:#241e13;border:1px solid #5a4828;color:#f1d9a6;border-radius:9px;font-size:12px;line-height:1.6}
+footer{text-align:center;padding:25px;border-top:1px solid var(--border);color:#85899a;font-size:12px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.filters{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.posterbox{height:250px}.filters{grid-template-columns:1fr}.navlinks{gap:10px;font-size:11px}.hero{padding:35px 6%}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="/movies.html">HEMANTH <span>CINEMAS</span></a>
+  <div class="navlinks">
+    <a href="/">Marketplace</a>
+    <a href="/movie-my-bookings.html">My Bookings</a>
+    <a href="/movies.html">Movies</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <small>HEMANTH CINEMAS</small>
+  <h1>Your next movie night <span>starts here.</span></h1>
+  <p>Discover movies across Indian languages and Hollywood. Explore official movie posters, ratings, release information and trailers.</p>
+  <button class="btn" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explore Movies</button>
+  <a class="btn secondary" href="/movie-my-bookings.html">My Bookings</a>
+</section>
+
+<main id="catalogue">
+  <div class="heading">
+    <h2>Explore Movies</h2>
+    <span class="muted" id="apiStatus">Connecting to movie catalogue...</span>
+  </div>
+
+  <section class="filters">
+    <div>
+      <label for="search">Search movie</label>
+      <input id="search" placeholder="Search movie title..." autocomplete="off">
+    </div>
+    <div>
+      <label for="category">Movie category</label>
+      <select id="category">
+        <option value="popular">Popular Movies</option>
+        <option value="top_rated">Top Rated</option>
+        <option value="upcoming">Upcoming</option>
+        <option value="now_playing">Recently Released</option>
+      </select>
+    </div>
+    <div>
+      <label for="genre">Genre display</label>
+      <select id="genre">
+        <option value="all">All Genres</option>
+        <option value="28">Action</option>
+        <option value="12">Adventure</option>
+        <option value="35">Comedy</option>
+        <option value="18">Drama</option>
+        <option value="27">Horror</option>
+        <option value="10749">Romance</option>
+        <option value="878">Science Fiction</option>
+        <option value="53">Thriller</option>
+      </select>
+    </div>
+  </section>
+
+  <div class="muted" style="margin-top:18px">Choose your language</div>
+  <div class="tabs" id="languageTabs">
+    <button class="tab active" data-lang="te">Telugu</button>
+    <button class="tab" data-lang="ta">Tamil</button>
+    <button class="tab" data-lang="kn">Kannada</button>
+    <button class="tab" data-lang="ml">Malayalam</button>
+    <button class="tab" data-lang="hi">Hindi</button>
+    <button class="tab" data-lang="en">English / Hollywood</button>
+  </div>
+
+  <div class="info">
+    <strong id="languageHeading">Telugu Movies</strong>
+    <span id="count">0 movies loaded</span>
+  </div>
+
+  <div id="message" class="status">Loading movies from TMDB...</div>
+  <section id="movieGrid" class="grid"></section>
+
+  <div class="pagination">
+    <button id="previous" disabled>← Previous</button>
+    <span id="pageLabel">Page 1</span>
+    <button id="next">Next →</button>
+  </div>
+
+  <div class="notice">
+    <strong>Movie information:</strong> Movie titles, ratings, descriptions and poster images are retrieved from TMDB. Movie listings do not mean that a theatre has live showtimes or available seats. Theatre schedules, seat inventory, payment and ticket validation depend on your connected booking services.
+  </div>
+</main>
+
+<div id="trailerModal">
+  <div class="modal">
+    <div class="modalhead">
+      <strong id="trailerTitle">Movie Trailer</strong>
+      <button class="btn secondary" onclick="closeTrailer()">Close</button>
+    </div>
+    <iframe id="trailerFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <p class="muted">Trailer supplied by YouTube/TMDB when available.</p>
+  </div>
+</div>
+
+<footer>© 2026 HEMANTH CINEMAS · HEMANTH PLATFORM · Movie metadata by TMDB</footer>
+
+<script>
+const API = "/api/movies/live";
+
+const languageNames = {
+  te:"Telugu",
+  ta:"Tamil",
+  kn:"Kannada",
+  ml:"Malayalam",
+  hi:"Hindi",
+  en:"English / Hollywood"
+};
+
+let currentLanguage = "te";
+let currentPage = 1;
+let totalPages = 1;
+let currentMovies = [];
+let searchTimer = null;
+
+const grid = document.getElementById("movieGrid");
+const message = document.getElementById("message");
+const apiStatus = document.getElementById("apiStatus");
+const count = document.getElementById("count");
+const searchInput = document.getElementById("search");
+const categorySelect = document.getElementById("category");
+const genreSelect = document.getElementById("genre");
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[ch]);
+}
+
+function posterMarkup(movie) {
+  if (movie.posterUrl) {
+    return `<img class="poster"
+      src="${escapeHtml(movie.posterUrl)}"
+      alt="${escapeHtml(movie.title || movie.original_title)} poster"
+      loading="lazy"
+      onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'no-poster',textContent:'Poster unavailable'}))">`;
+  }
+  return `<div class="no-poster">Poster unavailable</div>`;
+}
+
+function renderMovies(movies) {
+  grid.innerHTML = "";
+
+  if (!movies.length) {
+    message.style.display = "block";
+    message.textContent = "No movies found for this selection. Try another language, category or search.";
+    return;
+  }
+
+  message.style.display = "none";
+
+  movies.forEach(movie => {
+    const title = movie.title || movie.original_title || "Untitled Movie";
+    const rating = Number(movie.vote_average || 0);
+    const release = movie.release_date || "Release date unavailable";
+    const overview = movie.overview || "Movie description is not available.";
+    const id = Number(movie.id);
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    card.innerHTML = `
+      <div class="posterbox">
+        ${posterMarkup(movie)}
+        <span class="rating">★ ${rating.toFixed(1)} / 10</span>
+      </div>
+      <div class="cardbody">
+        <h3 title="${escapeHtml(title)}">${escapeHtml(title)}</h3>
+        <div class="meta">${escapeHtml(release)} · ${escapeHtml(languageNames[currentLanguage])}</div>
+        <div class="overview">${escapeHtml(overview)}</div>
+        <div class="actions">
+          <button class="trailer" type="button">▶ Trailer</button>
+          <button class="book" type="button">Book</button>
+        </div>
+      </div>`;
+
+    card.querySelector(".trailer").addEventListener("click", () => {
+      openTrailer(id, title);
+    });
+
+    card.querySelector(".book").addEventListener("click", () => {
+      chooseMovie(movie);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+async function loadMovies() {
+  const query = searchInput.value.trim();
+  const category = categorySelect.value;
+
+  grid.innerHTML = "";
+  message.style.display = "block";
+  message.className = "status";
+  message.textContent = "Loading " + languageNames[currentLanguage] + " movies...";
+  apiStatus.textContent = "Loading catalogue...";
+
+  document.getElementById("languageHeading").textContent =
+    languageNames[currentLanguage] + " Movies";
+
+  try {
+    const params = new URLSearchParams({
+      language: currentLanguage,
+      page: String(currentPage),
+      category: category
+    });
+
+    if (query) params.set("query", query);
+
+    const response = await fetch(API + "?" + params.toString(), {
+      headers: { "Accept": "application/json" }
+    });
+
+    if (!response.ok) {
+      let detail = "Movie API returned HTTP " + response.status;
+      try {
+        const error = await response.json();
+        if (error.message) detail = error.message;
+      } catch (_) {}
+      throw new Error(detail);
+    }
+
+    const data = await response.json();
+    const results = Array.isArray(data.results) ? data.results : [];
+
+    currentMovies = results;
+    totalPages = Math.max(1, Math.min(Number(data.total_pages || 1), 500));
+
+    const selectedGenre = genreSelect.value;
+    const filtered = selectedGenre === "all"
+      ? results
+      : results.filter(movie =>
+          Array.isArray(movie.genre_ids) &&
+          movie.genre_ids.includes(Number(selectedGenre))
+        );
+
+    renderMovies(filtered);
+
+    count.textContent =
+      filtered.length + " movies on this page · " +
+      Number(data.total_results || 0).toLocaleString() +
+      " matching catalogue results";
+
+    apiStatus.textContent = "Live TMDB catalogue";
+    document.getElementById("pageLabel").textContent =
+      "Page " + currentPage + " of " + totalPages;
+
+    document.getElementById("previous").disabled = currentPage <= 1;
+    document.getElementById("next").disabled = currentPage >= totalPages;
+
+  } catch (error) {
+    apiStatus.textContent = "Catalogue unavailable";
+    count.textContent = "0 movies loaded";
+    message.className = "status error";
+    message.textContent =
+      "Could not load movies: " + error.message +
+      ". Check Product Service, TMDB_API_KEY and API access.";
+    grid.innerHTML = "";
+    document.getElementById("previous").disabled = currentPage <= 1;
+    document.getElementById("next").disabled = true;
+  }
+}
+
+function chooseMovie(movie) {
+  const selected = {
+    id: movie.id,
+    tmdbId: movie.id,
+    title: movie.title || movie.original_title,
+    posterUrl: movie.posterUrl || "",
+    rating: movie.vote_average || 0,
+    language: currentLanguage,
+    overview: movie.overview || "",
+    releaseDate: movie.release_date || "",
+    source: "TMDB"
+  };
+
+  localStorage.setItem("hem_movie", JSON.stringify(selected));
+  localStorage.setItem("hem_selected_movie", JSON.stringify(selected));
+
+  const params = new URLSearchParams({
+    tmdbMovieId: String(movie.id),
+    title: selected.title
+  });
+
+  window.location.href = "/movie-booking.html?" + params.toString();
+}
+
+async function openTrailer(movieId, title) {
+  const modal = document.getElementById("trailerModal");
+  const frame = document.getElementById("trailerFrame");
+  document.getElementById("trailerTitle").textContent = title + " - Trailer";
+  frame.src = "";
+  modal.style.display = "grid";
+
+  try {
+    const response = await fetch(
+      API + "/" + encodeURIComponent(movieId) + "/trailer"
+    );
+
+    if (!response.ok) throw new Error("Trailer lookup failed");
+
+    const data = await response.json();
+
+    if (data.available && data.embedUrl) {
+      frame.src = data.embedUrl + "?autoplay=1";
+    } else {
+      closeTrailer();
+      alert("No official trailer is listed for this movie.");
+    }
+  } catch (error) {
+    closeTrailer();
+    alert("Could not load trailer. " + error.message);
+  }
+}
+
+function closeTrailer() {
+  document.getElementById("trailerFrame").src = "";
+  document.getElementById("trailerModal").style.display = "none";
+}
+
+document.querySelectorAll("[data-lang]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-lang]").forEach(tab =>
+      tab.classList.remove("active")
+    );
+    button.classList.add("active");
+    currentLanguage = button.dataset.lang;
+    currentPage = 1;
+    loadMovies();
+  });
+});
+
+document.getElementById("previous").addEventListener("click", () => {
+  if (currentPage > 1) {
+    currentPage--;
+    loadMovies();
+    window.scrollTo({top: 400, behavior: "smooth"});
+  }
+});
+
+document.getElementById("next").addEventListener("click", () => {
+  if (currentPage < totalPages) {
+    currentPage++;
+    loadMovies();
+    window.scrollTo({top: 400, behavior: "smooth"});
+  }
+});
+
+categorySelect.addEventListener("change", () => {
+  currentPage = 1;
+  loadMovies();
+});
+
+genreSelect.addEventListener("change", () => {
+  renderMovies(
+    genreSelect.value === "all"
+      ? currentMovies
+      : currentMovies.filter(movie =>
+          Array.isArray(movie.genre_ids) &&
+          movie.genre_ids.includes(Number(genreSelect.value))
+        )
+  );
+});
+
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    currentPage = 1;
+    loadMovies();
+  }, 450);
+});
+
+document.getElementById("trailerModal").addEventListener("click", event => {
+  if (event.target.id === "trailerModal") closeTrailer();
+});
+
+loadMovies();
+</script>
+</body>
+</html>

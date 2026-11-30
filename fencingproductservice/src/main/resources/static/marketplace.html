@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d16">
+<meta name="description" content="HEMANTH Marketplace - Shop, discover services and everyday essentials.">
+<title>HEMANTH Marketplace | Shop • Discover • Move • Book</title>
+
+<style>
+:root {
+  --bg:#080d16;
+  --surface:#101827;
+  --surface2:#151f30;
+  --line:rgba(255,255,255,.09);
+  --text:#f5f7fb;
+  --muted:#aab5c7;
+  --orange:#ff9f0a;
+  --green:#36c58a;
+  --red:#ff6878;
+  --shadow:0 18px 55px rgba(0,0,0,.25);
+  --max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 12% 0%,#101d32 0,transparent 38%),var(--bg);
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+.microbar{border-bottom:1px solid var(--line);color:var(--muted);font-size:11px}
+.microbar .wrap{height:30px;display:flex;align-items:center;justify-content:space-between}
+.micro-links{display:flex;gap:22px}
+.micro-links a:hover,.nav a:hover{color:var(--orange)}
+.main-header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(8,13,22,.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line)
+}
+.head-row{
+  min-height:82px;
+  display:grid;
+  grid-template-columns:250px minmax(240px,1fr) auto;
+  gap:24px;align-items:center
+}
+.brand{font-weight:900;letter-spacing:-1.1px;font-size:23px;white-space:nowrap}
+.brand em{font-style:normal;color:var(--orange)}
+.brand small{display:block;font-size:9px;letter-spacing:1.4px;color:var(--muted);margin-top:4px}
+.searchbar{
+  display:flex;height:46px;border:1px solid var(--line);
+  background:#111b2a;border-radius:12px;overflow:hidden
+}
+.searchbar input{
+  min-width:0;flex:1;border:0;outline:0;
+  background:transparent;color:var(--text);padding:0 16px
+}
+.searchbar input::placeholder{color:#8190a6}
+.searchbar button{
+  width:54px;border:0;background:var(--orange);
+  color:#17120a;font-weight:900;font-size:18px
+}
+.head-actions{display:flex;gap:9px;align-items:center}
+.head-btn{
+  border:1px solid var(--line);background:var(--surface);
+  color:var(--text);padding:11px 14px;border-radius:11px;
+  font-size:12px;font-weight:750;white-space:nowrap
+}
+.head-btn.primary{background:var(--orange);border-color:var(--orange);color:#17120a}
+.count{
+  display:inline-grid;place-items:center;min-width:18px;height:18px;
+  padding:0 5px;border-radius:20px;background:var(--red);
+  color:white;font-size:10px;margin-left:4px
+}
+.nav-wrap{border-top:1px solid var(--line)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.nav a{
+  flex:0 0 auto;padding:14px 13px;color:#c5cede;
+  font-size:12px;font-weight:750;border-bottom:2px solid transparent
+}
+.nav a.active{color:white;border-color:var(--orange)}
+.hero{
+  margin:30px auto 24px;min-height:350px;position:relative;
+  overflow:hidden;border:1px solid var(--line);border-radius:26px;
+  background:radial-gradient(circle at 84% 20%,rgba(255,159,10,.18),transparent 30%),linear-gradient(110deg,#111d30,#0e1726 56%,#17202b);
+  box-shadow:var(--shadow);display:grid;
+  grid-template-columns:1.2fr .8fr;align-items:center;padding:46px 52px
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;border-radius:30px;
+  padding:8px 13px;background:var(--orange);color:#1b150b;
+  font-size:10px;font-weight:900;letter-spacing:.7px
+}
+.hero h1{font-size:clamp(36px,5vw,62px);line-height:1.02;letter-spacing:-2.8px;margin:20px 0 16px}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#c4cede;line-height:1.7;max-width:590px;font-size:14px;margin:0 0 24px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:11px;padding:13px 19px;font-size:12px;
+  font-weight:850;border:1px solid var(--line);background:transparent;color:white
+}
+.cta.primary{background:var(--orange);border-color:var(--orange);color:#1b150b}
+.hero-tiles{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:12px;max-width:380px;justify-self:end;width:100%}
+.hero-tile{
+  min-height:108px;border:1px solid var(--line);border-radius:17px;
+  background:rgba(255,255,255,.045);padding:18px;
+  display:flex;flex-direction:column;justify-content:center
+}
+.hero-tile b{font-size:13px;margin-top:9px}
+.hero-tile small{color:var(--muted);font-size:10px;margin-top:5px}
+.tile-icon{font-size:25px}
+.trust-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);border-radius:16px;
+  background:#101827;margin:0 auto 42px;overflow:hidden
+}
+.trust-item{padding:19px 21px;border-right:1px solid var(--line)}
+.trust-item:last-child{border:0}
+.trust-item strong{display:block;color:var(--orange);font-size:21px}
+.trust-item span{display:block;font-size:11px;font-weight:800;margin-top:4px}
+.trust-item small{color:var(--muted);font-size:10px}
+.section{margin:0 auto 42px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:15px;margin-bottom:16px
+}
+.section-head h2{font-size:23px;letter-spacing:-.6px;margin:0}
+.section-head p{color:var(--muted);font-size:11px;margin:5px 0 0}
+.text-link{color:var(--orange);font-size:11px;font-weight:850}
+.module-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.module{
+  background:linear-gradient(145deg,#121d2e,#0e1623);
+  border:1px solid var(--line);border-radius:16px;
+  padding:17px;min-height:132px;transition:.2s
+}
+.module:hover,.category:hover,.service-card:hover{
+  transform:translateY(-3px);border-color:rgba(255,159,10,.5)
+}
+.module .ico{
+  width:39px;height:39px;display:grid;place-items:center;
+  border-radius:12px;background:rgba(255,159,10,.12);
+  font-size:20px;margin-bottom:13px
+}
+.module b{font-size:12px;display:block}
+.module small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:6px}
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.category{
+  min-height:118px;padding:17px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);
+  display:flex;gap:13px;align-items:flex-start;
+  transition:.2s;text-align:left;color:var(--text)
+}
+.category .ico{font-size:25px}
+.category b{display:block;font-size:12px}
+.category small{display:block;color:var(--muted);font-size:10px;line-height:1.4;margin-top:6px}
+.filter-panel{
+  padding:17px;border:1px solid var(--line);
+  border-radius:17px;background:#101827;margin-bottom:18px
+}
+.filters{display:grid;grid-template-columns:2fr 1.15fr 1fr 1fr 1fr;gap:9px}
+.field{
+  height:43px;min-width:0;width:100%;padding:0 12px;
+  background:#1a2638;color:var(--text);
+  border:1px solid #344258;border-radius:9px;outline:none;font-size:11px
+}
+.field:focus{border-color:var(--orange)}
+.filter-actions{display:flex;gap:9px;margin-top:10px}
+.filter-actions button{border:0;border-radius:9px;padding:11px 16px;font-size:11px;font-weight:850}
+.apply{background:var(--orange);color:#19130a}
+.reset{background:#263449;color:white}
+.result-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:22px 0 14px}
+.result-bar strong{font-size:14px}
+.result-bar span{color:var(--muted);font-size:11px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.product{
+  min-width:0;overflow:hidden;border:1px solid var(--line);
+  border-radius:16px;background:linear-gradient(180deg,#121d2d,#0e1622);transition:.2s
+}
+.product:hover{transform:translateY(-3px);border-color:rgba(255,159,10,.45);box-shadow:0 15px 35px rgba(0,0,0,.22)}
+.product-media{height:205px;position:relative;background:#182438;display:grid;place-items:center;overflow:hidden}
+.product-media img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-missing{padding:20px;text-align:center;color:#9eacc0;font-size:11px;line-height:1.5}
+.photo-missing span{display:block;font-size:26px;margin-bottom:8px}
+.product-tag{position:absolute;top:11px;left:11px;background:rgba(8,13,22,.86);border:1px solid var(--line);padding:6px 9px;border-radius:30px;font-size:9px;font-weight:800}
+.wish{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(8,13,22,.82);color:white;font-size:16px}
+.product-body{padding:14px}
+.seller-line{color:#9cabc0;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product h3{font-size:13px;line-height:1.4;margin:8px 0 6px;min-height:36px}
+.description{font-size:10px;color:var(--muted);line-height:1.5;min-height:30px}
+.price-line{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+.price{font-size:19px;font-weight:900;letter-spacing:-.4px}
+.mrp{font-size:10px;color:#8290a5;text-decoration:line-through}
+.stock-line{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.pill{font-size:9px;padding:5px 7px;border-radius:30px;background:rgba(54,197,138,.12);color:#7ee2b7}
+.pill.out{background:rgba(255,104,120,.12);color:#ff9ba7}
+.pill.delivery{background:rgba(81,164,255,.12);color:#9dccff}
+.product-footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.product-footer a,.product-footer button{border-radius:8px;padding:10px 7px;text-align:center;font-size:10px;font-weight:850}
+.view{background:#263449;color:white;border:1px solid #344258}
+.add{background:var(--orange);color:#1b150b;border:1px solid var(--orange)}
+.add:disabled{background:#344258;border-color:#344258;color:#aab5c7;cursor:not-allowed}
+.state{grid-column:1/-1;padding:34px 20px;border:1px dashed #3a4960;border-radius:15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+.state strong{display:block;color:var(--text);font-size:15px;margin-bottom:5px}
+.bottom-promo{
+  border:1px solid rgba(255,159,10,.24);border-radius:20px;padding:28px;
+  background:radial-gradient(circle at 90% 10%,rgba(255,159,10,.16),transparent 30%),#111b2a;
+  display:flex;align-items:center;justify-content:space-between;gap:20px
+}
+.bottom-promo h2{margin:0 0 7px;font-size:21px}
+.bottom-promo p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+footer{margin-top:55px;border-top:1px solid var(--line);background:#070b12;padding:35px 0 22px}
+.footer-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:25px}
+.footer-grid h4{font-size:11px;margin:0 0 12px}
+.footer-grid a{display:block;color:var(--muted);font-size:10px;margin:9px 0}
+.footer-grid a:hover{color:var(--orange)}
+.footer-about{color:var(--muted);font-size:11px;line-height:1.7;max-width:330px}
+.copyright{border-top:1px solid var(--line);margin-top:25px;padding-top:16px;color:#7f8ba0;font-size:9px;display:flex;justify-content:space-between;gap:15px}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
+  opacity:0;pointer-events:none;background:#1c2b40;border:1px solid #3b506e;
+  color:white;padding:12px 18px;border-radius:11px;z-index:50;
+  font-size:12px;box-shadow:var(--shadow);transition:.25s
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* HEMANTH travel, restaurant and delivery services */
+.service-section{margin:0 auto 42px}
+.service-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.service-card{
+  position:relative;display:flex;flex-direction:column;gap:10px;
+  min-height:174px;padding:18px;border:1px solid var(--line);
+  border-radius:17px;background:linear-gradient(145deg,#142238,#0e1726);
+  transition:transform .2s,border-color .2s,box-shadow .2s
+}
+.service-card:hover{transform:translateY(-3px);border-color:rgba(255,159,10,.55);box-shadow:var(--shadow)}
+.service-icon{
+  width:46px;height:46px;display:grid;place-items:center;
+  border-radius:14px;background:rgba(255,159,10,.13);font-size:25px
+}
+.service-card strong{font-size:13px}
+.service-card small{color:var(--muted);font-size:10px;line-height:1.5}
+.service-link{margin-top:auto;color:var(--orange);font-size:10px;font-weight:850}
+.soon{
+  position:absolute;top:13px;right:13px;padding:4px 7px;
+  border-radius:20px;background:#263449;color:#c5cede;
+  font-size:8px;font-weight:800
+}
+.service-note{margin-top:12px;color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:1050px){.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.service-grid{grid-template-columns:1fr 1fr}.service-card{padding:13px;min-height:160px}}
+
+@media(max-width:1050px){
+  .head-row{grid-template-columns:220px 1fr auto;gap:12px}
+  .module-grid{grid-template-columns:repeat(3,1fr)}
+  .category-grid{grid-template-columns:repeat(3,1fr)}
+  .products{grid-template-columns:repeat(3,1fr)}
+  .filters{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:720px){
+  .wrap{width:min(100% - 24px,var(--max))}
+  .micro-links{display:none}
+  .head-row{padding:13px 0;grid-template-columns:1fr auto;gap:11px}
+  .brand{font-size:20px}
+  .searchbar{grid-column:1/-1;grid-row:2}
+  .head-actions{grid-column:2;grid-row:1}
+  .head-btn{padding:9px 10px;font-size:10px}
+  .head-actions .orders{display:none}
+  .hero{padding:30px 24px;grid-template-columns:1fr;gap:28px}
+  .hero h1{font-size:43px}
+  .hero-tiles{justify-self:start;max-width:none}
+  .trust-strip{grid-template-columns:repeat(2,1fr)}
+  .trust-item:nth-child(2){border-right:0}
+  .trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .module-grid{grid-template-columns:repeat(2,1fr)}
+  .category-grid{grid-template-columns:repeat(2,1fr)}
+  .filters{grid-template-columns:repeat(2,1fr)}
+  .filters .field:first-child{grid-column:1/-1}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-media{height:155px}
+  .product-body{padding:11px}
+  .product h3{font-size:12px}
+  .price{font-size:17px}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid>div:first-child{grid-column:1/-1}
+  .bottom-promo{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:420px){
+  .filters{grid-template-columns:1fr}
+  .filters .field:first-child{grid-column:auto}
+  .products{grid-template-columns:1fr 1fr}
+  .product-media{height:135px}
+  .hero h1{font-size:36px}
+  .section-head h2{font-size:20px}
+  .module{padding:13px}
+  .category{padding:13px;min-height:105px}
+}
+
+
+/* ==========================================================
+   HEMANTH MARKETPLACE — PROFESSIONAL STOREFRONT DESIGN LAYER
+   Presentation-only overrides. Existing API/JavaScript retained.
+========================================================== */
+:root{
+  --bg:#080f1c;
+  --surface:#111d2c;
+  --surface2:#17263a;
+  --line:rgba(226,237,249,.13);
+  --text:#f4f7fb;
+  --muted:#a9b7c9;
+  --orange:#ffb12b;
+  --green:#37c991;
+  --shadow:0 24px 70px rgba(0,0,0,.34);
+  --max:1480px;
+}
+body{
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(24,78,126,.28),transparent 34%),
+    radial-gradient(ellipse at 92% 30%,rgba(116,65,34,.12),transparent 30%),
+    #080f1c;
+}
+.wrap{width:min(var(--max),calc(100% - 48px))}
+.microbar{background:#070d16;border-color:rgba(255,255,255,.07)}
+.main-header{background:rgba(7,14,25,.94);box-shadow:0 12px 34px rgba(0,0,0,.22)}
+.head-row{min-height:86px;grid-template-columns:275px minmax(260px,1fr) auto;gap:20px}
+.brand{font-size:24px;letter-spacing:-1.2px}
+.brand em{color:#ffb12b}
+.searchbar{height:49px;border-radius:14px;background:#111e30;border-color:rgba(207,224,244,.16);box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.searchbar:focus-within{border-color:#ffb12b;box-shadow:0 0 0 4px rgba(255,177,43,.10)}
+.searchbar button{background:linear-gradient(135deg,#ffc14e,#ff9d16);transition:filter .2s}
+.searchbar button:hover{filter:brightness(1.08)}
+.head-actions{gap:8px}
+.head-btn{padding:12px 15px;border-radius:12px;background:#142237;border-color:rgba(255,255,255,.12);transition:transform .2s,background .2s,box-shadow .2s}
+.head-btn:hover{transform:translateY(-2px);background:#203651;box-shadow:0 9px 20px rgba(0,0,0,.2)}
+.head-btn.primary{background:linear-gradient(135deg,#ffc14e,#ff9d16);color:#211506;border-color:transparent}
+.nav-wrap{border-color:rgba(255,255,255,.07);background:#0b1524}
+.nav{gap:7px;scrollbar-width:none}
+.nav a{padding:15px 14px;border-radius:9px 9px 0 0;transition:background .2s,color .2s}
+.nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav a.active{color:#ffc35a;border-color:#ffae29}
+
+/* Larger campaign-style landing hero */
+.hero{
+  isolation:isolate;
+  width:100%;max-width:none;min-height:min(690px,calc(100svh - 155px));
+  margin:28px auto 23px;padding:clamp(34px,5vw,68px);
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:36px;
+  border:1px solid rgba(255,255,255,.15);border-radius:30px;
+  background:
+    radial-gradient(circle at 76% 22%,rgba(53,146,205,.30),transparent 27%),
+    radial-gradient(circle at 87% 83%,rgba(255,174,41,.18),transparent 24%),
+    linear-gradient(112deg,#0d1b2d 0%,#102841 48%,#142f48 100%);
+  box-shadow:0 28px 80px rgba(0,0,0,.36);isolation:isolate;
+}
+.hero::before{
+  content:"";position:absolute;z-index:-1;right:2%;top:7%;width:44%;height:86%;
+  border-radius:26px;
+  background:
+    linear-gradient(90deg,rgba(8,17,30,.2),rgba(8,17,30,.02)),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=88") center/cover;
+  opacity:.42;filter:saturate(.9);
+  transform:perspective(1200px) rotateY(-9deg) rotateX(2deg);
+  box-shadow:0 34px 75px rgba(0,0,0,.36);
+}
+.hero::after{
+  content:"";position:absolute;z-index:-1;right:5%;bottom:7%;width:36%;height:46%;
+  border-radius:22px;border:1px solid rgba(255,255,255,.18);
+  background:
+    linear-gradient(0deg,rgba(5,15,27,.24),transparent),
+    url("https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1200&q=88") center/cover;
+  opacity:.34;transform:perspective(1000px) rotateY(12deg) rotateX(-3deg);
+}
+.eyebrow{background:rgba(255,177,43,.16);border:1px solid rgba(255,190,85,.36);color:#ffd28a;letter-spacing:1.1px}
+.hero h1{font-size:clamp(42px,5.2vw,76px);max-width:770px;letter-spacing:-3.5px;text-wrap:balance}
+.hero h1 span{color:#ffbd50}
+.hero p{font-size:15px;max-width:610px;color:#d0dced;line-height:1.85}
+.cta{padding:14px 21px;border-radius:12px;transition:transform .22s,box-shadow .22s,background .22s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(0,0,0,.24)}
+.cta.primary{background:linear-gradient(135deg,#ffc451,#ff9f19)}
+.hero-tiles{max-width:470px;gap:14px;position:relative;z-index:2}
+.hero-tile{
+  min-height:150px;padding:19px;border-radius:20px;overflow:hidden;position:relative;isolation:isolate;
+  border:1px solid rgba(255,255,255,.2);box-shadow:0 16px 35px rgba(0,0,0,.23);
+  background-color:#142943;background-size:cover;background-position:center;
+  transition:transform .3s,box-shadow .3s;
+}
+.hero-tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,12,22,.91),rgba(5,12,22,.08) 85%)}
+.hero-tile:nth-child(1){background-image:url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=82")}
+.hero-tile:nth-child(2){background-image:url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=82")}
+.hero-tile:nth-child(3){background-image:url("https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=82")}
+.hero-tile:nth-child(4){background-image:url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=82")}
+.hero-tile:hover{transform:translateY(-6px) perspective(900px) rotateY(-2deg);box-shadow:0 24px 44px rgba(0,0,0,.34)}
+.tile-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.17);backdrop-filter:blur(8px)}
+.hero-tile b{font-size:14px;margin-top:auto;padding-top:16px}
+.hero-tile small{color:#d8e3f0;font-size:10px}
+.trust-strip{background:linear-gradient(120deg,#111f31,#0f1a2a);border-radius:19px;margin-bottom:46px;box-shadow:0 12px 34px rgba(0,0,0,.16)}
+.trust-item{padding:22px 24px}
+.trust-item strong{color:#ffbd50;font-size:23px}
+.section{margin-bottom:48px}
+.section-head{margin-bottom:19px}
+.section-head h2{font-size:clamp(22px,2.2vw,29px);letter-spacing:-.7px}
+.section-head p{font-size:12px;color:#aebed1}
+.text-link{color:#ffc05a}
+
+/* Duplicate Travel/Food tiles already appear in Explore HEMANTH.
+   Keep all destinations available in the primary module grid. */
+#travelFood{display:none}
+
+/* Service modules: photo-backed 3D tiles, all original hrefs retained */
+.module-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.module{
+  min-height:174px;padding:18px;position:relative;isolation:isolate;overflow:hidden;
+  border-radius:19px;background-color:#142237;background-size:cover;background-position:center;
+  box-shadow:0 9px 25px rgba(0,0,0,.16);transition:transform .28s,border-color .28s,box-shadow .28s;
+}
+.module::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,14,25,.96),rgba(6,14,25,.35) 100%)}
+.module .ico{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.module b{font-size:14px}
+.module small{color:#d0d9e5;font-size:11px;max-width:250px}
+.module:hover{transform:translateY(-6px) perspective(950px) rotateX(1.4deg) rotateY(-1.5deg);border-color:rgba(255,190,85,.65);box-shadow:0 22px 42px rgba(0,0,0,.28)}
+.module:nth-child(1){background-image:url("https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=750&q=80")}
+.module:nth-child(2){background-image:url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=750&q=80")}
+.module:nth-child(3){background-image:url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=750&q=80")}
+.module:nth-child(4){background-image:url("https://images.unsplash.com/photo-1498049794561-7780e7231661?w=750&q=80")}
+.module:nth-child(5){background-image:url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=750&q=80")}
+.module:nth-child(6){background-image:url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=750&q=80")}
+.module:nth-child(7){background-image:url("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=750&q=80")}
+.module:nth-child(8){background-image:url("https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=750&q=80")}
+.module:nth-child(9){background-image:url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=750&q=80")}
+.module:nth-child(10){background-image:url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=750&q=80")}
+.module:nth-child(11){background-image:url("https://images.unsplash.com/photo-1526367790999-0150786686a2?w=750&q=80")}
+.module:nth-child(12){background-image:url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=750&q=80")}
+.module:nth-child(13){background-image:url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=750&q=80")}
+.module:nth-child(14){background-image:url("https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=750&q=80")}
+.module:nth-child(15){background-image:url("https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=750&q=80")}
+.module:nth-child(16){background-image:url("https://images.unsplash.com/photo-1556761175-b413da4baf72?w=750&q=80")}
+.module:nth-child(17){background-image:url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=750&q=80")}
+
+/* Shop categories become clean image tiles */
+.category-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.category{
+  min-height:142px;padding:17px;position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:flex-end;border-radius:18px;
+  background-color:#152337;background-size:cover;background-position:center;
+  box-shadow:0 8px 22px rgba(0,0,0,.16);transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.category::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,13,23,.94),rgba(6,13,23,.04) 90%)}
+.category .ico{font-size:25px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.category b{font-size:13px}.category small{color:#d1dce8;font-size:10px}
+.category:hover{transform:translateY(-6px) perspective(900px) rotateX(2deg);box-shadow:0 20px 36px rgba(0,0,0,.27);border-color:rgba(255,190,85,.55)}
+.category:nth-child(1){background-image:url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=82")}
+.category:nth-child(2){background-image:url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=700&q=82")}
+.category:nth-child(3){background-image:url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&q=82")}
+.category:nth-child(4){background-image:url("https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700&q=82")}
+.category:nth-child(5){background-image:url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=82")}
+.category:nth-child(6){background-image:url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=82")}
+.category:nth-child(7){background-image:url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=82")}
+.category:nth-child(8){background-image:url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=82")}
+.category:nth-child(9){background-image:url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=700&q=82")}
+.category:nth-child(10){background-image:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=700&q=82")}
+
+.filter-panel{background:linear-gradient(140deg,#111e30,#101a29);border-color:rgba(255,255,255,.13);border-radius:19px;padding:20px;box-shadow:0 14px 35px rgba(0,0,0,.17)}
+.field{height:46px;background:#19283c;border-color:#354760;border-radius:10px;font-size:12px}
+.field:focus{border-color:#ffb12b;box-shadow:0 0 0 3px rgba(255,177,43,.1)}
+.filter-actions button{padding:12px 18px;border-radius:10px;transition:transform .2s,filter .2s}
+.filter-actions button:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.result-bar{margin-top:28px}
+.result-bar strong{font-size:16px}
+.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.product{border-radius:18px;background:linear-gradient(180deg,#162338,#101a29);box-shadow:0 8px 25px rgba(0,0,0,.19);transition:transform .3s,box-shadow .3s,border-color .3s}
+.product:hover{transform:translateY(-7px) perspective(1000px) rotateX(1deg);border-color:rgba(255,177,43,.5);box-shadow:0 22px 44px rgba(0,0,0,.3)}
+.product-media{height:235px;background:radial-gradient(circle at 50% 38%,#273b55,#101b2c 78%)}
+.product-media img{transition:transform .42s;object-fit:contain;padding:12px}
+.product:hover .product-media img{transform:scale(1.055) translateY(-3px)}
+.product-body{padding:16px}
+.product h3{font-size:14px}
+.price{color:#fff;font-size:20px}
+.product-footer button,.product-footer a{border-radius:10px;transition:transform .2s,filter .2s}
+.product-footer button:hover,.product-footer a:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.bottom-promo{border-radius:22px;background:radial-gradient(circle at 85% 25%,rgba(255,177,43,.2),transparent 34%),linear-gradient(115deg,#142943,#101a29);padding:34px;box-shadow:var(--shadow)}
+.bottom-promo h2{font-size:26px}
+footer{background:#060c15;border-color:rgba(255,255,255,.08)}
+.toast{z-index:100}
+
+/* Account entry is now prominent beside Cart */
+.head-actions .orders{background:#1a2a40;border-color:rgba(255,255,255,.18)}
+
+@media(max-width:1100px){
+  .head-row{grid-template-columns:230px minmax(220px,1fr) auto}
+  .module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .wrap{width:calc(100% - 26px)}
+  .head-row{grid-template-columns:1fr auto}
+  .hero{min-height:unset;padding:32px 22px;grid-template-columns:1fr}
+  .hero::before{right:-8%;width:70%;opacity:.22}
+  .hero::after{display:none}
+  .hero h1{font-size:clamp(38px,9vw,54px);letter-spacing:-2px}
+  .hero-tiles{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-tile{min-height:125px}
+  .trust-strip{grid-template-columns:repeat(2,1fr)}
+  .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .product-media{height:165px}
+  .product-body{padding:11px}
+  .product h3{font-size:12px}
+  .bottom-promo{padding:24px}
+}
+@media(max-width:420px){
+  .head-actions .orders{display:none}
+  .hero-tiles,.module-grid,.category-grid{grid-template-columns:1fr 1fr}
+  .hero-tile{min-height:112px;padding:13px}
+  .module{min-height:150px;padding:13px}
+  .category{min-height:125px;padding:13px}
+  .products{grid-template-columns:1fr 1fr}
+  .product-media{height:140px}
+  .filter-actions{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.hero-tile,.module,.category,.product,.product-media img{transition:none}}
+
+
+/* Keep Profile visible on mobile */
+@media (max-width: 720px) {
+    .head-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 5px;
+    }
+
+    .head-actions .orders {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 420px) {
+    .head-actions .orders {
+        display: inline-flex;
+    }
+
+    .head-btn {
+        padding: 8px 7px;
+        font-size: 9px;
+    }
+}
+
+
+
+/* ==========================================================
+   HEMANTH ONE — REAL PHOTOGRAPHY + 3D PRESENTATION POLISH
+   Images are genuine Unsplash-hosted photographs, not AI artwork.
+   Original listing images still come from seller catalogue data.
+========================================================== */
+.head-btn.logged-in {
+  background: linear-gradient(135deg, #b9434c, #92303a);
+  border-color: rgba(255,255,255,.18);
+  color: #fff;
+}
+.head-btn.logged-in:hover {
+  background: linear-gradient(135deg, #cf5660, #a73743);
+}
+
+/* The service tiles use real photographs with a readable dark overlay. */
+.service-card {
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #14243a;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 12px 28px rgba(0,0,0,.22);
+  transform-style: preserve-3d;
+}
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(0deg, rgba(5,13,24,.96), rgba(5,13,24,.25));
+  pointer-events: none;
+}
+.service-card > :not(.soon) {
+  position: relative;
+  z-index: 1;
+}
+.service-card .soon { z-index: 2; }
+.service-card .service-icon {
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 9px 18px rgba(0,0,0,.22);
+  transform: translateZ(22px);
+}
+.service-card strong { transform: translateZ(16px); }
+.service-card small { color: #e0e8f2; }
+.service-card .service-link { color: #ffd07a; }
+.service-card:nth-child(1) { background-image: url("https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=82"); }
+.service-card:nth-child(2) { background-image: url("https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=82"); }
+.service-card:nth-child(3) { background-image: url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=82"); }
+.service-card:nth-child(4) { background-image: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=82"); }
+.service-card:nth-child(5) { background-image: url("https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=900&q=82"); }
+.service-card:nth-child(6) { background-image: url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=82"); }
+.service-card:nth-child(7) { background-image: url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=82"); }
+.service-card:nth-child(8) { background-image: url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=900&q=82"); }
+
+/* Help is easy to find, but it belongs in the lower page/footer area. */
+.support-center { margin: 0 auto 45px; }
+.support-panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid rgba(225,237,249,.14);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 93% 8%, rgba(255,177,43,.16), transparent 27%),
+    linear-gradient(120deg, #13243a, #0e1a2a 72%);
+  box-shadow: 0 20px 48px rgba(0,0,0,.22);
+}
+.support-panel::after {
+  content: "?";
+  position: absolute;
+  right: 5%;
+  top: -48px;
+  color: rgba(255,255,255,.035);
+  font-size: 260px;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+.support-intro { position: relative; z-index: 1; max-width: 680px; }
+.support-eyebrow {
+  color: #ffd07a;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+.support-intro h2 {
+  margin: 10px 0 9px;
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -.8px;
+}
+.support-intro p {
+  color: #bdcada;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.support-links {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 11px;
+  margin-top: 24px;
+}
+.support-link {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 13px;
+  background: rgba(255,255,255,.055);
+  transition: transform .22s, background .22s, border-color .22s;
+}
+.support-link:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,190,85,.45);
+  background: rgba(255,255,255,.10);
+}
+.support-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #ffcf80;
+  background: rgba(255,177,43,.13);
+  font-size: 17px;
+}
+.support-link strong {
+  display: block;
+  color: #fff;
+  font-size: 10px;
+}
+.support-link small {
+  display: block;
+  margin-top: 5px;
+  color: #acbed0;
+  font-size: 9px;
+  line-height: 1.45;
+}
+.support-arrow {
+  margin-left: auto;
+  color: #ffd07a;
+  font-size: 14px;
+}
+.support-note {
+  position: relative;
+  z-index: 1;
+  margin-top: 18px;
+  color: #92a8bc;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+footer .footer-grid { grid-template-columns: 2fr repeat(3, minmax(0,1fr)); }
+footer .footer-grid > div { min-width: 0; }
+footer .footer-grid h4 { color: #f2f5fa; letter-spacing: .8px; }
+footer .footer-grid a { line-height: 1.45; }
+
+@media(max-width:1050px) {
+  .support-links { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media(max-width:720px) {
+  .support-panel { padding: 23px 18px; }
+  .support-links { grid-template-columns: 1fr 1fr; }
+  .support-link { padding: 12px 10px; }
+  footer .footer-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  footer .footer-grid > div:first-child { grid-column: 1/-1; }
+}
+@media(max-width:420px) {
+  .support-links { grid-template-columns: 1fr; }
+}
+
+
+
+/* ============================================================
+   HEMANTH ONE — REAL PHOTO 3D SHOWCASE
+   Real Unsplash photography is layered with CSS perspective.
+   No generated artwork; seller product images remain live data.
+============================================================ */
+.hero {
+  grid-template-columns: minmax(0, 1.03fr) minmax(390px, .97fr);
+  align-items: center;
+}
+.hero-visual {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 445px;
+  perspective: 1450px;
+  transform-style: preserve-3d;
+}
+.visual-glow {
+  position: absolute;
+  z-index: -3;
+  left: 14%;
+  top: 12%;
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,177,43,.24), rgba(57,142,194,.14) 42%, transparent 72%);
+  filter: blur(14px);
+}
+.visual-ring {
+  position: absolute;
+  z-index: -2;
+  border: 1px solid rgba(220,237,255,.20);
+  border-radius: 50%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.visual-ring-one {
+  width: 88%;
+  height: 45%;
+  left: 5%;
+  top: 29%;
+  transform: rotateX(68deg) rotateZ(-13deg) translateZ(-35px);
+  box-shadow: 0 0 26px rgba(255,177,43,.10);
+}
+.visual-ring-two {
+  width: 69%;
+  height: 57%;
+  left: 16%;
+  top: 20%;
+  border-color: rgba(255,255,255,.10);
+  transform: rotateY(58deg) rotateX(18deg) rotateZ(15deg);
+}
+.photo-card {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 19px;
+  background: #1b3046;
+  box-shadow: 0 27px 55px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.24);
+  transform-style: preserve-3d;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  backface-visibility: hidden;
+}
+.photo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5,13,24,.02) 35%, rgba(5,13,24,.84) 100%);
+  pointer-events: none;
+}
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateZ(0) scale(1.015);
+  transition: transform .6s ease;
+}
+.photo-card:hover img { transform: translateZ(0) scale(1.09); }
+.photo-card:hover {
+  border-color: rgba(255,199,103,.88);
+  box-shadow: 0 36px 70px rgba(0,0,0,.48), 0 0 0 1px rgba(255,188,79,.18);
+}
+.photo-caption {
+  position: absolute;
+  z-index: 2;
+  left: 15px;
+  right: 12px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-shadow: 0 2px 9px rgba(0,0,0,.5);
+}
+.photo-caption small {
+  color: #ffd68f;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+.photo-caption strong {
+  color: white;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 850;
+}
+.photo-card-main {
+  z-index: 1;
+  left: 19%;
+  top: 10%;
+  width: 66%;
+  height: 74%;
+  transform: rotateY(-13deg) rotateX(5deg) rotateZ(-2.5deg) translateZ(32px);
+}
+.photo-card-fashion {
+  z-index: 5;
+  left: 0;
+  top: 1%;
+  width: 43%;
+  height: 42%;
+  transform: rotateY(18deg) rotateX(7deg) rotateZ(-8deg) translateZ(85px);
+}
+.photo-card-tech {
+  z-index: 6;
+  right: 0;
+  top: 7%;
+  width: 42%;
+  height: 43%;
+  transform: rotateY(-19deg) rotateX(7deg) rotateZ(7deg) translateZ(110px);
+}
+.photo-card-home {
+  z-index: 7;
+  right: 3%;
+  bottom: 0;
+  width: 47%;
+  height: 42%;
+  transform: rotateY(-16deg) rotateX(7deg) rotateZ(-5deg) translateZ(130px);
+}
+.photo-card-farm {
+  z-index: 4;
+  left: 1%;
+  bottom: 2%;
+  width: 42%;
+  height: 37%;
+  transform: rotateY(18deg) rotateX(6deg) rotateZ(6deg) translateZ(76px);
+}
+.photo-card-main:hover { transform: rotateY(-8deg) rotateX(2deg) rotateZ(-1deg) translateY(-5px) translateZ(45px); }
+.photo-card-fashion:hover { transform: rotateY(12deg) rotateX(3deg) rotateZ(-4deg) translateY(-7px) translateZ(105px); }
+.photo-card-tech:hover { transform: rotateY(-13deg) rotateX(3deg) rotateZ(4deg) translateY(-7px) translateZ(130px); }
+.photo-card-home:hover { transform: rotateY(-11deg) rotateX(3deg) rotateZ(-3deg) translateY(-7px) translateZ(150px); }
+.photo-card-farm:hover { transform: rotateY(12deg) rotateX(3deg) rotateZ(3deg) translateY(-7px) translateZ(96px); }
+.visual-float-badge {
+  position: absolute;
+  z-index: 9;
+  left: 36%;
+  bottom: 1%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border: 1px solid rgba(255,255,255,.23);
+  border-radius: 13px;
+  color: white;
+  background: rgba(9,24,41,.86);
+  box-shadow: 0 14px 30px rgba(0,0,0,.32);
+  backdrop-filter: blur(12px);
+  transform: translateZ(180px) rotateY(-7deg);
+}
+.visual-badge-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #17120a;
+  background: linear-gradient(135deg,#ffd57e,#ffab25);
+  font-size: 15px;
+}
+.visual-float-badge small {
+  display: block;
+  color: #ffd18b;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+.visual-float-badge strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+}
+
+/* Keep real photo compositions legible at tablet and phone widths. */
+@media(max-width:1100px) {
+  .hero { grid-template-columns: minmax(0,1fr) minmax(330px,.9fr); gap: 20px; }
+  .hero-visual { min-height: 400px; }
+}
+@media(max-width:720px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 365px; width: min(100%, 540px); margin: 0 auto; }
+  .photo-card-main { left: 20%; width: 64%; height: 72%; }
+  .photo-card-fashion { width: 42%; height: 39%; }
+  .photo-card-tech { width: 41%; height: 40%; }
+  .photo-card-home { width: 46%; height: 40%; }
+  .photo-card-farm { width: 40%; height: 35%; }
+  .visual-float-badge { left: 34%; bottom: 0; }
+}
+@media(max-width:460px) {
+  .hero-visual { min-height: 285px; }
+  .photo-card { border-radius: 13px; }
+  .photo-caption { left: 9px; right: 7px; bottom: 9px; gap: 3px; }
+  .photo-caption small { font-size: 6px; letter-spacing: .8px; }
+  .photo-caption strong { font-size: 10px; }
+  .visual-float-badge { padding: 7px 9px; gap: 6px; left: 31%; }
+  .visual-badge-icon { width: 24px; height: 24px; }
+  .visual-float-badge small { font-size: 6px; }
+  .visual-float-badge strong { font-size: 8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .photo-card,.photo-card img { transition: none !important; }
+}
+
+.photo-credit{margin-top:12px;color:#738198;font-size:9px;line-height:1.5}.photo-credit a{color:#aab8ca;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+
+<body>
+<div class="microbar">
+  <div class="wrap">
+    <span>HEMANTH — One platform. Everyday life.</span>
+    <div class="micro-links">
+      <a href="/index.html">About HEMANTH</a>
+    </div>
+  </div>
+</div>
+
+<header class="main-header">
+  <div class="wrap head-row">
+    <a class="brand" href="/index.html">
+      HEMANTH <em>— SHOP</em> • DISCOVER • MOVE • BOOK
+      <small>ONE PLATFORM. EVERYDAY LIFE.</small>
+    </a>
+
+    <form class="searchbar" id="topSearch">
+      <input id="topKeyword" aria-label="Search marketplace" placeholder="Search products, brands, categories and sellers">
+      <button aria-label="Search">⌕</button>
+    </form>
+
+    <div class="head-actions">
+      <a class="head-btn orders" href="/customer-account.html">👤 Profile</a>
+      <a class="head-btn" href="/local-delivery.html">🚚 Local Delivery</a>
+      <a class="head-btn" href="/local-delivery-partner-marketplace.html">🛵 Local Delivery Agent</a>
+      <a class="head-btn" href="/customer-cart.html">🛒 Cart <span class="count" id="cartCount">0</span></a>
+      <a class="head-btn primary" id="authAction" href="/customer-auth.html">Sign in / Register</a>
+    </div>
+  </div>
+
+  <div class="nav-wrap">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a href="/index.html">Home</a>
+      <a class="active" href="/marketplace.html">▣ Shop</a>
+      <a href="/grocery.html">🥬 Grocery</a>
+      <a href="/category-catalog.html?category=Fashion">👕 Fashion</a>
+      <a href="/category-catalog.html?category=Electronics">📱 Electronics</a>
+      <a href="/furniture.html">🛋 Home & Living</a>
+      <a href="/agriculture.html">🌾 Agriculture</a>
+      <a href="/movies.html">🎬 Movies</a>
+      <a href="/local-delivery.html">🚚 Move</a>
+      <a href="/customer-account.html">My Account</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="marketplace">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow">SHOP • DISCOVER • MOVE • BOOK</span>
+      <h1>Everything you need.<br><span>One HEMANTH.</span></h1>
+      <p>Discover products from local sellers and trusted businesses. Compare real listings, check availability, and shop across everyday essentials, agriculture, fashion, electronics and more — all in one connected marketplace.</p>
+      <div class="hero-actions">
+        <a class="cta primary" href="#productsSection">Shop products →</a>
+        <a class="cta" href="#explore">Explore HEMANTH</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="Real photography from HEMANTH shopping and service categories">
+      <div class="visual-glow" aria-hidden="true"></div>
+      <div class="visual-ring visual-ring-one" aria-hidden="true"></div>
+      <div class="visual-ring visual-ring-two" aria-hidden="true"></div>
+
+      <a class="photo-card photo-card-main" href="#productsSection" aria-label="Browse all marketplace products">
+        <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1100&q=88"
+             alt="Real retail storefront and shopping display" loading="eager" fetchpriority="high" decoding="async">
+        <span class="photo-caption"><small>THE HEMANTH MARKETPLACE</small><strong>Shop local. Discover more.</strong></span>
+      </a>
+
+      <a class="photo-card photo-card-fashion" href="/category-catalog.html?category=Fashion" aria-label="Explore fashion">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=750&q=85"
+             alt="Real clothing and fashion retail interior" loading="lazy" decoding="async">
+        <span class="photo-caption"><small>STYLE</small><strong>Fashion</strong></span>
+      </a>
+
+      <a class="photo-card photo-card-tech" href="/category-catalog.html?category=Electronics" aria-label="Explore electronics">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=750&q=85"
+             alt="Real electronics and technology products" loading="lazy" decoding="async">
+        <span class="photo-caption"><small>TECHNOLOGY</small><strong>Electronics</strong></span>
+      </a>
+
+      <a class="photo-card photo-card-home" href="/furniture.html" aria-label="Explore home and living">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=750&q=85"
+             alt="Real contemporary home interior and furniture" loading="lazy" decoding="async">
+        <span class="photo-caption"><small>LIVE WELL</small><strong>Home & Living</strong></span>
+      </a>
+
+      <a class="photo-card photo-card-farm" href="/agriculture.html" aria-label="Explore agriculture">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=750&q=85"
+             alt="Real agricultural farmland landscape" loading="lazy" decoding="async">
+        <span class="photo-caption"><small>FROM THE LAND</small><strong>Agriculture</strong></span>
+      </a>
+
+      <div class="visual-float-badge" aria-hidden="true">
+        <span class="visual-badge-icon">✦</span>
+        <span><small>ONE ACCOUNT</small><strong>Many services</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="trust-strip" aria-label="Marketplace benefits">
+    <div class="trust-item"><strong>01</strong><span>Local marketplace</span><small>Discover sellers around you</small></div>
+    <div class="trust-item"><strong>02</strong><span>One account</span><small>Orders and profile in one place</small></div>
+    <div class="trust-item"><strong>03</strong><span>Seller network</span><small>Businesses and producers</small></div>
+    <div class="trust-item"><strong>04</strong><span>Delivery options</span><small>Availability shown per listing</small></div>
+  </section>
+
+  <!-- HEMANTH MODULES -->
+  <section class="section" id="explore">
+    <div class="section-head">
+      <div><h2>Explore HEMANTH</h2><p>Connected shopping and services, organised in one place.</p></div>
+    </div>
+
+    <div class="module-grid">
+      <a class="module" href="#productsSection"><span class="ico">🛍️</span><b>Marketplace</b><small>Products from local and verified sellers.</small></a>
+      <a class="module" href="/grocery.html"><span class="ico">🥬</span><b>Grocery & Quick</b><small>Daily essentials and local store delivery.</small></a>
+      <a class="module" href="/category-catalog.html?category=Fashion"><span class="ico">👕</span><b>Fashion</b><small>Clothing, footwear and accessories.</small></a>
+      <a class="module" href="/category-catalog.html?category=Electronics"><span class="ico">📱</span><b>Electronics</b><small>Phones, devices and appliances.</small></a>
+      <a class="module" href="/furniture.html"><span class="ico">🛋️</span><b>Home & Living</b><small>Furniture and household essentials.</small></a>
+      <a class="module" href="/agriculture.html"><span class="ico">🌾</span><b>Agriculture</b><small>Farm produce and agricultural supplies.</small></a>
+
+      <a class="module" href="/bus-search.html"><span class="ico">🚌</span><b>Bus Tickets</b><small>Search routes, compare buses and choose seats.</small></a>
+
+      <a class="module" href="/train-booking.html"><span class="ico">🚆</span><b>Train Tickets</b><small>Train search and booking options.</small></a>
+
+      <!-- Flight booking demo page -->
+      <a class="module" href="/flight-booking.html"><span class="ico">✈️</span><b>Flight Tickets</b><small>Explore sample domestic and international flights.</small></a>
+
+      <a class="module" href="#restaurants"><span class="ico">🍽️</span><b>Restaurants</b><small>Discover restaurant and food listings.</small></a>
+      <a class="module" href="#delivery-dashboard"><span class="ico">🛵</span><b>Food & Local Delivery</b><small>Local delivery service.</small></a>
+      <a class="module" href="/movies.html"><span class="ico">🎬</span><b>Movies & Events</b><small>Discover entertainment and bookings.</small></a>
+    </div>
+  </section>
+
+  <!-- TRAVEL, FOOD AND EXPERIENCES -->
+  <section class="section service-section" id="travelFood">
+    <div class="section-head">
+      <div>
+        <h2>Travel, Food & Experiences</h2>
+        <p>Explore transport, dining and entertainment services from HEMANTH.</p>
+      </div>
+    </div>
+
+    <div class="service-grid">
+      <a class="service-card" href="/bus-search.html">
+        <span class="service-icon">🚌</span>
+        <strong>Bus Tickets</strong>
+        <small>Search bus journeys, compare schedules and select seats.</small>
+        <span class="service-link">Search buses →</span>
+      </a>
+
+      <a class="service-card" href="/train-booking.html">
+        <span class="soon">INTEGRATION PENDING</span>
+        <span class="service-icon">🚆</span>
+        <strong>Train Tickets</strong>
+        <small>Train search, classes, availability and passenger booking.</small>
+        <span class="service-link">Train booking →</span>
+      </a>
+
+      <!-- Flight booking demo page -->
+      <a class="service-card" href="/flight-booking.html">
+        <span class="service-icon">✈️</span>
+        <strong>Flight Tickets</strong>
+        <small>Explore sample domestic and international flights, compare illustrative fares and enter passenger details.</small>
+        <span class="service-link">Explore flights →</span>
+      </a>
+
+      <a class="service-card" href="#restaurants">
+        <span class="service-icon">🍽️</span>
+        <strong>Restaurants</strong>
+        <small>Discover restaurant and food listings in the marketplace.</small>
+        <span class="service-link">Explore restaurants →</span>
+      </a>
+
+      <a class="service-card" href="#delivery-dashboard">
+        <span class="service-icon">🛵</span>
+        <strong>Food Delivery</strong>
+        <small>Continue to the existing HEMANTH local delivery service.</small>
+        <span class="service-link">Explore delivery →</span>
+      </a>
+
+      <a class="service-card" href="/movies.html">
+        <span class="service-icon">🎬</span>
+        <strong>Movies & Events</strong>
+        <small>Discover entertainment and booking options.</small>
+        <span class="service-link">Explore events →</span>
+      </a>
+
+      <a class="service-card" href="/local-delivery.html">
+        <span class="service-icon">🚚</span>
+        <strong>Goods Transport</strong>
+        <small>Local goods movement and logistics services.</small>
+        <span class="service-link">Move goods →</span>
+      </a>
+
+      <a class="service-card" href="/local-delivery.html">
+        <span class="service-icon">📦</span>
+        <strong>Local Pickup & Delivery</strong>
+        <small>Explore pickup and delivery options.</small>
+        <span class="service-link">View service →</span>
+      </a>
+    </div>
+
+    <p class="service-note">
+      Flight listings are illustrative demo data, not live airline inventory or confirmed reservations. Real airline booking requires an authorised provider integration. Train booking availability also depends on its relevant authorised integration. Restaurant listings and delivery coverage depend on the relevant backend service.
+    </p>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="section-head">
+      <div><h2>Shop by category</h2><p>Choose a category to see matching live marketplace listings.</p></div>
+      <a class="text-link" href="#productsSection">View all products →</a>
+    </div>
+
+    <div class="category-grid" id="categoryCards">
+      <button class="category" data-category="Agriculture & Farm Produce"><span class="ico">🌾</span><span><b>Agriculture & Farm Produce</b><small>Fresh produce and farm supplies</small></span></button>
+      <button class="category" data-category="Grocery & Daily Needs"><span class="ico">🛒</span><span><b>Grocery & Daily Needs</b><small>Everyday household essentials</small></span></button>
+      <button class="category" data-category="Fashion"><span class="ico">👕</span><span><b>Fashion</b><small>Clothing and accessories</small></span></button>
+      <button class="category" data-category="Electronics"><span class="ico">📱</span><span><b>Electronics</b><small>Devices and appliances</small></span></button>
+      <button class="category" data-category="Furniture & Home"><span class="ico">🛋️</span><span><b>Furniture & Home</b><small>Home and office products</small></span></button>
+      <button class="category" data-category="Construction & Fencing"><span class="ico">🧱</span><span><b>Construction & Fencing</b><small>Materials and building supplies</small></span></button>
+      <button class="category" data-category="Food & Restaurants"><span class="ico">🍽️</span><span><b>Food & Restaurants</b><small>Food and restaurant listings</small></span></button>
+      <button class="category" data-category="Healthcare"><span class="ico">✚</span><span><b>Healthcare</b><small>Eligible health products and services</small></span></button>
+      <button class="category" data-category="Tools & Machinery"><span class="ico">🔧</span><span><b>Tools & Machinery</b><small>Equipment and tools</small></span></button>
+      <button class="category" data-category="Vehicles"><span class="ico">🚚</span><span><b>Vehicles</b><small>Vehicles and commercial equipment</small></span></button>
+    </div>
+  </section>
+
+  <!-- LIVE PRODUCT SEARCH -->
+  <section class="section" id="productsSection">
+    <div class="section-head">
+      <div><h2>Find products</h2><p>Search real listings supplied by HEMANTH sellers.</p></div>
+    </div>
+
+    <div class="filter-panel">
+      <form id="filterForm">
+        <div class="filters">
+          <input class="field" id="keyword" placeholder="Search products, sellers or city">
+
+          <select class="field" id="category">
+            <option value="">All categories</option>
+            <option>Agriculture & Farm Produce</option>
+            <option>Grocery & Daily Needs</option>
+            <option>Fashion</option>
+            <option>Electronics</option>
+            <option>Furniture & Home</option>
+            <option>Construction & Fencing</option>
+            <option>Food & Restaurants</option>
+            <option>Healthcare</option>
+            <option>Tools & Machinery</option>
+            <option>Vehicles</option>
+          </select>
+
+          <input class="field" id="subcategory" placeholder="Subcategory">
+          <input class="field" id="city" placeholder="City">
+
+          <select class="field" id="delivery">
+            <option value="">Delivery: any</option>
+            <option value="true">Delivery available</option>
+            <option value="false">Pickup only</option>
+          </select>
+
+          <select class="field" id="sort">
+            <option value="recommended">Recommended</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button class="apply" type="submit">Search products</button>
+          <button class="reset" type="button" id="resetButton">Reset filters</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="result-bar">
+      <strong id="resultTitle">Marketplace products</strong>
+      <span id="productCount">Loading listings…</span>
+    </div>
+
+    <div class="products" id="products" aria-live="polite">
+      <div class="state"><strong>Loading marketplace</strong>Connecting to the live product catalogue…</div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER SUPPORT: placed near the footer, as on established commerce sites. -->
+  <section class="section support-center" id="support-center" aria-labelledby="supportTitle">
+    <div class="support-panel">
+      <div class="support-intro">
+        <span class="support-eyebrow">CUSTOMER CARE</span>
+        <h2 id="supportTitle">How can we help?</h2>
+        <p>Find your account, order, cart and service information through the HEMANTH customer pages.</p>
+      </div>
+      <div class="support-links">
+        <a class="support-link" href="/customer-account.html">
+          <span class="support-icon" aria-hidden="true">👤</span>
+          <span><strong>Account & orders</strong><small>Profile, saved addresses and order history</small></span>
+          <span class="support-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="support-link" href="/customer-cart.html">
+          <span class="support-icon" aria-hidden="true">🛒</span>
+          <span><strong>Cart & checkout</strong><small>Review items and continue checkout</small></span>
+          <span class="support-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="support-link" href="/customer-wishlist.html">
+          <span class="support-icon" aria-hidden="true">♡</span>
+          <span><strong>Saved products</strong><small>Open your personal wishlist</small></span>
+          <span class="support-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="support-link" href="/local-delivery.html">
+          <span class="support-icon" aria-hidden="true">🚚</span>
+          <span><strong>Delivery services</strong><small>View available local delivery options</small></span>
+          <span class="support-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="support-note">For help with a specific purchase, open your account and review the relevant order details.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/index.html">HEMANTH <em>— SHOP</em> • DISCOVER • MOVE • BOOK</a>
+        <p class="footer-about">One connected platform for shopping, local businesses, agriculture, delivery, travel and entertainment. Product availability and service coverage depend on live listings and service availability.</p>
+      </div>
+
+      <div>
+        <h4>SHOP</h4>
+        <a href="#productsSection">All products</a>
+        <a href="/agriculture.html">Agriculture</a>
+        <a href="/grocery.html">Grocery</a>
+        <a href="/category-catalog.html?category=Fashion">Fashion</a>
+        <a href="/category-catalog.html?category=Electronics">Electronics</a>
+      </div>
+
+      <div>
+        <h4>MY ACCOUNT</h4>
+        <a href="/customer-account.html">My account & profile</a>
+        <a href="/customer-account.html">My orders</a>
+        <a href="/customer-cart.html">My cart</a>
+        <a href="/customer-wishlist.html">Wishlist</a>
+        <a href="/customer-addresses.html">Saved addresses</a>
+      </div>
+
+      <div>
+        <h4>CUSTOMER CARE</h4>
+        <a href="#support-center">Help & Support</a>
+        <a href="/bus-search.html">Bus tickets</a>
+        <a href="/train-booking.html">Train tickets</a>
+        <a href="/flight-booking.html">Flight tickets</a>
+        <a href="/movies.html">Movies & Events</a>
+        <a href="/local-delivery.html">Delivery services</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <span>© <span id="year"></span> HEMANTH. All rights reserved.</span>
+      <span>Live listings • Customer account • Connected services</span>
+    </div>
+    <p class="photo-credit">Editorial and category photography: <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>. Marketplace listing photos are supplied by individual sellers.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+// Keep API calls relative so the same page works behind the API Gateway.
+const API_BASE = "";
+const productsElement = document.getElementById("products");
+let toastTimer;
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[ch]);
+}
+
+function money(value) {
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return "Price not provided";
+
+  return new Intl.NumberFormat("en-IN", {
+    style:"currency",
+    currency:"INR",
+    maximumFractionDigits:2
+  }).format(amount);
+}
+
+function getToken() {
+  return (
+    localStorage.getItem("hemanth_token") ||
+    localStorage.getItem("token") ||
+    localStorage.getItem("jwt") ||
+    localStorage.getItem("accessToken") ||
+    localStorage.getItem("jwtToken") ||
+    sessionStorage.getItem("hemanth_token") ||
+    sessionStorage.getItem("token") ||
+    sessionStorage.getItem("jwt") ||
+    sessionStorage.getItem("accessToken") ||
+    sessionStorage.getItem("jwtToken") ||
+    ""
+  );
+}
+
+function updateAuthAction() {
+  const action = document.getElementById("authAction");
+  if (!action) return;
+
+  if (getToken()) {
+    action.textContent = "↪ Logout";
+    action.href = "#logout";
+    action.classList.add("logged-in");
+    action.setAttribute("aria-label", "Log out of your HEMANTH account");
+    action.onclick = logoutFromMarketplace;
+  } else {
+    action.textContent = "Sign in / Register";
+    action.href = "/customer-auth.html";
+    action.classList.remove("logged-in");
+    action.setAttribute("aria-label", "Sign in or register");
+    action.onclick = null;
+  }
+}
+
+function logoutFromMarketplace(event) {
+  if (event) event.preventDefault();
+
+  const tokenKeys = [
+    "hemanth_token", "token", "jwt", "accessToken",
+    "jwtToken", "authToken", "customerToken"
+  ];
+
+  tokenKeys.forEach(key => {
+    localStorage.removeItem(key);
+    sessionStorage.removeItem(key);
+  });
+
+  localStorage.removeItem("hemanth_email");
+  localStorage.removeItem("hemanth_full_name");
+  localStorage.removeItem("customer_name");
+  sessionStorage.removeItem("hemanth_email");
+
+  updateAuthAction();
+  showToast("You have signed out.");
+  window.setTimeout(() => {
+    window.location.assign("/customer-auth.html");
+  }, 350);
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+function productPhoto(product) {
+  const candidates = Array.isArray(product.images) ? product.images : [];
+  const image = candidates.find(item => typeof item === "string" && item.trim());
+  return image || product.imageUrl || "";
+}
+
+function productCard(product) {
+  const id = product.id;
+  const name = product.name || "Unnamed listing";
+  const stock = Number(product.stock ?? 0);
+  const image = productPhoto(product);
+  const seller = product.sellerName || "Seller details not provided";
+  const location = [product.city, product.state].filter(Boolean).join(", ") || product.location || "";
+  const price = product.price;
+  const mrp = Number(product.mrp || 0);
+  const outOfStock = stock <= 0;
+
+  const media = image
+    ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(name)}" loading="lazy"
+         referrerpolicy="no-referrer"
+         onerror="this.remove();this.parentElement.insertAdjacentHTML('beforeend','<div class=&quot;photo-missing&quot;><span>▧</span>Seller photo unavailable</div>')">`
+    : `<div class="photo-missing"><span>▧</span>Real product photo not supplied by seller yet</div>`;
+
+  const card = document.createElement("article");
+  card.className = "product";
+
+  card.innerHTML = `
+    <div class="product-media">
+      ${media}
+      ${product.featured ? '<span class="product-tag">FEATURED</span>' : ''}
+      <button class="wish" type="button"
+        aria-label="Add ${escapeHtml(name)} to wishlist"
+        title="Add to wishlist">♡</button>
+    </div>
+
+    <div class="product-body">
+      <div class="seller-line">
+        ${escapeHtml(seller)}${location ? " · " + escapeHtml(location) : ""}
+      </div>
+
+      <h3>${escapeHtml(name)}</h3>
+
+      <div class="description">
+        ${escapeHtml(product.description || "Seller has not added a description.")}
+      </div>
+
+      <div class="price-line">
+        <span class="price">${money(price)}</span>
+        ${mrp > Number(price) ? `<span class="mrp">${money(mrp)}</span>` : ""}
+      </div>
+
+      <div class="stock-line">
+        <span class="pill ${outOfStock ? "out" : ""}">
+          ${outOfStock ? "Out of stock" : "Available stock: " + stock}
+        </span>
+        ${product.deliveryAvailable ? '<span class="pill delivery">Delivery available</span>' : ""}
+      </div>
+
+      <div class="product-footer">
+        <a class="view" href="/marketplace-product.html?id=${encodeURIComponent(id ?? "")}">View details</a>
+        <button class="add" type="button" ${outOfStock || !id ? "disabled" : ""}>
+          ${outOfStock ? "Unavailable" : "Add to cart"}
+        </button>
+      </div>
+    </div>`;
+
+  card.querySelector(".wish").addEventListener("click", () => addToWishlist(id));
+  card.querySelector(".add").addEventListener("click", () => addToCart(id));
+
+  return card;
+}
+
+// Render products in small batches so a large seller catalogue cannot freeze
+// the browser and block marketplace service navigation.
+const MARKETPLACE_PAGE_SIZE = 24;
+let marketplaceVisibleCount = MARKETPLACE_PAGE_SIZE;
+let currentMarketplaceProducts = [];
+
+function renderProducts(products) {
+  currentMarketplaceProducts = Array.isArray(products) ? products : [];
+  productsElement.replaceChildren();
+
+  document.getElementById("productCount").textContent =
+    `${currentMarketplaceProducts.length} ${currentMarketplaceProducts.length === 1 ? "listing" : "listings"}`;
+
+  if (!currentMarketplaceProducts.length) {
+    productsElement.innerHTML = `
+      <div class="state">
+        <strong>No live products found</strong>
+        There are currently no active listings matching these filters.
+        Try another category or check again after sellers publish their products.
+        <br><small>HEMANTH does not display invented demo products as real inventory.</small>
+      </div>`;
+    return;
+  }
+
+  const visibleProducts =
+    currentMarketplaceProducts.slice(0, marketplaceVisibleCount);
+
+  const fragment = document.createDocumentFragment();
+  visibleProducts.forEach(product => {
+    if (product && typeof product === "object") {
+      fragment.appendChild(productCard(product));
+    }
+  });
+  productsElement.appendChild(fragment);
+
+  if (currentMarketplaceProducts.length > visibleProducts.length) {
+    const remaining = currentMarketplaceProducts.length - visibleProducts.length;
+    const loadMore = document.createElement("button");
+    loadMore.type = "button";
+    loadMore.className = "apply";
+    loadMore.textContent = `Load more products (${remaining} remaining)`;
+    loadMore.style.cssText =
+      "display:block;margin:22px auto 4px;padding:12px 20px;border:0;border-radius:9px;font-weight:850;";
+    loadMore.addEventListener("click", () => {
+      marketplaceVisibleCount = Math.min(
+        marketplaceVisibleCount + MARKETPLACE_PAGE_SIZE,
+        currentMarketplaceProducts.length
+      );
+      renderProducts(currentMarketplaceProducts);
+    });
+    productsElement.appendChild(loadMore);
+  }
+}
+
+let marketplaceSearchController = null;
+let marketplaceSearchSequence = 0;
+
+async function searchProducts(event) {
+  if (event) event.preventDefault();
+
+  // A new search cancels the previous request and starts the first page.
+  marketplaceVisibleCount = MARKETPLACE_PAGE_SIZE;
+  if (marketplaceSearchController) {
+    marketplaceSearchController.abort();
+  }
+  marketplaceSearchController = new AbortController();
+  const thisSearch = ++marketplaceSearchSequence;
+
+  const params = new URLSearchParams();
+  const fields = ["keyword","category","subcategory","city","delivery","sort"];
+
+  fields.forEach(id => {
+    const value = document.getElementById(id).value.trim();
+    if (value && !(id === "sort" && value === "recommended")) {
+      params.set(id, value);
+    }
+  });
+
+  productsElement.innerHTML = `
+    <div class="state">
+      <strong>Loading listings</strong>
+      Fetching current products from HEMANTH catalogue…
+    </div>`;
+
+  document.getElementById("productCount").textContent = "Loading…";
+
+  try {
+    const response = await fetch(
+      `${API_BASE}/api/marketplace/search?${params.toString()}`,
+      {
+        method:"GET",
+        headers:{"Accept":"application/json"},
+        cache:"no-store",
+        signal:marketplaceSearchController.signal
+      }
+    );
+
+    if (thisSearch !== marketplaceSearchSequence) return;
+
+    if (!response.ok) {
+      throw new Error(`Catalogue request failed (${response.status}).`);
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("The catalogue returned an unexpected response.");
+    }
+
+    renderProducts(data);
+
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    if (thisSearch !== marketplaceSearchSequence) return;
+
+    console.error("HEMANTH marketplace catalogue error:", error);
+
+    productsElement.innerHTML = `
+      <div class="state">
+        <strong>Marketplace could not load</strong>
+        ${escapeHtml(error.message)}
+        <br>Check that the Product Service is running and that this page is opened from its marketplace URL.
+      </div>`;
+
+    document.getElementById("productCount").textContent = "Unavailable";
+  }
+}
+
+const GUEST_CART_KEY = "hemanth_guest_cart";
+
+function readGuestCart() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(GUEST_CART_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.warn("Unable to read guest cart:", error);
+    return [];
+  }
+}
+
+function addGuestCartItem(product) {
+  const productId = String(product.id ?? product._id ?? product.productId ?? "");
+  const stock = Number(product.stock ?? 0);
+
+  if (!productId) throw new Error("This product is missing its product ID.");
+  if (stock <= 0) throw new Error("This product has no available stock.");
+
+  const quantity = 1;
+  const currentPricePaise = product.pricePaise != null
+    ? Number(product.pricePaise)
+    : Math.round(Number(product.price ?? 0) * 100);
+
+  if (!Number.isFinite(currentPricePaise) || currentPricePaise < 0) {
+    throw new Error("This product does not have a valid price.");
+  }
+
+  const items = readGuestCart();
+  const existing = items.find(item =>
+    String(item.productId || item.productID || item.id || "") === productId
+  );
+  const nextQuantity = (existing ? Number(existing.quantity || 0) : 0) + quantity;
+
+  if (nextQuantity > stock) {
+    throw new Error("Only " + stock + " unit(s) are currently available.");
+  }
+  if (nextQuantity > 20) {
+    throw new Error("Maximum 20 units per product can be added at once.");
+  }
+
+  const images = Array.isArray(product.images) ? product.images : [];
+  const itemData = {
+    itemType: "PRODUCT",
+    productId,
+    productName: product.name || "Marketplace product",
+    name: product.name || "Marketplace product",
+    brand: product.brand || "",
+    description: product.description || "",
+    category: product.category || "",
+    subcategory: product.subcategory || "",
+    sellerName: product.sellerName || "",
+    imageUrl: images.find(image => typeof image === "string" && image.trim()) || product.imageUrl || "",
+    pricePaise: currentPricePaise,
+    quantity: nextQuantity,
+    stock,
+    unit: product.unit || ""
+  };
+
+  if (existing) Object.assign(existing, itemData);
+  else items.push(itemData);
+
+  localStorage.setItem(GUEST_CART_KEY, JSON.stringify(items));
+}
+
+async function addToCart(productId) {
+  const id = String(productId ?? "");
+  if (!id) return showToast("This listing does not have a valid product ID.");
+
+  const product = currentMarketplaceProducts.find(item =>
+    String(item.id ?? item._id ?? item.productId ?? "") === id
+  );
+
+  if (!product) {
+    return showToast("This product is no longer available. Refresh the catalogue and try again.");
+  }
+
+  const token = getToken();
+
+  // Visitors can shop without login. If a guest cart already exists,
+  // keep new items in that same cart so the cart page never hides them.
+  if (!token || readGuestCart().length > 0) {
+    try {
+      addGuestCartItem(product);
+      updateCartCount();
+      window.location.href = "/customer-cart.html";
+    } catch (error) {
+      showToast(error.message || "Unable to add this product to your cart.");
+    }
+    return;
+  }
+
+  try {
+    // CartController route: POST /api/cart/{productId}
+    const response = await fetch(
+      `${API_BASE}/api/cart/${encodeURIComponent(id)}`,
+      {
+        method: "POST",
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({ quantity: 1 })
+      }
+    );
+
+    // Keep the shopping flow available if a stored session has expired
+    // or this browser token cannot be accepted. Guest checkout revalidates
+    // price and stock on the server before creating an order.
+    if (response.status === 401 || response.status === 403) {
+      addGuestCartItem(product);
+      updateCartCount();
+      window.location.href = "/customer-cart.html";
+      return;
+    }
+
+    if (!response.ok) {
+      const responseText = await response.text();
+      let message = responseText || `Could not add item (${response.status}).`;
+      try {
+        const payload = JSON.parse(responseText);
+        message = payload.message || payload.error || message;
+      } catch (_) {}
+      throw new Error(message);
+    }
+
+    updateCartCount();
+    window.location.href = "/customer-cart.html";
+
+  } catch (error) {
+    console.error("Add to cart failed:", error);
+    showToast(error.message || "Unable to add product to cart.");
+  }
+}
+
+async function addToWishlist(productId) {
+  const token = getToken();
+
+  if (!token) {
+    showToast("Please sign in to save your wishlist.");
+    window.location.href = "/customer-auth.html";
+    return;
+  }
+
+  if (!productId) {
+    return showToast("This listing does not have a valid product ID.");
+  }
+
+  try {
+    const response = await fetch(
+      `${API_BASE}/api/customers/wishlist/${encodeURIComponent(productId)}`,
+      {
+        method:"POST",
+        headers:{"Authorization":`Bearer ${token}`}
+      }
+    );
+
+    if (response.status === 401) {
+      showToast("Your session has expired. Please sign in again.");
+      window.location.href = "/customer-auth.html";
+      return;
+    }
+
+    if (!response.ok) {
+      throw new Error(`Could not save wishlist item (${response.status}).`);
+    }
+
+    showToast("Added to your wishlist.");
+
+  } catch (error) {
+    console.error("Wishlist request failed:", error);
+    showToast(error.message || "Unable to update wishlist.");
+  }
+}
+
+async function updateCartCount() {
+  const guestItems = readGuestCart();
+  if (guestItems.length > 0) {
+    document.getElementById("cartCount").textContent =
+      guestItems.reduce((sum, item) => sum + Number(item.quantity || 1), 0);
+    return;
+  }
+
+  const token = getToken();
+  if (!token) {
+    document.getElementById("cartCount").textContent = "0";
+    return;
+  }
+
+  try {
+    const response = await fetch(`${API_BASE}/api/cart`, {
+      headers: { "Authorization": `Bearer ${token}` },
+      cache: "no-store"
+    });
+
+    if (!response.ok) return;
+
+    const data = await response.json();
+    const items = Array.isArray(data) ? data : (data.items || data.cartItems || []);
+
+    if (Array.isArray(items)) {
+      document.getElementById("cartCount").textContent =
+        items.reduce((sum, item) => sum + Number(item.quantity || 1), 0);
+    }
+  } catch (_) {
+    // Cart count is optional; do not interrupt marketplace browsing.
+  }
+}
+
+// Marketplace filters
+document.getElementById("filterForm").addEventListener("submit", searchProducts);
+
+document.getElementById("resetButton").addEventListener("click", () => {
+  ["keyword","category","subcategory","city","delivery"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  document.getElementById("sort").value = "recommended";
+  searchProducts();
+});
+
+document.getElementById("topSearch").addEventListener("submit", event => {
+  event.preventDefault();
+
+  document.getElementById("keyword").value =
+    document.getElementById("topKeyword").value.trim();
+
+  searchProducts();
+  document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("categoryCards").addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+
+  document.getElementById("category").value = button.dataset.category;
+  searchProducts();
+
+  document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});
+});
+
+// Restaurant shortcut: select the restaurant category in the live catalogue.
+document.querySelectorAll("[data-category-link]").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+
+    document.getElementById("category").value = link.dataset.categoryLink;
+    searchProducts();
+
+    document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+updateAuthAction();
+window.addEventListener("storage", event => {
+  if (!event.key || ["hemanth_token", "token", "jwt", "accessToken", "jwtToken", "authToken", "customerToken"].includes(event.key)) {
+    updateAuthAction();
+  }
+});
+
+updateCartCount();
+searchProducts();
+</script>
+
+<!-- LOCAL DELIVERY DASHBOARD: receives restaurant orders from the embedded restaurant checkout. -->
+<section id="delivery-dashboard" style="display:none;min-height:80vh;background:#0b1220;color:#f7f9fc;padding:28px 5%;">
+  <div style="max-width:1100px;margin:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;">
+      <div><p style="color:#ff9f0a;font-weight:800;letter-spacing:1px;">HEMANTH LOCAL DELIVERY</p><h1 style="margin:5px 0 8px;">Restaurant delivery orders</h1><p style="color:#aebbd0;">Restaurant checkout orders appear here with a demo local delivery partner assigned by delivery area.</p></div>
+      <a href="#marketplace" style="background:#ff9f0a;color:#17120a;padding:12px 17px;border-radius:10px;font-weight:800;">← Marketplace</a>
+    </div>
+    <div id="localDeliveryOrders" style="margin-top:24px;display:grid;gap:14px;"></div>
+    <p style="font-size:12px;color:#8d9bb1;margin-top:22px;">Demo workflow only: rider assignments and status changes are stored in this browser. Live dispatch, rider GPS, SMS and real payments require backend/API integrations.</p>
+  </div>
+</section>
+
+<!-- Restaurants page is embedded in this single file. -->
+<section id="restaurants" style="display:none; min-height:80vh; background:#fff;">
+  <div style="position:sticky;top:0;z-index:99999;background:#101827;padding:10px 20px;text-align:right;">
+    <a href="#marketplace" id="backToMarketplace" style="color:#fff;font-weight:700;">← Back to Marketplace</a>
+  </div>
+  <iframe id="restaurantFrame" title="HEMANTH Restaurants" style="display:block;width:100%;height:calc(100vh - 45px);min-height:900px;border:0;background:#fff;"></iframe>
+</section>
+
+<script>
+(function(){
+  // The original embedded restaurant page is preserved byte-for-byte in this gzip payload.
+  // It is restored into the iframe when a visitor opens Restaurants.
+  const restaurantDocumentPromise = (async function () {
+    const encoded = [
+        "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"
+      ].join("");
+    const compressedBytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+    if (typeof DecompressionStream === "undefined") {
+      throw new Error("This browser does not support the embedded restaurant page. Please use an up-to-date browser.");
+    }
+    const decompressedStream = new Blob([compressedBytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return await new Response(decompressedStream).text();
+  })();
+
+  const marketplaceMain = Array.from(document.body.children).filter(el => !["restaurants", "delivery-dashboard"].includes(el.id));
+  const restaurantSection = document.getElementById("restaurants");
+  const deliverySection = document.getElementById("delivery-dashboard");
+  const frame = document.getElementById("restaurantFrame");
+
+  async function renderLocalDeliveryOrders(){
+    const host = document.getElementById("localDeliveryOrders");
+    if(!host) return;
+    host.innerHTML = '<div style="padding:24px;border:1px dashed #40506a;border-radius:14px;color:#b9c5d7;">Loading restaurant delivery orders…</div>';
+    try {
+      const headers=deliveryApiHeaders();
+      const [availableResponse, partnerResponse] = await Promise.all([
+        fetch('/api/local-delivery/marketplace-orders/available',{headers}),
+        fetch('/api/local-delivery/marketplace-orders/partner/HEMANTH_DEMO_PARTNER',{headers})
+      ]);
+      if(!availableResponse.ok) throw new Error('Available orders HTTP '+availableResponse.status);
+      const available=await availableResponse.json();
+      const assigned=partnerResponse.ok?await partnerResponse.json():[];
+      const map=new Map();
+      [...(Array.isArray(available)?available:[]),...(Array.isArray(assigned)?assigned:[])].forEach(o=>{if(String(o.serviceType||'').toUpperCase()==='RESTAURANT')map.set(o.orderId,o);});
+      const orders=[...map.values()].sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+      if(!orders.length){host.innerHTML='<div style="padding:24px;border:1px dashed #40506a;border-radius:14px;color:#b9c5d7;">No restaurant delivery orders yet. Place a restaurant order and it will appear here.</div>';return;}
+      host.innerHTML=orders.map(order=>{
+        const accepted=order.status!=='REQUESTED';
+        const distance=Number(order.distanceKm);
+        const charge=Number(order.deliveryCharge);
+        return `<article style="background:#121e30;border:1px solid #293a53;border-radius:15px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+        <div><small style="color:#ffb43d;">ORDER</small><h3 style="margin:5px 0;">${safe(order.orderId)}</h3><div style="color:#c1ccdc;">${safe(order.serviceType)}</div><div style="color:#c1ccdc;">${safe(order.createdAt||'')}</div><div style="color:#c1ccdc;">${(order.items||[]).map(i=>safe(i.name)+' × '+safe(i.quantity)).join(', ')}</div></div>
+        <div><small style="color:#ffb43d;">CUSTOMER & ADDRESS</small><p style="margin:6px 0;">${safe(order.customerName)} · ${safe(order.phone)}</p><div style="color:#c1ccdc;">${safe(order.deliveryAddress)}</div></div>
+        <div><small style="color:#ffb43d;">PICKUP</small><p style="margin:6px 0;">${safe(order.pickupAddress||'Restaurant')}</p><small style="color:#ffb43d;">PARTNER</small><p style="margin:6px 0;font-weight:800;">${safe(order.deliveryPartnerName||order.deliveryPartnerId||'Not assigned')}</p><div style="color:#c1ccdc;">${Number.isFinite(distance)&&distance>0?'Distance: '+distance.toFixed(2)+' km':''}</div><div style="color:#c1ccdc;">${Number.isFinite(charge)&&charge>0?'Delivery charge: ₹'+charge.toFixed(2):''}</div></div>
+        <div><small style="color:#ffb43d;">DELIVERY STATUS</small><p style="margin:6px 0;font-weight:800;">${safe(order.status)}</p><button onclick="acceptRestaurantDelivery('${safe(order.orderId)}')" style="padding:9px;border-radius:8px;" ${accepted?'disabled':''}>${accepted?'Ride accepted':'Accept ride & calculate'}</button><select aria-label="Update delivery status" data-order-id="${safe(order.orderId)}" onchange="updateLocalDeliveryStatus(this)" style="padding:9px;border-radius:8px;max-width:100%;" ${!accepted?'disabled':''}><option value="">Update status…</option><option value="OUT_FOR_DELIVERY">On the way</option><option value="DELIVERED">Delivered</option><option value="NOT_DELIVERED">Not delivered</option></select></div>
+        ${accepted?`<div style="grid-column:1/-1;background:#0b1422;border:1px solid #344761;border-radius:10px;padding:14px;"><strong style="color:#ffb43d;">Accepted delivery details</strong><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px;"><label>Order ID<input readonly value="${safe(order.orderId)}" style="display:block;width:100%;box-sizing:border-box;padding:8px;margin-top:4px;"></label><label>Distance (km)<input readonly value="${Number.isFinite(distance)&&distance>0?distance.toFixed(2):'Not calculated'}" style="display:block;width:100%;box-sizing:border-box;padding:8px;margin-top:4px;"></label><label>Restaurant / pickup location<input readonly value="${safe(String(order.pickupAddress||'').split(',')[0]||'Restaurant')}" style="display:block;width:100%;box-sizing:border-box;padding:8px;margin-top:4px;"></label><label>Pickup address<input readonly value="${safe(order.pickupAddress||'')}" style="display:block;width:100%;box-sizing:border-box;padding:8px;margin-top:4px;"></label><label>Delivery address<input readonly value="${safe(order.deliveryAddress||'')}" style="display:block;width:100%;box-sizing:border-box;padding:8px;margin-top:4px;"></label><label>Delivery charge<input readonly value="${Number.isFinite(charge)&&charge>=0?'₹'+charge.toFixed(2):'Not calculated'}" style="display:block;width:100%;box-sizing:border-box;padding:8px;margin-top:4px;"></label></div></div>`:''}
+      </article>`;
+      }).join('');
+    } catch(e) { host.innerHTML='<div style="padding:24px;border:1px dashed #8b5260;border-radius:14px;color:#f3b7c0;">Could not load backend delivery orders. ('+safe(e.message)+')</div>'; }
+  }
+  async function deliveryEstimate(pickupAddress, deliveryAddress){
+    async function geo(address){const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(address)+'&limit=1');if(!r.ok)throw new Error('Address lookup failed');const d=await r.json();const c=d?.features?.[0]?.geometry?.coordinates;if(!c)throw new Error('Could not locate address: '+address);return c;}
+    const [p,d]=await Promise.all([geo(pickupAddress),geo(deliveryAddress)]);
+    const r=await fetch('https://router.project-osrm.org/route/v1/driving/'+p[0]+','+p[1]+';'+d[0]+','+d[1]+'?overview=false');if(!r.ok)throw new Error('Route lookup failed');const data=await r.json();if(data.code!=='Ok'||!data.routes?.length)throw new Error('No road route found');
+    const km=data.routes[0].distance/1000;return {distanceKm:Math.round(km*100)/100,deliveryCharge:Math.round((50+km*15)*100)/100};
+  }
+
+  function deliveryApiHeaders(){
+    const token=localStorage.getItem('accessToken')||localStorage.getItem('jwtToken')||localStorage.getItem('authToken')||sessionStorage.getItem('accessToken')||sessionStorage.getItem('jwtToken')||sessionStorage.getItem('authToken');
+    return token?{Authorization:'Bearer '+token,'Content-Type':'application/json'}:{'Content-Type':'application/json'};
+  }
+  window.acceptRestaurantDelivery=async function(orderId){
+    try{
+      const lookup=await fetch('/api/local-delivery/marketplace-orders/'+encodeURIComponent(orderId),{headers:deliveryApiHeaders()});
+      if(!lookup.ok)throw new Error('Could not load order (HTTP '+lookup.status+')');
+      const order=await lookup.json();
+      const estimate=await deliveryEstimate(order.pickupAddress,order.deliveryAddress);
+      const r=await fetch('/api/local-delivery/marketplace-orders/'+encodeURIComponent(orderId)+'/accept',{method:'PUT',headers:deliveryApiHeaders(),body:JSON.stringify({deliveryPartnerId:'HEMANTH_DEMO_PARTNER',distanceKm:String(estimate.distanceKm),deliveryCharge:String(estimate.deliveryCharge)})});
+      if(!r.ok)throw new Error('Accept failed HTTP '+r.status);
+      await renderLocalDeliveryOrders();
+    }catch(e){alert('Could not accept/calculate delivery: '+e.message);}
+  };
+  window.updateLocalDeliveryStatus=async function(select){
+    if(!select.value)return;
+    try{const r=await fetch('/api/local-delivery/marketplace-orders/'+encodeURIComponent(select.dataset.orderId)+'/status',{method:'PUT',headers:deliveryApiHeaders(),body:JSON.stringify({status:select.value})});if(!r.ok)throw new Error('HTTP '+r.status);await renderLocalDeliveryOrders();}catch(e){alert('Could not update delivery status: '+e.message);}
+  };
+
+  function safe(value){
+    return String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  function showRoute(){
+    const route = location.hash;
+    const showRestaurants = route === "#restaurants";
+    const showDelivery = route === "#delivery-dashboard";
+
+    marketplaceMain.forEach(el => {
+      el.style.display = (showRestaurants || showDelivery) ? "none" : "";
+    });
+
+    restaurantSection.style.display = showRestaurants ? "block" : "none";
+    deliverySection.style.display = showDelivery ? "block" : "none";
+
+    if(showRestaurants && !frame.srcdoc && !frame.dataset.loading){
+      frame.dataset.loading = "true";
+
+      restaurantDocumentPromise.then(documentText => {
+        if(location.hash === "#restaurants") frame.srcdoc = documentText;
+      }).catch(error => {
+        console.error("Unable to load embedded restaurant page:", error);
+        frame.dataset.loading = "";
+        frame.srcdoc = "<!doctype html><html><body style='font-family:Arial;padding:30px;color:#223'>The restaurant page could not be loaded in this browser. Please update your browser and try again.</body></html>";
+      });
+    }
+
+    if(showDelivery) renderLocalDeliveryOrders();
+    if(showRestaurants || showDelivery) window.scrollTo(0,0);
+  }
+
+  window.addEventListener("hashchange", showRoute);
+
+  window.addEventListener("storage", event => {
+    if(event.key === "accessToken" || event.key === "jwtToken" || event.key === "authToken") renderLocalDeliveryOrders();
+  });
+
+  showRoute();
+})();
+</script>
+
+</body>
+</html>

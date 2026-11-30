@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Live Driver Tracking - HEMANTH</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 6px;
+            background: #222;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        #status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eee;
+            border-radius: 6px;
+            white-space: pre-wrap;
+        }
+
+        .location {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 6px;
+        }
+
+        .location p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>HEMANTH — Live Driver Tracking</h1>
+
+    <label>Driver ID</label>
+
+    <input
+        type="text"
+        id="driverId"
+        placeholder="Enter driver ID">
+
+    <label>JWT Token</label>
+
+    <input
+        type="password"
+        id="token"
+        placeholder="Paste JWT token">
+
+    <button onclick="startTracking()">
+        START LIVE TRACKING
+    </button>
+
+    <button onclick="stopTracking()">
+        STOP TRACKING
+    </button>
+
+    <div id="status">
+        Tracking is stopped.
+    </div>
+
+    <div class="location">
+
+        <h3>Driver Location</h3>
+
+        <p>
+            <strong>Latitude:</strong>
+            <span id="latitude">-</span>
+        </p>
+
+        <p>
+            <strong>Longitude:</strong>
+            <span id="longitude">-</span>
+        </p>
+
+        <p>
+            <strong>Last Updated:</strong>
+            <span id="updatedAt">-</span>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+let trackingTimer = null;
+
+
+function getDriverId() {
+
+    return document
+        .getElementById("driverId")
+        .value
+        .trim();
+}
+
+
+function getToken() {
+
+    return document
+        .getElementById("token")
+        .value
+        .trim();
+}
+
+
+function startTracking() {
+
+    const driverId = getDriverId();
+    const token = getToken();
+
+    if (!driverId) {
+        showStatus("Please enter Driver ID.");
+        return;
+    }
+
+    if (!token) {
+        showStatus("Please enter JWT token.");
+        return;
+    }
+
+    stopTracking();
+
+    loadDriverLocation();
+
+    trackingTimer = setInterval(
+        loadDriverLocation,
+        10000
+    );
+
+    showStatus(
+        "Live tracking started.\n" +
+        "Location refreshes every 10 seconds."
+    );
+}
+
+
+function stopTracking() {
+
+    if (trackingTimer !== null) {
+
+        clearInterval(trackingTimer);
+
+        trackingTimer = null;
+    }
+
+    showStatus("Tracking is stopped.");
+}
+
+
+async function loadDriverLocation() {
+
+    const driverId = getDriverId();
+    const token = getToken();
+
+    if (!driverId || !token) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "/api/drivers/"
+            + encodeURIComponent(driverId)
+            + "/tracking",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization":
+                        "Bearer " + token
+                }
+            }
+        );
+
+        const text = await response.text();
+
+        if (!response.ok) {
+
+            showStatus(
+                "Tracking request failed.\n" +
+                "HTTP " +
+                response.status +
+                "\n" +
+                text
+            );
+
+            return;
+        }
+
+        const data = JSON.parse(text);
+
+        updateLocation(data);
+
+    } catch (error) {
+
+        showStatus(
+            "Tracking error: " +
+            error.message
+        );
+    }
+}
+
+
+function updateLocation(data) {
+
+    let latitude =
+        data.latitude;
+
+    let longitude =
+        data.longitude;
+
+    let updatedAt =
+        data.updatedAt;
+
+    /*
+     * Some APIs may return the Driver object
+     * directly. Others may return location
+     * inside a nested object.
+     */
+
+    if (data.location) {
+
+        latitude =
+            data.location.latitude;
+
+        longitude =
+            data.location.longitude;
+
+        updatedAt =
+            data.location.updatedAt;
+    }
+
+    document
+        .getElementById("latitude")
+        .textContent =
+        latitude ?? "-";
+
+    document
+        .getElementById("longitude")
+        .textContent =
+        longitude ?? "-";
+
+    document
+        .getElementById("updatedAt")
+        .textContent =
+        updatedAt ?? new Date().toLocaleString();
+
+    showStatus(
+        "Driver location updated successfully."
+    );
+}
+
+
+function showStatus(message) {
+
+    document
+        .getElementById("status")
+        .textContent = message;
+}
+
+</script>
+
+</body>
+</html>

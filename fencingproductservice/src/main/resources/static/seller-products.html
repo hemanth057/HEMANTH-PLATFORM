@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sell on HEMANTH</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+            color: #172033;
+        }
+
+        header {
+            background: #101827;
+            color: white;
+            padding: 18px 32px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 2px 10px rgba(0,0,0,.15);
+        }
+
+        .header-inner {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #f5b000;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .header-right a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .page {
+            max-width: 1250px;
+            margin: 30px auto 60px;
+            padding: 0 18px;
+        }
+
+        .hero {
+            background: linear-gradient(
+                135deg,
+                #17233b,
+                #263a5d
+            );
+            color: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .hero p {
+            color: #d9e1ef;
+            margin: 10px 0 0;
+        }
+
+        .seller-card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 18px rgba(0,0,0,.07);
+        }
+
+        .seller-card h2 {
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        .seller-info {
+            display: grid;
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .seller-item {
+            background: #f7f8fa;
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .seller-item small {
+            display: block;
+            color: #697386;
+            margin-bottom: 5px;
+        }
+
+        .seller-item strong {
+            word-break: break-word;
+        }
+
+        .section {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 18px rgba(0,0,0,.07);
+        }
+
+        .section h2 {
+            margin-top: 0;
+            font-size: 21px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 14px;
+        }
+
+        .section-note {
+            color: #697386;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        label span {
+            color: #dc2626;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            border: 1px solid #ccd2dc;
+            border-radius: 9px;
+            padding: 12px 13px;
+            font-size: 14px;
+            background: white;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #2563eb;
+            box-shadow:
+                0 0 0 3px rgba(37,99,235,.10);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .help {
+            color: #697386;
+            font-size: 12px;
+        }
+
+        .bullet-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .remove-bullet {
+            border: none;
+            background: #fee2e2;
+            color: #b91c1c;
+            border-radius: 8px;
+            padding: 0 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-bullet {
+            border: none;
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .image-upload {
+            border: 2px dashed #b9c2d0;
+            border-radius: 14px;
+            padding: 28px;
+            text-align: center;
+            background: #fafbfc;
+        }
+
+        .image-upload strong {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .image-upload p {
+            color: #697386;
+            font-size: 13px;
+        }
+
+        .image-upload input {
+            max-width: 600px;
+            margin: 15px auto 0;
+            display: block;
+        }
+
+        .preview-grid {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .preview {
+            border: 1px solid #d9dee7;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            position: relative;
+        }
+
+        .preview img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .preview-body {
+            padding: 10px;
+        }
+
+        .main-label {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 6px;
+            padding: 4px 7px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .image-number {
+            font-size: 12px;
+            color: #697386;
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .spec-table th,
+        .spec-table td {
+            border: 1px solid #e1e5eb;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .spec-table th {
+            width: 35%;
+            background: #f7f8fa;
+        }
+
+        .action-bar {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 3px 18px rgba(0,0,0,.07);
+        }
+
+        .action-info {
+            color: #697386;
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 13px 20px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .draft {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        .publish {
+            background: #2563eb;
+            color: white;
+        }
+
+        .publish:hover {
+            background: #1d4ed8;
+        }
+
+        .status {
+            display: none;
+            margin-bottom: 20px;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .status.success {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #697386;
+        }
+
+        .switch-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+        }
+
+        .switch-row input {
+            width: auto;
+        }
+
+        @media (max-width: 850px) {
+
+            .seller-info,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .action-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .actions button {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="header-inner">
+
+        <div class="logo">
+            HEMANTH<span>.</span>
+        </div>
+
+        <div class="header-right">
+
+            <a href="/marketplace.html">
+                Marketplace
+            </a>
+
+            <a href="/seller-product-images.html">
+                Product Photos
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<div class="page">
+
+    <div class="hero">
+
+        <h1>
+            Add Your Product
+        </h1>
+
+        <p>
+            Create a complete HEMANTH marketplace listing
+            with pricing, inventory, specifications and
+            product images.
+        </p>
+
+    </div>
+
+
+    <div
+        id="status"
+        class="status">
+    </div>
+
+
+    <!-- =====================================================
+         SELLER
+         ===================================================== -->
+
+    <div class="seller-card">
+
+        <h2>
+            Seller Account
+        </h2>
+
+        <div
+            id="sellerLoading"
+            class="loading">
+
+            Loading seller account...
+
+        </div>
+
+        <div
+            id="sellerInfo"
+            class="seller-info"
+            style="display:none;">
+
+            <div class="seller-item">
+
+                <small>
+                    Business
+                </small>
+
+                <strong id="sellerBusiness">
+                    -
+                </strong>
+
+            </div>
+
+            <div class="seller-item">
+
+                <small>
+                    Seller
+                </small>
+
+                <strong id="sellerName">
+                    -
+                </strong>
+
+            </div>
+
+            <div class="seller-item">
+
+                <small>
+                    Email
+                </small>
+
+                <strong id="sellerEmail">
+                    -
+                </strong>
+
+            </div>
+
+            <div class="seller-item">
+
+                <small>
+                    Seller ID
+                </small>
+
+                <strong id="sellerId">
+                    -
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         BASIC INFORMATION
+         ===================================================== -->
+
+    <div class="section">
+
+        <h2>
+            1. Product Information
+        </h2>
+
+        <div class="section-note">
+            Enter the main information customers will see
+            on the product page.
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field full">
+
+                <label>
+                    Product Title <span>*</span>
+                </label>
+
+                <input
+                    id="name"
+                    maxlength="100"
+                    placeholder="Example: Premium Fencing Stone 6 Feet"
+                    required>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Brand
+                </label>
+
+                <input
+                    id="brand"
+                    maxlength="150"
+                    placeholder="Example: HEMANTH">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    SKU / Seller Product Code
+                </label>
+
+                <input
+                    id="sku"
+                    maxlength="100"
+                    placeholder="Example: FST-6FT-001">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Manufacturer
+                </label>
+
+                <input
+                    id="manufacturer"
+                    maxlength="150"
+                    placeholder="Manufacturer name">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Model Number
+                </label>
+
+                <input
+                    id="modelNumber"
+                    maxlength="100"
+                    placeholder="Model number">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Size / Variant <span>*</span>
+                </label>
+
+                <input
+                    id="size"
+                    maxlength="100"
+                    placeholder="Example: 6 Feet">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Product Type
+                </label>
+
+                <input
+                    id="productType"
+                    maxlength="100"
+                    placeholder="Example: Fencing Stone">
+
+            </div>
+
+
+            <div class="field full">
+
+                <label>
+                    Product Description <span>*</span>
+                </label>
+
+                <textarea
+                    id="description"
+                    maxlength="1000"
+                    placeholder="Describe the product, usage, quality, features and important information."></textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         BULLET POINTS
+         ===================================================== -->
+
+    <div class="section">
+
+        <h2>
+            2. Key Features
+        </h2>
+
+        <div class="section-note">
+            Add short feature points customers can quickly
+            understand.
+        </div>
+
+        <div id="bulletContainer">
+
+            <div class="bullet-row">
+
+                <input
+                    class="bullet-input"
+                    placeholder="Example: Heavy duty construction">
+
+                <button
+                    type="button"
+                    class="remove-bullet"
+                    onclick="removeBullet(this)">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="bullet-row">
+
+                <input
+                    class="bullet-input"
+                    placeholder="Example: Suitable for agricultural land">
+
+                <button
+                    type="button"
+                    class="remove-bullet"
+                    onclick="removeBullet(this)">
+                    ×
+                </button>
+
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            class="add-bullet"
+            onclick="addBullet()">
+
+            + Add Feature
+
+        </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         CATEGORY
+         ===================================================== -->
+
+    <div class="section">
+
+        <h2>
+            3. Category & Classification
+        </h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+
+                <label>
+                    Category <span>*</span>
+                </label>
+
+                <select id="category">
+
+                    <option value="">
+                        Select category
+                    </option>
+
+                    <option>
+                        Construction & Fencing
+                    </option>
+
+                    <option>
+                        Grocery
+                    </option>
+
+                    <option>
+                        Fashion
+                    </option>
+
+                    <option>
+                        Electronics
+                    </option>
+
+                    <option>
+                        Furniture
+                    </option>
+
+                    <option>
+                        Agriculture
+                    </option>
+
+                    <option>
+                        Home & Kitchen
+                    </option>
+
+                    <option>
+                        Automotive
+                    </option>
+
+                    <option>
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Subcategory
+                </label>
+
+                <input
+                    id="subcategory"
+                    placeholder="Example: Fencing Materials">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Unit
+                </label>
+
+                <input
+                    id="unit"
+                    placeholder="piece / kg / box / litre">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Condition
+                </label>
+
+                <select id="condition">
+
+                    <option value="NEW">
+                        New
+                    </option>
+
+                    <option value="USED">
+                        Used
+                    </option>
+
+                    <option value="REFURBISHED">
+                        Refurbished
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PRICE
+         ===================================================== -->
+
+    <div class="section">
+
+        <h2>
+            4. Pricing
+        </h2>
+
+        <div class="section-note">
+            Enter the customer selling price and optional MRP.
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field">
+
+                <label>
+                    Selling Price (₹) <span>*</span>
+                </label>
+
+                <input
+                    id="price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="200">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    MRP / List Price (₹)
+                </label>
+
+                <input
+                    id="mrp"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="250">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         INVENTORY
+         ===================================================== -->
+
+    <div class="section">
+
+        <h2>
+            5. Inventory & Ordering
+        </h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+
+                <label>
+                    Available Stock <span>*</span>
+                </label>
+
+                <input
+                    id="stock"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value="100">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Minimum Order Quantity
+                </label>
+
+                <input
+                    id="minimumOrder"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PRODUCT DETAILS
+         ===================================================== -->
+
+    <div class="section">
+
+        <h2>
+            6. Product Details
+        </h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+
+                <label>
+                    Color
+                </label>
+
+                <input
+                    id="color"
+                    placeholder="Example: Natural Stone">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Material
+                </label>
+
+                <input
+                    id="material"
+                    placeholder="Example: Stone">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Weight
+                </label>
+
+                <input
+                    id="weight"
+                    placeholder="Example: 25 kg">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Dimensions
+                </label>
+
+                <input
+                    id="dimensions"
+                    placeholder="Example: 6 ft x 4 in x 4 in">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Warranty
+                </label>
+
+                <input
+                    id="warranty"
+                    placeholder="Example: 1 Year">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Country of Origin
+                </label>
+
+                <input
+                    id="countryOfOrigin"
+                    value="India">
+
+            </div>
+
+
+            <div class="field full">
+
+                <label>
+                    Search Keywords
+                </label>
+
+                <input
+                    id="searchKeywords"
+                    placeholder="fencing stone, farm fencing, boundary stone, 6 feet stone">
+
+                <div class="help">
+                    Separate keywords with commas.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SPECIFICATIONS
+         ===================================================== -->
+
+    <div class="section">
+
+        <h2>
+            7. Product Specifications
+        </h2>
+
+        <div class="section-note">
+            Add technical specifications customers should see.
+        </div>
+
+        <table class="spec-table">
+
+            <tr>
+
+                <th>
+                    Specification
+                </th>
+
+                <th>
+                    Value
+                </th>
+
+            </tr>
+
+            <tr>
+
+                <td>
+                    Material
+                </td>
+
+                <td>
+                    <input
+                        id="specMaterial"
+                        placeholder="Stone">
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>
+                    Size
+                </td>
+
+                <td>
+                    <input
+                        id="specSize"
+                        placeholder="6 Feet">
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>
+                    Application
+                </td>
+
+                <td>
+                    <input
+                        id="specApplication"
+                        placeholder="Agricultural / Property Fencing">
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>
+                    Finish
+                </td>
+
+                <td>
+                    <input
+                        id="specFinish"
+                        placeholder="Natural">
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>
+                    Product Type
+                </td>
+
+                <td>
+                    <input
+                        id="specProductType"
+                        placeholder="Fencing Stone">
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+
+    <!-- =====================================================
+         DELIVERY
+         ===================================================== -->
+
+    <div class="section">
+
+        <h2>
+            8. Delivery
+        </h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+
+                <label>
+                    Delivery Area
+                </label>
+
+                <input
+                    id="deliveryArea"
+                    placeholder="Tirupati and nearby areas">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Estimated Delivery (minutes)
+                </label>
+
+                <input
+                    id="estimatedDeliveryMinutes"
+                    type="number"
+                    min="0"
+                    placeholder="120">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    Seller Location
+                </label>
+
+                <input
+                    id="location"
+                    placeholder="Warehouse / Shop location">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    City
+                </label>
+
+                <input
+                    id="city"
+                    placeholder="Tirupati">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    State
+                </label>
+
+                <input
+                    id="state"
+                    placeholder="Andhra Pradesh">
+
+            </div>
+
+        </div>
+
+        <div class="switch-row">
+
+            <input
+                id="deliveryAvailable"
+                type="checkbox"
+                checked>
+
+            <label for="deliveryAvailable">
+                Delivery available for this product
+            </label>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         IMAGES
+         ===================================================== -->
+
+    <div class="section">
+
+        <h2>
+            9. Product Images
+        </h2>
+
+        <div class="section-note">
+            Upload multiple high-quality product images.
+            The first image becomes the main product image.
+        </div>
+
+        <div class="image-upload">
+
+            <strong>
+                Upload Product Photos
+            </strong>
+
+            <p>
+                Add the main image plus additional product
+                photos, specifications or usage photos.
+            </p>
+
+            <input
+                id="imageFiles"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                onchange="previewImages()">
+
+        </div>
+
+        <div
+            id="previewGrid"
+            class="preview-grid">
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PUBLISH
+         ===================================================== -->
+
+    <div class="section">
+
+        <h2>
+            10. Publishing
+        </h2>
+
+        <div class="switch-row">
+
+            <input
+                id="active"
+                type="checkbox"
+                checked>
+
+            <label for="active">
+                Publish product to marketplace
+            </label>
+
+        </div>
+
+        <div class="switch-row">
+
+            <input
+                id="featured"
+                type="checkbox">
+
+            <label for="featured">
+                Request featured product status
+            </label>
+
+        </div>
+
+    </div>
+
+
+    <div class="action-bar">
+
+        <div class="action-info">
+
+            Required fields are marked with *
+
+            <br>
+
+            Your product will use the authenticated seller
+            account.
+
+        </div>
+
+        <div class="actions">
+
+            <button
+                type="button"
+                class="draft"
+                onclick="saveProduct(false)">
+
+                SAVE AS DRAFT
+
+            </button>
+
+            <button
+                type="button"
+                class="publish"
+                onclick="saveProduct(true)">
+
+                PUBLISH PRODUCT
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    let seller = null;
+
+    let selectedFiles = [];
+
+
+    // =========================================================
+    // TOKEN
+    // =========================================================
+
+    function getToken() {
+
+        const keys = [
+            "token",
+            "jwt",
+            "accessToken",
+            "jwtToken",
+            "authToken"
+        ];
+
+        for (const key of keys) {
+
+            const localValue =
+                localStorage.getItem(key);
+
+            if (localValue) {
+                return localValue;
+            }
+
+            const sessionValue =
+                sessionStorage.getItem(key);
+
+            if (sessionValue) {
+                return sessionValue;
+            }
+        }
+
+        return null;
+    }
+
+
+    function authHeaders() {
+
+        const token = getToken();
+
+        if (!token) {
+            return {};
+        }
+
+        return {
+            "Authorization":
+                "Bearer " + token
+        };
+    }
+
+
+    // =========================================================
+    // STATUS
+    // =========================================================
+
+    function showStatus(message, type) {
+
+        const box =
+            document.getElementById("status");
+
+        box.textContent = message;
+
+        box.className =
+            "status " + type;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    // =========================================================
+    // LOAD SELLER
+    // =========================================================
+
+    async function loadSeller() {
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/sellers/me",
+                    {
+                        headers: {
+                            ...authHeaders()
+                        }
+                    }
+                );
+
+            if (response.status === 401) {
+
+                showStatus(
+                    "Please login as a seller first.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (!response.ok) {
+
+                const text =
+                    await response.text();
+
+                throw new Error(
+                    text ||
+                    "Seller account could not be loaded."
+                );
+            }
+
+            seller =
+                await response.json();
+
+            document.getElementById(
+                "sellerLoading"
+            ).style.display = "none";
+
+            document.getElementById(
+                "sellerInfo"
+            ).style.display = "grid";
+
+            document.getElementById(
+                "sellerBusiness"
+            ).textContent =
+                seller.businessName ||
+                seller.name ||
+                "-";
+
+            document.getElementById(
+                "sellerName"
+            ).textContent =
+                seller.name || "-";
+
+            document.getElementById(
+                "sellerEmail"
+            ).textContent =
+                seller.email || "-";
+
+            document.getElementById(
+                "sellerId"
+            ).textContent =
+                seller.id || "-";
+
+            /*
+             * Pre-fill seller location information.
+             */
+            document.getElementById(
+                "location"
+            ).value =
+                seller.address || "";
+
+            document.getElementById(
+                "city"
+            ).value =
+                seller.city || "";
+
+            document.getElementById(
+                "state"
+            ).value =
+                seller.state || "";
+
+        } catch (error) {
+
+            showStatus(
+                error.message ||
+                "Unable to load seller.",
+                "error"
+            );
+        }
+    }
+
+
+    // =========================================================
+    // BULLETS
+    // =========================================================
+
+    function addBullet() {
+
+        const container =
+            document.getElementById(
+                "bulletContainer"
+            );
+
+        const row =
+            document.createElement("div");
+
+        row.className =
+            "bullet-row";
+
+        row.innerHTML = `
+            <input
+                class="bullet-input"
+                placeholder="Enter another product feature">
+
+            <button
+                type="button"
+                class="remove-bullet"
+                onclick="removeBullet(this)">
+                ×
+            </button>
+        `;
+
+        container.appendChild(row);
+    }
+
+
+    function removeBullet(button) {
+
+        const rows =
+            document.querySelectorAll(
+                ".bullet-row"
+            );
+
+        if (rows.length <= 1) {
+            return;
+        }
+
+        button.parentElement.remove();
+    }
+
+
+    // =========================================================
+    // IMAGE PREVIEW
+    // =========================================================
+
+    function previewImages() {
+
+        const input =
+            document.getElementById(
+                "imageFiles"
+            );
+
+        selectedFiles =
+            Array.from(input.files || []);
+
+        const grid =
+            document.getElementById(
+                "previewGrid"
+            );
+
+        grid.innerHTML = "";
+
+        selectedFiles.forEach(
+            (file, index) => {
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+                card.className =
+                    "preview";
+
+                const image =
+                    document.createElement(
+                        "img"
+                    );
+
+                const body =
+                    document.createElement(
+                        "div"
+                    );
+
+                body.className =
+                    "preview-body";
+
+                if (index === 0) {
+
+                    const badge =
+                        document.createElement(
+                            "span"
+                        );
+
+                    badge.className =
+                        "main-label";
+
+                    badge.textContent =
+                        "MAIN IMAGE";
+
+                    body.appendChild(badge);
+                }
+
+                const number =
+                    document.createElement(
+                        "div"
+                    );
+
+                number.className =
+                    "image-number";
+
+                number.textContent =
+                    "Image " +
+                    (index + 1) +
+                    " — " +
+                    file.name;
+
+                body.appendChild(number);
+
+                card.appendChild(image);
+
+                card.appendChild(body);
+
+                grid.appendChild(card);
+
+                const reader =
+                    new FileReader();
+
+                reader.onload = function(event) {
+
+                    image.src =
+                        event.target.result;
+                };
+
+                reader.readAsDataURL(file);
+            }
+        );
+    }
+
+
+    // =========================================================
+    // COLLECT BULLETS
+    // =========================================================
+
+    function collectBulletPoints() {
+
+        return Array.from(
+            document.querySelectorAll(
+                ".bullet-input"
+            )
+        )
+        .map(input =>
+            input.value.trim()
+        )
+        .filter(value =>
+            value.length > 0
+        );
+    }
+
+
+    // =========================================================
+    // SPECIFICATIONS
+    // =========================================================
+
+    function collectSpecifications() {
+
+        const specifications = {};
+
+        const material =
+            document.getElementById(
+                "specMaterial"
+            ).value.trim();
+
+        const size =
+            document.getElementById(
+                "specSize"
+            ).value.trim();
+
+        const application =
+            document.getElementById(
+                "specApplication"
+            ).value.trim();
+
+        const finish =
+            document.getElementById(
+                "specFinish"
+            ).value.trim();
+
+        const productType =
+            document.getElementById(
+                "specProductType"
+            ).value.trim();
+
+        if (material) {
+            specifications.Material =
+                material;
+        }
+
+        if (size) {
+            specifications.Size =
+                size;
+        }
+
+        if (application) {
+            specifications.Application =
+                application;
+        }
+
+        if (finish) {
+            specifications.Finish =
+                finish;
+        }
+
+        if (productType) {
+            specifications.ProductType =
+                productType;
+        }
+
+        return specifications;
+    }
+
+
+    // =========================================================
+    // BUILD PRODUCT
+    // =========================================================
+
+    function buildProduct(publish) {
+
+        const price =
+            Number(
+                document.getElementById(
+                    "price"
+                ).value
+            );
+
+        const mrp =
+            Number(
+                document.getElementById(
+                    "mrp"
+                ).value || 0
+            );
+
+        const stock =
+            Number(
+                document.getElementById(
+                    "stock"
+                ).value || 0
+            );
+
+        const minimumOrder =
+            Number(
+                document.getElementById(
+                    "minimumOrder"
+                ).value || 1
+            );
+
+        return {
+
+            name:
+                document.getElementById(
+                    "name"
+                ).value.trim(),
+
+            description:
+                document.getElementById(
+                    "description"
+                ).value.trim(),
+
+            size:
+                document.getElementById(
+                    "size"
+                ).value.trim(),
+
+            brand:
+                document.getElementById(
+                    "brand"
+                ).value.trim(),
+
+            sku:
+                document.getElementById(
+                    "sku"
+                ).value.trim(),
+
+            manufacturer:
+                document.getElementById(
+                    "manufacturer"
+                ).value.trim(),
+
+            modelNumber:
+                document.getElementById(
+                    "modelNumber"
+                ).value.trim(),
+
+            color:
+                document.getElementById(
+                    "color"
+                ).value.trim(),
+
+            material:
+                document.getElementById(
+                    "material"
+                ).value.trim(),
+
+            weight:
+                document.getElementById(
+                    "weight"
+                ).value.trim(),
+
+            dimensions:
+                document.getElementById(
+                    "dimensions"
+                ).value.trim(),
+
+            condition:
+                document.getElementById(
+                    "condition"
+                ).value,
+
+            warranty:
+                document.getElementById(
+                    "warranty"
+                ).value.trim(),
+
+            countryOfOrigin:
+                document.getElementById(
+                    "countryOfOrigin"
+                ).value.trim(),
+
+            bulletPoints:
+                collectBulletPoints(),
+
+            searchKeywords:
+                document.getElementById(
+                    "searchKeywords"
+                ).value.trim(),
+
+            price: price,
+
+            mrp: mrp,
+
+            category:
+                document.getElementById(
+                    "category"
+                ).value,
+
+            subcategory:
+                document.getElementById(
+                    "subcategory"
+                ).value.trim(),
+
+            productType:
+                document.getElementById(
+                    "productType"
+                ).value.trim(),
+
+            unit:
+                document.getElementById(
+                    "unit"
+                ).value.trim(),
+
+            minimumOrder:
+                minimumOrder,
+
+            stock:
+                stock,
+
+            active:
+                publish,
+
+            featured:
+                document.getElementById(
+                    "featured"
+                ).checked,
+
+            deliveryAvailable:
+                document.getElementById(
+                    "deliveryAvailable"
+                ).checked,
+
+            location:
+                document.getElementById(
+                    "location"
+                ).value.trim(),
+
+            city:
+                document.getElementById(
+                    "city"
+                ).value.trim(),
+
+            state:
+                document.getElementById(
+                    "state"
+                ).value.trim(),
+
+            latitude:
+                seller &&
+                seller.latitude != null
+                    ? seller.latitude
+                    : null,
+
+            longitude:
+                seller &&
+                seller.longitude != null
+                    ? seller.longitude
+                    : null,
+
+            specifications:
+                collectSpecifications(),
+
+            estimatedDeliveryMinutes:
+                Number(
+                    document.getElementById(
+                        "estimatedDeliveryMinutes"
+                    ).value || 0
+                ),
+
+            deliveryArea:
+                document.getElementById(
+                    "deliveryArea"
+                ).value.trim(),
+
+            images: []
+        };
+    }
+
+
+    // =========================================================
+    // VALIDATION
+    // =========================================================
+
+    function validateProduct(product) {
+
+        if (!product.name) {
+            return "Product title is required.";
+        }
+
+        if (!product.description) {
+            return "Product description is required.";
+        }
+
+        if (!product.size) {
+            return "Product size is required.";
+        }
+
+        if (!product.category) {
+            return "Please select a category.";
+        }
+
+        if (
+            !Number.isFinite(product.price) ||
+            product.price <= 0
+        ) {
+            return "Selling price must be greater than zero.";
+        }
+
+        if (
+            product.mrp > 0 &&
+            product.price > product.mrp
+        ) {
+            return "Selling price cannot be greater than MRP.";
+        }
+
+        if (product.stock < 0) {
+            return "Stock cannot be negative.";
+        }
+
+        if (product.minimumOrder < 1) {
+            return "Minimum order must be at least 1.";
+        }
+
+        return null;
+    }
+
+
+    // =========================================================
+    // SAVE PRODUCT
+    // =========================================================
+
+    async function saveProduct(publish) {
+
+        if (!seller || !seller.id) {
+
+            showStatus(
+                "Seller account is not loaded.",
+                "error"
+            );
+
+            return;
+        }
+
+        const product =
+            buildProduct(publish);
+
+        const validation =
+            validateProduct(product);
+
+        if (validation) {
+
+            showStatus(
+                validation,
+                "error"
+            );
+
+            return;
+        }
+
+        const publishButton =
+            document.querySelector(
+                ".publish"
+            );
+
+        const draftButton =
+            document.querySelector(
+                ".draft"
+            );
+
+        publishButton.disabled = true;
+        draftButton.disabled = true;
+
+        publishButton.textContent =
+            publish
+                ? "CREATING PRODUCT..."
+                : "SAVING...";
+
+        try {
+
+            const response =
+                await fetch(
+                    "/api/sellers/" +
+                    encodeURIComponent(
+                        seller.id
+                    ) +
+                    "/products",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json",
+
+                            ...authHeaders()
+                        },
+
+                        body:
+                            JSON.stringify(
+                                product
+                            )
+                    }
+                );
+
+            const text =
+                await response.text();
+
+            let savedProduct;
+
+            try {
+                savedProduct =
+                    JSON.parse(text);
+            } catch {
+                savedProduct = null;
+            }
+
+            if (!response.ok) {
+
+                throw new Error(
+                    text ||
+                    "Product could not be created."
+                );
+            }
+
+            if (
+                !savedProduct ||
+                !savedProduct.id
+            ) {
+
+                throw new Error(
+                    "Product was created but no product ID was returned."
+                );
+            }
+
+            // =================================================
+            // UPLOAD IMAGES AFTER PRODUCT CREATION
+            // =================================================
+
+            if (selectedFiles.length > 0) {
+
+                await uploadImages(
+                    seller.id,
+                    savedProduct.id
+                );
+            }
+
+            showStatus(
+                publish
+                    ? "Product published successfully."
+                    : "Product saved as draft successfully.",
+                "success"
+            );
+
+            /*
+             * Keep the created product available for
+             * seller-product-images.html and marketplace.
+             */
+            localStorage.setItem(
+                "hemanth_last_created_product",
+                JSON.stringify(
+                    savedProduct
+                )
+            );
+
+            /*
+             * Give the seller a short confirmation,
+             * then open product photo manager.
+             */
+            setTimeout(() => {
+
+                window.location.href =
+                    "/seller-product-images.html";
+
+            }, 1500);
+
+        } catch (error) {
+
+            showStatus(
+                error.message ||
+                "Unable to save product.",
+                "error"
+            );
+
+            publishButton.disabled = false;
+            draftButton.disabled = false;
+
+            publishButton.textContent =
+                "PUBLISH PRODUCT";
+        }
+    }
+
+
+    // =========================================================
+    // UPLOAD MULTIPLE IMAGES
+    // =========================================================
+
+    async function uploadImages(
+            sellerId,
+            productId) {
+
+        if (!selectedFiles.length) {
+            return;
+        }
+
+        const formData =
+            new FormData();
+
+        selectedFiles.forEach(file => {
+
+            formData.append(
+                "images",
+                file
+            );
+        });
+
+        const response =
+            await fetch(
+                "/api/sellers/" +
+                encodeURIComponent(
+                    sellerId
+                ) +
+                "/products/" +
+                encodeURIComponent(
+                    productId
+                ) +
+                "/images/upload",
+                {
+                    method: "POST",
+
+                    headers: {
+                        ...authHeaders()
+                    },
+
+                    body: formData
+                }
+            );
+
+        if (!response.ok) {
+
+            const message =
+                await response.text();
+
+            throw new Error(
+                message ||
+                "Product was created but image upload failed."
+            );
+        }
+    }
+
+
+    // =========================================================
+    // INITIALIZE
+    // =========================================================
+
+    loadSeller();
+
+</script>
+
+</body>
+
+</html>

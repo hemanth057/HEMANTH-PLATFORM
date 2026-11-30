@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEMANTH | Bus Booking India</title>
+<style>
+:root {
+ --bg:#101010; --panel:#181818; --panel2:#222;
+ --line:#383838; --white:#f5f5f5; --muted:#aaa;
+ --orange:#ed695b; --gold:#ffbd59; --green:#31c987;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;font-size:14px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1380px,96%);margin:auto}
+header{background:#101010;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:950;color:var(--orange)}
+.logo span{color:white}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#aaa}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap}
+.navlinks button,.navlinks a{background:transparent;color:#ddd;border:0;text-decoration:none;padding:12px;font-weight:bold}
+.navlinks button:hover,.navlinks a:hover{color:var(--orange)}
+.searchbar{background:#171717;border-bottom:1px solid var(--line);padding:13px 0}
+.searchgrid{display:grid;grid-template-columns:1fr 1fr 180px 130px;gap:9px}
+.field{background:#242424;border:1px solid #424242;padding:10px 13px;border-radius:8px}
+.field label{display:block;color:#aaa;font-size:10px;font-weight:bold;margin-bottom:5px;letter-spacing:1px}
+.field input,.field select{background:transparent;color:white;border:0;outline:0;width:100%;min-width:0}
+input[type=date]{color-scheme:dark}
+.primary{background:var(--orange);color:white;border:0;border-radius:8px;padding:12px 17px;font-weight:900}
+.secondary{background:#292929;color:white;border:1px solid #555;border-radius:8px;padding:10px 14px}
+.hero{margin:18px 0;background:linear-gradient(110deg,#422519,#171717 65%,#332019);border:1px solid #60402e;border-radius:13px;padding:30px}
+.hero small{color:var(--gold);font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(27px,4vw,43px);margin:13px 0}
+.hero p{color:#ccc;line-height:1.6;max-width:700px}
+.offers,.rtc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0}
+.offer,.rtc{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px}
+.offer strong{color:var(--gold)}
+.offer p,.rtc p{color:var(--muted);font-size:12px;line-height:1.5}
+.rtc-grid{grid-template-columns:repeat(4,1fr)}
+.rtc h3{margin:0 0 8px}
+.rtc button{background:transparent;border:1px solid var(--orange);color:var(--orange);padding:8px;border-radius:6px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 13px}
+.section-title h2{font-size:20px;margin:0}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.tag{font-size:10px;font-weight:bold;color:#ffda9c;background:#49341b;padding:6px 9px;border-radius:5px}
+.hidden{display:none!important}
+.results-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:15px}
+.filters,.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px}
+.filters{height:max-content}
+.filters h3{margin-top:0}
+.filter-group{border-top:1px solid #393939;padding:13px 0}
+.filter-group h4{margin:0 0 10px}
+.filter-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filter-options label{border:1px solid #444;border-radius:6px;padding:8px;font-size:11px}
+input[type=checkbox],input[type=radio]{accent-color:var(--orange)}
+.filters input[type=range]{width:100%;accent-color:var(--orange)}
+.filters select,.results-head select{background:#222;color:white;border:1px solid #444;padding:10px;border-radius:7px;width:100%}
+.results-head{background:#202020;border:1px solid var(--line);border-radius:9px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.results-head select{width:auto}
+.bus-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;margin-top:12px;padding:16px}
+.bus-head{display:grid;grid-template-columns:1.3fr .65fr .65fr .7fr;gap:12px;align-items:center}
+.bus-name{font-size:15px;font-weight:900}
+.bus-type{font-size:12px;color:#aaa;margin-top:6px}
+.bus-time{font-size:21px;font-weight:900}
+.bus-time small{display:block;color:#999;font-size:10px;font-weight:normal;margin-top:4px}
+.bus-bottom{border-top:1px solid #383838;padding-top:12px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bus-fare{color:var(--gold);font-size:22px;font-weight:900}
+.amenities{color:#aaa;font-size:11px;line-height:1.8}
+.panel{margin-bottom:14px}
+.panel h3{margin:0 0 14px;font-size:17px}
+.stepbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.step{padding:10px 14px;border:1px solid #444;border-radius:7px;color:#aaa;font-weight:bold}
+.step.active{border-color:var(--orange);color:var(--orange)}
+.booking-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:14px}
+.deck{background:#202020;border:1px solid #555;border-radius:9px;padding:15px;margin:13px 0}
+.deck-title{display:flex;justify-content:space-between;gap:10px;font-weight:bold;margin-bottom:14px}
+.seat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;max-width:490px;margin:auto}
+.seat{height:49px;background:#f1f1f1;color:#222;border:1px solid #888;border-radius:7px;font-size:11px;font-weight:bold}
+.seat.selected{background:var(--green);color:#082c1c;border-color:var(--green)}
+.seat.booked{background:#737373;color:#ddd;cursor:not-allowed}
+.seat.reserved{border-bottom:4px solid #e68caf}
+.seat-legend{display:flex;gap:13px;flex-wrap:wrap;color:#bbb;font-size:11px;margin-top:15px}
+.legend-dot{width:12px;height:12px;display:inline-block;border-radius:3px}
+.point{display:flex;gap:10px;padding:12px;border:1px solid #414141;border-radius:8px;margin:8px 0;align-items:flex-start}
+.point input{margin-top:4px}
+.point small{display:block;color:#aaa;margin-top:5px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-field label{display:block;color:#aaa;font-size:11px;font-weight:bold;margin-bottom:6px}
+.form-field input,.form-field select{width:100%;background:#101010;color:white;border:1px solid #484848;padding:12px;border-radius:7px}
+.summary-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #393939}
+.total{font-size:21px;color:var(--gold);font-weight:900}
+.notice{background:#302311;border:1px solid #76521f;color:#ffdb9b;padding:12px;border-radius:8px;font-size:12px;line-height:1.6;margin:12px 0}
+.actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:17px}
+.payment-method{border:1px solid #444;padding:13px;border-radius:8px;margin:9px 0}
+.ticket{background:#102b21;border:1px solid #287b59;border-radius:12px;padding:20px}
+.ticket h2{color:#76e2ad}
+.ticket-ref{font-size:22px;font-weight:900;color:var(--gold)}
+footer{margin-top:35px;padding:24px 0;border-top:1px solid #333;color:#888}
+@media(max-width:850px){.results-layout,.booking-grid{grid-template-columns:1fr}.rtc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.searchgrid{grid-template-columns:1fr 1fr}.offers{grid-template-columns:1fr}.rtc-grid{grid-template-columns:1fr 1fr}.bus-head{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.seat-grid{gap:5px}.seat{height:42px;font-size:10px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <div class="logo">HEMANTH<span>.</span><small>TRAVEL & MOBILITY</small></div>
+  <nav class="navlinks">
+   <a href="index.html">Home</a>
+   <button id="navBus">Buses</button>
+   <a href="travel-booking.html?mode=train">Trains</a>
+   <a href="travel-booking.html?mode=flight">Flights</a>
+   <button id="navBookings">My Bookings</button>
+  </nav>
+ </div>
+</header>
+
+<div class="searchbar">
+ <div class="container">
+  <form id="searchForm" class="searchgrid">
+   <div class="field"><label>LEAVING FROM</label><input id="from" list="cityList" value="Bengaluru" autocomplete="off" required></div>
+   <div class="field"><label>GOING TO</label><input id="to" list="cityList" value="Hyderabad" autocomplete="off" required></div>
+   <div class="field"><label>DEPARTURE DATE</label><input id="journeyDate" type="date" required></div>
+   <button class="primary">Search Buses ›</button>
+  </form>
+  <datalist id="cityList"></datalist>
+  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+   <button class="secondary" id="today">Today</button>
+   <button class="secondary" id="tomorrow">Tomorrow</button>
+   <button class="secondary" id="swap">⇄ Swap cities</button>
+  </div>
+ </div>
+</div>
+
+<main class="container">
+
+<section id="home">
+ <div class="hero">
+  <small>HEMANTH INDIA BUS BOOKING</small>
+  <h1>Find your bus. Choose your seat. Enjoy your journey.</h1>
+  <p>Compare demo bus services, timings, fares, amenities and seat layouts for routes across India.</p>
+ </div>
+ <div class="offers">
+  <div class="offer"><strong>HEMANTH FIRST</strong><p>Sample first-booking offer</p></div>
+  <div class="offer"><strong>GROUP JOURNEY</strong><p>Sample group-booking offer</p></div>
+  <div class="offer"><strong>TRAVEL COMFORT</strong><p>Compare bus types and amenities</p></div>
+ </div>
+ <div class="section-title"><h2>Popular RTC Services</h2><span class="tag">DEMO DATA</span></div>
+ <div class="rtc-grid" id="rtcGrid"></div>
+</section>
+
+<section id="results" class="hidden">
+ <div class="section-title">
+  <div><h2 id="routeTitle"></h2><div class="muted" id="routeMeta"></div></div>
+  <span class="tag">SIMULATED SERVICES</span>
+ </div>
+ <div class="results-layout">
+  <aside class="filters">
+   <h3>Filters <button class="secondary" id="clearFilters">Clear</button></h3>
+   <div class="filter-group"><h4>Bus Type</h4>
+    <div class="filter-options">
+     <label><input class="type-filter" type="checkbox" value="AC"> AC</label>
+     <label><input class="type-filter" type="checkbox" value="Non-AC"> Non-AC</label>
+     <label><input class="type-filter" type="checkbox" value="Sleeper"> Sleeper</label>
+     <label><input class="type-filter" type="checkbox" value="Seater"> Seater</label>
+     <label><input class="type-filter" type="checkbox" value="Semi-Sleeper"> Semi-Sleeper</label>
+    </div>
+   </div>
+   <div class="filter-group"><h4>Maximum fare</h4>
+    <input type="range" id="maxFare" min="300" max="5000" value="5000">
+    <div class="muted">Up to ₹<span id="maxFareLabel">5000</span></div>
+   </div>
+   <div class="filter-group"><h4>Departure time</h4>
+    <div class="filter-options">
+     <label><input class="time-filter" type="checkbox" value="morning"> Before 10 AM</label>
+     <label><input class="time-filter" type="checkbox" value="day"> 10 AM–5 PM</label>
+     <label><input class="time-filter" type="checkbox" value="evening"> 5 PM–11 PM</label>
+     <label><input class="time-filter" type="checkbox" value="night"> After 11 PM</label>
+    </div>
+   </div>
+   <div class="filter-group"><h4>Operator</h4><select id="operatorFilter"><option value="all">All operators</option></select></div>
+  </aside>
+  <div>
+   <div class="results-head"><b id="resultCount"></b>
+    <select id="sort">
+     <option value="recommended">Recommended</option>
+     <option value="price">Price: low to high</option>
+     <option value="departure">Departure time</option>
+     <option value="rating">Rating</option>
+    </select>
+   </div>
+   <div id="busList"></div>
+  </div>
+ </div>
+</section>
+
+<section id="seatPage" class="hidden">
+ <div class="section-title"><div><h2>Select seats</h2><div class="muted" id="seatBusInfo"></div></div><span class="tag">STEP 1</span></div>
+ <div class="stepbar"><span class="step active">1. Seats & pickup</span><span class="step">2. Passenger details</span><span class="step">3. Payment</span></div>
+ <div class="booking-grid">
+  <div class="panel">
+   <h3>Bus seat layout</h3>
+   <div class="notice">All seats shown are simulated. Select the seats you want to book.</div>
+   <div id="seatLayouts"></div>
+   <div class="seat-legend">
+    <span><i class="legend-dot" style="background:#eee"></i> Available</span>
+    <span><i class="legend-dot" style="background:#31c987"></i> Selected</span>
+    <span><i class="legend-dot" style="background:#737373"></i> Booked</span>
+    <span><i class="legend-dot" style="background:#e68caf"></i> Reserved demo seat</span>
+   </div>
+  </div>
+  <div>
+   <div class="panel"><h3>Boarding point</h3><div id="boardingList"></div></div>
+   <div class="panel"><h3>Dropping point</h3><div id="droppingList"></div></div>
+   <div class="panel">
+    <h3>Fare details</h3>
+    <div class="summary-row"><span>Selected seats</span><b id="selectedSeatText">None</b></div>
+    <div class="summary-row"><span>Base fare</span><b id="baseFare">₹0</b></div>
+    <div class="summary-row"><span>Taxes & fee (demo)</span><b id="taxes">₹0</b></div>
+    <div class="summary-row"><b>Total</b><b class="total" id="seatGrandTotal">₹0</b></div>
+    <button class="primary" style="width:100%;margin-top:15px" id="toPassenger">Continue</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="passengerPage" class="hidden">
+ <div class="section-title"><h2>Passenger information</h2><span class="tag">STEP 2</span></div>
+ <div class="stepbar"><span class="step">1. Seats & pickup</span><span class="step active">2. Passenger details</span><span class="step">3. Payment</span></div>
+ <div class="booking-grid">
+  <div>
+   <div class="panel"><h3>Contact details</h3><div class="form-grid">
+    <div class="form-field"><label>Mobile number</label><input id="mobile" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number"></div>
+    <div class="form-field"><label>Email address</label><input id="email" type="email" placeholder="Email address"></div>
+   </div></div>
+   <div class="panel"><h3>Passenger details</h3><div id="passengerForms"></div></div>
+  </div>
+  <div class="panel">
+   <h3>Journey review</h3><div id="passengerJourney"></div>
+   <div class="summary-row"><span>Boarding</span><b id="reviewBoarding"></b></div>
+   <div class="summary-row"><span>Dropping</span><b id="reviewDropping"></b></div>
+   <div class="summary-row"><span>Seats</span><b id="reviewSeats"></b></div>
+   <div class="summary-row"><b>Total fare</b><b class="total" id="passengerTotal"></b></div>
+   <div class="actions"><button class="secondary" id="backSeats">Back</button><button class="primary" id="toReview">Review booking</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="reviewPage" class="hidden">
+ <div class="section-title"><h2>Review your bus booking</h2><span class="tag">BEFORE PAYMENT</span></div>
+ <div class="booking-grid">
+  <div class="panel"><h3>Complete journey information</h3><div id="reviewFull"></div></div>
+  <div class="panel">
+   <h3>Fare summary</h3>
+   <div class="summary-row"><span>Ticket fare</span><b id="reviewBase"></b></div>
+   <div class="summary-row"><span>Demo taxes and fee</span><b id="reviewTax"></b></div>
+   <div class="summary-row"><span>Coupon discount</span><b id="discount"></b></div>
+   <div class="form-field" style="margin-top:12px"><label>COUPON CODE</label><input id="coupon" placeholder="Try HEMANTH10"></div>
+   <button class="secondary" id="applyCoupon" style="margin-top:8px">Apply coupon</button>
+   <div class="summary-row"><b>Amount payable</b><b class="total" id="reviewTotal"></b></div>
+   <div class="actions"><button class="secondary" id="backPassenger">Back</button><button class="primary" id="toPayment">Continue to payment</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="paymentPage" class="hidden">
+ <div class="section-title"><h2>Payment selection</h2><span class="tag">STEP 3</span></div>
+ <div class="booking-grid">
+  <div class="panel">
+   <h3>Choose a demo payment method</h3>
+   <div class="notice">SIMULATED PAYMENT. No real bank, UPI, card, wallet or payment gateway is contacted. Do not enter real payment credentials.</div>
+   <label class="payment-method"><input type="radio" name="paymentMethod" value="UPI Demo" checked> UPI payment (demo)</label>
+   <label class="payment-method"><input type="radio" name="paymentMethod" value="Card Demo"> Credit / debit card (demo)</label>
+   <label class="payment-method"><input type="radio" name="paymentMethod" value="Net Banking Demo"> Net banking (demo)</label>
+   <label class="payment-method"><input type="radio" name="paymentMethod" value="Wallet Demo"> Wallet (demo)</label>
+   <div class="actions"><button class="secondary" id="backReview">Back</button><button class="primary" id="payNow">Simulate payment</button></div>
+  </div>
+  <div class="panel"><h3>Booking summary</h3><div id="paymentSummary"></div><div class="summary-row"><b>Total demo amount</b><b class="total" id="paymentAmount"></b></div></div>
+ </div>
+</section>
+
+<section id="paymentResult" class="hidden">
+ <div class="panel">
+  <h2 id="paymentResultTitle"></h2><p id="paymentResultText" class="muted"></p>
+  <div class="actions"><button class="secondary" id="retryPayment">Return to payment</button><button class="primary" id="successContinue">View booking</button></div>
+ </div>
+</section>
+
+<section id="ticketPage" class="hidden">
+ <div class="ticket">
+  <div class="tag">HEMANTH DEMO E-TICKET</div>
+  <h2>✓ Booking confirmed</h2>
+  <p class="muted">This is a demonstration ticket and is not valid for boarding or travel.</p>
+  <div class="ticket-ref" id="ticketReference"></div>
+  <div id="ticketDetails"></div>
+  <div class="actions"><button class="secondary" onclick="window.print()">Print demo ticket</button><button class="primary" id="ticketNewSearch">Search another bus</button></div>
+ </div>
+</section>
+
+<section id="bookingsPage" class="hidden">
+ <div class="section-title"><h2>My demo bookings</h2></div><div id="myBookingsList"></div>
+</section>
+
+</main>
+<footer><div class="container">© 2026 HEMANTH Travel · Pan-India mock booking simulator · Not for actual travel.</div></footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const cities = [
+"Agra","Ahmedabad","Ajmer","Amritsar","Anand","Aurangabad","Bengaluru",
+"Belagavi","Bhopal","Bhubaneswar","Chandigarh","Chennai","Coimbatore",
+"Cuttack","Dehradun","Delhi","Dharamshala","Durgapur","Goa","Guntur",
+"Guwahati","Gwalior","Haridwar","Hubballi","Hyderabad","Indore","Jaipur",
+"Jabalpur","Jammu","Jodhpur","Kanpur","Kochi","Kolkata","Kota","Kozhikode",
+"Lucknow","Madurai","Mangaluru","Manali","Mumbai","Mysuru","Nagpur",
+"Nashik","Nellore","Noida","Ooty","Patna","Pondicherry","Pune","Raipur",
+"Rajkot","Ranchi","Salem","Shimla","Siliguri","Surat","Thane",
+"Thiruvananthapuram","Tiruchirappalli","Tirupati","Udaipur","Vadodara",
+"Varanasi","Vijayawada","Visakhapatnam","Warangal"
+];
+
+cities.sort();
+$("cityList").innerHTML = cities.map(c => `<option value="${c}"></option>`).join("");
+
+const rtcOperators = [
+ ["APSRTC","Andhra Pradesh State Road Transport Corporation"],
+ ["TGSRTC","Telangana State Road Transport Corporation"],
+ ["KSRTC","Karnataka State Road Transport Corporation"],
+ ["MSRTC","Maharashtra State Road Transport Corporation"],
+ ["GSRTC","Gujarat State Road Transport Corporation"],
+ ["UPSRTC","Uttar Pradesh State Road Transport Corporation"],
+ ["RSRTC","Rajasthan State Road Transport Corporation"],
+ ["OSRTC","Odisha State Road Transport Corporation"]
+];
+
+rtcOperators.forEach(([name,full]) => {
+ const d=document.createElement("div");
+ d.className="rtc";
+ const h=document.createElement("h3");h.textContent=name;
+ const p=document.createElement("p");p.textContent=full+" · Demo service";
+ const b=document.createElement("button");b.textContent="Explore routes";
+ b.onclick=()=>{$("from").value=name==="APSRTC"?"Vijayawada":name==="TGSRTC"?"Hyderabad":name==="KSRTC"?"Bengaluru":"Mumbai";$("searchForm").requestSubmit()};
+ d.append(h,p,b);$("rtcGrid").append(d);
+});
+
+const pages=["home","results","seatPage","passengerPage","reviewPage","paymentPage","paymentResult","ticketPage","bookingsPage"];
+function showPage(id){
+ pages.forEach(p=>$(p).classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+const now=new Date();
+const localToday=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$("journeyDate").min=localToday;$("journeyDate").value=localToday;
+function setDate(days){
+ const d=new Date();d.setDate(d.getDate()+days);
+ $("journeyDate").value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+$("today").onclick=()=>setDate(0);
+$("tomorrow").onclick=()=>setDate(1);
+$("swap").onclick=()=>{const a=$("from").value;$("from").value=$("to").value;$("to").value=a};
+
+let search={};
+let services=[];
+let selectedBus=null;
+let selectedSeats=[];
+let boardingPoint=null;
+let droppingPoint=null;
+let passengerData=[];
+let couponDiscount=0;
+let bookingTotal=0;
+let pendingBooking=null;
+
+const money=n=>"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});
+
+function hashText(t){
+ let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;
+ return h;
+}
+
+function routeDuration(from,to){
+ const h=7+(hashText(from+to)%8);
+ return h;
+}
+
+function makeServices(from,to){
+ const seed=hashText(from+"-"+to);
+ const duration=routeDuration(from,to);
+ const operators=[
+  "HEMANTH Royal Travels","Southern Demo Express","National Demo Coaches",
+  "Intercity Sample Travels","RTC Demo Services","Premium Journey Lines",
+  "Bharat Demo Bus","CityLink Test Travels"
+ ];
+ const types=[
+  "AC Sleeper (2+1)","Non-AC Sleeper (2+1)","AC Seater (2+2)",
+  "AC Semi-Sleeper (2+2)","Non-AC Seater (2+2)","Volvo AC Sleeper (2+1)"
+ ];
+ const starts=["05:45","07:30","09:15","12:30","15:45","18:00","20:30","22:15","23:30"];
+ const pointsFrom=[
+  from+" Central Bus Station",from+" Main Bus Stand",
+  from+" City Pickup Point",from+" Junction"
+ ];
+ const pointsTo=[
+  to+" Central Bus Station",to+" Main Bus Stand",
+  to+" City Drop Point",to+" Junction"
+ ];
+ const out=[];
+ for(let i=0;i<8;i++){
+  const n=(seed+i*17)%1000;
+  const type=types[(seed+i*3)%types.length];
+  const depart=starts[(seed+i*2)%starts.length];
+  const [hh,mm]=depart.split(":").map(Number);
+  const total=hh*60+mm+duration*60;
+  const arrive=String(Math.floor(total/60)%24).padStart(2,"0")+":"+String(total%60).padStart(2,"0");
+  out.push({
+   id:"HEM-"+String(seed%9000).padStart(4,"0")+"-"+i,
+   operator:operators[(seed+i)%operators.length],
+   name:["ROYAL","EXPRESS","INTERCITY","PREMIUM","COMFORT","NIGHT RIDER","BHARAT","CITY LINK"][i]+" "+(i+1),
+   type,depart,arrive,duration:duration+"h "+(i%2?"30m":"00m"),
+   fare:500+(n%1400),rating:(3.7+(n%13)/10).toFixed(1),
+   seats:8+(n%24),amenities:["Charging point","Water bottle","Reading light","Blanket","GPS demo"].slice(0,2+(i%4)),
+   boarding:pointsFrom.slice(0,2+(i%3)),
+   dropping:pointsTo.slice(0,2+((i+1)%3)),
+   booked:[3,8,13,19,26,32,37].filter(x=>x<25+(i%2)*15),
+   sleeper:/Sleeper/.test(type)
+  });
+ }
+ return out;
+}
+
+$("searchForm").onsubmit=e=>{
+ e.preventDefault();
+ const from=$("from").value.trim(),to=$("to").value.trim(),date=$("journeyDate").value;
+ if(!cities.some(c=>c.toLowerCase()===from.toLowerCase())||
+    !cities.some(c=>c.toLowerCase()===to.toLowerCase())){
+  alert("Choose a city from the Indian city suggestions.");
+  return;
+ }
+ if(from.toLowerCase()===to.toLowerCase()){alert("Origin and destination must be different.");return}
+ if(date<localToday){alert("Select a valid journey date.");return}
+ search={from,to,date};
+ services=makeServices(from,to);
+ $("routeTitle").textContent=from+" → "+to;
+ $("routeMeta").textContent=date+" · "+services.length+" simulated services";
+ setupOperatorFilter();
+ renderServices();
+ showPage("results");
+};
+
+function setupOperatorFilter(){
+ $("operatorFilter").innerHTML='<option value="all">All operators</option>';
+ [...new Set(services.map(s=>s.operator))].forEach(op=>{
+  const o=document.createElement("option");o.value=op;o.textContent=op;$("operatorFilter").append(o);
+ });
+}
+
+function timeCategory(t){
+ const h=Number(t.slice(0,2));
+ if(h<10)return "morning";
+ if(h<17)return "day";
+ if(h<23)return "evening";
+ return "night";
+}
+
+function renderServices(){
+ let list=[...services];
+ const types=[...document.querySelectorAll(".type-filter:checked")].map(x=>x.value);
+ const times=[...document.querySelectorAll(".time-filter:checked")].map(x=>x.value);
+ const max=Number($("maxFare").value),operator=$("operatorFilter").value;
+ if(types.length)list=list.filter(b=>types.some(t=>b.type.includes(t)));
+ if(times.length)list=list.filter(b=>times.includes(timeCategory(b.depart)));
+ list=list.filter(b=>b.fare<=max);
+ if(operator!=="all")list=list.filter(b=>b.operator===operator);
+ const sort=$("sort").value;
+ if(sort==="price")list.sort((a,b)=>a.fare-b.fare);
+ if(sort==="departure")list.sort((a,b)=>a.depart.localeCompare(b.depart));
+ if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
+ $("resultCount").textContent=list.length+" buses found (demo)";
+ $("busList").innerHTML="";
+ list.forEach(b=>{
+  const card=document.createElement("article");card.className="bus-card";
+  const head=document.createElement("div");head.className="bus-head";
+  const name=document.createElement("div");
+  name.innerHTML="<div class='bus-name'></div><div class='bus-type'></div><div class='muted'></div>";
+  name.querySelector(".bus-name").textContent=b.operator+" · "+b.name;
+  name.querySelector(".bus-type").textContent=b.type;
+  name.querySelector(".muted").textContent="★ "+b.rating+" demo rating";
+  const dep=document.createElement("div");dep.className="bus-time";dep.textContent=b.depart;
+  const arr=document.createElement("div");arr.className="bus-time";arr.textContent=b.arrive;
+  const duration=document.createElement("div");duration.className="muted";duration.textContent=b.duration;
+  head.append(name,dep,arr,duration);
+  const bottom=document.createElement("div");bottom.className="bus-bottom";
+  const amenities=document.createElement("div");amenities.className="amenities";
+  amenities.textContent="Amenities: "+b.amenities.join(" · ")+" · "+b.seats+" simulated seats";
+  const right=document.createElement("div");
+  const fare=document.createElement("div");fare.className="bus-fare";fare.textContent="From "+money(b.fare);
+  const select=document.createElement("button");select.className="primary";select.textContent="Select Seats";
+  select.onclick=()=>openSeatPage(b);
+  right.append(fare,select);bottom.append(amenities,right);card.append(head,bottom);
+  $("busList").append(card);
+ });
+}
+document.querySelectorAll(".type-filter,.time-filter").forEach(x=>x.onchange=renderServices);
+$("sort").onchange=renderServices;$("operatorFilter").onchange=renderServices;
+$("maxFare").oninput=()=>{$("maxFareLabel").textContent=$("maxFare").value;renderServices()};
+$("clearFilters").onclick=()=>{
+ document.querySelectorAll(".type-filter,.time-filter").forEach(x=>x.checked=false);
+ $("maxFare").value=5000;$("maxFareLabel").textContent="5000";
+ $("operatorFilter").value="all";$("sort").value="recommended";renderServices();
+};
+
+function openSeatPage(bus){
+ selectedBus=bus;selectedSeats=[];boardingPoint=null;droppingPoint=null;couponDiscount=0;
+ $("seatBusInfo").textContent=bus.operator+" · "+bus.name+" · "+bus.type+" · "+search.from+" → "+search.to;
+ buildSeats();buildPoints("boardingList",bus.boarding,"boarding");buildPoints("droppingList",bus.dropping,"dropping");
+ updateFare();showPage("seatPage");
+}
+
+function buildSeats(){
+ $("seatLayouts").innerHTML="";
+ const decks=selectedBus.sleeper?["Lower Deck","Upper Deck"]:["Main Deck"];
+ decks.forEach((deck,di)=>{
+  const box=document.createElement("div");box.className="deck";
+  const title=document.createElement("div");title.className="deck-title";
+  title.innerHTML="<span></span><span>FRONT / DRIVER ↑</span>";
+  title.firstElementChild.textContent=deck;
+  const grid=document.createElement("div");grid.className="seat-grid";
+  const count=selectedBus.sleeper?20:24;
+  for(let i=1;i<=count;i++){
+   const number=di*count+i;
+   const btn=document.createElement("button");btn.className="seat";
+   btn.textContent=selectedBus.sleeper?(di===0?"L":"U")+number:String(number);
+   const blocked=selectedBus.booked.includes(number);
+   if(blocked){btn.classList.add("booked");btn.disabled=true}
+   else{
+    if([5,11,17].includes(i))btn.classList.add("reserved");
+    btn.onclick=()=>toggleSeat(btn);
+   }
+   grid.append(btn);
+  }
+  box.append(title,grid);$("seatLayouts").append(box);
+ });
+}
+
+function toggleSeat(btn){
+ const id=btn.textContent;
+ if(selectedSeats.includes(id)){
+  selectedSeats=selectedSeats.filter(x=>x!==id);btn.classList.remove("selected");
+ }else{
+  if(selectedSeats.length>=6){alert("Maximum 6 seats can be selected.");return}
+  selectedSeats.push(id);btn.classList.add("selected");
+ }
+ updateFare();
+}
+
+function buildPoints(id,points,type){
+ $(id).innerHTML="";
+ points.forEach((p,i)=>{
+  const label=document.createElement("label");label.className="point";
+  const radio=document.createElement("input");radio.type="radio";radio.name=type;radio.value=p;
+  radio.onchange=()=>{if(type==="boarding")boardingPoint=p;else droppingPoint=p};
+  const text=document.createElement("span");
+  const strong=document.createElement("strong");strong.textContent=p;
+  const small=document.createElement("small");
+  small.textContent=(type==="boarding"?"Pickup":"Drop")+" · Demo time "+(type==="boarding"?["17:30","18:00","18:30","19:00"][i]:["05:00","05:30","06:00","06:30"][i]);
+  text.append(strong,small);label.append(radio,text);$(id).append(label);
+ });
+}
+
+function calculateBase(){return selectedSeats.reduce((sum)=>sum+selectedBus.fare,0)}
+function calculateTax(){return Math.round(calculateBase()*0.05)}
+function calculateTotal(){return Math.max(0,calculateBase()+calculateTax()-couponDiscount)}
+function updateFare(){
+ $("selectedSeatText").textContent=selectedSeats.join(", ")||"None";
+ $("baseFare").textContent=money(calculateBase());
+ $("taxes").textContent=money(calculateTax());
+ $("seatGrandTotal").textContent=money(calculateTotal());
+}
+
+$("toPassenger").onclick=()=>{
+ if(!selectedSeats.length){alert("Please select your seats.");return}
+ if(!boardingPoint||!droppingPoint){alert("Select boarding and dropping points.");return}
+ if(boardingPoint===droppingPoint){alert("Select different boarding and dropping points.");return}
+ createPassengerForms();showPage("passengerPage");
+};
+
+function createPassengerForms(){
+ $("passengerForms").innerHTML="";
+ selectedSeats.forEach((seat,i)=>{
+  const box=document.createElement("div");box.className="panel";
+  const title=document.createElement("h3");title.textContent="Passenger "+(i+1)+" · Seat "+seat;
+  const fields=document.createElement("div");fields.className="form-grid";
+  fields.innerHTML=`
+   <div class="form-field"><label>FULL NAME</label><input class="p-name" required></div>
+   <div class="form-field"><label>AGE</label><input class="p-age" type="number" min="1" max="120" required></div>
+   <div class="form-field"><label>GENDER</label><select class="p-gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+   <div class="form-field"><label>CITY OF RESIDENCE</label><input class="p-city"></div>`;
+  box.append(title,fields);$("passengerForms").append(box);
+ });
+}
+
+$("backSeats").onclick=()=>showPage("seatPage");
+
+$("toReview").onclick=()=>{
+ const names=[...document.querySelectorAll(".p-name")];
+ const ages=[...document.querySelectorAll(".p-age")];
+ const genders=[...document.querySelectorAll(".p-gender")];
+ if(names.some(x=>!x.value.trim())||ages.some(x=>!x.value||Number(x.value)<1||Number(x.value)>120)||genders.some(x=>!x.value)){
+  alert("Please complete every passenger's name, age and gender.");return;
+ }
+ if(!/^[0-9]{10}$/.test($("mobile").value)){alert("Enter a valid 10-digit mobile number.");return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value)){alert("Enter a valid email address.");return}
+ passengerData=names.map((n,i)=>({
+  name:n.value.trim(),age:ages[i].value,gender:genders[i].value,
+  city:document.querySelectorAll(".p-city")[i].value,seat:selectedSeats[i]
+ }));
+ $("passengerJourney").textContent=selectedBus.operator+" · "+selectedBus.name+" · "+search.from+" → "+search.to;
+ $("reviewBoarding").textContent=boardingPoint;$("reviewDropping").textContent=droppingPoint;
+ $("reviewSeats").textContent=selectedSeats.join(", ");
+ $("passengerTotal").textContent=money(calculateTotal());
+ renderReview();showPage("reviewPage");
+};
+
+function renderReview(){
+ $("reviewFull").innerHTML="";
+ const rows=[
+  ["Bus operator",selectedBus.operator],["Bus service",selectedBus.name],
+  ["Bus type",selectedBus.type],["Route",search.from+" → "+search.to],
+  ["Journey date",search.date],["Departure",selectedBus.depart],
+  ["Arrival",selectedBus.arrive],["Duration",selectedBus.duration],
+  ["Boarding",boardingPoint],["Dropping",droppingPoint],
+  ["Seats",selectedSeats.join(", ")],["Mobile",$("mobile").value],
+  ["Email",$("email").value]
+ ];
+ passengerData.forEach((p,i)=>rows.push(["Passenger "+(i+1),p.name+" · "+p.age+" · "+p.gender+" · Seat "+p.seat]));
+ rows.forEach(([k,v])=>{
+  const row=document.createElement("div");row.className="summary-row";
+  const a=document.createElement("span");a.textContent=k;
+  const b=document.createElement("b");b.textContent=v;
+  row.append(a,b);$("reviewFull").append(row);
+ });
+ $("reviewBase").textContent=money(calculateBase());
+ $("reviewTax").textContent=money(calculateTax());
+ $("discount").textContent=money(couponDiscount);
+ $("reviewTotal").textContent=money(calculateTotal());
+}
+$("applyCoupon").onclick=()=>{
+ const code=$("coupon").value.trim().toUpperCase();
+ if(code==="HEMANTH10"){
+  couponDiscount=Math.min(Math.round(calculateBase()*.10),300);
+  alert("Demo coupon applied.");
+ }else{
+  couponDiscount=0;alert("Invalid demo coupon. Try HEMANTH10.");
+ }
+ renderReview();
+};
+$("backPassenger").onclick=()=>showPage("passengerPage");
+$("toPayment").onclick=()=>{
+ bookingTotal=calculateTotal();
+ $("paymentSummary").innerHTML="";
+ const rows=[
+  ["Bus",selectedBus.operator+" · "+selectedBus.name],
+  ["Route",search.from+" → "+search.to],
+  ["Date",search.date],["Seats",selectedSeats.join(", ")],
+  ["Boarding",boardingPoint],["Dropping",droppingPoint],
+  ["Passengers",passengerData.map(p=>p.name).join(", ")]
+ ];
+ rows.forEach(([k,v])=>{
+  const r=document.createElement("div");r.className="summary-row";
+  const a=document.createElement("span");a.textContent=k;
+  const b=document.createElement("b");b.textContent=v;r.append(a,b);
+  $("paymentSummary").append(r);
+ });
+ $("paymentAmount").textContent=money(bookingTotal);
+ showPage("paymentPage");
+};
+$("backReview").onclick=()=>showPage("reviewPage");
+
+$("payNow").onclick=()=>{
+ const method=document.querySelector('input[name="paymentMethod"]:checked').value;
+ $("paymentResultTitle").textContent="Demo payment processing";
+ $("paymentResultText").textContent="Choose a test outcome below. No actual payment is made.";
+ $("paymentResult").dataset.method=method;
+ $("paymentResult").dataset.amount=String(bookingTotal);
+ $("paymentResult").innerHTML=`
+  <div class="panel">
+   <h2>Simulated payment result</h2>
+   <div class="notice">No real transaction is created.</div>
+   <p>Booking: ${selectedBus.name}</p>
+   <p>Amount: ${money(bookingTotal)}</p>
+   <p>Method: ${method}</p>
+   <button class="primary" id="demoSuccess">Simulate successful payment</button>
+   <button class="secondary" id="demoFailure">Simulate failed payment</button>
+   <button class="secondary" id="demoBack">Return to payment options</button>
+  </div>`;
+ showPage("paymentResult");
+ $("demoSuccess").onclick=()=>completeDemoBooking(method);
+ $("demoFailure").onclick=()=>{
+  $("paymentResult").innerHTML=`
+   <div class="panel">
+    <h2 style="color:#ff8585">Payment failed (simulation)</h2>
+    <p>Your demo booking has not been confirmed. Your passenger and seat selections are preserved.</p>
+    <button class="primary" id="retry">Try payment again</button>
+   </div>`;
+  $("retry").onclick=()=>showPage("paymentPage");
+ };
+ $("demoBack").onclick=()=>showPage("paymentPage");
+};
+
+function completeDemoBooking(method){
+ const reference="HEM-DEMO-"+Date.now().toString().slice(-9);
+ pendingBooking={
+  reference,route:{...search},bus:{...selectedBus},
+  seats:[...selectedSeats],boarding:boardingPoint,dropping:droppingPoint,
+  passengers:passengerData.map(p=>({...p})),
+  mobile:$("mobile").value,email:$("email").value,
+  baseFare:calculateBase(),tax:calculateTax(),discount:couponDiscount,
+  total:bookingTotal,payment:method,status:"DEMO CONFIRMED",
+  created:new Date().toISOString()
+ };
+ const all=getBookings();all.unshift(pendingBooking);saveBookings(all);
+ renderTicket(pendingBooking);
+ showPage("ticketPage");
+}
+
+function getBookings(){
+ try{return JSON.parse(localStorage.getItem("hemanthBusBookings")||"[]")}
+ catch(e){return []}
+}
+function saveBookings(all){
+ localStorage.setItem("hemanthBusBookings",JSON.stringify(all));
+}
+
+function renderTicket(b){
+ $("ticketReference").textContent=b.reference;
+ $("ticketDetails").innerHTML="";
+ const rows=[
+  ["Status","DEMO CONFIRMED — NOT VALID FOR TRAVEL"],
+  ["Operator",b.bus.operator],["Service",b.bus.name],
+  ["Bus type",b.bus.type],["From",b.route.from],["To",b.route.to],
+  ["Date",b.route.date],["Departure",b.bus.depart],["Arrival",b.bus.arrive],
+  ["Seats",b.seats.join(", ")],["Boarding",b.boarding],
+  ["Dropping",b.dropping],["Mobile",b.mobile],["Email",b.email],
+  ["Base fare",money(b.baseFare)],["Tax",money(b.tax)],
+  ["Discount",money(b.discount)],["Total paid (demo)",money(b.total)],
+  ["Payment method",b.payment]
+ ];
+ b.passengers.forEach((p,i)=>rows.push(["Passenger "+(i+1),p.name+" · "+p.age+" · "+p.gender+" · "+p.seat]));
+ rows.forEach(([k,v])=>{
+  const r=document.createElement("div");r.className="summary-row";
+  const a=document.createElement("span");a.textContent=k;
+  const c=document.createElement("b");c.textContent=v;
+  r.append(a,c);$("ticketDetails").append(r);
+ });
+}
+
+$("ticketNewSearch").onclick=()=>showPage("home");
+$("navBus").onclick=()=>showPage("home");
+$("navBookings").onclick=renderMyBookings;
+
+function renderMyBookings(){
+ const all=getBookings();$("myBookingsList").innerHTML="";
+ if(!all.length){
+  $("myBookingsList").textContent="No demo bookings yet.";
+ }else{
+  all.forEach(b=>{
+   const card=document.createElement("div");card.className="panel";
+   const h=document.createElement("h3");h.textContent=b.reference;
+   const p=document.createElement("p");p.textContent=b.route.from+" → "+b.route.to+" · "+b.route.date;
+   const p2=document.createElement("p");p2.textContent=b.bus.operator+" · "+b.bus.name;
+   const p3=document.createElement("p");p3.textContent="Seats: "+b.seats.join(", ")+" · "+money(b.total);
+   const status=document.createElement("p");status.textContent=b.status;
+   const view=document.createElement("button");view.className="secondary";view.textContent="View ticket";
+   view.onclick=()=>{renderTicket(b);showPage("ticketPage")};
+   card.append(h,p,p2,p3,status,view);$("myBookingsList").append(card);
+  });
+ }
+ showPage("bookingsPage");
+}
+$("navBookings").onclick=renderMyBookings;
+
+</script>
+</body>
+</html>

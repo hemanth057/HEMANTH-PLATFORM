@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Login — HEMANTH</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(
+                    circle at top,
+                    #1f2937 0,
+                    #111827 35%,
+                    #050505 100%
+                );
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            margin: 20px;
+            padding: 35px;
+            background: rgba(17, 24, 39, 0.96);
+            border: 1px solid #374151;
+            border-radius: 18px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .brand h1 span {
+            color: #f59e0b;
+        }
+
+        .brand p {
+            margin-top: 8px;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 9px;
+            border: 1px solid #4b5563;
+            background: #111827;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #f59e0b;
+        }
+
+        .login-button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #f59e0b;
+            color: #111827;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background: #fbbf24;
+        }
+
+        .message {
+            display: none;
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .links {
+            margin-top: 22px;
+            text-align: center;
+        }
+
+        .links a {
+            color: #f59e0b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .back {
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .back a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-card">
+
+
+    <div class="brand">
+
+        <h1>
+            HEMANTH —
+            <span>LOGIN</span>
+        </h1>
+
+        <p>
+            BUY • SELL • MOVE
+        </p>
+
+    </div>
+
+
+    <form
+        id="loginForm">
+
+
+        <label for="email">
+            Email
+        </label>
+
+        <input
+            id="email"
+            type="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required>
+
+
+        <label for="password">
+            Password
+        </label>
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required>
+
+
+        <button
+            class="login-button"
+            type="submit">
+
+            LOGIN
+
+        </button>
+
+    </form>
+
+
+    <div
+        id="message"
+        class="message">
+    </div>
+
+
+    <div class="links">
+
+        <a href="/">
+            Back to HEMANTH
+        </a>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+"use strict";
+
+
+const TOKEN_KEY =
+    "hemanthAccessToken";
+
+
+const API =
+    "http://localhost:8082";
+
+
+const form =
+    document.getElementById(
+        "loginForm"
+    );
+
+
+const message =
+    document.getElementById(
+        "message"
+    );
+
+
+function showMessage(
+    text,
+    success
+) {
+
+    message.textContent =
+        text;
+
+    message.style.display =
+        "block";
+
+    if (success) {
+
+        message.style.background =
+            "#14532d";
+
+        message.style.color =
+            "#bbf7d0";
+
+    } else {
+
+        message.style.background =
+            "#7f1d1d";
+
+        message.style.color =
+            "#fecaca";
+
+    }
+
+}
+
+
+form.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+
+        const email =
+            document.getElementById(
+                "email"
+            ).value.trim();
+
+
+        const password =
+            document.getElementById(
+                "password"
+            ).value;
+
+
+        if (!email || !password) {
+
+            showMessage(
+                "Please enter email and password.",
+                false
+            );
+
+            return;
+
+        }
+
+
+        showMessage(
+            "Logging in...",
+            true
+        );
+
+
+        try {
+
+            const response =
+                await fetch(
+                    API + "/api/auth/login",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body:
+                            JSON.stringify({
+                                email: email,
+                                password: password
+                            })
+                    }
+                );
+
+
+            const text =
+                await response.text();
+
+
+            let data = null;
+
+
+            try {
+
+                data =
+                    JSON.parse(text);
+
+            } catch {
+
+                data =
+                    text;
+
+            }
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    typeof data === "string"
+                        ? data
+                        : (
+                            data.message
+                            || data.error
+                            || "Login failed."
+                        )
+                );
+
+            }
+
+
+            /*
+             * Support the common JWT response names.
+             */
+            const token =
+                data.token
+                || data.accessToken
+                || data.jwt
+                || data.access_token;
+
+
+            if (!token) {
+
+                console.error(
+                    "Login response:",
+                    data
+                );
+
+                throw new Error(
+                    "Login succeeded but no JWT token was returned."
+                );
+
+            }
+
+
+            localStorage.setItem(
+                TOKEN_KEY,
+                token
+            );
+
+
+            showMessage(
+                "Login successful. Opening HEMANTH...",
+                true
+            );
+
+
+            setTimeout(
+                function() {
+
+                    window.location.href =
+                        "/";
+
+                },
+                600
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                error
+            );
+
+
+            showMessage(
+                error.message
+                || "Unable to login.",
+                false
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

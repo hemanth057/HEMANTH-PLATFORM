@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b3f">
+  <title>My Wishlist | HEMANTH</title>
+  <style>
+    :root {
+      --ink: #142d40;
+      --ink-soft: #526879;
+      --muted: #748696;
+      --brand: #123b56;
+      --brand-strong: #0b2b42;
+      --accent: #e4a83d;
+      --surface: #ffffff;
+      --page: #f3f6f8;
+      --line: #e2e9ee;
+      --success: #147a55;
+      --danger: #b42318;
+      --shadow: 0 14px 36px rgba(15, 43, 63, .08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 39, 58, .97);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(4, 23, 37, .16);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      width: min(1240px, calc(100% - 40px));
+      min-height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 23px;
+      font-weight: 850;
+      letter-spacing: .07em;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--brand-strong);
+      background: linear-gradient(145deg, #ffd990, #d99a2e);
+      font-size: 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 5px 14px rgba(0,0,0,.18);
+    }
+    .brand span:last-child { color: #f2bd63; }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .main-nav a, .main-nav button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 9px 13px;
+      border: 0;
+      border-radius: 10px;
+      color: #eaf1f5;
+      background: transparent;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background .18s ease, color .18s ease;
+    }
+    .main-nav a:hover, .main-nav button:hover,
+    .main-nav a[aria-current="page"] { background: rgba(255,255,255,.12); color: #fff; }
+    .main-nav .logout-link { color: #ffd5d1; }
+
+    .page-shell { width: min(1240px, calc(100% - 40px)); margin: 34px auto 72px; }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .breadcrumb a { text-decoration: none; color: var(--brand); font-weight: 650; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 190px;
+      padding: 34px 38px;
+      border-radius: 24px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(237, 183, 91, .32), transparent 23%),
+        radial-gradient(circle at 72% 110%, rgba(66, 140, 171, .34), transparent 34%),
+        linear-gradient(118deg, #0d2d44 0%, #174a68 62%, #1a5b72 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: "♥";
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-52%) rotate(-12deg);
+      color: rgba(255,255,255,.10);
+      font-size: clamp(130px, 20vw, 230px);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 690px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 13px;
+      color: #ffdfaa;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent); }
+    h1 { margin: 0; font-size: clamp(30px, 4vw, 43px); line-height: 1.12; letter-spacing: -.035em; }
+    .hero p { max-width: 580px; margin: 12px 0 0; color: #d9e7ee; font-size: 15px; line-height: 1.65; }
+    .hero-stat {
+      position: relative;
+      z-index: 1;
+      min-width: 145px;
+      padding: 17px 20px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 16px;
+      background: rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+    .hero-stat strong { display: block; font-size: 32px; line-height: 1.1; }
+    .hero-stat span { display: block; margin-top: 6px; color: #d9e7ee; font-size: 12px; font-weight: 650; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 26px 0 17px;
+    }
+    .section-title { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .section-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .search-wrap { position: relative; width: min(330px, 100%); }
+    .search-wrap span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #728696; pointer-events: none; }
+    .search-input {
+      width: 100%;
+      min-height: 45px;
+      padding: 10px 14px 10px 40px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(15,43,63,.03);
+    }
+    .search-input:focus { border-color: #7ba2b7; box-shadow: 0 0 0 3px rgba(48,112,145,.12); }
+
+    .notice {
+      display: none;
+      margin: 0 0 18px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .notice.show { display: block; }
+    .notice.success { color: #126747; background: #ecfdf4; border-color: #b8ebd1; }
+    .notice.error { color: #a1221a; background: #fff1f0; border-color: #ffd0cc; }
+    .notice.info { color: #225673; background: #edf7fc; border-color: #c7e4f2; }
+
+    .loading-panel, .empty-panel, .error-panel {
+      display: none;
+      padding: 58px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .loading-panel.show, .empty-panel.show, .error-panel.show { display: block; }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 15px;
+      border: 3px solid #e4edf2;
+      border-top-color: #1b6583;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .empty-art {
+      width: 82px;
+      height: 82px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 25px;
+      color: #a55b59;
+      background: linear-gradient(145deg, #fff1ef, #f9d9d5);
+      font-size: 39px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 9px 20px rgba(177,86,79,.10);
+    }
+    .empty-panel h2, .error-panel h2 { margin: 0 0 8px; font-size: 23px; }
+    .empty-panel p, .error-panel p { max-width: 470px; margin: 0 auto 22px; color: var(--muted); line-height: 1.6; font-size: 14px; }
+    .primary-link, .secondary-btn {
+      display: inline-flex;
+      min-height: 43px;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 11px;
+      color: #fff;
+      background: var(--brand);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .16s ease, background .16s ease;
+    }
+    .primary-link:hover, .secondary-btn:hover { transform: translateY(-1px); background: var(--brand-strong); }
+    .secondary-btn:disabled { opacity: .55; cursor: wait; transform: none; }
+
+    .wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 19px;
+    }
+    .product-card {
+      min-width: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #fff;
+      box-shadow: 0 6px 22px rgba(15,43,63,.045);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: #c9d9e3; box-shadow: 0 16px 34px rgba(15,43,63,.11); }
+    .product-visual {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #f5f8fa, #e9f0f4);
+    }
+    .product-visual img { width: 100%; height: 100%; object-fit: contain; padding: 15px; transition: transform .28s ease; }
+    .product-card:hover .product-visual img { transform: scale(1.04); }
+    .image-placeholder { color: #8ca0ae; font-size: 52px; }
+    .saved-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 9px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 20px;
+      color: #9b3e47;
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 3px 10px rgba(15,43,63,.08);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .product-content { flex: 1; display: flex; flex-direction: column; padding: 16px; }
+    .product-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 19px; margin-bottom: 8px; }
+    .product-category { overflow: hidden; color: #718392; font-size: 11px; font-weight: 750; letter-spacing: .07em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+    .stock-state { color: var(--success); font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .stock-state.out { color: var(--danger); }
+    .product-name { display: -webkit-box; min-height: 45px; overflow: hidden; margin: 0 0 7px; color: var(--ink); font-size: 15px; font-weight: 750; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .product-brand { min-height: 17px; margin-bottom: 11px; color: #8595a2; font-size: 11px; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; }
+    .price { color: var(--brand-strong); font-size: 20px; font-weight: 850; letter-spacing: -.025em; }
+    .mrp { color: #97a4ae; font-size: 12px; text-decoration: line-through; }
+    .product-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: auto; }
+    .add-cart-btn, .remove-btn {
+      min-height: 40px;
+      padding: 9px 10px;
+      border: 0;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .16s ease, transform .16s ease;
+    }
+    .add-cart-btn { color: #fff; background: var(--brand); }
+    .add-cart-btn:hover { background: var(--brand-strong); transform: translateY(-1px); }
+    .add-cart-btn:disabled { color: #8998a2; background: #e7edf1; cursor: not-allowed; transform: none; }
+    .remove-btn { width: 42px; color: #a63f49; background: #fff0f0; font-size: 17px; }
+    .remove-btn:hover { color: #fff; background: #b84852; }
+    .unavailable-card .product-visual { background: linear-gradient(145deg, #f5f7f8, #e8edf0); }
+    .unavailable-note { margin: 0 0 12px; color: #a45b20; font-size: 12px; line-height: 1.5; }
+
+    .footer-note { margin-top: 25px; color: #8595a2; font-size: 12px; text-align: center; }
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 50;
+      width: min(380px, calc(100% - 32px));
+      padding: 14px 17px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 13px;
+      color: #fff;
+      background: #123b56;
+      box-shadow: 0 14px 34px rgba(8,28,42,.24);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { background: #9d2f32; }
+
+    @media (max-width: 1050px) { .wishlist-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 760px) {
+      .header-inner { width: min(100% - 28px, 1240px); min-height: auto; padding: 14px 0; align-items: flex-start; flex-direction: column; gap: 12px; }
+      .main-nav { justify-content: flex-start; width: 100%; gap: 4px; }
+      .main-nav a, .main-nav button { min-height: 36px; padding: 8px 10px; font-size: 12px; }
+      .page-shell { width: min(100% - 28px, 1240px); margin-top: 22px; }
+      .hero { min-height: 0; padding: 27px 24px; }
+      .hero-stat { min-width: 112px; padding: 13px 14px; }
+      .hero-stat strong { font-size: 26px; }
+      .wishlist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+      .product-visual { height: 190px; }
+      .product-content { padding: 13px; }
+    }
+    @media (max-width: 520px) {
+      .hero { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .hero-stat { min-width: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; text-align: left; }
+      .hero-stat strong { font-size: 24px; }
+      .hero-stat span { margin: 0; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .search-wrap { width: 100%; }
+      .wishlist-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .product-visual { height: 155px; }
+      .product-name { min-height: 40px; font-size: 13px; }
+      .price { font-size: 17px; }
+      .mrp { font-size: 10px; }
+      .product-actions { grid-template-columns: 1fr 38px; gap: 6px; }
+      .add-cart-btn { padding: 8px 5px; font-size: 11px; }
+      .remove-btn { width: 38px; }
+      .stock-state { font-size: 9px; }
+    }
+    @media (max-width: 360px) { .wishlist-grid { grid-template-columns: 1fr; } .product-visual { height: 205px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/marketplace.html" aria-label="HEMANTH Marketplace home">
+        <span class="brand-mark">H</span><span>HEMANTH<span>.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/marketplace.html">Marketplace</a>
+        <a href="/customer-account.html">My Account</a>
+        <a href="/customer-addresses.html">Addresses</a>
+        <a href="/customer-cart.html">Cart</a>
+        <a href="/customer-wishlist.html" aria-current="page">Wishlist</a>
+        <button class="logout-link" type="button" id="logoutButton">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="breadcrumb"><a href="/marketplace.html">Marketplace</a><span>›</span><span>My Wishlist</span></div>
+
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="hero-copy">
+        <div class="eyebrow">Your personal collection</div>
+        <h1 id="pageTitle">Your saved favourites</h1>
+        <p>Keep the products you love close. Review them whenever you are ready, then move your favourites to your cart.</p>
+      </div>
+      <div class="hero-stat" aria-live="polite">
+        <strong id="wishlistCount">—</strong>
+        <span>saved products</span>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Wishlist tools">
+      <div>
+        <h2 class="section-title">My Wishlist</h2>
+        <p class="section-subtitle" id="wishlistSubtitle">Loading your saved products…</p>
+      </div>
+      <label class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input class="search-input" id="wishlistSearch" type="search" placeholder="Search saved products" autocomplete="off" aria-label="Search saved products">
+      </label>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+    <section id="loadingPanel" class="loading-panel show" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <strong>Loading your wishlist</strong>
+      <p class="section-subtitle">Getting your saved products…</p>
+    </section>
+
+    <section id="emptyPanel" class="empty-panel">
+      <div class="empty-art" aria-hidden="true">♡</div>
+      <h2>Your wishlist is waiting for favourites</h2>
+      <p>Browse the HEMANTH Marketplace and use the heart icon on a product to save it here for later.</p>
+      <a class="primary-link" href="/marketplace.html">Explore Marketplace</a>
+    </section>
+
+    <section id="errorPanel" class="error-panel">
+      <div class="empty-art" aria-hidden="true">!</div>
+      <h2>We couldn't load your wishlist</h2>
+      <p id="errorText">Please check your connection and try again.</p>
+      <button class="secondary-btn" id="retryButton" type="button">Try again</button>
+    </section>
+
+    <section id="noSearchResults" class="empty-panel">
+      <div class="empty-art" aria-hidden="true">⌕</div>
+      <h2>No matching saved products</h2>
+      <p>Try a different product name or category.</p>
+      <button class="secondary-btn" id="clearSearchButton" type="button">Clear search</button>
+    </section>
+
+    <section id="wishlistGrid" class="wishlist-grid" aria-label="Saved products"></section>
+    <p class="footer-note">Your wishlist is linked to your HEMANTH customer account.</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const API_BASE = window.location.origin;
+    const GUEST_CART_KEY = "hemanth_guest_cart";
+    const TOKEN_KEYS = ["hemanth_token", "token", "jwt", "accessToken", "jwtToken", "authToken", "customerToken"];
+
+    let wishlistEntries = [];
+    let toastTimer = null;
+
+    function getToken() {
+      for (const storage of [localStorage, sessionStorage]) {
+        for (const key of TOKEN_KEYS) {
+          const value = storage.getItem(key);
+          if (value && value.trim()) return value.trim();
+        }
+      }
+      return "";
+    }
+
+    function authHeaders(includeJson = false) {
+      const headers = { "Accept": "application/json" };
+      const token = getToken();
+      if (token) headers.Authorization = "Bearer " + token;
+      if (includeJson) headers["Content-Type"] = "application/json";
+      return headers;
+    }
+
+    function logout() {
+      for (const storage of [localStorage, sessionStorage]) {
+        TOKEN_KEYS.forEach(key => storage.removeItem(key));
+      }
+      window.location.href = "/customer-auth.html";
+    }
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.toggle("error", isError);
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3400);
+    }
+
+    function showNotice(message, type = "info") {
+      const notice = document.getElementById("notice");
+      notice.textContent = message;
+      notice.className = "notice show " + type;
+    }
+
+    function hideNotice() {
+      const notice = document.getElementById("notice");
+      notice.textContent = "";
+      notice.className = "notice";
+    }
+
+    function setPanelState(state) {
+      document.getElementById("loadingPanel").classList.toggle("show", state === "loading");
+      document.getElementById("emptyPanel").classList.toggle("show", state === "empty");
+      document.getElementById("errorPanel").classList.toggle("show", state === "error");
+      document.getElementById("noSearchResults").classList.toggle("show", state === "no-search");
+      document.getElementById("wishlistGrid").style.display = state === "grid" ? "grid" : "none";
+    }
+
+    function parsePricePaise(product) {
+      if (product && product.pricePaise !== undefined && product.pricePaise !== null) {
+        const value = Number(product.pricePaise);
+        if (Number.isFinite(value)) return value;
+      }
+      if (product && product.price !== undefined && product.price !== null) {
+        const value = Number(product.price);
+        if (Number.isFinite(value)) return Math.round(value * 100);
+      }
+      return null;
+    }
+
+    function formatRupeesFromPaise(value) {
+      if (value === null || !Number.isFinite(value)) return "Price unavailable";
+      return "₹" + (value / 100).toLocaleString("en-IN", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getProductImage(product) {
+      if (!product) return "";
+      const candidates = [];
+      if (Array.isArray(product.images)) candidates.push(...product.images);
+      candidates.push(product.imageUrl, product.image);
+      for (const candidate of candidates) {
+        if (typeof candidate !== "string" || !candidate.trim()) continue;
+        try {
+          const url = new URL(candidate.trim(), window.location.origin);
+          if (url.protocol === "http:" || url.protocol === "https:") return url.href;
+        } catch (_) { /* Ignore malformed product image paths. */ }
+      }
+      return "";
+    }
+
+    async function readResponseError(response) {
+      const raw = await response.text();
+      if (!raw) return "Request failed (" + response.status + ").";
+      try {
+        const body = JSON.parse(raw);
+        return body.message || body.error || body.detail || raw;
+      } catch (_) {
+        return raw;
+      }
+    }
+
+    async function fetchProduct(productId) {
+      const response = await fetch(
+        API_BASE + "/api/products/" + encodeURIComponent(productId),
+        { method: "GET", headers: { "Accept": "application/json" }, cache: "no-store" }
+      );
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error("Unable to load product details (" + response.status + ").");
+      return await response.json();
+    }
+
+    async function loadWishlist() {
+      hideNotice();
+      if (!getToken()) {
+        window.location.href = "/customer-auth.html";
+        return;
+      }
+
+      setPanelState("loading");
+      document.getElementById("wishlistGrid").innerHTML = "";
+      document.getElementById("wishlistCount").textContent = "…";
+      document.getElementById("wishlistSubtitle").textContent = "Loading your saved products…";
+
+      try {
+        const response = await fetch(API_BASE + "/api/customers/wishlist", {
+          method: "GET",
+          headers: authHeaders(),
+          cache: "no-store"
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          logout();
+          return;
+        }
+        if (!response.ok) throw new Error(await readResponseError(response));
+
+        const payload = await response.json();
+        if (!Array.isArray(payload)) throw new Error("The wishlist response was not in the expected format.");
+
+        const activeEntries = payload.filter(item => item && item.active !== false && item.productId);
+        const enriched = await Promise.all(activeEntries.map(async item => {
+          try {
+            return { wishlist: item, product: await fetchProduct(String(item.productId)), loadError: false };
+          } catch (error) {
+            console.warn("Could not load wishlist product", item.productId, error);
+            return { wishlist: item, product: null, loadError: true };
+          }
+        }));
+
+        wishlistEntries = enriched;
+        document.getElementById("wishlistCount").textContent = String(activeEntries.length);
+        document.getElementById("wishlistSubtitle").textContent = activeEntries.length
+          ? "Your saved products are ready whenever you are."
+          : "Products you save from the marketplace will appear here.";
+
+        if (!activeEntries.length) {
+          setPanelState("empty");
+          return;
+        }
+
+        renderWishlist();
+      } catch (error) {
+        console.error("Wishlist load failed:", error);
+        document.getElementById("errorText").textContent = error.message || "Please check your connection and try again.";
+        document.getElementById("wishlistCount").textContent = "—";
+        document.getElementById("wishlistSubtitle").textContent = "Wishlist could not be loaded.";
+        setPanelState("error");
+      }
+    }
+
+    function createProductCard(entry) {
+      const item = entry.wishlist;
+      const product = entry.product;
+      const productId = String(item.productId);
+      const card = document.createElement("article");
+      card.className = "product-card" + (product ? "" : " unavailable-card");
+
+      const visual = document.createElement("div");
+      visual.className = "product-visual";
+      const saved = document.createElement("span");
+      saved.className = "saved-label";
+      saved.textContent = "♥ Saved";
+      visual.appendChild(saved);
+
+      const imageUrl = getProductImage(product);
+      if (imageUrl) {
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = product.name || "Saved product";
+        image.loading = "lazy";
+        image.onerror = () => {
+          image.remove();
+          const placeholder = document.createElement("span");
+          placeholder.className = "image-placeholder";
+          placeholder.textContent = "▧";
+          placeholder.setAttribute("aria-label", "Product image unavailable");
+          visual.appendChild(placeholder);
+        };
+        visual.appendChild(image);
+      } else {
+        const placeholder = document.createElement("span");
+        placeholder.className = "image-placeholder";
+        placeholder.textContent = product ? "▧" : "◇";
+        visual.appendChild(placeholder);
+      }
+      card.appendChild(visual);
+
+      const content = document.createElement("div");
+      content.className = "product-content";
+      const meta = document.createElement("div");
+      meta.className = "product-meta";
+      const category = document.createElement("span");
+      category.className = "product-category";
+      category.textContent = product ? (product.category || product.productType || "HEMANTH Marketplace") : "Saved listing";
+      meta.appendChild(category);
+      const stock = document.createElement("span");
+      stock.className = "stock-state";
+      const stockValue = product ? Number(product.stock) : 0;
+      const hasStockInfo = product && product.stock !== undefined && product.stock !== null;
+      stock.textContent = product ? (hasStockInfo && stockValue <= 0 ? "Out of stock" : "In stock") : "Unavailable";
+      if (!product || (hasStockInfo && stockValue <= 0)) stock.classList.add("out");
+      meta.appendChild(stock);
+      content.appendChild(meta);
+
+      const name = document.createElement("h3");
+      name.className = "product-name";
+      name.textContent = product ? (product.name || "Marketplace product") : "Product no longer available";
+      content.appendChild(name);
+
+      const brand = document.createElement("div");
+      brand.className = "product-brand";
+      brand.textContent = product ? (product.brand || product.sellerName || "") : "This listing may have been removed.";
+      content.appendChild(brand);
+
+      const priceRow = document.createElement("div");
+      priceRow.className = "price-row";
+      const price = document.createElement("span");
+      price.className = "price";
+      price.textContent = product ? formatRupeesFromPaise(parsePricePaise(product)) : "—";
+      priceRow.appendChild(price);
+      if (product) {
+        let mrpPaise = null;
+        if (product.mrpPaise !== undefined && product.mrpPaise !== null) {
+          const raw = Number(product.mrpPaise);
+          if (Number.isFinite(raw) && raw > 0) mrpPaise = raw;
+        } else if (product.mrp !== undefined && product.mrp !== null) {
+          const raw = Number(product.mrp);
+          if (Number.isFinite(raw) && raw > 0) mrpPaise = Math.round(raw * 100);
+        }
+        const currentPrice = parsePricePaise(product);
+        if (mrpPaise !== null && currentPrice !== null && mrpPaise > currentPrice) {
+          const mrp = document.createElement("span");
+          mrp.className = "mrp";
+          mrp.textContent = formatRupeesFromPaise(mrpPaise);
+          priceRow.appendChild(mrp);
+        }
+      }
+      content.appendChild(priceRow);
+
+      if (!product) {
+        const unavailable = document.createElement("p");
+        unavailable.className = "unavailable-note";
+        unavailable.textContent = entry.loadError
+          ? "Product details could not be reached. You can still remove this saved entry."
+          : "This product is no longer listed. Remove it from your wishlist.";
+        content.appendChild(unavailable);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "product-actions";
+      const addButton = document.createElement("button");
+      addButton.type = "button";
+      addButton.className = "add-cart-btn";
+      addButton.textContent = product ? "Add to Cart" : "Unavailable";
+      addButton.disabled = !product || (hasStockInfo && stockValue <= 0);
+      if (product) addButton.addEventListener("click", () => addToCart(productId, product, addButton));
+      actions.appendChild(addButton);
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "remove-btn";
+      removeButton.textContent = "×";
+      removeButton.setAttribute("aria-label", "Remove product from wishlist");
+      removeButton.title = "Remove from wishlist";
+      removeButton.addEventListener("click", () => removeFromWishlist(productId, removeButton));
+      actions.appendChild(removeButton);
+      content.appendChild(actions);
+      card.appendChild(content);
+      return card;
+    }
+
+    function renderWishlist() {
+      const grid = document.getElementById("wishlistGrid");
+      const query = document.getElementById("wishlistSearch").value.trim().toLowerCase();
+      const filtered = wishlistEntries.filter(entry => {
+        const product = entry.product || {};
+        const searchText = [product.name, product.brand, product.category, product.subcategory, product.productType, entry.wishlist.productId]
+          .filter(Boolean).join(" ").toLowerCase();
+        return searchText.includes(query);
+      });
+
+      grid.innerHTML = "";
+      if (!filtered.length) {
+        setPanelState("no-search");
+        return;
+      }
+      filtered.forEach(entry => grid.appendChild(createProductCard(entry)));
+      setPanelState("grid");
+      document.getElementById("wishlistSubtitle").textContent = query
+        ? "Showing " + filtered.length + " matching saved product(s)."
+        : "Your saved products are ready whenever you are.";
+    }
+
+    function readGuestCart() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(GUEST_CART_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        console.warn("Unable to read guest cart:", error);
+        return [];
+      }
+    }
+
+    function addGuestCartItem(product) {
+      const productId = String(product.id || product._id || product.productId || "");
+      const stock = Number(product.stock ?? 0);
+      if (!productId) throw new Error("This product is missing its product ID.");
+      if (stock <= 0) throw new Error("This product is out of stock.");
+
+      const pricePaise = parsePricePaise(product);
+      if (pricePaise === null || pricePaise < 0) throw new Error("This product does not have a valid price.");
+
+      const items = readGuestCart();
+      const existing = items.find(item => String(item.productId || item.productID || item.id || "") === productId);
+      const nextQuantity = (existing ? Number(existing.quantity || 0) : 0) + 1;
+      if (nextQuantity > stock) throw new Error("Only " + stock + " unit(s) are currently available.");
+      if (nextQuantity > 20) throw new Error("Maximum 20 units per product can be added at once.");
+
+      const images = Array.isArray(product.images) ? product.images : [];
+      const itemData = {
+        itemType: "PRODUCT",
+        productId,
+        productName: product.name || "Marketplace product",
+        name: product.name || "Marketplace product",
+        brand: product.brand || "",
+        description: product.description || "",
+        category: product.category || "",
+        subcategory: product.subcategory || "",
+        sellerName: product.sellerName || "",
+        imageUrl: images.find(image => typeof image === "string" && image.trim()) || product.imageUrl || "",
+        pricePaise,
+        quantity: nextQuantity,
+        stock,
+        unit: product.unit || ""
+      };
+      if (existing) Object.assign(existing, itemData);
+      else items.push(itemData);
+      localStorage.setItem(GUEST_CART_KEY, JSON.stringify(items));
+    }
+
+    async function addToCart(productId, product, button) {
+      if (!product) return;
+      const id = String(productId);
+      const originalText = button.textContent;
+      button.disabled = true;
+      button.textContent = "Adding…";
+
+      try {
+        const token = getToken();
+        // Keep an existing guest cart as the active cart, matching the marketplace flow.
+        if (!token || readGuestCart().length > 0) {
+          addGuestCartItem(product);
+          showToast("Added to your cart.");
+          window.location.href = "/customer-cart.html";
+          return;
+        }
+
+        const response = await fetch(API_BASE + "/api/cart/" + encodeURIComponent(id), {
+          method: "POST",
+          headers: authHeaders(true),
+          body: JSON.stringify({ quantity: 1 })
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          // Keep the shopping flow available for a stale browser session.
+          addGuestCartItem(product);
+          showToast("Added to your cart. Please sign in again at checkout if asked.");
+          window.location.href = "/customer-cart.html";
+          return;
+        }
+        if (!response.ok) throw new Error(await readResponseError(response));
+
+        showToast("Added to your cart.");
+        window.location.href = "/customer-cart.html";
+      } catch (error) {
+        console.error("Add to cart failed:", error);
+        showToast(error.message || "Unable to add this product to your cart.", true);
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
+
+    async function removeFromWishlist(productId, button) {
+      const confirmed = window.confirm("Remove this product from your wishlist?");
+      if (!confirmed) return;
+
+      const originalText = button.textContent;
+      button.disabled = true;
+      button.textContent = "…";
+      try {
+        const response = await fetch(API_BASE + "/api/customers/wishlist/" + encodeURIComponent(productId), {
+          method: "DELETE",
+          headers: authHeaders()
+        });
+        if (response.status === 401 || response.status === 403) {
+          logout();
+          return;
+        }
+        if (!response.ok) throw new Error(await readResponseError(response));
+
+        wishlistEntries = wishlistEntries.filter(entry => String(entry.wishlist.productId) !== String(productId));
+        document.getElementById("wishlistCount").textContent = String(wishlistEntries.length);
+        showToast("Removed from your wishlist.");
+        if (!wishlistEntries.length) {
+          document.getElementById("wishlistSubtitle").textContent = "Products you save from the marketplace will appear here.";
+          setPanelState("empty");
+        } else {
+          renderWishlist();
+        }
+      } catch (error) {
+        console.error("Remove wishlist item failed:", error);
+        showToast(error.message || "Unable to remove this product.", true);
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
+
+    document.getElementById("logoutButton").addEventListener("click", logout);
+    document.getElementById("retryButton").addEventListener("click", loadWishlist);
+    document.getElementById("wishlistSearch").addEventListener("input", renderWishlist);
+    document.getElementById("clearSearchButton").addEventListener("click", () => {
+      document.getElementById("wishlistSearch").value = "";
+      renderWishlist();
+    });
+
+    document.addEventListener("DOMContentLoaded", loadWishlist);
+  </script>
+</body>
+</html>

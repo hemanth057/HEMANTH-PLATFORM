@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10283f">
+  <meta name="description" content="Sign in to HEMANTH ONE, one connected platform for shopping and everyday services.">
+  <title>HEMANTH ONE | Customer Login</title>
+
+  <style>
+    :root {
+      --navy: #10283f;
+      --navy-deep: #071a2d;
+      --blue: #1d628c;
+      --blue-light: #eaf3f9;
+      --gold: #efb65b;
+      --ink: #172d43;
+      --muted: #728195;
+      --line: #dce5ed;
+      --paper: #ffffff;
+      --page: #eef3f7;
+      --green: #087443;
+      --red: #b42318;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(12px, 3vw, 38px);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 7% 9%, rgba(52, 119, 163, .17), transparent 34%),
+        radial-gradient(ellipse at 93% 92%, rgba(239, 182, 91, .16), transparent 30%),
+        var(--page);
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .auth-shell {
+      width: min(1220px, 100%);
+      min-height: min(760px, calc(100vh - 76px));
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(390px, .95fr);
+      overflow: hidden;
+      border: 1px solid rgba(16, 40, 63, .09);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 30px 85px rgba(11, 36, 59, .17);
+    }
+
+    /* HEMANTH ONE brand panel */
+
+    .brand-panel {
+      position: relative;
+      isolation: isolate;
+      min-height: 700px;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(30px, 4.5vw, 60px);
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(91, 157, 196, .22), transparent 30%),
+        linear-gradient(145deg, #071a2d 0%, #123d5d 58%, #1b587c 100%);
+    }
+
+    .brand-panel::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 430px;
+      height: 430px;
+      top: -205px;
+      right: -170px;
+      border: 1px solid rgba(255, 255, 255, .17);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 34px rgba(255,255,255,.035),
+        0 0 0 72px rgba(255,255,255,.025),
+        0 0 0 112px rgba(255,255,255,.018);
+    }
+
+    .brand-panel::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: auto 0 0;
+      height: 42%;
+      background: linear-gradient(0deg, rgba(3, 16, 29, .38), transparent);
+      pointer-events: none;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #10283f;
+      background: linear-gradient(145deg, #ffe0a6, #e9a640);
+      box-shadow:
+        0 9px 22px rgba(0,0,0,.22),
+        inset 0 1px 0 rgba(255,255,255,.72);
+      font-size: 20px;
+      font-weight: 950;
+      letter-spacing: -1px;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      display: block;
+      margin-top: 4px;
+      color: #bdd2e2;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2.6px;
+    }
+
+    .platform-label {
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      color: #f7e3c4;
+      background: rgba(255,255,255,.07);
+      font-size: 9px;
+      font-weight: 850;
+      letter-spacing: 1.2px;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-copy {
+      max-width: 570px;
+      margin-top: clamp(48px, 7vh, 82px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #ffd18b;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .brand-copy h1 {
+      max-width: 550px;
+      margin: 18px 0 15px;
+      font-size: clamp(38px, 4.7vw, 62px);
+      font-weight: 850;
+      letter-spacing: -2.7px;
+      line-height: 1.04;
+    }
+
+    .brand-copy h1 em {
+      color: #ffc66f;
+      font-style: normal;
+    }
+
+    .brand-copy p {
+      max-width: 470px;
+      margin: 0;
+      color: #d1dfeb;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* CSS 3D service artwork */
+
+    .service-stage {
+      position: relative;
+      width: min(100%, 520px);
+      min-height: 240px;
+      margin-top: auto;
+      padding-top: 40px;
+      perspective: 1000px;
+    }
+
+    .service-stage::before {
+      content: "";
+      position: absolute;
+      left: 7%;
+      bottom: 8px;
+      width: 84%;
+      height: 125px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.3);
+      filter: blur(27px);
+      transform: rotateX(65deg);
+    }
+
+    .service-card {
+      position: absolute;
+      width: 43%;
+      min-height: 145px;
+      padding: 17px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 19px;
+      background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.07));
+      box-shadow:
+        0 20px 38px rgba(0,0,0,.24),
+        inset 0 1px 0 rgba(255,255,255,.32);
+      backdrop-filter: blur(12px);
+      transform-style: preserve-3d;
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      bottom: -45px;
+      width: 112px;
+      height: 112px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 27px;
+      box-shadow:
+        0 0 0 12px rgba(255,255,255,.045),
+        0 0 0 25px rgba(255,255,255,.03);
+      transform: rotate(35deg) translateZ(18px);
+    }
+
+    .service-icon {
+      display: block;
+      margin-bottom: 18px;
+      font-size: 30px;
+      filter: drop-shadow(0 5px 7px rgba(0,0,0,.2));
+      transform: translateZ(27px);
+    }
+
+    .service-card strong {
+      display: block;
+      font-size: 14px;
+      transform: translateZ(22px);
+    }
+
+    .service-card small {
+      display: block;
+      margin-top: 5px;
+      color: #d5e4f0;
+      font-size: 10px;
+      transform: translateZ(18px);
+    }
+
+    .card-fashion {
+      top: 62px;
+      left: 2%;
+      transform: rotateY(15deg) rotateX(5deg) rotateZ(-7deg);
+    }
+
+    .card-electronics {
+      top: 18px;
+      left: 29%;
+      z-index: 2;
+      background: linear-gradient(145deg, rgba(57,133,177,.52), rgba(255,255,255,.1));
+      transform: rotateY(-8deg) rotateX(5deg) rotateZ(2deg) translateZ(34px);
+    }
+
+    .card-home {
+      top: 72px;
+      right: 1%;
+      transform: rotateY(-17deg) rotateX(5deg) rotateZ(8deg);
+    }
+
+    .stage-caption {
+      position: absolute;
+      right: 4px;
+      bottom: 0;
+      color: rgba(231,242,250,.72);
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .brand-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 19px;
+      color: rgba(225,238,248,.68);
+      font-size: 10px;
+    }
+
+    /* Login and registration panel */
+
+    .auth-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(28px, 4.3vw, 60px);
+      background: #fff;
+    }
+
+    .auth-heading {
+      margin-bottom: 25px;
+    }
+
+    .auth-heading .kicker {
+      margin-bottom: 10px;
+      color: #a66f26;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .auth-heading h2 {
+      margin: 0;
+      color: #112a45;
+      font-size: clamp(28px, 3vw, 35px);
+      line-height: 1.12;
+      letter-spacing: -1.2px;
+    }
+
+    .auth-heading p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 5px;
+      margin-bottom: 25px;
+      border: 1px solid #e5ebf1;
+      border-radius: 13px;
+      background: #f4f7fa;
+    }
+
+    .tab {
+      min-height: 43px;
+      border: 0;
+      border-radius: 9px;
+      color: #708198;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 800;
+      transition: .2s ease;
+    }
+
+    .tab.active {
+      color: #153d5e;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(16,36,59,.09);
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+      animation: formIn .25s ease both;
+    }
+
+    @keyframes formIn {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-title {
+      margin: 0 0 7px;
+      color: #142e49;
+      font-size: 21px;
+      font-weight: 850;
+      letter-spacing: -.6px;
+    }
+
+    .form-subtitle {
+      margin: 0 0 22px;
+      color: #8291a3;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #2a4057;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      outline: 0;
+      color: #122c46;
+      background: #fbfcfe;
+      font-size: 13px;
+      transition: border .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .field input::placeholder {
+      color: #a0adba;
+    }
+
+    .field input:focus {
+      border-color: #3a7ca5;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(44,116,160,.11);
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      padding: 5px 7px;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 6px;
+      color: #52718b;
+      background: transparent;
+      font-size: 10px;
+      font-weight: 850;
+    }
+
+    .password-toggle:hover {
+      background: #edf3f8;
+    }
+
+    .form-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 2px 0 17px;
+      color: #7b8b9c;
+      font-size: 10px;
+    }
+
+    .secure-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .secure-note::before {
+      content: "✓";
+      width: 16px;
+      height: 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #087443;
+      background: #e6f7ee;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .main-button {
+      width: 100%;
+      min-height: 51px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 11px;
+      color: #fff;
+      background: linear-gradient(115deg, #174e75, #0d2d4b);
+      box-shadow: 0 10px 22px rgba(15,58,91,.18);
+      font-size: 13px;
+      font-weight: 850;
+      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+
+    .main-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 25px rgba(15,58,91,.24);
+    }
+
+    .main-button:disabled {
+      cursor: wait;
+      opacity: .68;
+    }
+
+    .button-arrow {
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .message {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 13px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .message.error {
+      display: block;
+      color: var(--red);
+      border-color: #ffd4cf;
+      background: #fff4f2;
+    }
+
+    .message.success {
+      display: block;
+      color: var(--green);
+      border-color: #b9ebcf;
+      background: #effbf4;
+    }
+
+    .bottom-text {
+      margin: 21px 0 0;
+      color: #7c8b9c;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .bottom-text button {
+      padding: 0;
+      border: 0;
+      color: #1b5d87;
+      background: transparent;
+      font-size: inherit;
+      font-weight: 900;
+    }
+
+    .bottom-text button:hover {
+      text-decoration: underline;
+    }
+
+    .auth-footer {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid #edf1f5;
+      color: #99a5b3;
+      text-align: center;
+      font-size: 9px;
+      line-height: 1.6;
+    }
+
+    .market-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 14px;
+      color: #637b91;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .market-link:hover {
+      color: #174e75;
+    }
+
+    @media (max-width: 900px) {
+      .auth-shell {
+        grid-template-columns: minmax(0, .95fr) minmax(360px, 1.05fr);
+      }
+
+      .brand-panel {
+        padding: 32px;
+      }
+
+      .brand-copy h1 {
+        font-size: 43px;
+      }
+
+      .service-stage {
+        width: 110%;
+        transform: scale(.92);
+        transform-origin: left bottom;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 12px;
+      }
+
+      .auth-shell {
+        width: min(540px, 100%);
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        border-radius: 22px;
+      }
+
+      .brand-panel {
+        min-height: 0;
+        padding: 22px 23px 18px;
+      }
+
+      .brand-header {
+        align-items: flex-start;
+      }
+
+      .brand-mark {
+        width: 39px;
+        height: 39px;
+        border-radius: 12px;
+      }
+
+      .brand-name {
+        font-size: 15px;
+      }
+
+      .platform-label {
+        padding: 7px 9px;
+        font-size: 8px;
+      }
+
+      .brand-copy {
+        margin-top: 28px;
+      }
+
+      .brand-copy h1 {
+        margin: 12px 0 9px;
+        font-size: clamp(32px, 8vw, 43px);
+        letter-spacing: -1.7px;
+      }
+
+      .brand-copy p {
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .service-stage {
+        display: none;
+      }
+
+      .brand-foot {
+        margin-top: 21px;
+        font-size: 9px;
+      }
+
+      .auth-panel {
+        padding: 26px 23px 22px;
+      }
+
+      .auth-heading {
+        margin-bottom: 18px;
+      }
+
+      .auth-heading h2 {
+        font-size: 29px;
+      }
+
+      .tabs {
+        margin-bottom: 21px;
+      }
+
+      .auth-footer {
+        margin-top: 23px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-panel,
+      .auth-panel {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .brand-copy h1 {
+        font-size: 31px;
+      }
+
+      .platform-label {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="auth-shell" aria-label="HEMANTH ONE customer login and registration">
+
+    <section class="brand-panel" aria-label="HEMANTH platform services">
+
+      <div class="brand-header">
+
+        <a class="brand-lockup" href="/marketplace.html" aria-label="HEMANTH ONE home">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span class="brand-name">
+            HEMANTH
+            <span class="brand-sub">ONE CONNECTED PLATFORM</span>
+          </span>
+        </a>
+
+        <span class="platform-label">ONE CUSTOMER ACCOUNT</span>
+
+      </div>
+
+      <div class="brand-copy">
+
+        <span class="eyebrow">Welcome to HEMANTH ONE</span>
+
+        <h1>
+          More of your world.<br>
+          <em>One trusted place.</em>
+        </h1>
+
+        <p>
+          Shop, discover services and manage your HEMANTH experience
+          through one connected customer account.
+        </p>
+
+      </div>
+
+      <div class="service-stage" aria-label="Marketplace services">
+
+        <article class="service-card card-fashion">
+          <span class="service-icon" aria-hidden="true">✦</span>
+          <strong>Fashion & Lifestyle</strong>
+          <small>Explore everyday style</small>
+        </article>
+
+        <article class="service-card card-electronics">
+          <span class="service-icon" aria-hidden="true">◈</span>
+          <strong>Electronics</strong>
+          <small>Discover smart essentials</small>
+        </article>
+
+        <article class="service-card card-home">
+          <span class="service-icon" aria-hidden="true">⌂</span>
+          <strong>Home & Living</strong>
+          <small>Make room for better living</small>
+        </article>
+
+        <span class="stage-caption">A connected world of services</span>
+
+      </div>
+
+      <div class="brand-foot">
+        <span>Profile · Addresses · Orders · Cart · Wishlist</span>
+        <span>HEMANTH ONE</span>
+      </div>
+
+    </section>
+
+
+    <section class="auth-panel" aria-label="Customer access">
+
+      <div class="auth-heading">
+
+        <div class="kicker">Your HEMANTH account</div>
+
+        <h2>Welcome back</h2>
+
+        <p>
+          Sign in to continue to the marketplace and your connected services.
+        </p>
+
+      </div>
+
+
+      <div class="tabs" role="tablist" aria-label="Choose sign in or registration">
+
+        <button
+          id="loginTab"
+          class="tab active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="loginForm"
+          onclick="showLogin()">
+          Login
+        </button>
+
+        <button
+          id="registerTab"
+          class="tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="registerForm"
+          onclick="showRegister()">
+          Register
+        </button>
+
+      </div>
+
+
+      <!-- LOGIN FORM -->
+
+      <form
+        id="loginForm"
+        class="auth-form active"
+        onsubmit="loginCustomer(event)"
+        autocomplete="on"
+        novalidate>
+
+        <h3 class="form-title">Sign in to your account</h3>
+
+        <p class="form-subtitle">
+          Use the email address and password registered with HEMANTH.
+        </p>
+
+        <div class="field">
+
+          <label for="loginEmail">Email address</label>
+
+          <input
+            id="loginEmail"
+            name="email"
+            type="email"
+            autocomplete="username"
+            inputmode="email"
+            maxlength="254"
+            placeholder="you@example.com"
+            required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="loginPassword">Password</label>
+
+          <div class="input-wrap">
+
+            <input
+              id="loginPassword"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              maxlength="72"
+              placeholder="Enter your password"
+              required>
+
+            <button
+              class="password-toggle"
+              type="button"
+              data-toggle-password="loginPassword"
+              aria-label="Show password">
+              SHOW
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="form-meta">
+
+          <span class="secure-note">Secure customer sign-in</span>
+          <span>HEMANTH ONE account</span>
+
+        </div>
+
+        <button
+          class="main-button"
+          id="loginButton"
+          type="submit">
+
+          <span class="button-label">Login and continue</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+
+        </button>
+
+        <div
+          id="loginMessage"
+          class="message"
+          role="status"
+          aria-live="polite">
+        </div>
+
+        <p class="bottom-text">
+          Don't have an account?
+          <button type="button" onclick="showRegister()">Create Account</button>
+        </p>
+
+      </form>
+
+
+      <!-- REGISTER FORM -->
+
+      <form
+        id="registerForm"
+        class="auth-form"
+        onsubmit="registerCustomer(event)"
+        autocomplete="on"
+        novalidate>
+
+        <h3 class="form-title">Create your HEMANTH account</h3>
+
+        <p class="form-subtitle">
+          One account to access the connected HEMANTH platform.
+        </p>
+
+        <div class="field">
+
+          <label for="registerName">Full name</label>
+
+          <input
+            id="registerName"
+            name="fullName"
+            type="text"
+            autocomplete="name"
+            maxlength="100"
+            placeholder="Enter your full name"
+            required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="registerEmail">Email address</label>
+
+          <input
+            id="registerEmail"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            maxlength="254"
+            placeholder="you@example.com"
+            required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="registerPassword">Create password</label>
+
+          <div class="input-wrap">
+
+            <input
+              id="registerPassword"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              maxlength="72"
+              placeholder="At least 8 characters"
+              required>
+
+            <button
+              class="password-toggle"
+              type="button"
+              data-toggle-password="registerPassword"
+              aria-label="Show password">
+              SHOW
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="form-meta">
+          <span>Use 8–72 characters</span>
+          <span>Keep your password private</span>
+        </div>
+
+        <button
+          class="main-button"
+          id="registerButton"
+          type="submit">
+
+          <span class="button-label">Create account</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+
+        </button>
+
+        <div
+          id="registerMessage"
+          class="message"
+          role="status"
+          aria-live="polite">
+        </div>
+
+        <p class="bottom-text">
+          Already have an account?
+          <button type="button" onclick="showLogin()">Login</button>
+        </p>
+
+      </form>
+
+
+      <div class="auth-footer">
+        HEMANTH ONE brings your customer services together in one place.<br>
+        Protect your password and sign out when using a shared device.
+      </div>
+
+      <a class="market-link" href="/marketplace.html">
+        ← Browse marketplace without signing in
+      </a>
+
+    </section>
+
+  </main>
+
+
+  <script>
+
+    /*
+     * ============================================================
+     * HEMANTH AUTH SERVICE
+     * Kept on the original project port from your ZIP: 8083.
+     * Product / marketplace page is served on port 8084.
+     * ============================================================
+     */
+
+    const AUTH_SERVICE = "http://localhost:8083";
+    const AUTH_API = AUTH_SERVICE + "/api/auth";
+
+
+    /*
+     * Existing customer pages use these token keys.
+     * Keep all compatibility keys so the account, cart and wishlist
+     * pages continue to find the signed-in customer's JWT.
+     */
+
+    const CUSTOMER_TOKEN_KEYS = [
+      "hemanth_token",
+      "token",
+      "jwt"
+    ];
+
+
+    function showMessage(elementId, message, success) {
+
+      const element = document.getElementById(elementId);
+
+      if (!element) {
+        return;
+      }
+
+      element.textContent = message;
+
+      element.className =
+        "message" + (success ? " success" : " error");
+
+    }
+
+
+    function clearMessage(elementId) {
+
+      const element = document.getElementById(elementId);
+
+      if (!element) {
+        return;
+      }
+
+      element.textContent = "";
+      element.className = "message";
+
+    }
+
+
+    /*
+     * ORIGINAL FUNCTION:
+     * Show Login form.
+     */
+
+    function showLogin() {
+
+      document
+        .getElementById("loginForm")
+        .classList.add("active");
+
+      document
+        .getElementById("registerForm")
+        .classList.remove("active");
+
+      document
+        .getElementById("loginTab")
+        .classList.add("active");
+
+      document
+        .getElementById("registerTab")
+        .classList.remove("active");
+
+      document
+        .getElementById("loginTab")
+        .setAttribute("aria-selected", "true");
+
+      document
+        .getElementById("registerTab")
+        .setAttribute("aria-selected", "false");
+
+      clearMessage("loginMessage");
+      clearMessage("registerMessage");
+
+    }
+
+
+    /*
+     * ORIGINAL FUNCTION:
+     * Show Register form.
+     */
+
+    function showRegister() {
+
+      document
+        .getElementById("registerForm")
+        .classList.add("active");
+
+      document
+        .getElementById("loginForm")
+        .classList.remove("active");
+
+      document
+        .getElementById("registerTab")
+        .classList.add("active");
+
+      document
+        .getElementById("loginTab")
+        .classList.remove("active");
+
+      document
+        .getElementById("registerTab")
+        .setAttribute("aria-selected", "true");
+
+      document
+        .getElementById("loginTab")
+        .setAttribute("aria-selected", "false");
+
+      clearMessage("loginMessage");
+      clearMessage("registerMessage");
+
+    }
+
+
+    function setButtonBusy(buttonId, busy, busyText) {
+
+      const button = document.getElementById(buttonId);
+
+      if (!button) {
+        return;
+      }
+
+      const label = button.querySelector(".button-label");
+
+      button.disabled = busy;
+
+      if (!label) {
+        return;
+      }
+
+      if (busy) {
+
+        if (!button.dataset.originalLabel) {
+          button.dataset.originalLabel = label.textContent;
+        }
+
+        label.textContent = busyText;
+
+      } else if (button.dataset.originalLabel) {
+
+        label.textContent = button.dataset.originalLabel;
+
+        delete button.dataset.originalLabel;
+
+      }
+
+    }
+
+
+    async function readAuthResponse(response) {
+
+      const responseText = await response.text();
+
+      if (!responseText) {
+        return {};
+      }
+
+      try {
+
+        return JSON.parse(responseText);
+
+      } catch (error) {
+
+        return {
+          message: responseText
+        };
+
+      }
+
+    }
+
+
+    /*
+     * ============================================================
+     * REGISTER CUSTOMER
+     *
+     * ZIP REVIEW:
+     * RegisterRequest.java accepts:
+     * fullName, email and password.
+     *
+     * The existing backend does not accept or store mobile.
+     * No Java files are changed here.
+     * ============================================================
+     */
+
+    async function registerCustomer(event) {
+
+      if (event) {
+        event.preventDefault();
+      }
+
+      clearMessage("registerMessage");
+
+      const fullName =
+        document
+          .getElementById("registerName")
+          .value
+          .trim();
+
+      const email =
+        document
+          .getElementById("registerEmail")
+          .value
+          .trim()
+          .toLowerCase();
+
+      const password =
+        document
+          .getElementById("registerPassword")
+          .value;
+
+
+      if (!fullName || !email || !password) {
+
+        showMessage(
+          "registerMessage",
+          "Please complete your full name, email and password.",
+          false
+        );
+
+        return;
+
+      }
+
+
+      if (fullName.length > 100) {
+
+        showMessage(
+          "registerMessage",
+          "Full name cannot exceed 100 characters.",
+          false
+        );
+
+        return;
+
+      }
+
+
+      if (
+        email.length > 254 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      ) {
+
+        showMessage(
+          "registerMessage",
+          "Please enter a valid email address.",
+          false
+        );
+
+        return;
+
+      }
+
+
+      if (password.length < 8 || password.length > 72) {
+
+        showMessage(
+          "registerMessage",
+          "Password must contain between 8 and 72 characters.",
+          false
+        );
+
+        return;
+
+      }
+
+
+      setButtonBusy(
+        "registerButton",
+        true,
+        "Creating account…"
+      );
+
+
+      try {
+
+        const response =
+          await fetch(
+            AUTH_API + "/register",
+            {
+              method: "POST",
+
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+
+              body: JSON.stringify({
+                fullName: fullName,
+                email: email,
+                password: password
+              })
+            }
+          );
+
+
+        const data = await readAuthResponse(response);
+
+
+        if (!response.ok) {
+
+          throw new Error(
+            data.error ||
+            data.message ||
+            "Registration failed. Please try again."
+          );
+
+        }
+
+
+        showMessage(
+          "registerMessage",
+          data.message || "Registration successful. Please sign in.",
+          true
+        );
+
+
+        document
+          .getElementById("loginEmail")
+          .value = email;
+
+        document
+          .getElementById("loginPassword")
+          .value = "";
+
+
+        window.setTimeout(
+          function () {
+
+            showLogin();
+
+            showMessage(
+              "loginMessage",
+              "Your account is ready. Please sign in to continue.",
+              true
+            );
+
+          },
+          1000
+        );
+
+
+      } catch (error) {
+
+        showMessage(
+          "registerMessage",
+          error.message ||
+          "Unable to connect to Auth Service on port 8083.",
+          false
+        );
+
+        console.error(
+          "Registration error:",
+          error
+        );
+
+      } finally {
+
+        setButtonBusy(
+          "registerButton",
+          false
+        );
+
+      }
+
+    }
+
+
+    /*
+     * ============================================================
+     * LOGIN CUSTOMER
+     *
+     * On successful login, open marketplace.html.
+     * This redirect only happens after the login request succeeds.
+     * ============================================================
+     */
+
+    async function loginCustomer(event) {
+
+      if (event) {
+        event.preventDefault();
+      }
+
+      clearMessage("loginMessage");
+
+
+      const email =
+        document
+          .getElementById("loginEmail")
+          .value
+          .trim()
+          .toLowerCase();
+
+
+      const password =
+        document
+          .getElementById("loginPassword")
+          .value;
+
+
+      if (!email || !password) {
+
+        showMessage(
+          "loginMessage",
+          "Please enter your email and password.",
+          false
+        );
+
+        return;
+
+      }
+
+
+      if (
+        email.length > 254 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      ) {
+
+        showMessage(
+          "loginMessage",
+          "Please enter a valid email address.",
+          false
+        );
+
+        return;
+
+      }
+
+
+      setButtonBusy(
+        "loginButton",
+        true,
+        "Signing in…"
+      );
+
+
+      try {
+
+        const response =
+          await fetch(
+            AUTH_API + "/login",
+            {
+              method: "POST",
+
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+
+              body: JSON.stringify({
+                email: email,
+                password: password
+              })
+            }
+          );
+
+
+        const responseText = await response.text();
+
+        let data = {};
+
+        try {
+
+          data = responseText
+            ? JSON.parse(responseText)
+            : {};
+
+        } catch (error) {
+
+          data = {};
+
+        }
+
+
+        if (!response.ok) {
+
+          throw new Error(
+            data.error ||
+            data.message ||
+            responseText ||
+            "Invalid email or password."
+          );
+
+        }
+
+
+        /*
+         * Actual AuthController in your ZIP returns accessToken.
+         * Other token names are kept for compatibility.
+         */
+
+        let token =
+          data.accessToken ||
+          data.token ||
+          data.jwt ||
+          data.access_token ||
+          null;
+
+
+        /*
+         * Also support a plain JWT response, if returned.
+         */
+
+        if (
+          !token &&
+          responseText &&
+          responseText.trim().split(".").length === 3
+        ) {
+
+          token = responseText.trim();
+
+        }
+
+
+        if (!token || typeof token !== "string") {
+
+          throw new Error(
+            "Login response did not contain an access token. Please contact support."
+          );
+
+        }
+
+
+        /*
+         * Store JWT using the original HEMANTH keys.
+         */
+
+        CUSTOMER_TOKEN_KEYS.forEach(
+          function (key) {
+
+            localStorage.setItem(
+              key,
+              token
+            );
+
+          }
+        );
+
+
+        localStorage.setItem(
+          "hemanth_email",
+          email
+        );
+
+
+        if (data.fullName) {
+
+          localStorage.setItem(
+            "hemanth_full_name",
+            data.fullName
+          );
+
+          localStorage.setItem(
+            "customer_name",
+            data.fullName
+          );
+
+        }
+
+
+        if (data.id) {
+
+          localStorage.setItem(
+            "hemanth_customer_id",
+            String(data.id)
+          );
+
+        }
+
+
+        showMessage(
+          "loginMessage",
+          "Login successful. Opening the HEMANTH marketplace…",
+          true
+        );
+
+
+        /*
+         * IMPORTANT:
+         * Redirect to marketplace only after successful login.
+         */
+
+        window.setTimeout(
+          function () {
+
+            window.location.assign(
+              "/marketplace.html"
+            );
+
+          },
+          700
+        );
+
+
+      } catch (error) {
+
+        showMessage(
+          "loginMessage",
+          error.message ||
+          "Unable to connect to Auth Service on port 8083.",
+          false
+        );
+
+        console.error(
+          "Login error:",
+          error
+        );
+
+      } finally {
+
+        setButtonBusy(
+          "loginButton",
+          false
+        );
+
+      }
+
+    }
+
+
+    /*
+     * Show / hide password controls.
+     */
+
+    document
+      .querySelectorAll("[data-toggle-password]")
+      .forEach(
+        function (button) {
+
+          button.addEventListener(
+            "click",
+            function () {
+
+              const input =
+                document.getElementById(
+                  button.getAttribute("data-toggle-password")
+                );
+
+              const shouldShow =
+                input.type === "password";
+
+              input.type =
+                shouldShow
+                  ? "text"
+                  : "password";
+
+              button.textContent =
+                shouldShow
+                  ? "HIDE"
+                  : "SHOW";
+
+              button.setAttribute(
+                "aria-label",
+                shouldShow
+                  ? "Hide password"
+                  : "Show password"
+              );
+
+            }
+          );
+
+        }
+      );
+
+
+    /*
+     * ============================================================
+     * CRITICAL LOGIN PAGE FIX
+     *
+     * Do not check old tokens when this page loads.
+     * Do not automatically redirect customers.
+     *
+     * Opening customer-auth.html always displays the login form.
+     * The marketplace redirect exists only inside loginCustomer(),
+     * after the customer successfully submits the login form.
+     * ============================================================
+     */
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        showLogin();
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>

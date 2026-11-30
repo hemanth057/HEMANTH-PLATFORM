@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEMANTH RAIL - Train Booking</title>
+<style>
+:root {
+ --navy:#102b50; --blue:#1268bd; --bg:#f2f6fc;
+ --ink:#19324f; --muted:#667990; --line:#dce5f0;
+ --green:#13845d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+header{background:var(--navy);color:white;padding:16px 5%;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#69c8ff}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:bold;font-size:13px}
+.hero{color:white;padding:65px 7%;background:linear-gradient(90deg,#09294eef,#09294e88),url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero h1{font-size:clamp(34px,5vw,54px);margin:12px 0}
+.hero p{font-size:17px;max-width:680px}
+.pill,.tag{display:inline-block;border-radius:30px;padding:6px 11px;font-size:10px;font-weight:900;background:#fff2;border:1px solid #fff6}
+main{width:min(1250px,94%);margin:auto;padding:28px 0}
+.search{background:white;padding:24px;border-radius:16px;box-shadow:0 10px 30px #102b5012;margin-top:-55px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}
+.field label{display:block;font-size:11px;color:var(--muted);font-weight:900;margin-bottom:6px}
+.field input,.field select{width:100%;min-width:0;border:1px solid #cbd8e7;border-radius:8px;padding:11px;min-height:46px;background:white}
+.btn{border:0;border-radius:8px;padding:12px 16px;background:var(--blue);color:white;font-weight:900}
+.btn:hover{background:#084d94}
+.btn.alt{background:#edf5ff;color:var(--blue);border:1px solid #c9ddf3}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.notice{background:#fff8e9;border:1px solid #efd9ad;border-radius:9px;padding:13px 16px;color:#76551b;font-size:13px;margin:20px 0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:27px 0 13px}
+.head h2{margin:0;color:var(--navy)}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filters select{padding:9px;border:1px solid var(--line);border-radius:8px;background:white}
+.muted{color:var(--muted);font-size:12px}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.train{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.train img{width:100%;height:125px;object-fit:cover;display:block}
+.body{padding:16px}
+.trainhead{display:flex;justify-content:space-between;gap:8px}
+.name{font-weight:900;font-size:17px;color:var(--navy)}
+.demo{background:#fff1d8;color:#895a13;border:0}
+.times{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;margin:15px 0}
+.time{font-size:22px;font-weight:900;color:var(--navy)}
+.duration{text-align:center;color:var(--muted);font-size:11px}
+.line{height:2px;background:#cbd8e5;margin:7px 0}
+.classes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.classbtn{border:1px solid var(--line);border-radius:8px;background:#fbfdff;padding:9px;text-align:left}
+.classbtn:hover{border-color:var(--blue);background:#eff7ff}
+.classbtn b,.classbtn strong,.classbtn small{display:block}
+.classbtn b{font-size:12px}
+.classbtn strong{color:var(--green);margin-top:4px}
+.classbtn small{font-size:10px;color:var(--muted)}
+.empty,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel{display:none;margin-top:24px;box-shadow:0 10px 30px #102b5012}
+.panel.show{display:block}
+.panel h2{color:var(--navy);margin-top:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 22px}
+.step{background:#edf2f7;color:#65768a;border-radius:30px;padding:7px 12px;font-size:11px;font-weight:900}
+.step.active{background:var(--blue);color:white}
+.twocol{display:grid;grid-template-columns:1.3fr .8fr;gap:16px}
+.coach,.summary{background:#f3f7fc;border:1px solid var(--line);border-radius:11px;padding:16px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seat{border:1px solid #9db7cd;background:white;border-radius:7px;min-height:40px;font-weight:bold}
+.seat.selected{background:var(--blue);color:white}
+.seat.busy{background:#e0e6ed;color:#8793a0;cursor:not-allowed}
+.sumrow{display:flex;justify-content:space-between;gap:8px;margin:8px 0}
+.total{border-top:1px solid #ccd9e6;padding-top:11px;font-size:18px;font-weight:900}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.formgrid label{font-size:12px;font-weight:bold;color:var(--muted)}
+.formgrid input,.formgrid select{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;margin-top:5px}
+.passenger{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.paychoice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.paycard{border:1px solid var(--line);border-radius:10px;padding:16px}
+.success{text-align:center;padding:20px}
+.successicon{width:60px;height:60px;border-radius:50%;background:#dcf5e9;color:var(--green);display:grid;place-items:center;font-size:32px;margin:auto}
+.history{background:white;border:1px solid var(--line);border-radius:9px;padding:14px;margin:9px 0}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feature{background:white;border:1px solid var(--line);border-radius:10px;padding:16px}
+.feature h3{font-size:14px;color:var(--navy);margin:0 0 5px}
+.feature p{font-size:12px;color:var(--muted);margin:0}
+footer{background:var(--navy);color:#dce8f5;text-align:center;padding:28px;font-size:12px;line-height:1.9;margin-top:35px}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .results{grid-template-columns:1fr}
+ .twocol{grid-template-columns:1fr}
+ .features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+ .grid,.formgrid{grid-template-columns:1fr}
+ .hero{padding:45px 5%}
+ .classes{grid-template-columns:repeat(2,1fr)}
+ .paychoice{grid-template-columns:1fr}
+}
+@media print{
+ header,.hero,.search,.notice,footer,.actions{display:none!important}
+ .panel{display:block!important;box-shadow:none}
+ body{background:white}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <a class="logo" href="/marketplace.html">HEMANTH<span> RAIL</span></a>
+ <nav>
+  <a href="/marketplace.html">Marketplace</a>
+  <a href="/customer-account.html">My Account</a>
+  <a href="/customer-auth.html">Login / Register</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <span class="pill">HEMANTH PLATFORM · TRAIN TRAVEL</span>
+ <h1>Make every journey memorable.</h1>
+ <p>Explore the sample train catalogue, compare travel classes and prepare your journey with HEMANTH RAIL.</p>
+</section>
+
+<main>
+<section class="search">
+ <h2>Find your train journey</h2>
+ <div class="grid">
+  <div class="field">
+   <label>FROM CITY</label>
+   <input id="from" list="cities" value="Bengaluru" placeholder="Departure city">
+  </div>
+  <div class="field">
+   <label>TO CITY</label>
+   <input id="to" list="cities" value="Chennai" placeholder="Destination city">
+  </div>
+  <datalist id="cities"></datalist>
+  <div class="field">
+   <label>JOURNEY DATE</label>
+   <input id="date" type="date">
+  </div>
+  <div class="field">
+   <label>PASSENGERS</label>
+   <select id="pax">
+    <option>1</option><option>2</option><option>3</option>
+    <option>4</option><option>5</option><option>6</option>
+   </select>
+  </div>
+  <button class="btn" onclick="searchTrains()">SEARCH TRAINS</button>
+ </div>
+</section>
+
+<div class="notice">
+ <b>Demonstration data only:</b> This catalogue contains illustrative sample services, routes, timings, fares and seat layouts. It is not live Indian Railways information, does not show real availability and cannot reserve seats or issue a PNR.
+</div>
+
+<div class="head">
+ <h2>Explore train options</h2>
+ <div class="filters">
+  <select id="classFilter" onchange="searchTrains()">
+   <option value="">All travel classes</option>
+   <option>1AC</option><option>2AC</option><option>3AC</option>
+   <option>3E</option><option>SL</option><option>CC</option><option>2S</option>
+  </select>
+  <select id="sort" onchange="searchTrains()">
+   <option value="default">Recommended</option>
+   <option value="fare">Lowest sample fare</option>
+   <option value="duration">Shortest sample duration</option>
+  </select>
+ </div>
+</div>
+
+<div class="muted" id="count"></div>
+<div class="results" id="results"></div>
+
+<section class="panel" id="booking">
+ <h2>Complete your journey</h2>
+ <div class="steps">
+  <span class="step active" id="st1">1 · Seats</span>
+  <span class="step" id="st2">2 · Passengers</span>
+  <span class="step" id="st3">3 · Payment</span>
+  <span class="step" id="st4">4 · Confirmation</span>
+ </div>
+
+ <div id="seatStage">
+  <h3 id="journeyTitle"></h3>
+  <p class="muted" id="classTitle"></p>
+  <div class="twocol">
+   <div class="coach">
+    <b>Illustrative coach layout</b>
+    <p class="muted">Select exactly the number of seats matching passenger count.</p>
+    <div class="seats" id="seats"></div>
+    <p class="muted">White available · Blue selected · Grey unavailable</p>
+   </div>
+   <div class="summary">
+    <b>Your selection</b>
+    <p id="seatText">No seats selected</p>
+    <div class="sumrow"><span>Passengers</span><b id="paxText">1</b></div>
+    <div class="sumrow"><span>Sample fare/person</span><b id="unitFare">₹0</b></div>
+    <div class="sumrow total"><span>Estimated total</span><b id="seatTotal">₹0</b></div>
+    <button class="btn" style="width:100%" onclick="nextPassengers()">CONTINUE</button>
+   </div>
+  </div>
+ </div>
+
+ <div id="passengerStage" hidden>
+  <h3>Passenger information</h3>
+  <p class="muted">Details remain in this browser demonstration flow.</p>
+  <div id="passengerForms"></div>
+  <div class="actions">
+   <button class="btn alt" onclick="stage('seat')">BACK</button>
+   <button class="btn" onclick="reviewPassengers()">CONTINUE TO PAYMENT</button>
+  </div>
+ </div>
+
+ <div id="paymentStage" hidden>
+  <h3>Choose payment method</h3>
+  <p class="muted">Both options are presented. Razorpay is not yet connected to train orders.</p>
+  <div class="paychoice">
+   <div class="paycard">
+    <label><input type="radio" name="pay" checked> <b>Option A · Demo payment</b></label>
+    <p class="muted">Simulated UPI, card or net banking. No charge.</p>
+    <select id="demoMethod">
+     <option>UPI (simulation)</option>
+     <option>Debit / Credit Card (simulation)</option>
+     <option>Net Banking (simulation)</option>
+    </select>
+    <p><span class="tag demo">AVAILABLE FOR DEMO</span></p>
+    <button class="btn" onclick="finishDemo()">COMPLETE DEMO PAYMENT</button>
+   </div>
+   <div class="paycard">
+    <label><input type="radio" disabled> <b>Option B · Razorpay Test Mode</b></label>
+    <p class="muted">Not enabled for train bookings yet. The existing Payment Service requires a verified Order Service order; this page does not create one.</p>
+    <button class="btn alt" disabled>RAZORPAY CHECKOUT NOT ENABLED</button>
+    <p class="muted">Enable only after backend train-order creation, ownership validation and payment verification. Never expose the Razorpay secret in HTML.</p>
+   </div>
+  </div>
+  <div class="notice">No money is collected here. Razorpay is intentionally disabled rather than charging for a non-fulfillable demo ticket.</div>
+  <div class="actions"><button class="btn alt" onclick="stage('passenger')">BACK</button></div>
+ </div>
+
+ <div id="confirmStage" hidden>
+  <div class="success">
+   <div class="successicon">✓</div>
+   <h2>Demonstration booking created</h2>
+   <p>Reference: <b id="ref" style="color:var(--blue)"></b></p>
+   <div class="summary" id="confirmation" style="text-align:left"></div>
+   <div class="notice">Not a railway ticket, confirmed reservation or PNR. No payment was taken and no seat was reserved with Indian Railways.</div>
+   <div class="actions" style="justify-content:center">
+    <button class="btn" onclick="window.print()">PRINT SUMMARY</button>
+    <a class="btn alt" href="/customer-account.html">MY ACCOUNT</a>
+    <a class="btn alt" href="/marketplace.html">MARKETPLACE</a>
+    <button class="btn alt" onclick="newSearch()">NEW SEARCH</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="head">
+ <h2>My demonstration bookings</h2>
+ <button class="btn alt" onclick="historyShow()">VIEW HISTORY</button>
+</div>
+<div id="history" hidden></div>
+
+<div class="head"><h2>Travel with HEMANTH RAIL</h2></div>
+<div class="features">
+ <div class="feature"><h3>Explore routes</h3><p>Search illustrative service routes.</p></div>
+ <div class="feature"><h3>Compare classes</h3><p>Review sample fares.</p></div>
+ <div class="feature"><h3>Passenger details</h3><p>Prepare traveller details.</p></div>
+ <div class="feature"><h3>Payment choices</h3><p>Try the no-charge demo flow.</p></div>
+</div>
+</main>
+
+<footer>
+ <b>HEMANTH RAIL</b><br>
+ Part of HEMANTH PLATFORM · Marketplace · Customer Account<br>
+ Demonstration only. Not affiliated with or authorised by Indian Railways or IRCTC.
+</footer>
+
+<script>
+const routes = [
+["Bengaluru","Chennai"],["Chennai","Bengaluru"],
+["Bengaluru","Hyderabad"],["Hyderabad","Bengaluru"],
+["Bengaluru","New Delhi"],["New Delhi","Bengaluru"],
+["Chennai","Coimbatore"],["Coimbatore","Chennai"],
+["Mumbai","Chennai"],["Chennai","Mumbai"],
+["Hyderabad","Mumbai"],["Mumbai","Hyderabad"],
+["Chennai","Kolkata"],["Kolkata","Chennai"],
+["New Delhi","Mumbai"],["Mumbai","New Delhi"],
+["Bengaluru","Mysuru"],["Mysuru","Bengaluru"],
+["Jaipur","New Delhi"],["New Delhi","Jaipur"],
+["New Delhi","Patna"],["Patna","New Delhi"],
+["Delhi","Kolkata"],["Kolkata","Delhi"],
+["New Delhi","Kochi"],["Kochi","New Delhi"],
+["Hyderabad","Visakhapatnam"],["Visakhapatnam","Hyderabad"],
+["Mangaluru","Mumbai"],["Mumbai","Mangaluru"],
+["Bengaluru","Kanyakumari"],["Kanyakumari","Bengaluru"],
+["Pune","Mumbai"],["Mumbai","Pune"],
+["Ahmedabad","Mumbai"],["Mumbai","Ahmedabad"],
+["Lucknow","New Delhi"],["New Delhi","Lucknow"],
+["Bhopal","Mumbai"],["Mumbai","Bhopal"],
+["Vijayawada","Chennai"],["Chennai","Vijayawada"],
+["Thiruvananthapuram","Kochi"],["Kochi","Thiruvananthapuram"],
+["Kolkata","Patna"],["Patna","Kolkata"],
+["Coimbatore","Mysuru"],["Mysuru","Coimbatore"],
+["Pune","Hyderabad"],["Hyderabad","Pune"],
+["Jaipur","Ahmedabad"],["Ahmedabad","Jaipur"],
+["Delhi","Bhopal"],["Bhopal","Delhi"],
+["Chennai","Madurai"],["Madurai","Chennai"],
+["Bengaluru","Vijayawada"],["Vijayawada","Bengaluru"],
+["Mumbai","Goa"],["Goa","Mumbai"],
+["Kochi","Mangaluru"],["Mangaluru","Kochi"],
+["New Delhi","Ahmedabad"],["Ahmedabad","New Delhi"],
+["Patna","Lucknow"],["Lucknow","Patna"],
+["Kolkata","Bhubaneswar"],["Bhubaneswar","Kolkata"],
+["Chennai","Hyderabad"],["Hyderabad","Chennai"]
+];
+
+const pictures = [
+"https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=80",
+"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80",
+"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=80"
+];
+
+const classData = [
+["1AC",2600],["2AC",1650],["3AC",1120],
+["3E",920],["SL",420],["CC",680],["2S",240]
+];
+
+const trainNames = [
+"HEMANTH Intercity Express","Deccan Demo Express",
+"Coastal Demo Mail","National Demo Express",
+"City Connector","Southern Demo Express",
+"Rapid Reference Service"
+];
+
+const classNames = {
+"1AC":"First AC","2AC":"AC 2 Tier","3AC":"AC 3 Tier",
+"3E":"AC 3 Economy","SL":"Sleeper",
+"CC":"Chair Car","2S":"Second Sitting"
+};
+
+const trains = routes.map((route,index) => {
+ let minutes = 155 + (index * 83) % 1700;
+ let start = 5 + (index * 7) % 18;
+ let end = (start * 60 + minutes) % 1440;
+ let format = n =>
+  String(Math.floor(n/60)%24).padStart(2,"0") + ":" +
+  String(n%60).padStart(2,"0");
+
+ return {
+  number:"D" + (70001 + index),
+  name:trainNames[index % trainNames.length],
+  from:route[0],
+  to:route[1],
+  depart:format(start*60),
+  arrive:format(end),
+  duration:Math.floor(minutes/60)+"h "+
+   String(minutes%60).padStart(2,"0")+"m",
+  image:pictures[index%3],
+  classes:classData
+   .filter((c,j)=>(index+j)%3!==0)
+   .slice(0,5)
+   .map(c=>[
+    c[0],
+    Math.round(c[1]*(0.8+((index*13)%45)/100))
+   ])
+ };
+});
+
+const $ = id => document.getElementById(id);
+let selected=null;
+let selectedClass="";
+let fare=0;
+let seats=[];
+let passengers=[];
+
+function money(value) {
+ return "₹"+Number(value).toLocaleString("en-IN");
+}
+
+function escapeHtml(value) {
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function today() {
+ let d=new Date();
+ return d.getFullYear()+"-"+
+  String(d.getMonth()+1).padStart(2,"0")+"-"+
+  String(d.getDate()).padStart(2,"0");
+}
+
+$("date").min=today();
+$("date").value=today();
+
+[...new Set(routes.flat())].sort().forEach(city=>{
+ let option=document.createElement("option");
+ option.value=city;
+ $("cities").appendChild(option);
+});
+
+function searchTrains() {
+ let from=$("from").value.trim().toLowerCase();
+ let to=$("to").value.trim().toLowerCase();
+ let filter=$("classFilter").value;
+
+ if(!from||!to||from===to) {
+  alert("Enter two different cities.");
+  return;
+ }
+ if(!$("date").value||$("date").value<today()) {
+  alert("Choose today or a future date.");
+  return;
+ }
+
+ let list=trains.filter(train=>
+  train.from.toLowerCase()===from &&
+  train.to.toLowerCase()===to &&
+  (!filter||train.classes.some(c=>c[0]===filter))
+ );
+
+ if($("sort").value==="fare") {
+  list.sort((a,b)=>
+   Math.min(...a.classes.map(c=>c[1]))-
+   Math.min(...b.classes.map(c=>c[1]))
+  );
+ }
+ if($("sort").value==="duration") {
+  list.sort((a,b)=>durationMinutes(a.duration)-durationMinutes(b.duration));
+ }
+ render(list);
+}
+
+function durationMinutes(value) {
+ let match=value.match(/(\d+)h\s+(\d+)m/);
+ return match?Number(match[1])*60+Number(match[2]):99999;
+}
+
+function render(list) {
+ $("results").innerHTML="";
+ $("count").textContent=
+  list.length+" sample service(s) · "+
+  trains.length+" illustrative entries in catalogue";
+
+ if(!list.length) {
+  $("results").innerHTML=
+   '<div class="empty"><h3>No sample services found</h3>'+
+   '<p class="muted">Try another route. This is not a nationwide timetable.</p></div>';
+  return;
+ }
+
+ list.forEach(train=>{
+  let card=document.createElement("article");
+  card.className="train";
+
+  let classButtons=train.classes.map(c=>
+   `<button class="classbtn"
+    onclick="choose('${train.number}','${c[0]}',${c[1]})">
+    <b>${c[0]} · ${classNames[c[0]]}</b>
+    <small>Illustrative fare</small>
+    <strong>${money(c[1])}</strong>
+    <small>Choose class →</small>
+   </button>`
+  ).join("");
+
+  card.innerHTML=`
+   <img src="${train.image}" alt="Illustrative train scenery"
+    loading="lazy" onerror="this.style.display='none'">
+   <div class="body">
+    <div class="trainhead">
+     <div>
+      <div class="name">${escapeHtml(train.name)}</div>
+      <div class="muted">Sample service ${train.number} ·
+       ${escapeHtml(train.from)} to ${escapeHtml(train.to)}</div>
+     </div>
+     <span class="tag demo">DEMO DATA</span>
+    </div>
+    <div class="times">
+     <div><div class="time">${train.depart}</div><b>${escapeHtml(train.from)}</b></div>
+     <div class="duration">${train.duration}<div class="line"></div>Sample duration</div>
+     <div style="text-align:right">
+      <div class="time">${train.arrive}</div><b>${escapeHtml(train.to)}</b>
+     </div>
+    </div>
+    <b>Choose travel class</b>
+    <div class="classes">${classButtons}</div>
+   </div>`;
+
+  $("results").appendChild(card);
+ });
+}
+
+function choose(number,travelClass,price) {
+ selected=trains.find(t=>t.number===number);
+ selectedClass=travelClass;
+ fare=price;
+ seats=[];
+
+ $("booking").classList.add("show");
+ $("journeyTitle").textContent=
+  selected.name+" · "+selected.from+" → "+selected.to;
+ $("classTitle").textContent=
+  travelClass+" · "+classNames[travelClass]+" · "+$("date").value;
+ $("paxText").textContent=$("pax").value;
+ $("unitFare").textContent=money(fare);
+
+ buildSeats();
+ stage("seat");
+ $("booking").scrollIntoView({behavior:"smooth"});
+}
+
+function buildSeats() {
+ let grid=$("seats");
+ grid.innerHTML="";
+
+ for(let i=1;i<=36;i++) {
+  let button=document.createElement("button");
+  button.className="seat"+([4,9,15,22,29].includes(i)?" busy":"");
+  button.textContent=i;
+  button.disabled=button.classList.contains("busy");
+
+  button.onclick=()=>{
+   let count=Number($("pax").value);
+   if(seats.includes(i)) {
+    seats=seats.filter(x=>x!==i);
+   } else if(seats.length<count) {
+    seats.push(i);
+   } else {
+    alert("Select no more than "+count+" seats.");
+   }
+   updateSeats();
+  };
+
+  grid.appendChild(button);
+ }
+ updateSeats();
+}
+
+function updateSeats() {
+ [...$("seats").children].forEach(button=>{
+  button.classList.toggle("selected",seats.includes(Number(button.textContent)));
+ });
+ $("seatText").textContent=seats.length?
+  "Selected seats: "+seats.join(", "):"No seats selected";
+ $("seatTotal").textContent=money(fare*seats.length);
+}
+
+function stage(name) {
+ ["seatStage","passengerStage","paymentStage","confirmStage"]
+  .forEach(id=>$(id).hidden=true);
+ ["st1","st2","st3","st4"].forEach(id=>
+  $(id).classList.remove("active")
+ );
+
+ let map={
+  seat:["seatStage","st1"],
+  passenger:["passengerStage","st2"],
+  payment:["paymentStage","st3"],
+  confirm:["confirmStage","st4"]
+ };
+
+ $(map[name][0]).hidden=false;
+ $(map[name][1]).classList.add("active");
+}
+
+function nextPassengers() {
+ if(seats.length!==Number($("pax").value)) {
+  alert("Select exactly "+$("pax").value+" seats.");
+  return;
+ }
+
+ let box=$("passengerForms");
+ box.innerHTML="";
+
+ seats.forEach((seat,index)=>{
+  let item=document.createElement("div");
+  item.className="passenger";
+
+  item.innerHTML=`
+   <h3>Passenger ${index+1} · Seat ${seat}</h3>
+   <div class="formgrid">
+    <label>Full name
+     <input class="pname" maxlength="80" required>
+    </label>
+    <label>Age
+     <input class="page" type="number" min="1" max="120" required>
+    </label>
+    <label>Gender
+     <select class="pgender">
+      <option value="">Select</option>
+      <option>Female</option><option>Male</option><option>Other</option>
+     </select>
+    </label>
+    <label>Berth preference
+     <select class="pberth">
+      <option>No preference</option>
+      <option>Lower</option><option>Middle</option>
+      <option>Upper</option><option>Side Lower</option>
+      <option>Side Upper</option><option>Window</option>
+     </select>
+    </label>
+   </div>`;
+
+  box.appendChild(item);
+ });
+
+ stage("passenger");
+}
+
+function reviewPassengers() {
+ passengers=[];
+
+ let names=[...document.querySelectorAll(".pname")];
+ let ages=[...document.querySelectorAll(".page")];
+ let genders=[...document.querySelectorAll(".pgender")];
+ let berths=[...document.querySelectorAll(".pberth")];
+
+ for(let i=0;i<names.length;i++) {
+  let age=Number(ages[i].value);
+
+  if(!names[i].value.trim()||age<1||age>120||!genders[i].value) {
+   alert("Enter valid passenger name, age and gender.");
+   return;
+  }
+
+  passengers.push({
+   name:names[i].value.trim(),
+   age:age,
+   gender:genders[i].value,
+   berth:berths[i].value,
+   seat:seats[i]
+  });
+ }
+
+ stage("payment");
+}
+
+function finishDemo() {
+ let reference="HEM-TR-"+Date.now().toString().slice(-9);
+
+ let record={
+  reference:reference,
+  date:$("date").value,
+  train:selected,
+  classCode:selectedClass,
+  fare:fare,
+  seats:seats,
+  passengers:passengers,
+  method:$("demoMethod").value
+ };
+
+ let key="hemanth_demo_train_bookings";
+ let bookings=JSON.parse(localStorage.getItem(key)||"[]");
+ bookings.push(record);
+ localStorage.setItem(key,JSON.stringify(bookings));
+
+ $("ref").textContent=reference;
+
+ $("confirmation").innerHTML=`
+  <b>${escapeHtml(selected.name)} (${selected.number})</b>
+  <p>${escapeHtml(selected.from)} → ${escapeHtml(selected.to)}</p>
+  <p>Date: ${escapeHtml(record.date)} · Class: ${selectedClass}</p>
+  <p>Seats: ${seats.join(", ")}</p>
+  <p>Passengers: ${passengers.map(p=>escapeHtml(p.name)).join(", ")}</p>
+  <p>Payment method: ${escapeHtml(record.method)} · No charge</p>
+  <div class="sumrow total">
+   <span>Sample total</span>
+   <b>${money(fare*passengers.length)}</b>
+  </div>`;
+
+ stage("confirm");
+ historyShow();
+ $("booking").scrollIntoView({behavior:"smooth"});
+}
+
+function historyShow() {
+ let bookings=JSON.parse(
+  localStorage.getItem("hemanth_demo_train_bookings")||"[]"
+ );
+
+ $("history").hidden=false;
+
+ $("history").innerHTML=bookings.length?
+  bookings.slice().reverse().map(item=>`
+   <div class="history">
+    <b>${escapeHtml(item.train.name)}</b>
+    <p>${escapeHtml(item.train.from)} → ${escapeHtml(item.train.to)} ·
+     ${escapeHtml(item.date)}</p>
+    <p>Reference: ${escapeHtml(item.reference)} ·
+     ${item.passengers.length} passenger(s) ·
+     ${money(item.fare*item.passengers.length)} · DEMO ONLY</p>
+   </div>
+  `).join("") :
+  '<div class="empty">No demonstration bookings saved in this browser.</div>';
+}
+
+function newSearch() {
+ $("booking").classList.remove("show");
+ $("history").hidden=true;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render(trains);
+</script>
+</body>
+</html>

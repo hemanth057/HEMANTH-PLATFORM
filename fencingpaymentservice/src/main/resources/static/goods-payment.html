@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Goods Transport Payment</title>
+
+    <!-- Razorpay Checkout -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .box {
+            max-width: 500px;
+            background: #1d1d1d;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background: #222;
+            color: white;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #3399cc;
+            color: white;
+            font-size: 16px;
+        }
+
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+
+        .success {
+            color: #4caf50;
+        }
+
+        .error {
+            color: #ff5252;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Goods Transport Payment</h1>
+
+    <div class="box">
+
+        <label>Booking ID</label>
+        <input
+            id="bookingId"
+            value="6adc48f1b1b8b2cdbe9b6b96"
+        >
+
+        <label>Customer Email</label>
+        <input
+            id="customerEmail"
+            placeholder="Your login email"
+        >
+
+        <label>Amount (₹)</label>
+        <input
+            id="amount"
+            type="number"
+            value="350"
+            min="1"
+        >
+
+        <label>JWT Token</label>
+        <input
+            id="token"
+            type="text"
+            placeholder="Paste your login JWT token here"
+        >
+
+        <button id="payButton" onclick="startPayment()">
+            Pay ₹350
+        </button>
+
+        <div id="message"></div>
+
+    </div>
+
+
+<script>
+
+    const PAYMENT_SERVICE =
+        "http://localhost:8086";
+
+    const CREATE_ORDER_URL =
+        PAYMENT_SERVICE +
+        "/api/payments/goods-transport/create-order";
+
+    const VERIFY_URL =
+        PAYMENT_SERVICE +
+        "/api/payments/goods-transport/verify";
+
+
+    function showMessage(message, success) {
+
+        const element =
+            document.getElementById("message");
+
+        element.textContent = message;
+
+        element.className =
+            success ? "success" : "error";
+    }
+
+
+    function findToken() {
+
+        const possibleKeys = [
+            "accessToken",
+            "token",
+            "jwt",
+            "authToken"
+        ];
+
+        for (const key of possibleKeys) {
+
+            const value =
+                localStorage.getItem(key);
+
+            if (value && value.trim() !== "") {
+                return value.trim();
+            }
+        }
+
+        return "";
+    }
+
+
+    window.addEventListener("load", function () {
+
+        const token =
+            findToken();
+
+        if (token) {
+
+            document.getElementById("token").value =
+                token;
+        }
+
+    });
+
+
+    async function startPayment() {
+
+        const payButton =
+            document.getElementById("payButton");
+
+        const bookingId =
+            document.getElementById("bookingId")
+                .value
+                .trim();
+
+        const customerEmail =
+            document.getElementById("customerEmail")
+                .value
+                .trim();
+
+        const amountRupees =
+            Number(
+                document.getElementById("amount")
+                    .value
+            );
+
+        let token =
+            document.getElementById("token")
+                .value
+                .trim();
+
+
+        if (!bookingId) {
+
+            showMessage(
+                "Booking ID is required.",
+                false
+            );
+
+            return;
+        }
+
+
+        if (!customerEmail) {
+
+            showMessage(
+                "Customer email is required.",
+                false
+            );
+
+            return;
+        }
+
+
+        if (!amountRupees || amountRupees <= 0) {
+
+            showMessage(
+                "Enter a valid payment amount.",
+                false
+            );
+
+            return;
+        }
+
+
+        if (!token) {
+
+            token = findToken();
+        }
+
+
+        if (!token) {
+
+            showMessage(
+                "JWT token is missing.\n\n" +
+                "Login first, then paste the accessToken here.",
+                false
+            );
+
+            return;
+        }
+
+
+        const amountPaise =
+            Math.round(
+                amountRupees * 100
+            );
+
+
+        payButton.disabled = true;
+
+        showMessage(
+            "Creating Razorpay order...",
+            true
+        );
+
+
+        try {
+
+            const createResponse =
+                await fetch(
+                    CREATE_ORDER_URL,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json",
+
+                            "Authorization":
+                                "Bearer " + token
+                        },
+
+                        body: JSON.stringify({
+
+                            bookingId:
+                                bookingId,
+
+                            customerEmail:
+                                customerEmail,
+
+                            amountPaise:
+                                amountPaise
+                        })
+                    }
+                );
+
+
+            const createData =
+                await createResponse.json();
+
+
+            if (!createResponse.ok) {
+
+                throw new Error(
+                    createData.message ||
+                    "Could not create Razorpay order."
+                );
+            }
+
+
+            console.log(
+                "Create order response:",
+                createData
+            );
+
+
+            const razorpayKeyId =
+                createData.razorpayKeyId;
+
+            const razorpayOrderId =
+                createData.razorpayOrderId;
+
+            const paymentRecordId =
+                createData.paymentRecordId;
+
+
+            if (!razorpayKeyId) {
+
+                throw new Error(
+                    "Razorpay Key ID was not returned."
+                );
+            }
+
+
+            if (!razorpayOrderId) {
+
+                throw new Error(
+                    "Razorpay Order ID was not returned."
+                );
+            }
+
+
+            if (!paymentRecordId) {
+
+                throw new Error(
+                    "Payment Record ID was not returned."
+                );
+            }
+
+
+            showMessage(
+                "Razorpay order created.\nOpening payment window...",
+                true
+            );
+
+
+            const options = {
+
+                key:
+                    razorpayKeyId,
+
+                amount:
+                    createData.amountPaise,
+
+                currency:
+                    createData.currency || "INR",
+
+                name:
+                    "HEMANTH",
+
+                description:
+                    "Goods Transport Payment",
+
+                order_id:
+                    razorpayOrderId,
+
+
+                handler:
+                    async function(response) {
+
+                        console.log(
+                            "Razorpay payment response:",
+                            response
+                        );
+
+
+                        showMessage(
+                            "Payment received from Razorpay.\nVerifying payment...",
+                            true
+                        );
+
+
+                        try {
+
+                            const verifyResponse =
+                                await fetch(
+                                    VERIFY_URL,
+                                    {
+                                        method: "POST",
+
+                                        headers: {
+                                            "Content-Type":
+                                                "application/json",
+
+                                            "Authorization":
+                                                "Bearer " + token
+                                        },
+
+                                        body: JSON.stringify({
+
+                                            paymentRecordId:
+                                                paymentRecordId,
+
+                                            razorpayOrderId:
+                                                response.razorpay_order_id,
+
+                                            razorpayPaymentId:
+                                                response.razorpay_payment_id,
+
+                                            razorpaySignature:
+                                                response.razorpay_signature
+
+                                        })
+                                    }
+                                );
+
+
+                            const verifyData =
+                                await verifyResponse.json();
+
+
+                            console.log(
+                                "Verify response:",
+                                verifyData
+                            );
+
+
+                            if (!verifyResponse.ok) {
+
+                                throw new Error(
+                                    verifyData.message ||
+                                    "Payment verification failed."
+                                );
+                            }
+
+
+                            showMessage(
+                                "PAYMENT SUCCESSFUL!\n\n" +
+                                "Booking ID: " +
+                                verifyData.bookingId +
+                                "\n\n" +
+                                "Razorpay Payment ID: " +
+                                verifyData.razorpayPaymentId +
+                                "\n\n" +
+                                "Amount: ₹" +
+                                verifyData.amountRupees,
+                                true
+                            );
+
+
+                            alert(
+                                "Payment successful!"
+                            );
+
+                        } catch (error) {
+
+                            console.error(
+                                "Verification error:",
+                                error
+                            );
+
+                            showMessage(
+                                "Payment was completed, but verification failed.\n\n" +
+                                error.message,
+                                false
+                            );
+                        }
+
+                    },
+
+
+                prefill: {
+
+                    name:
+                        "HEMANTH",
+
+                    email:
+                        customerEmail
+
+                },
+
+
+                notes: {
+
+                    bookingId:
+                        bookingId
+
+                },
+
+
+                theme: {
+
+                    color:
+                        "#3399cc"
+
+                },
+
+
+                modal: {
+
+                    ondismiss:
+                        function() {
+
+                            showMessage(
+                                "Payment window closed.",
+                                false
+                            );
+
+                            payButton.disabled =
+                                false;
+                        }
+
+                }
+
+            };
+
+
+            const razorpay =
+                new Razorpay(options);
+
+
+            razorpay.on(
+                "payment.failed",
+                function(response) {
+
+                    console.error(
+                        "Razorpay payment failed:",
+                        response
+                    );
+
+                    showMessage(
+                        "Payment failed.\n\n" +
+                        (
+                            response.error &&
+                            response.error.description
+                                ? response.error.description
+                                : "Razorpay payment failed."
+                        ),
+                        false
+                    );
+
+                    payButton.disabled =
+                        false;
+                }
+            );
+
+
+            razorpay.open();
+
+
+        } catch (error) {
+
+            console.error(
+                "Payment error:",
+                error
+            );
+
+            showMessage(
+                "Payment could not be started.\n\n" +
+                error.message,
+                false
+            );
+
+            payButton.disabled =
+                false;
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

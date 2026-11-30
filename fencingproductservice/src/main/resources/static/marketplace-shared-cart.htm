@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEMANTH Marketplace - Shared Cart</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#172033;font-family:Arial,sans-serif}
+header{background:#111827;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+header a{color:#f0abfc;text-decoration:none}
+main{max-width:950px;width:94%;margin:30px auto}
+.card{background:white;border-radius:13px;padding:20px;margin-bottom:15px;box-shadow:0 5px 20px #15213b0c}
+.item{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;border-bottom:1px solid #e5e7eb;padding:15px 0}
+.item:last-child{border:0}
+.item h3{margin:0 0 8px}
+.muted{color:#64748b;line-height:1.5}
+.price{font-weight:bold;white-space:nowrap}
+button{border:0;border-radius:8px;padding:13px 18px;cursor:pointer;font-weight:bold}
+.remove{background:#fee2e2;color:#991b1b}
+.checkout{background:#6d28d9;color:white;width:100%;margin-top:15px;font-size:16px}
+.checkout:disabled{opacity:.5;cursor:not-allowed}
+.total{font-size:27px;font-weight:800}
+.notice{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;padding:13px;border-radius:8px;line-height:1.5}
+#message{white-space:pre-wrap;line-height:1.5}
+footer{text-align:center;color:#64748b;padding:25px}
+@media(max-width:600px){.item{flex-direction:column}.price{white-space:normal}}
+</style>
+</head>
+<body>
+<header>
+  <strong>HEMANTH MARKETPLACE</strong>
+  <a href="/movies.html">Continue browsing</a>
+</header>
+
+<main>
+  <h1>Your Shared Cart</h1>
+  <p class="muted">Marketplace products and cinema tickets together.</p>
+
+  <div class="notice">
+    Demo checkout only. No real payment is collected. Movie tickets are
+    not confirmed and seats are not reserved by this demo.
+  </div>
+
+  <p id="message" class="muted">Loading your cart...</p>
+  <section class="card">
+    <div id="items"></div>
+  </section>
+
+  <section class="card">
+    <p class="muted">Cart total</p>
+    <div class="total" id="total">₹0.00</div>
+    <button id="checkout" class="checkout" disabled>
+      Complete Demo Checkout
+    </button>
+  </section>
+</main>
+
+<footer>© 2026 HEMANTH Marketplace</footer>
+
+<script>
+"use strict";
+
+function token() {
+    return localStorage.getItem("hemanth_token")
+        || localStorage.getItem("token")
+        || localStorage.getItem("jwt")
+        || localStorage.getItem("jwtToken")
+        || localStorage.getItem("accessToken")
+        || sessionStorage.getItem("hemanth_token")
+        || sessionStorage.getItem("token")
+        || sessionStorage.getItem("jwt")
+        || "";
+}
+
+function headers() {
+    return { "Authorization": "Bearer " + token() };
+}
+
+function rupees(paise) {
+    return (Number(paise || 0) / 100).toLocaleString("en-IN", {
+        style: "currency",
+        currency: "INR"
+    });
+}
+
+function addText(parent, tag, value, className) {
+    const element = document.createElement(tag);
+    element.textContent = value == null ? "" : String(value);
+    if (className) element.className = className;
+    parent.appendChild(element);
+    return element;
+}
+
+const itemsElement = document.getElementById("items");
+const message = document.getElementById("message");
+const totalElement = document.getElementById("total");
+const checkoutButton = document.getElementById("checkout");
+
+async function loadCart() {
+    if (!token()) {
+        message.textContent = "Please log in to view your shared cart.";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/cart", { headers: headers() });
+
+        if (response.status === 401 || response.status === 403) {
+            throw new Error("Your login session is invalid or expired. Please log in again.");
+        }
+        if (!response.ok) {
+            throw new Error("Unable to load cart. HTTP " + response.status);
+        }
+
+        const cart = await response.json();
+        renderCart(cart);
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+}
+
+function renderCart(cart) {
+    itemsElement.innerHTML = "";
+    const items = Array.isArray(cart.items) ? cart.items : [];
+
+    if (items.length === 0) {
+        message.textContent = "Your cart is empty.";
+        totalElement.textContent = rupees(0);
+        checkoutButton.disabled = true;
+        return;
+    }
+
+    message.textContent = items.length + " item group(s) in your cart.";
+
+    items.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "item";
+
+        const details = document.createElement("div");
+        const isMovie = item.itemType === "MOVIE_TICKET";
+
+        addText(details, "h3",
+            isMovie ? (item.movieTitle || "Movie ticket")
+                    : (item.productName || "Marketplace product"));
+
+        if (isMovie) {
+            addText(details, "p", "MOVIE TICKETS", "muted");
+            addText(details, "p",
+                (item.theatre || "Theatre") + " · " + (item.city || ""));
+            addText(details, "p",
+                (item.showDate || "") + " · " + (item.showTime || ""));
+            addText(details, "p",
+                "Screen: " + (item.screen || "Not specified"));
+            addText(details, "p",
+                "Seats: " + ((item.selectedSeats || []).join(", ")));
+            addText(details, "p",
+                "Tickets: " + (item.quantity || 0), "muted");
+        } else {
+            addText(details, "p", "MARKETPLACE PRODUCT", "muted");
+            addText(details, "p", "Quantity: " + (item.quantity || 0));
+        }
+
+        const price = Number(item.pricePaise || 0)
+            * Number(item.quantity || 0);
+        addText(details, "p", "Line total: " + rupees(price), "price");
+
+        row.appendChild(details);
+
+        if (isMovie) {
+            const remove = document.createElement("button");
+            remove.className = "remove";
+            remove.textContent = "Remove tickets";
+            remove.addEventListener("click", () => removeMovie(item.showId));
+            row.appendChild(remove);
+        }
+
+        itemsElement.appendChild(row);
+    });
+
+    totalElement.textContent = rupees(cart.totalPaise);
+    checkoutButton.disabled = false;
+}
+
+async function removeMovie(showId) {
+    if (!showId) return;
+
+    try {
+        const response = await fetch(
+            "/api/cart/movie-ticket/" + encodeURIComponent(showId),
+            { method: "DELETE", headers: headers() }
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not remove movie tickets.");
+        }
+
+        await loadCart();
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+}
+
+async function demoCheckout() {
+    checkoutButton.disabled = true;
+    checkoutButton.textContent = "Processing demo checkout...";
+
+    try {
+        const response = await fetch("/api/cart/demo-checkout", {
+            method: "POST",
+            headers: headers()
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Demo checkout failed.");
+        }
+
+        itemsElement.innerHTML = "";
+        totalElement.textContent = rupees(0);
+
+        message.textContent =
+            "DEMO CHECKOUT COMPLETED\n" +
+            "Total: " + rupees(data.amountPaise) + "\n" +
+            "Payment status: " + data.paymentStatus + "\n" +
+            "Booking status: " + data.bookingStatus + "\n\n" +
+            data.message;
+
+        checkoutButton.textContent = "Demo completed";
+
+    } catch (error) {
+        message.textContent = error.message;
+        checkoutButton.disabled = false;
+        checkoutButton.textContent = "Complete Demo Checkout";
+    }
+}
+
+checkoutButton.addEventListener("click", demoCheckout);
+loadCart();
+</script>
+</body>
+</html>

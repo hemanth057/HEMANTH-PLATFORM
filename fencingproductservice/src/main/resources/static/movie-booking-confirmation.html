@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Booking Confirmed | HEMANTH CINEMAS</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #090a12;
+      color: #f7f7fc;
+      font: 16px Arial, sans-serif;
+    }
+    main {
+      width: min(620px, calc(100% - 36px));
+      box-sizing: border-box;
+      background: #171927;
+      border: 1px solid #303347;
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .success { color: #7ee0a3; }
+    .muted { color: #a8adc1; }
+    .ticket {
+      margin: 20px 0;
+      padding: 18px;
+      border: 1px dashed #555b77;
+      border-radius: 12px;
+    }
+    a { color: #c8a7ff; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="muted">HEMANTH CINEMAS</p>
+    <h1 class="success">Booking confirmed</h1>
+    <p id="status" class="muted">Loading booking details…</p>
+
+    <section class="ticket" id="ticket" hidden>
+      <p><strong>Booking number:</strong> <span id="bookingNumber"></span></p>
+      <p><strong>Movie:</strong> <span id="movie"></span></p>
+      <p><strong>Theatre:</strong> <span id="theatre"></span></p>
+      <p><strong>Screen:</strong> <span id="screen"></span></p>
+      <p><strong>Date:</strong> <span id="date"></span></p>
+      <p><strong>Time:</strong> <span id="time"></span></p>
+      <p><strong>Seats:</strong> <span id="seats"></span></p>
+      <p><strong>Amount:</strong> <span id="amount"></span></p>
+      <p><strong>Payment:</strong> Demo payment — no real charge</p>
+    </section>
+
+    <p><a href="/movies.html">Back to movies</a></p>
+  </main>
+
+  <script>
+    const bookingId = new URLSearchParams(location.search).get("bookingId");
+    const token =
+      localStorage.getItem("token") ||
+      localStorage.getItem("jwtToken") ||
+      localStorage.getItem("accessToken") ||
+      localStorage.getItem("jwt");
+
+    const statusEl = document.getElementById("status");
+
+    async function loadBooking() {
+      try {
+        if (!bookingId) throw new Error("Booking ID is missing.");
+        if (!token) throw new Error("Please log in to view this booking.");
+
+        const response = await fetch(
+          "/api/movie-bookings/" + encodeURIComponent(bookingId),
+          {
+            headers: {
+              Authorization: "Bearer " + token
+            }
+          }
+        );
+
+        const booking = await response.json();
+
+        if (!response.ok) {
+          throw new Error(booking.message || "Could not load booking.");
+        }
+
+        if (booking.bookingStatus !== "CONFIRMED" ||
+            booking.paymentStatus !== "PAID") {
+          throw new Error("This booking is not confirmed yet.");
+        }
+
+        document.getElementById("bookingNumber").textContent =
+          booking.bookingNumber || booking.id;
+        document.getElementById("movie").textContent =
+          booking.movieTitle || "—";
+        document.getElementById("theatre").textContent =
+          booking.theatre || "—";
+        document.getElementById("screen").textContent =
+          booking.screen || "—";
+        document.getElementById("date").textContent =
+          booking.showDate || "—";
+        document.getElementById("time").textContent =
+          booking.showTime || "—";
+        document.getElementById("seats").textContent =
+          (booking.selectedSeats || []).join(", ");
+        document.getElementById("amount").textContent =
+          "₹" + (Number(booking.totalAmountPaise || 0) / 100).toFixed(2);
+
+        document.getElementById("ticket").hidden = false;
+        statusEl.textContent = "Your seats are confirmed.";
+      } catch (error) {
+        statusEl.textContent = error.message;
+      }
+    }
+
+    loadBooking();
+  </script>
+</body>
+</html>

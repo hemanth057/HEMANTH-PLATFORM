@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HEMANTH - Checkout & Demo Payment</title>
+
+
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#172033}
+
+header{background:#111827;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-size:23px;font-weight:bold;color:white;text-decoration:none}
+
+.logo span{color:#f59e0b}
+
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+
+.hero{background:linear-gradient(120deg,#172033,#334155);color:white;padding:30px 6%}
+
+.hero h1{margin:0 0 8px}
+
+main{max-width:1050px;width:92%;margin:30px auto}
+
+.card{background:white;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 5px 22px #0000000d}
+
+h2{margin-top:0}
+
+.row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #eee}
+
+.total{font-size:22px;font-weight:bold;border:0;padding-top:20px}
+
+label{display:block;font-weight:bold;margin:15px 0 7px}
+
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+
+button{border:0;border-radius:9px;padding:14px 20px;font-size:16px;font-weight:bold;cursor:pointer;width:100%;margin-top:18px}
+
+.primary{background:#f59e0b;color:#111827}
+
+.primary:hover{background:#fbbf24}
+
+.secondary{background:#e5e7eb;color:#172033}
+
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.hidden{display:none!important}
+
+.note{font-size:13px;color:#64748b;line-height:1.5}
+
+.error{background:#fee2e2;color:#991b1b;padding:14px;border-radius:8px;margin-bottom:15px}
+
+.success{background:#dcfce7;color:#166534;padding:14px;border-radius:8px;margin-bottom:15px}
+
+.product{padding:13px 0;border-bottom:1px solid #eee;display:flex;gap:14px;align-items:center}
+
+.product img{width:65px;height:65px;object-fit:contain;background:#f8fafc;border-radius:8px}
+
+.product-info{flex:1;min-width:0}
+
+.product strong{display:block;margin-bottom:6px}
+
+.product small{display:block;color:#64748b;line-height:1.5}
+
+.product-price{font-weight:bold;white-space:nowrap}
+
+.status{display:inline-block;padding:7px 12px;background:#dcfce7;color:#166534;border-radius:20px;font-weight:bold}
+
+.receipt{text-align:center}
+
+.receipt h2{color:#15803d}
+
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+
+.footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
+
+@media(max-width:600px){
+
+ header{align-items:flex-start;flex-direction:column;gap:12px}
+
+ nav a{margin:0 12px 0 0}
+
+ .card{padding:18px}
+
+ .row{font-size:14px}
+
+ .field-grid{grid-template-columns:1fr}
+
+ .product img{width:52px;height:52px}
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<header>
+
+<a class="logo" href="/marketplace.html">HEMANTH<span>.</span></a>
+
+<nav>
+
+<a href="/marketplace.html">Shop</a>
+
+<a href="/customer-cart.html">Cart</a>
+
+<a href="/customer-account.html">My Account</a>
+
+</nav>
+
+</header>
+
+
+
+<section class="hero">
+
+<h1 id="pageTitle">Checkout & Demo Payment</h1>
+
+<p>Review your products, confirm your details and complete your demo payment.</p>
+
+</section>
+
+
+
+<main>
+
+
+
+<div id="message" class="hidden" role="alert"></div>
+
+<div id="loading" class="card">Loading your order...</div>
+
+
+
+<section id="paymentSection" class="hidden">
+
+
+
+<div class="card">
+
+<h2>1. Customer Details</h2>
+
+
+
+<div class="field-grid">
+
+<div>
+
+<label for="customerName">Customer Name</label>
+
+<input id="customerName" type="text" placeholder="Enter your full name" autocomplete="name">
+
+</div>
+
+
+
+<div>
+
+<label for="customerEmail">Email Address</label>
+
+<input id="customerEmail" type="email" placeholder="Enter your email" autocomplete="email">
+
+</div>
+
+</div>
+
+
+
+<label for="customerPhone">Mobile Number (optional)</label>
+
+<input id="customerPhone" type="tel" placeholder="Enter your mobile number" autocomplete="tel">
+
+
+
+<label for="customerAddress">Delivery Address (optional)</label>
+
+<input id="customerAddress" type="text" placeholder="Enter delivery address" autocomplete="street-address">
+
+
+
+<div id="localDeliveryChoice" class="hidden">
+
+<label style="display:flex;align-items:center;gap:10px;font-weight:normal">
+
+<input id="requestLocalDelivery" type="checkbox" style="width:auto">
+
+<span><strong>Use Local Delivery</strong> — send this Fashion order to Local Delivery for partner assignment and tracking.</span>
+
+</label>
+
+<p class="note">Choose this only if you want a delivery partner to handle this order. Your Fashion order will remain in Fashion order history.</p>
+
+</div>
+
+<p class="note">Please enter the details required for your order confirmation.</p>
+
+</div>
+
+
+
+<div class="card" id="serviceSelectorCard">
+
+<h2>2. Select Marketplace Service</h2>
+<label for="checkoutService">Checkout one service at a time</label>
+<select id="checkoutService" style="width:100%;padding:10px;border-radius:6px" onchange="selectCheckoutService(this.value)"></select>
+<p class="note">Only items from the selected service will be checked out. Items from other services remain in your cart.</p>
+</div>
+
+<div class="card">
+
+<h2>3. Product Details</h2>
+
+<div id="orderItems"></div>
+
+
+
+<div class="row">
+
+<span>Total Products</span>
+
+<strong id="itemCount">0</strong>
+
+</div>
+
+
+
+<div class="row total">
+
+<span>Estimated Order Total</span>
+
+<strong id="orderTotal">₹0.00</strong>
+
+</div>
+
+
+
+<p class="note" id="priceNote">
+
+Final product prices are confirmed by the server when the order is submitted.
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>4. Payment Method</h2>
+
+
+
+<div class="success">
+
+<strong>Demo Payment</strong><br>
+
+This is a demonstration checkout. No real money will be charged.
+
+</div>
+
+
+
+<p class="note">
+
+Click below to submit your order. Your order confirmation will appear only after the server accepts and saves the order.
+
+</p>
+
+
+
+<button id="payButton" class="primary" onclick="makeDemoPayment()">
+
+Complete Demo Checkout
+
+</button>
+
+
+
+<button class="secondary" onclick="goBackToCart()">
+
+Back to Cart
+
+</button>
+
+</div>
+
+
+
+</section>
+
+
+
+<section id="confirmationSection" class="hidden">
+
+
+
+<div class="card receipt">
+
+<h2>✓ Order Confirmed!</h2>
+
+<p class="status">DEMO ORDER SUCCESSFUL</p>
+
+<p id="confirmationMessage">Your order has been saved successfully.</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Receipt Details</h2>
+
+
+
+<div class="row">
+
+<span>Order Reference</span>
+
+<strong id="receiptId">-</strong>
+
+</div>
+
+
+
+<div class="row">
+
+<span>Order Number</span>
+
+<strong id="receiptNumber">-</strong>
+
+</div>
+
+
+
+<div class="row">
+
+<span>Customer Name</span>
+
+<strong id="receiptName">-</strong>
+
+</div>
+
+
+
+<div class="row">
+
+<span>Email Address</span>
+
+<strong id="receiptEmail">-</strong>
+
+</div>
+
+
+
+<div class="row">
+
+<span>Payment Mode</span>
+
+<strong id="receiptMode">Demo Payment</strong>
+
+</div>
+
+
+
+<div class="row">
+
+<span>Payment Status</span>
+
+<strong id="receiptStatus">-</strong>
+
+</div>
+
+
+
+<div class="row">
+
+<span>Order Status</span>
+
+<strong id="receiptOrderStatus">-</strong>
+
+</div>
+
+
+
+<div class="row">
+
+<span>Order Amount</span>
+
+<strong id="receiptAmount">-</strong>
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Purchased Items</h2>
+
+<div id="receiptItems"></div>
+
+
+
+<button class="primary" onclick="window.location.href='/marketplace.html'">
+
+Continue Shopping
+
+</button>
+
+</div>
+
+
+
+</section>
+
+
+
+</main>
+
+
+
+<div class="footer">
+
+HEMANTH Marketplace · Demo checkout
+
+</div>
+
+
+
+<script>
+
+"use strict";
+
+
+
+/*
+
+ * Existing authenticated Grocery checkout:
+
+ * GET  /api/cart
+
+ * POST /api/marketplace/demo-checkout/complete
+
+ *
+
+ * Guest Fashion checkout:
+
+ * POST /api/marketplace/guest-checkout/demo/complete
+
+ */
+
+
+
+const CART_API = "/api/cart";
+
+const GROCERY_PAYMENT_API = "/api/marketplace/demo-checkout/complete";
+
+const GUEST_PAYMENT_API = "/api/marketplace/guest-checkout/demo/complete";
+
+const MARKETPLACE_DELIVERY_API = "/api/local-delivery/marketplace-orders";
+
+
+
+const GUEST_CART_KEY = "hemanth_guest_cart";
+
+const GUEST_BUY_NOW_KEY = "hemanth_guest_checkout";
+
+const GUEST_CHECKOUT_SOURCE_KEY = "hemanth_checkout_source";
+
+
+
+let cartItems = [];
+
+let checkoutMode = "GROCERY";
+let checkoutGroups = [];
+let selectedServiceType = "GROCERY";
+let allAuthenticatedCartItems = [];
+
+let checkoutBusy = false;
+
+let guestRequestId = "";
+
+
+
+function getToken() {
+
+    return localStorage.getItem("hemanth_token")
+
+        || localStorage.getItem("token")
+
+        || localStorage.getItem("jwt")
+
+        || localStorage.getItem("accessToken")
+
+        || localStorage.getItem("jwtToken")
+
+        || localStorage.getItem("authToken")
+
+        || sessionStorage.getItem("token")
+
+        || sessionStorage.getItem("jwt")
+
+        || "";
+
+}
+
+
+
+function getEmail() {
+
+    return (
+
+        localStorage.getItem("hemanth_email")
+
+        || localStorage.getItem("customerEmail")
+
+        || localStorage.getItem("email")
+
+        || sessionStorage.getItem("hemanth_email")
+
+        || ""
+
+    ).trim().toLowerCase();
+
+}
+
+
+
+function authHeaders(json = false) {
+
+    const headers = {
+
+        "Accept": "application/json"
+
+    };
+
+
+
+    const token = getToken();
+
+
+
+    if (token) {
+
+        headers.Authorization = "Bearer " + token;
+
+    }
+
+
+
+    if (json) {
+
+        headers["Content-Type"] = "application/json";
+
+    }
+
+
+
+    return headers;
+
+}
+
+
+
+function money(paise) {
+
+    return "₹" + (Number(paise || 0) / 100).toLocaleString("en-IN", {
+
+        minimumFractionDigits: 2,
+
+        maximumFractionDigits: 2
+
+    });
+
+}
+
+
+
+function showMessage(message, type = "error") {
+
+    const box = document.getElementById("message");
+
+    box.textContent = message;
+
+    box.className = type;
+
+}
+
+
+
+function hideMessage() {
+
+    const box = document.getElementById("message");
+
+    box.textContent = "";
+
+    box.className = "hidden";
+
+}
+
+
+
+function getProductId(item) {
+
+    return item.productId
+
+        || item.productID
+
+        || item.product_id
+
+        || item.id
+
+        || "";
+
+}
+
+
+
+function getItemName(item) {
+
+    return item.productName
+
+        || item.name
+
+        || item.title
+
+        || "Product";
+
+}
+
+
+
+function getQuantity(item) {
+
+    const quantity = Number(item.quantity || item.qty || 1);
+
+    return Number.isFinite(quantity) && quantity > 0 ? quantity : 1;
+
+}
+
+
+
+function getPricePaise(item) {
+
+    if (item.pricePaise != null) {
+
+        return Number(item.pricePaise);
+
+    }
+
+
+
+    if (item.priceRupees != null) {
+
+        return Math.round(Number(item.priceRupees) * 100);
+
+    }
+
+
+
+    if (item.price != null) {
+
+        return Math.round(Number(item.price) * 100);
+
+    }
+
+
+
+    return 0;
+
+}
+
+
+
+function getImage(item) {
+
+    return item.imageUrl
+
+        || item.image
+
+        || (Array.isArray(item.images) ? item.images[0] : "")
+
+        || "";
+
+}
+
+
+
+function readGuestArray(key) {
+
+    try {
+
+        const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+
+        return Array.isArray(parsed) ? parsed : [];
+
+    } catch (error) {
+
+        console.warn("Could not read guest cart:", error);
+
+        return [];
+
+    }
+
+}
+
+
+
+function isBuyNowCheckout() {
+
+    const params = new URLSearchParams(window.location.search);
+
+
+
+    return params.get("source") === "buy-now"
+
+        || params.get("buyNow") === "true"
+
+        || params.get("mode") === "buy-now"
+
+        || localStorage.getItem(GUEST_CHECKOUT_SOURCE_KEY) === "BUY_NOW";
+
+}
+
+
+
+function getGuestItems() {
+
+    if (isBuyNowCheckout()) {
+
+        const buyNowItems = readGuestArray(GUEST_BUY_NOW_KEY);
+
+
+
+        if (buyNowItems.length) {
+
+            return buyNowItems;
+
+        }
+
+    }
+
+
+
+    return readGuestArray(GUEST_CART_KEY);
+
+}
+
+
+
+function getGuestRequestId() {
+
+    const storageKey = "hemanth_guest_checkout_request_id";
+
+    let requestId = localStorage.getItem(storageKey);
+
+
+
+    if (!requestId) {
+
+        let randomPart;
+
+
+
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+
+            randomPart = window.crypto.randomUUID();
+
+        } else {
+
+            randomPart = Date.now() + "-" + Math.random().toString(36).slice(2);
+
+        }
+
+
+
+        requestId = "HEM-GUEST-" + randomPart;
+
+        localStorage.setItem(storageKey, requestId);
+
+    }
+
+
+
+    return requestId;
+
+}
+
+
+
+function renderItems(targetId, items = cartItems) {
+
+    const target = document.getElementById(targetId);
+
+    target.innerHTML = "";
+
+
+
+    items.forEach(item => {
+
+        const wrapper = document.createElement("div");
+
+        wrapper.className = "product";
+
+
+
+        const imageUrl = getImage(item);
+
+
+
+        if (imageUrl) {
+
+            const image = document.createElement("img");
+
+            image.src = imageUrl;
+
+            image.alt = getItemName(item);
+
+            image.onerror = function() {
+
+                this.style.display = "none";
+
+            };
+
+            wrapper.appendChild(image);
+
+        }
+
+
+
+        const info = document.createElement("div");
+
+        info.className = "product-info";
+
+
+
+        const name = document.createElement("strong");
+
+        name.textContent = getItemName(item);
+
+
+
+        const detail = document.createElement("small");
+
+        detail.textContent =
+
+            "Quantity: " + getQuantity(item)
+
+            + " × " + money(getPricePaise(item));
+
+
+
+        info.appendChild(name);
+
+        info.appendChild(detail);
+
+
+
+        wrapper.appendChild(info);
+
+
+
+        const price = document.createElement("div");
+
+        price.className = "product-price";
+
+        price.textContent = money(
+
+            getPricePaise(item) * getQuantity(item)
+
+        );
+
+
+
+        wrapper.appendChild(price);
+
+        target.appendChild(wrapper);
+
+    });
+
+}
+
+
+
+function calculateEstimatedTotal() {
+
+    return cartItems.reduce((sum, item) => {
+
+        return sum + getPricePaise(item) * getQuantity(item);
+
+    }, 0);
+
+}
+
+
+
+function renderCheckoutItems() {
+
+    renderItems("orderItems");
+
+
+
+    const units = cartItems.reduce(
+
+        (sum, item) => sum + getQuantity(item),
+
+        0
+
+    );
+
+
+
+    document.getElementById("itemCount").textContent = units;
+
+    document.getElementById("orderTotal").textContent =
+
+        money(calculateEstimatedTotal());
+
+}
+
+
+
+function fillCustomerDetails() {
+
+    const storedName =
+
+        localStorage.getItem("hemanth_name")
+
+        || localStorage.getItem("customerName")
+
+        || localStorage.getItem("fullName")
+
+        || "";
+
+
+
+    document.getElementById("customerName").value = storedName;
+
+    document.getElementById("customerEmail").value = getEmail();
+
+
+
+    document.getElementById("customerPhone").value =
+
+        localStorage.getItem("hemanth_phone") || "";
+
+
+
+    document.getElementById("customerAddress").value =
+
+        localStorage.getItem("hemanth_address") || "";
+
+}
+
+
+
+function saveCustomerDetails(name, email, phone, address) {
+
+    localStorage.setItem("hemanth_name", name);
+
+    localStorage.setItem("hemanth_email", email);
+
+
+
+    if (phone) {
+
+        localStorage.setItem("hemanth_phone", phone);
+
+    }
+
+
+
+    if (address) {
+
+        localStorage.setItem("hemanth_address", address);
+
+    }
+
+}
+
+
+
+function displayPaymentSection() {
+
+    fillCustomerDetails();
+
+    renderCheckoutItems();
+
+
+
+    document.getElementById("serviceSelectorCard").classList.toggle(
+        "hidden", checkoutMode !== "GROCERY"
+    );
+
+    // Local Delivery is an optional choice for the guest Fashion checkout only.
+
+    document.getElementById("localDeliveryChoice").classList.toggle(
+
+        "hidden", checkoutMode !== "GUEST_FASHION"
+
+    );
+
+
+
+    document.getElementById("loading").classList.add("hidden");
+
+    document.getElementById("paymentSection").classList.remove("hidden");
+
+}
+
+
+
+/* Load guest marketplace checkout */
+
+function loadGuestCheckout() {
+
+    checkoutMode = "GUEST_FASHION";
+
+    cartItems = getGuestItems();
+
+
+
+    document.getElementById("pageTitle").textContent =
+
+        "Marketplace Checkout";
+
+
+
+    document.getElementById("loading").textContent =
+
+        "Loading your Marketplace order...";
+
+
+
+    document.getElementById("priceNote").textContent =
+
+        "Displayed prices are estimates. The server checks current product prices and stock before saving your order.";
+
+
+
+    if (!cartItems.length) {
+
+        document.getElementById("loading").textContent =
+
+            "Your marketplace cart is empty. Please add a product before checkout.";
+
+        return;
+
+    }
+
+
+
+    for (const item of cartItems) {
+
+        if (!getProductId(item)) {
+
+            document.getElementById("loading").textContent =
+
+                "A product in your cart is missing its product ID. Please return to the product page and add it again.";
+
+            return;
+
+        }
+
+    }
+
+
+
+    guestRequestId = getGuestRequestId();
+
+    displayPaymentSection();
+
+}
+
+
+
+/* Load existing authenticated Grocery checkout */
+
+async function loadGroceryCheckout() {
+
+    checkoutMode = "GROCERY";
+
+
+
+    document.getElementById("pageTitle").textContent =
+
+        "Grocery Checkout";
+
+
+
+    document.getElementById("loading").textContent =
+
+        "Loading your Grocery order...";
+
+
+
+    const token = getToken();
+
+
+
+    if (!token) {
+
+        document.getElementById("loading").textContent =
+
+            "No customer session token was found. Please sign in, then reopen Grocery checkout.";
+
+        return;
+
+    }
+
+
+
+    try {
+
+        const response = await fetch(CART_API, {
+
+            method: "GET",
+
+            headers: authHeaders()
+
+        });
+
+
+
+        const responseText = await response.text();
+
+        let cart = {};
+
+
+
+        if (responseText) {
+
+            try {
+
+                cart = JSON.parse(responseText);
+
+            } catch (_) {
+
+                cart = {};
+
+            }
+
+        }
+
+
+
+        if (!response.ok) {
+
+            throw new Error(
+
+                "Cart request failed (HTTP " + response.status + "). "
+
+                + (cart.message || responseText || "Please sign in again.")
+
+            );
+
+        }
+
+
+
+        allAuthenticatedCartItems = Array.isArray(cart.items)
+            ? cart.items
+            : Array.isArray(cart.cartItems)
+                ? cart.cartItems
+                : [];
+
+        if (!allAuthenticatedCartItems.length) {
+
+            document.getElementById("loading").textContent =
+
+                "Your Grocery cart is empty. Please add products before checkout.";
+
+            return;
+
+        }
+
+        const categoriesResponse = await fetch("/api/marketplace/demo-checkout/categories", {
+            method: "GET",
+            headers: authHeaders()
+        });
+        const categoriesText = await categoriesResponse.text();
+        let categoriesPayload = [];
+        try { categoriesPayload = categoriesText ? JSON.parse(categoriesText) : []; } catch (_) {}
+        if (!categoriesResponse.ok) {
+            throw new Error("Could not load checkout services (HTTP " + categoriesResponse.status + "). " + (categoriesPayload.message || categoriesText));
+        }
+        checkoutGroups = Array.isArray(categoriesPayload) ? categoriesPayload : [];
+        if (!checkoutGroups.length) {
+            throw new Error("No supported marketplace services were found in your cart.");
+        }
+        const selector = document.getElementById("checkoutService");
+        selector.innerHTML = "";
+        checkoutGroups.forEach(group => {
+            const option = document.createElement("option");
+            option.value = group.serviceType;
+            option.textContent = (group.label || group.serviceType) + " (" + (group.itemCount || 0) + " items)";
+            selector.appendChild(option);
+        });
+        selectedServiceType = checkoutGroups.some(g => g.serviceType === "GROCERY") ? "GROCERY" : checkoutGroups[0].serviceType;
+        selector.value = selectedServiceType;
+        selectCheckoutService(selectedServiceType);
+        document.getElementById("serviceSelectorCard").classList.remove("hidden");
+
+        displayPaymentSection();
+
+
+
+        if (cart.totalPaise != null) {
+
+            document.getElementById("orderTotal").textContent =
+
+                money(Number(cart.totalPaise));
+
+        }
+
+
+
+    } catch (error) {
+
+        console.error("Grocery checkout load error:", error);
+
+        document.getElementById("loading").textContent = error.message;
+
+    }
+
+}
+
+
+
+function selectCheckoutService(serviceType) {
+    selectedServiceType = String(serviceType || "").toUpperCase();
+    const group = checkoutGroups.find(g => String(g.serviceType || "").toUpperCase() === selectedServiceType);
+    if (!group) return;
+    cartItems = Array.isArray(group.items) ? group.items.map(item => ({
+        productId: item.productId,
+        productName: item.name,
+        name: item.name,
+        quantity: item.quantity,
+        pricePaise: item.pricePaise
+    })) : [];
+    const labels = { GROCERY: "Grocery Checkout", FASHION: "Fashion Checkout", ELECTRONICS: "Electronics Checkout", HOME_LIVING: "Home Living Checkout" };
+    document.getElementById("pageTitle").textContent = labels[selectedServiceType] || ((group.label || selectedServiceType) + " Checkout");
+    renderCheckoutItems();
+}
+
+/* Choose the correct checkout flow */
+
+async function loadCheckout() {
+
+    const guestBuyNow = readGuestArray(GUEST_BUY_NOW_KEY);
+
+    const guestCart = readGuestArray(GUEST_CART_KEY);
+
+
+
+    const guestSource =
+
+        localStorage.getItem(GUEST_CHECKOUT_SOURCE_KEY);
+
+
+
+    const guestCheckoutRequested =
+
+        isBuyNowCheckout()
+
+        || guestBuyNow.length > 0
+
+        || guestCart.length > 0
+
+        || guestSource === "BUY_NOW";
+
+
+
+    if (guestCheckoutRequested) {
+
+        loadGuestCheckout();
+
+        return;
+
+    }
+
+
+
+    await loadGroceryCheckout();
+
+}
+
+
+
+/* Parse server response safely */
+
+async function readServerResponse(response) {
+
+    const responseText = await response.text();
+
+
+
+    let result = {};
+
+
+
+    if (responseText) {
+
+        try {
+
+            result = JSON.parse(responseText);
+
+        } catch (_) {
+
+            result = { message: responseText };
+
+        }
+
+    }
+
+
+
+    if (!response.ok) {
+
+        throw new Error(
+
+            "Checkout failed (HTTP " + response.status + "). "
+
+            + (result.message || responseText || "Please try again.")
+
+        );
+
+    }
+
+
+
+    return result;
+
+}
+
+
+
+/* Guest Fashion checkout: save order through backend */
+
+async function createMarketplaceDeliveryRecord(orderResult, name, email, phone, address) {
+
+    const selected = document.getElementById("requestLocalDelivery").checked;
+
+    if (!selected) return { created: false, skipped: true };
+
+
+
+    const orderId = orderResult.orderId
+
+        || orderResult.id
+
+        || orderResult.receiptId
+
+        || orderResult.confirmationId;
+
+
+
+    if (!orderId) {
+
+        return { created: false, error: "Fashion checkout succeeded, but its response did not include an order ID. Local Delivery could not be linked." };
+
+    }
+
+
+
+    if (!address) {
+
+        return { created: false, error: "Fashion order was saved, but a delivery address is required to create its Local Delivery record." };
+
+    }
+
+
+
+    const deliveryPayload = {
+
+        orderId: String(orderId),
+
+        serviceType: "FASHION",
+
+        customerId: email.toLowerCase(),
+
+        customerName: name,
+
+        phone: phone,
+
+        pickupAddress: "Fashion Marketplace",
+
+        deliveryAddress: address,
+
+        items: cartItems.map(item => ({
+
+            name: getItemName(item),
+
+            quantity: getQuantity(item)
+
+        }))
+
+    };
+
+
+
+    const response = await fetch(MARKETPLACE_DELIVERY_API, {
+
+        method: "POST",
+
+        headers: { "Accept": "application/json", "Content-Type": "application/json" },
+
+        body: JSON.stringify(deliveryPayload)
+
+    });
+
+
+
+    const text = await response.text();
+
+    let result = {};
+
+    if (text) {
+
+        try { result = JSON.parse(text); }
+
+        catch (_) { result = { message: text }; }
+
+    }
+
+
+
+    if (!response.ok) {
+
+        return {
+
+            created: false,
+
+            error: "Fashion order was saved, but Local Delivery record creation failed (HTTP "
+
+                + response.status + "). " + (result.message || text || "Please contact support.")
+
+        };
+
+    }
+
+
+
+    return { created: true, delivery: result };
+
+}
+
+
+
+async function completeGuestCheckout(name, email, phone, address) {
+
+    const items = cartItems.map(item => ({
+
+        productId: String(getProductId(item)),
+
+        quantity: getQuantity(item)
+
+    }));
+
+
+
+    const payload = {
+
+        checkoutRequestId: guestRequestId,
+
+        customerName: name,
+
+        customerEmail: email,
+
+        phone: phone,
+
+        address: address,
+
+        items: items
+
+    };
+
+
+
+    const response = await fetch(GUEST_PAYMENT_API, {
+
+        method: "POST",
+
+        headers: {
+
+            "Accept": "application/json",
+
+            "Content-Type": "application/json"
+
+        },
+
+        body: JSON.stringify(payload)
+
+    });
+
+
+
+    const result = await readServerResponse(response);
+
+
+
+    // The Fashion order is saved first. If Local Delivery was selected, create
+
+    // a separate linked delivery record; do not merge it into Fashion history.
+
+    let deliveryResult = { skipped: true };
+
+    try {
+
+        deliveryResult = await createMarketplaceDeliveryRecord(result, name, email, phone, address);
+
+    } catch (error) {
+
+        deliveryResult = {
+
+            created: false,
+
+            error: "Fashion order was saved, but Local Delivery record creation failed: " + error.message
+
+        };
+
+    }
+
+
+
+    /*
+
+     * Clear guest cart only after the server has confirmed
+
+     * that the order was accepted and saved.
+
+     */
+
+    if (isBuyNowCheckout()) {
+
+        localStorage.removeItem(GUEST_BUY_NOW_KEY);
+
+        localStorage.removeItem(GUEST_CHECKOUT_SOURCE_KEY);
+
+    } else {
+
+        localStorage.removeItem(GUEST_CART_KEY);
+
+    }
+
+
+
+    localStorage.removeItem("hemanth_guest_checkout_request_id");
+
+
+
+    showConfirmation(result, name, email, true);
+
+
+
+    if (deliveryResult.error) {
+
+        document.getElementById("confirmationMessage").textContent += " " + deliveryResult.error;
+
+    } else if (deliveryResult.created) {
+
+        document.getElementById("confirmationMessage").textContent +=
+
+            " A separate Local Delivery request was created for this Fashion order.";
+
+    }
+
+}
+
+
+
+/* Existing Grocery demo payment flow */
+
+async function completeGroceryCheckout(name, email, phone, address) {
+
+    const response = await fetch(GROCERY_PAYMENT_API, {
+
+        method: "POST",
+
+        headers: authHeaders(true),
+
+        body: JSON.stringify({
+
+            customerName: name,
+            customerEmail: email,
+            phone: phone,
+            address: address,
+            serviceType: selectedServiceType
+        })
+
+    });
+
+
+
+    const result = await readServerResponse(response);
+
+
+
+    showConfirmation(result, name, email, false);
+
+}
+
+
+
+/* Main checkout button */
+
+async function makeDemoPayment() {
+
+    if (checkoutBusy) {
+
+        return;
+
+    }
+
+
+
+    hideMessage();
+
+
+
+    const name =
+
+        document.getElementById("customerName").value.trim();
+
+
+
+    const email =
+
+        document.getElementById("customerEmail").value.trim();
+
+
+
+    const phone =
+
+        document.getElementById("customerPhone").value.trim();
+
+
+
+    const address =
+
+        document.getElementById("customerAddress").value.trim();
+
+
+
+    if (!name) {
+
+        showMessage("Please enter your customer name.");
+
+        document.getElementById("customerName").focus();
+
+        return;
+
+    }
+
+
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+        showMessage("Please enter a valid email address.");
+
+        document.getElementById("customerEmail").focus();
+
+        return;
+
+    }
+
+    if (checkoutMode !== "GUEST_FASHION" && !phone) {
+        showMessage("Please enter your mobile number.");
+        document.getElementById("customerPhone").focus();
+        return;
+    }
+    if (checkoutMode !== "GUEST_FASHION" && !address) {
+        showMessage("Please enter your delivery address.");
+        document.getElementById("customerAddress").focus();
+        return;
+    }
+
+    if (!cartItems.length) {
+
+        showMessage("Your cart is empty.");
+
+        return;
+
+    }
+
+
+
+    if (checkoutMode === "GUEST_FASHION"
+
+        && document.getElementById("requestLocalDelivery").checked
+
+        && !address) {
+
+        showMessage("Please enter a delivery address or uncheck Local Delivery.");
+
+        document.getElementById("customerAddress").focus();
+
+        return;
+
+    }
+
+
+
+    if (checkoutMode === "GUEST_FASHION") {
+
+        for (const item of cartItems) {
+
+            if (!getProductId(item)) {
+
+                showMessage("A product is missing its product ID. Please add it again.");
+
+                return;
+
+            }
+
+
+
+            if (getQuantity(item) < 1 || getQuantity(item) > 20) {
+
+                showMessage("Each product quantity must be between 1 and 20.");
+
+                return;
+
+            }
+
+        }
+
+    }
+
+
+
+    saveCustomerDetails(name, email, phone, address);
+
+
+
+    const button = document.getElementById("payButton");
+
+
+
+    checkoutBusy = true;
+
+    button.disabled = true;
+
+    button.textContent = "Submitting Order...";
+
+
+
+    try {
+
+        if (checkoutMode === "GUEST_FASHION") {
+
+            await completeGuestCheckout(name, email, phone, address);
+
+        } else {
+
+            await completeGroceryCheckout(name, email, phone, address);
+
+        }
+
+
+
+    } catch (error) {
+
+        console.error("Checkout error:", error);
+
+
+
+        showMessage(
+
+            error.message || "Unable to complete checkout. Please try again."
+
+        );
+
+
+
+        button.disabled = false;
+
+        button.textContent = "Complete Demo Checkout";
+
+
+
+    } finally {
+
+        checkoutBusy = false;
+
+    }
+
+}
+
+
+
+/* Render server-confirmed receipt */
+
+function showConfirmation(result, name, email, guestOrder) {
+
+    const amount = Number(
+
+        result.amountPaise != null
+
+            ? result.amountPaise
+
+            : result.subtotalPaise != null
+
+                ? result.subtotalPaise
+
+                : calculateEstimatedTotal()
+
+    );
+
+
+
+    const receiptId =
+        result.orderId
+        || result.id
+        || result.receiptId
+        || result.confirmationId
+        || "-";
+
+
+
+    document.getElementById("receiptId").textContent = receiptId;
+
+
+
+    document.getElementById("receiptNumber").textContent =
+
+        result.orderNumber || "-";
+
+
+
+    document.getElementById("receiptName").textContent =
+
+        result.customerName || name;
+
+
+
+    document.getElementById("receiptEmail").textContent =
+
+        result.customerEmail || email;
+
+
+
+    document.getElementById("receiptMode").textContent =
+
+        result.paymentMode || "Demo Payment";
+
+
+
+    document.getElementById("receiptStatus").textContent =
+
+        result.paymentStatus || "DEMO_PAID";
+
+
+
+    document.getElementById("receiptOrderStatus").textContent =
+
+        result.orderStatus || "CONFIRMED";
+
+
+
+    document.getElementById("receiptAmount").textContent =
+
+        money(amount);
+
+
+
+    document.getElementById("confirmationMessage").textContent =
+
+        result.message
+
+        || (guestOrder
+
+            ? "Your marketplace order has been saved successfully."
+
+            : "Your Grocery checkout has been completed successfully.");
+
+
+
+    const serverItems = Array.isArray(result.items)
+
+        ? result.items
+
+        : [];
+
+
+
+    if (serverItems.length) {
+
+        const receiptItems = serverItems.map(item => ({
+
+            productId: item.productId,
+
+            productName: item.productName || item.name,
+
+            name: item.productName || item.name,
+
+            quantity: item.quantity || 1,
+
+            pricePaise: item.unitPricePaise != null
+
+                ? Number(item.unitPricePaise)
+
+                : item.pricePaise != null
+
+                    ? Number(item.pricePaise)
+
+                    : item.price != null
+
+                        ? Math.round(Number(item.price) * 100)
+
+                        : 0
+
+        }));
+
+
+
+        renderItems("receiptItems", receiptItems);
+
+    } else {
+
+        renderItems("receiptItems", cartItems);
+
+    }
+
+
+
+    document.getElementById("paymentSection").classList.add("hidden");
+
+    document.getElementById("loading").classList.add("hidden");
+
+    document.getElementById("confirmationSection").classList.remove("hidden");
+
+
+
+    document.getElementById("pageTitle").textContent =
+
+        "Order Confirmation";
+
+
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+}
+
+
+
+function goBackToCart() {
+
+    if (checkoutMode === "GUEST_FASHION") {
+
+        if (isBuyNowCheckout()) {
+
+            window.location.href = "/fashion.html";
+
+        } else {
+
+            window.location.href = "/customer-cart.html";
+
+        }
+
+        return;
+
+    }
+
+
+
+    window.location.href = "/customer-cart.html";
+
+}
+
+
+
+document.addEventListener("DOMContentLoaded", loadCheckout);
+
+</script>
+
+
+
+</body>
+
+</html>

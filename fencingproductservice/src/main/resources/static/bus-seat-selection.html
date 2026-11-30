@@ -1,0 +1,1470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>Select Seats | HEMANTH Travel</title>
+
+<style>
+:root {
+    --navy:#101d35;
+    --navy2:#192b49;
+    --orange:#ff7a24;
+    --orange-dark:#ed6413;
+    --bg:#202124;
+    --card:#111111;
+    --panel:#202124;
+    --text:#f4f7fb;
+    --muted:#8fa1bb;
+    --border:#3a3d43;
+    --green:#32c58a;
+    --yellow:#ffc15a;
+    --red:#ed6868;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    font-family:Inter,"Segoe UI",Arial,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+}
+
+button,input,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+.topbar {
+    background:#080d16;
+    padding:17px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+}
+
+.brand {
+    font-weight:900;
+    font-size:23px;
+    color:white;
+    text-decoration:none;
+    letter-spacing:-.5px;
+}
+
+.brand span {
+    color:var(--orange);
+}
+
+.nav {
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+}
+
+.nav a {
+    color:#c8d2e1;
+    text-decoration:none;
+    font-size:13px;
+}
+
+.nav a:hover {
+    color:var(--orange);
+}
+
+.hero {
+    min-height:215px;
+    padding:43px 7%;
+    background:
+      linear-gradient(100deg,rgba(8,16,29,.96),rgba(16,29,53,.83)),
+      linear-gradient(130deg,#162b49,#101d35);
+    display:flex;
+    align-items:center;
+}
+
+.hero-inner {
+    max-width:1200px;
+    width:100%;
+    margin:auto;
+}
+
+.badge {
+    display:inline-block;
+    padding:7px 13px;
+    border-radius:30px;
+    background:#3b2a18;
+    color:#ffad66;
+    font-weight:800;
+    font-size:10px;
+    letter-spacing:.7px;
+    text-transform:uppercase;
+}
+
+.hero h1 {
+    font-size:clamp(28px,4vw,40px);
+    margin:13px 0 8px;
+}
+
+.hero p {
+    color:#b6c4d8;
+    margin:0;
+}
+
+.container {
+    max-width:1250px;
+    margin:28px auto 50px;
+    padding:0 20px;
+}
+
+.journey-card {
+    background:var(--card);
+    border:1px solid #282828;
+    border-radius:14px;
+    padding:20px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:18px;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.journey-route {
+    font-size:20px;
+    font-weight:850;
+}
+
+.journey-details {
+    margin-top:7px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+.journey-operator {
+    text-align:right;
+    font-weight:800;
+}
+
+.journey-operator small {
+    display:block;
+    font-size:11px;
+    margin-top:6px;
+    color:var(--muted);
+}
+
+.booking-grid {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 335px;
+    gap:20px;
+    align-items:start;
+}
+
+.card {
+    background:var(--card);
+    border:1px solid #282828;
+    border-radius:14px;
+    padding:22px;
+}
+
+.card h2 {
+    margin:0 0 18px;
+    font-size:20px;
+}
+
+.section-subtitle {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:-10px;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+.toolbar {
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.toolbar select,
+.toolbar button {
+    background:#171717;
+    color:white;
+    border:1px solid var(--border);
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:12px;
+}
+
+.toolbar button:hover {
+    border-color:var(--orange);
+}
+
+.legend {
+    display:flex;
+    gap:17px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.legend-item {
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.dot {
+    width:10px;
+    height:10px;
+    border-radius:3px;
+    background:#777;
+}
+
+.dot.available { background:#41464e; }
+.dot.selected { background:var(--orange); }
+.dot.held { background:var(--yellow); }
+.dot.booked { background:#555b64; }
+
+.deck-heading {
+    margin:20px 0 12px;
+    font-size:12px;
+    color:#c4d3e7;
+    font-weight:800;
+}
+
+.bus-layout {
+    background:#202124;
+    border:1px solid #40444b;
+    border-radius:18px;
+    padding:23px;
+    max-width:500px;
+    margin:0 auto;
+}
+
+.driver {
+    text-align:right;
+    color:#8296b2;
+    font-size:10px;
+    padding:0 8px 18px;
+    border-bottom:1px dashed #41464e;
+    margin-bottom:17px;
+}
+
+.seat-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr)) 35px repeat(1,minmax(0,1fr));
+    gap:9px;
+}
+
+.seat {
+    min-height:43px;
+    border:1px solid #4a505a;
+    border-radius:9px;
+    background:#121212;
+    color:#d9e4f4;
+    font-size:11px;
+    font-weight:800;
+    transition:background .15s,border-color .15s;
+}
+
+.seat.available:hover {
+    border-color:var(--orange);
+    color:white;
+}
+
+.seat.selected {
+    background:var(--orange);
+    color:#17120a;
+    border-color:var(--orange);
+}
+
+.seat.held {
+    background:#584525;
+    border-color:var(--yellow);
+    color:#ffe3a9;
+    cursor:not-allowed;
+}
+
+.seat.booked {
+    background:#34383e;
+    border-color:#454a51;
+    color:#89909b;
+    cursor:not-allowed;
+}
+
+.seat:disabled {
+    opacity:.85;
+}
+
+.aisle {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#68768b;
+}
+
+.status-message {
+    margin-top:17px;
+    padding:13px;
+    border-radius:9px;
+    font-size:12px;
+    line-height:1.6;
+    background:#202630;
+    color:#bdc9da;
+}
+
+.status-message.error {
+    background:#321e20;
+    color:#ffaaa5;
+}
+
+.status-message.success {
+    background:#142b22;
+    color:#8be0b5;
+}
+
+.summary-row {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:15px 0;
+    border-bottom:1px solid #393939;
+    font-size:12px;
+}
+
+.summary-row span:first-child {
+    color:var(--muted);
+}
+
+.summary-row strong {
+    text-align:right;
+}
+
+.total {
+    font-size:24px;
+    font-weight:900;
+    color:white;
+}
+
+.primary-btn {
+    width:100%;
+    padding:14px;
+    border:0;
+    border-radius:9px;
+    margin-top:18px;
+    color:white;
+    background:var(--orange);
+    font-weight:900;
+    font-size:13px;
+}
+
+.primary-btn:hover {
+    background:var(--orange-dark);
+}
+
+.primary-btn:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.secondary-btn {
+    width:100%;
+    background:#262c36;
+    color:white;
+    border:1px solid #485366;
+    border-radius:9px;
+    padding:12px;
+    font-size:12px;
+    font-weight:800;
+    margin-top:10px;
+}
+
+.muted-note {
+    font-size:11px;
+    line-height:1.6;
+    color:var(--muted);
+    margin:15px 0 0;
+}
+
+.passenger-card {
+    margin-top:20px;
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.form-field {
+    margin-bottom:12px;
+}
+
+.form-field.full {
+    grid-column:1 / -1;
+}
+
+.form-field label {
+    display:block;
+    margin-bottom:7px;
+    color:#bdc9da;
+    font-size:12px;
+    font-weight:750;
+}
+
+.form-field input,
+.form-field select {
+    width:100%;
+    padding:13px;
+    border-radius:8px;
+    background:#171717;
+    color:white;
+    border:1px solid #464a50;
+    outline:none;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color:var(--orange);
+}
+
+.form-field input::placeholder {
+    color:#747c88;
+}
+
+.form-help {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.6;
+    margin:5px 0 14px;
+}
+
+.confirmation {
+    display:none;
+    background:#13271f;
+    border:1px solid #276448;
+    border-radius:12px;
+    padding:20px;
+    margin-top:20px;
+}
+
+.confirmation.visible {
+    display:block;
+}
+
+.confirmation h3 {
+    color:#8be0b5;
+    margin:0 0 12px;
+}
+
+.confirmation p {
+    font-size:13px;
+    line-height:1.7;
+    color:#d6eadf;
+}
+
+.reference {
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:.5px;
+    color:white;
+    overflow-wrap:anywhere;
+}
+
+.loading {
+    text-align:center;
+    padding:35px 15px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.footer {
+    background:#080d16;
+    padding:24px;
+    color:#8d9db3;
+    font-size:12px;
+    text-align:center;
+}
+
+.hidden {
+    display:none !important;
+}
+
+@media(max-width:850px) {
+    .booking-grid {
+        grid-template-columns:1fr;
+    }
+    .summary-card {
+        grid-row:1;
+    }
+}
+
+@media(max-width:560px) {
+    .topbar {
+        padding:14px 5%;
+        flex-direction:column;
+        align-items:flex-start;
+    }
+    .nav {
+        gap:15px;
+    }
+    .hero {
+        padding:32px 5%;
+    }
+    .container {
+        padding:0 12px;
+    }
+    .card {
+        padding:16px;
+    }
+    .journey-card {
+        grid-template-columns:1fr;
+    }
+    .journey-operator {
+        text-align:left;
+    }
+    .form-grid {
+        grid-template-columns:1fr;
+    }
+    .form-field.full {
+        grid-column:auto;
+    }
+    .seat-grid {
+        gap:6px;
+        grid-template-columns:repeat(2,minmax(0,1fr)) 22px repeat(1,minmax(0,1fr));
+    }
+    .seat {
+        min-height:39px;
+        font-size:10px;
+    }
+    .bus-layout {
+        padding:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="/marketplace.html" class="brand">
+        HEMANTH<span>.</span>
+    </a>
+
+    <nav class="nav">
+        <a href="/index.html">Home</a>
+        <a href="/bus-search.html">Bus Tickets</a>
+        <a href="/customer-account.html">My Account</a>
+        <a href="/customer-account.html">My Bookings</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <span class="badge" id="inventoryBadge">BUS INVENTORY</span>
+        <h1>Choose your perfect seat</h1>
+        <p>Select available seats and provide passenger information to continue your booking.</p>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="journey-card">
+        <div>
+            <div class="journey-route" id="routeTitle">Loading journey...</div>
+            <div class="journey-details" id="journeyDetails">
+                Loading selected bus information...
+            </div>
+        </div>
+
+        <div class="journey-operator">
+            <span id="operatorName">Selected bus</span>
+            <small id="operatorDetails">Journey details from search</small>
+        </div>
+    </section>
+
+    <section class="booking-grid">
+
+        <div class="card">
+            <h2>Select your seats</h2>
+
+            <p class="section-subtitle">
+                Choose the seats you want. Unavailable seats cannot be selected.
+            </p>
+
+            <div class="toolbar">
+                <select id="layoutType" aria-label="Seat layout">
+                    <option value="2_PLUS_1_SEATER">2+1 Seater</option>
+                    <option value="2_PLUS_1_SLEEPER">2+1 Sleeper</option>
+                </select>
+
+                <select id="deck" aria-label="Select deck">
+                    <option value="ALL">All decks</option>
+                    <option value="LOWER">Lower deck</option>
+                    <option value="UPPER">Upper deck</option>
+                </select>
+
+                <button type="button" id="refreshSeats">↻ Refresh seats</button>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item"><span class="dot available"></span>Available</div>
+                <div class="legend-item"><span class="dot selected"></span>Selected</div>
+                <div class="legend-item"><span class="dot held"></span>Held</div>
+                <div class="legend-item"><span class="dot booked"></span>Booked</div>
+            </div>
+
+            <div id="seatContainer">
+                <div class="loading">Loading current seat availability...</div>
+            </div>
+
+            <div id="seatMessage" class="status-message hidden"></div>
+        </div>
+
+        <aside class="card summary-card">
+            <h2>Booking summary</h2>
+
+            <div class="summary-row">
+                <span>Trip ID</span>
+                <strong id="tripIdValue">—</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Journey</span>
+                <strong id="summaryRoute">—</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Journey date</span>
+                <strong id="summaryDate">—</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Passengers</span>
+                <strong id="passengerCount">1</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Selected seats</span>
+                <strong id="seatCount">0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Seat numbers</span>
+                <strong id="seatNumbers">None</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Fare per passenger</span>
+                <strong id="farePerSeat">Not supplied</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Total estimated fare</span>
+                <strong class="total" id="totalFare">—</strong>
+            </div>
+
+            <button class="primary-btn" id="continueButton" disabled>
+                Continue to passenger details
+            </button>
+
+            <button class="secondary-btn" id="backButton" type="button">
+                ← Change bus
+            </button>
+
+            <p class="muted-note">
+                The backend validates the selected trip, fare and seat availability
+                when you reserve. A seat selection alone is not a booking.
+            </p>
+        </aside>
+
+    </section>
+
+    <section class="card passenger-card hidden" id="passengerSection">
+
+        <h2>Passenger details</h2>
+
+        <p class="section-subtitle">
+            Enter the lead passenger's details for this booking.
+            Your authenticated HEMANTH account identifies the customer.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="form-field full">
+                <label for="customerName">Passenger full name *</label>
+                <input id="customerName"
+                       type="text"
+                       autocomplete="name"
+                       maxlength="100"
+                       placeholder="Enter passenger's full name"
+                       required>
+            </div>
+
+            <div class="form-field">
+                <label for="phone">Mobile number *</label>
+                <input id="phone"
+                       type="tel"
+                       inputmode="numeric"
+                       autocomplete="tel"
+                       maxlength="10"
+                       pattern="[0-9]{10}"
+                       placeholder="10-digit mobile number"
+                       required>
+            </div>
+
+            <div class="form-field">
+                <label for="passengerType">Passenger type</label>
+                <select id="passengerType">
+                    <option value="ADULT">Adult</option>
+                    <option value="CHILD">Child</option>
+                    <option value="SENIOR">Senior citizen</option>
+                </select>
+            </div>
+
+        </div>
+
+        <p class="form-help">
+            This booking form records the primary passenger and contact number.
+            The current reservation backend stores one lead passenger for the booking.
+        </p>
+
+        <div id="passengerMessage" class="status-message hidden"></div>
+
+        <button class="primary-btn" id="reserveButton">
+            Reserve selected seats
+        </button>
+
+    </section>
+
+    <section class="confirmation" id="reservationConfirmation">
+        <h3>Temporary seat reservation created</h3>
+
+        <p>Your selected seats have been held by the HEMANTH booking service.</p>
+
+        <div class="reference" id="bookingReference">—</div>
+
+        <p id="reservationSummary"></p>
+
+        <p>
+            <strong>Important:</strong> This is a pending-payment development
+            reservation, not an operator-issued or confirmed bus ticket.
+        </p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 HEMANTH Super App · Travel smarter. Travel better.
+</footer>
+
+<script>
+"use strict";
+
+const API = "/api/bus";
+
+const params = new URLSearchParams(window.location.search);
+
+const tripId = (params.get("tripId") || "").trim();
+const from = (params.get("from") || "").trim();
+const to = (params.get("to") || "").trim();
+const journeyDate = (params.get("journeyDate") || "").trim();
+const passengers = Number(params.get("passengers") || 1);
+
+const farePaise = Number(params.get("farePaise"));
+const operatorName = params.get("operatorName") || "Selected bus";
+const busType = params.get("busType") || "Bus service";
+const departureTime = params.get("departureTime") || "";
+const arrivalTime = params.get("arrivalTime") || "";
+const source = (params.get("source") || "MOCK").toUpperCase();
+
+const container = document.getElementById("seatContainer");
+const continueButton = document.getElementById("continueButton");
+const reserveButton = document.getElementById("reserveButton");
+
+let seats = [];
+let selected = new Set();
+let reservationCreated = false;
+
+const money = paise => {
+    const value = Number(paise);
+
+    if (!Number.isFinite(value) || value < 0) {
+        return "Not supplied";
+    }
+
+    return "₹" + (value / 100).toLocaleString("en-IN", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+    });
+};
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+function getToken() {
+    const keys = [
+        "JWT_TOKEN",
+        "jwtToken",
+        "accessToken",
+        "access_token",
+        "token",
+        "hemanth_token"
+    ];
+
+    for (const key of keys) {
+        const value =
+            localStorage.getItem(key) ||
+            sessionStorage.getItem(key);
+
+        if (value && value.trim()) {
+            return value.trim().replace(/^Bearer\s+/i, "");
+        }
+    }
+
+    return null;
+}
+
+function setMessage(id, text, type) {
+    const element = document.getElementById(id);
+
+    element.textContent = text;
+    element.className = "status-message " + (type || "");
+    element.classList.remove("hidden");
+}
+
+function clearMessage(id) {
+    const element = document.getElementById(id);
+
+    element.textContent = "";
+    element.className = "status-message hidden";
+}
+
+function formatDisplayDate(value) {
+    if (!value) return "Not provided";
+
+    const date = new Date(value + "T00:00:00");
+
+    if (Number.isNaN(date.getTime())) return value;
+
+    return date.toLocaleDateString("en-IN", {
+        day:"2-digit",
+        month:"short",
+        year:"numeric"
+    });
+}
+
+function initializeJourney() {
+
+    if (!tripId || !from || !to || !journeyDate) {
+
+        document.getElementById("routeTitle").textContent =
+            "Journey details missing";
+
+        container.innerHTML = `
+            <div class="loading">
+                This page must be opened by selecting a bus from search results.
+                <br><br>
+                <a href="/bus-search.html" style="color:#ff7a24">
+                    Return to Bus Search
+                </a>
+            </div>`;
+
+        continueButton.disabled = true;
+        return false;
+    }
+
+    if (!Number.isInteger(passengers) ||
+        passengers < 1 ||
+        passengers > 6) {
+
+        setMessage(
+            "seatMessage",
+            "Passenger count must be between 1 and 6.",
+            "error"
+        );
+
+        return false;
+    }
+
+    if (!Number.isFinite(farePaise) || farePaise <= 0) {
+
+        document.getElementById("farePerSeat").textContent =
+            "Not supplied";
+
+        document.getElementById("totalFare").textContent =
+            "Cannot calculate";
+
+        setMessage(
+            "seatMessage",
+            "The selected bus fare was not passed from search results. Return to Bus Search and select the bus again.",
+            "error"
+        );
+
+        continueButton.disabled = true;
+        return false;
+    }
+
+    document.getElementById("routeTitle").textContent =
+        from + " → " + to;
+
+    document.getElementById("journeyDetails").textContent =
+        formatDisplayDate(journeyDate) +
+        " · " + departureTime +
+        " – " + arrivalTime +
+        " · " + passengers + " passenger(s)";
+
+    document.getElementById("operatorName").textContent =
+        operatorName;
+
+    document.getElementById("operatorDetails").textContent =
+        busType;
+
+    document.getElementById("tripIdValue").textContent =
+        tripId;
+
+    document.getElementById("summaryRoute").textContent =
+        from + " → " + to;
+
+    document.getElementById("summaryDate").textContent =
+        formatDisplayDate(journeyDate);
+
+    document.getElementById("passengerCount").textContent =
+        passengers;
+
+    document.getElementById("farePerSeat").textContent =
+        money(farePaise);
+
+    document.getElementById("inventoryBadge").textContent =
+        source === "MOCK" || source === "DEVELOPMENT"
+            ? "DEVELOPMENT INVENTORY"
+            : "CONNECTED PROVIDER INVENTORY";
+
+    updateSummary();
+
+    return true;
+}
+
+function updateSummary() {
+
+    const selectedNumbers = [...selected];
+
+    document.getElementById("seatCount").textContent =
+        selectedNumbers.length;
+
+    document.getElementById("seatNumbers").textContent =
+        selectedNumbers.join(", ") || "None";
+
+    document.getElementById("totalFare").textContent =
+        money(selectedNumbers.length * farePaise);
+
+    const correctCount =
+        selectedNumbers.length === passengers;
+
+    continueButton.disabled =
+        !correctCount || reservationCreated;
+    
+    continueButton.textContent =
+        selectedNumbers.length === 0
+            ? "Select your seats"
+            : correctCount
+                ? "Continue to passenger details"
+                : "Select " + passengers + " seat(s)";
+}
+
+async function loadSeats() {
+
+    const token = getToken();
+
+    if (!token) {
+        container.innerHTML = `
+            <div class="loading">
+                Please sign in to view seat availability.
+                <br><br>
+                <a href="/customer-auth.html" style="color:#ff7a24">
+                    Login to HEMANTH
+                </a>
+            </div>`;
+
+        continueButton.disabled = true;
+        return;
+    }
+
+    if (!tripId) return;
+
+    selected.clear();
+    updateSummary();
+
+    container.innerHTML = `
+        <div class="loading">
+            Loading the current seat layout...
+        </div>`;
+
+    clearMessage("seatMessage");
+
+    const layout = document.getElementById("layoutType").value;
+
+    const url =
+        API + "/trips/" + encodeURIComponent(tripId) +
+        "/seats?layout=" + encodeURIComponent(layout);
+
+    try {
+
+        const response = await fetch(url, {
+            method:"GET",
+            headers:{
+                "Accept":"application/json",
+                "Authorization":"Bearer " + token
+            },
+            cache:"no-store"
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            throw new Error(
+                "Your session cannot access seat availability. Please sign in again."
+            );
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                "Seat availability request failed. HTTP " + response.status
+            );
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.seats)) {
+            throw new Error(
+                "Unexpected seat layout response from the booking service."
+            );
+        }
+
+        seats = data.seats;
+
+        renderSeats();
+
+    } catch (error) {
+
+        container.innerHTML = `
+            <div class="loading">
+                ${escapeHtml(error.message)}
+            </div>`;
+
+        setMessage("seatMessage", error.message, "error");
+    }
+}
+
+function renderSeats() {
+
+    container.replaceChildren();
+
+    const selectedDeck = document.getElementById("deck").value;
+
+    const visible = seats.filter(seat => {
+
+        return selectedDeck === "ALL" ||
+            String(seat.deck || "LOWER").toUpperCase() === selectedDeck;
+    });
+
+    if (!visible.length) {
+
+        container.innerHTML = `
+            <div class="loading">
+                No seats were returned for this layout.
+            </div>`;
+
+        return;
+    }
+
+    const decks = [...new Set(
+        visible.map(s => String(s.deck || "LOWER").toUpperCase())
+    )];
+
+    decks.forEach(deckName => {
+
+        const title = document.createElement("div");
+
+        title.className = "deck-heading";
+        title.textContent =
+            deckName === "UPPER" ? "UPPER DECK" : "LOWER DECK";
+
+        container.appendChild(title);
+
+        const layout = document.createElement("div");
+
+        layout.className = "bus-layout";
+
+        const driver = document.createElement("div");
+
+        driver.className = "driver";
+        driver.textContent = "FRONT · DRIVER";
+
+        layout.appendChild(driver);
+
+        const deckSeats = visible.filter(s =>
+            String(s.deck || "LOWER").toUpperCase() === deckName
+        );
+
+        const rowGroups = new Map();
+
+        deckSeats.forEach(seat => {
+
+            const key = seat.row ?? seat.seatNumber;
+
+            if (!rowGroups.has(key)) {
+                rowGroups.set(key, []);
+            }
+
+            rowGroups.get(key).push(seat);
+        });
+
+        const sortedRows = [...rowGroups.entries()]
+            .sort((a, b) => Number(a[0]) - Number(b[0]));
+
+        sortedRows.forEach(([, rowSeats]) => {
+
+            const row = document.createElement("div");
+
+            row.className = "seat-grid";
+            row.style.marginBottom = "9px";
+
+            const left = rowSeats
+                .filter(s => Number(s.column) <= 2)
+                .sort((a,b) => Number(a.column)-Number(b.column));
+
+            const right = rowSeats
+                .filter(s => Number(s.column) > 2)
+                .sort((a,b) => Number(a.column)-Number(b.column));
+
+            function addSeat(seat) {
+
+                const button = document.createElement("button");
+
+                const number = String(seat.seatNumber);
+
+                const state = String(seat.status || "AVAILABLE")
+                    .toUpperCase();
+
+                const isChosen = selected.has(number);
+
+                button.type = "button";
+
+                button.className =
+                    "seat " +
+                    (isChosen ? "selected" :
+                        state === "BOOKED" ? "booked" :
+                        state === "HELD" ? "held" : "available");
+
+                button.textContent = number;
+
+                button.disabled =
+                    state === "BOOKED" ||
+                    state === "HELD" ||
+                    reservationCreated;
+
+                button.title =
+                    number + " · " + state +
+                    " · " + (seat.seatType || "");
+
+                button.addEventListener("click", () => {
+
+                    if (selected.has(number)) {
+                        selected.delete(number);
+                    } else {
+
+                        if (selected.size >= 6) {
+                            setMessage(
+                                "seatMessage",
+                                "A maximum of six seats can be reserved in one booking.",
+                                "error"
+                            );
+                            return;
+                        }
+
+                        selected.add(number);
+                    }
+
+                    clearMessage("seatMessage");
+
+                    renderSeats();
+                    updateSummary();
+                });
+
+                row.appendChild(button);
+            }
+
+            left.forEach(addSeat);
+
+            const aisle = document.createElement("span");
+
+            aisle.className = "aisle";
+            aisle.textContent = "·";
+
+            row.appendChild(aisle);
+
+            right.forEach(addSeat);
+
+            layout.appendChild(row);
+        });
+
+        container.appendChild(layout);
+    });
+
+    updateSummary();
+}
+
+continueButton.addEventListener("click", () => {
+
+    if (selected.size !== passengers) {
+
+        setMessage(
+            "seatMessage",
+            "Please select exactly " + passengers +
+            " seat(s) for your passenger count.",
+            "error"
+        );
+
+        return;
+    }
+
+    document.getElementById("passengerSection")
+        .classList.remove("hidden");
+
+    document.getElementById("passengerSection")
+        .scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+document.getElementById("backButton")
+    .addEventListener("click", () => {
+
+        const query = new URLSearchParams({
+            from,
+            to,
+            date:journeyDate,
+            passengers:String(passengers)
+        });
+
+        window.location.href = "/bus-search.html?" + query.toString();
+    });
+
+document.getElementById("refreshSeats")
+    .addEventListener("click", loadSeats);
+
+document.getElementById("layoutType")
+    .addEventListener("change", loadSeats);
+
+document.getElementById("deck")
+    .addEventListener("change", renderSeats);
+
+document.getElementById("phone")
+    .addEventListener("input", event => {
+
+        event.target.value =
+            event.target.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+reserveButton.addEventListener("click", reserveSeats);
+
+async function reserveSeats() {
+
+    const token = getToken();
+
+    if (!token) {
+
+        setMessage(
+            "passengerMessage",
+            "Please sign in again before reserving seats.",
+            "error"
+        );
+
+        return;
+    }
+
+    const customerName =
+        document.getElementById("customerName").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    if (customerName.length < 2) {
+
+        setMessage(
+            "passengerMessage",
+            "Enter the passenger's full name.",
+            "error"
+        );
+
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+
+        setMessage(
+            "passengerMessage",
+            "Enter a valid 10-digit mobile number.",
+            "error"
+        );
+
+        return;
+    }
+
+    if (selected.size !== passengers) {
+
+        setMessage(
+            "passengerMessage",
+            "The selected seat count does not match the passenger count.",
+            "error"
+        );
+
+        return;
+    }
+
+    if (reservationCreated) return;
+
+    reserveButton.disabled = true;
+    reserveButton.textContent = "Creating reservation...";
+
+    clearMessage("passengerMessage");
+
+    /*
+     * The backend recalculates the fare and verifies the provider trip.
+     * We intentionally do not trust a browser-supplied payment amount.
+     */
+    const requestBody = {
+
+        tripId:tripId,
+
+        from:from,
+
+        to:to,
+
+        journeyDate:journeyDate,
+
+        seatNumbers:[...selected],
+
+        customerName:customerName,
+
+        phone:phone
+    };
+
+    try {
+
+        const response = await fetch(API + "/bookings/reserve", {
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json",
+                "Accept":"application/json",
+                "Authorization":"Bearer " + token
+            },
+
+            body:JSON.stringify(requestBody)
+        });
+
+        const responseText = await response.text();
+
+        let result = {};
+
+        try {
+            result = responseText ? JSON.parse(responseText) : {};
+        } catch (_) {
+            result = {message:responseText};
+        }
+
+        if (response.status === 401 || response.status === 403) {
+            throw new Error(
+                "Login expired or reservation is not authorised. Please sign in again."
+            );
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                result.message ||
+                "Reservation failed. HTTP " + response.status
+            );
+        }
+
+        if (!result.success || !result.bookingReference) {
+            throw new Error(
+                result.message ||
+                "The booking service did not return a valid reservation reference."
+            );
+        }
+
+        reservationCreated = true;
+
+        renderSeats();
+
+        document.getElementById("reservationConfirmation")
+            .classList.add("visible");
+
+        document.getElementById("bookingReference").textContent =
+            result.bookingReference;
+
+        const expiresAt =
+            result.reservationExpiresAt ||
+            result.expiresAt;
+
+        const expiryText = expiresAt
+            ? new Date(expiresAt).toLocaleString("en-IN")
+            : "10-minute reservation hold";
+
+        document.getElementById("reservationSummary").textContent =
+            from + " to " + to +
+            " · " + formatDisplayDate(journeyDate) +
+            " · Seats: " + [...selected].join(", ") +
+            " · Hold expires: " + expiryText;
+
+        setMessage(
+            "passengerMessage",
+            result.message ||
+            "Temporary reservation created. Payment is still pending.",
+            "success"
+        );
+
+        reserveButton.textContent = "Reservation created";
+
+        document.getElementById("reservationConfirmation")
+            .scrollIntoView({behavior:"smooth"});
+
+    } catch (error) {
+
+        setMessage(
+            "passengerMessage",
+            error.message,
+            "error"
+        );
+
+        reserveButton.disabled = false;
+        reserveButton.textContent = "Reserve selected seats";
+
+        await loadSeats();
+
+    }
+}
+
+/* Initialize selected bus details and request the current seat layout. */
+if (initializeJourney()) {
+    loadSeats();
+}
+</script>
+
+</body>
+</html>

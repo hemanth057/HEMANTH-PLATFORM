@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Product Photos — HEMANTH</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+            color: #d1d5db;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 13px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .primary {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            margin-top: 18px;
+        }
+
+        .secondary {
+            background: #111827;
+            color: white;
+            margin-top: 18px;
+        }
+
+        .success {
+            background: #16a34a;
+            color: white;
+        }
+
+        .danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        select,
+        input[type="file"] {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .seller-box {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .seller-name {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .seller-email {
+            margin-top: 6px;
+            color: #6b7280;
+        }
+
+        .seller-id {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        .help {
+            color: #6b7280;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        #message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .product-info {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background: #f9fafb;
+            border-radius: 10px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .product-price {
+            margin-top: 6px;
+            color: #16a34a;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .photo-card {
+            position: relative;
+            background: #f9fafb;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-actions {
+            padding: 10px;
+        }
+
+        .photo-actions button {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .main-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #16a34a;
+            color: white;
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .preview-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+            background: #f9fafb;
+        }
+
+        .preview-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .remove-button {
+            width: 100%;
+            background: #dc2626;
+            color: white;
+            border-radius: 0;
+        }
+
+        .empty {
+            text-align: center;
+            color: #6b7280;
+            padding: 30px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                padding: 0 12px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .photo-grid,
+            .preview-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>HEMANTH — SELL</h1>
+    <p>My Product Photo Manager</p>
+</header>
+
+<div class="container">
+
+    <!-- =====================================================
+         SELLER INFORMATION
+         ===================================================== -->
+
+    <div class="card">
+
+        <h2>My Seller Account</h2>
+
+        <div class="seller-box">
+
+            <div
+                id="sellerName"
+                class="seller-name">
+                Loading seller...
+            </div>
+
+            <div
+                id="sellerEmail"
+                class="seller-email">
+            </div>
+
+            <div
+                id="sellerId"
+                class="seller-id">
+            </div>
+
+        </div>
+
+        <p class="help">
+            Your seller account is identified automatically
+            from your login session.
+        </p>
+
+        <button
+            class="secondary"
+            onclick="loadProducts()">
+
+            REFRESH MY PRODUCTS
+
+        </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         PRODUCT SELECTOR
+         ===================================================== -->
+
+    <div
+        id="productSection"
+        class="card"
+        style="display:none;">
+
+        <h2>Select Product</h2>
+
+        <label for="productSelect">
+            My Products
+        </label>
+
+        <select
+            id="productSelect"
+            onchange="selectProduct()">
+
+            <option value="">
+                -- Select a product --
+            </option>
+
+        </select>
+
+        <div
+            id="productInfo"
+            class="product-info">
+
+            <div
+                id="productName"
+                class="product-title">
+            </div>
+
+            <div
+                id="productPrice"
+                class="product-price">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         UPLOAD PHOTOS
+         ===================================================== -->
+
+    <div
+        id="uploadSection"
+        class="card"
+        style="display:none;">
+
+        <h2>Product Photos</h2>
+
+        <p>
+            Upload multiple high-quality photos of this product.
+        </p>
+
+        <p class="help">
+            Recommended: 3–10 clear photos from different angles.
+            JPG, JPEG, PNG and WEBP are supported.
+        </p>
+
+        <input
+            id="photoInput"
+            type="file"
+            accept="image/jpeg,image/jpg,image/png,image/webp"
+            multiple
+            onchange="previewSelectedPhotos()">
+
+        <div
+            id="previewGrid"
+            class="preview-grid">
+        </div>
+
+        <button
+            class="primary"
+            onclick="uploadPhotos()">
+
+            UPLOAD PRODUCT PHOTOS
+
+        </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         EXISTING PHOTOS
+         ===================================================== -->
+
+    <div
+        id="existingSection"
+        class="card"
+        style="display:none;">
+
+        <h2>Existing Product Photos</h2>
+
+        <div
+            id="existingPhotos"
+            class="photo-grid">
+
+            <div class="loading">
+                Select a product to view photos.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div id="message"></div>
+
+</div>
+
+
+<script>
+
+let seller = null;
+
+let selectedProduct = null;
+
+let selectedFiles = [];
+
+
+/* =========================================================
+   INITIALIZE PAGE
+   ========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadMySeller();
+
+    }
+);
+
+
+/* =========================================================
+   LOAD LOGGED-IN SELLER
+   ========================================================= */
+
+async function loadMySeller() {
+
+    try {
+
+        showMessage(
+            "Identifying your seller account...",
+            true
+        );
+
+        const response =
+            await fetch(
+                "/api/sellers/me"
+            );
+
+        const text =
+            await response.text();
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to identify seller. HTTP "
+                + response.status
+                + " "
+                + text
+            );
+        }
+
+        seller =
+            JSON.parse(text);
+
+        document.getElementById(
+            "sellerName"
+        ).textContent =
+            seller.name
+            || seller.sellerName
+            || seller.businessName
+            || "Seller";
+
+        document.getElementById(
+            "sellerEmail"
+        ).textContent =
+            seller.email
+            || "";
+
+        document.getElementById(
+            "sellerId"
+        ).textContent =
+            seller.id
+            ? "Seller ID: " + seller.id
+            : "";
+
+        showMessage(
+            "Seller account identified successfully.",
+            true
+        );
+
+        await loadProducts();
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            error.message,
+            false
+        );
+
+        document.getElementById(
+            "sellerName"
+        ).textContent =
+            "Seller account not available";
+
+    }
+}
+
+
+/* =========================================================
+   LOAD SELLER PRODUCTS
+   ========================================================= */
+
+async function loadProducts() {
+
+    if (!seller || !seller.id) {
+
+        showMessage(
+            "Seller account has not been identified yet.",
+            false
+        );
+
+        return;
+    }
+
+    try {
+
+        showMessage(
+            "Loading your products...",
+            true
+        );
+
+        const response =
+            await fetch(
+                "/api/sellers/"
+                + encodeURIComponent(
+                    seller.id
+                )
+                + "/products"
+            );
+
+        const text =
+            await response.text();
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to load products. HTTP "
+                + response.status
+                + " "
+                + text
+            );
+        }
+
+        const products =
+            JSON.parse(text);
+
+        const select =
+            document.getElementById(
+                "productSelect"
+            );
+
+        select.innerHTML =
+            '<option value="">-- Select a product --</option>';
+
+        if (!products || products.length === 0) {
+
+            document.getElementById(
+                "productSection"
+            ).style.display =
+                "block";
+
+            showMessage(
+                "No active products found for this seller.",
+                false
+            );
+
+            return;
+        }
+
+        products.forEach(
+            product => {
+
+                const option =
+                    document.createElement(
+                        "option"
+                    );
+
+                option.value =
+                    product.id;
+
+                option.textContent =
+                    product.name
+                    || product.productName
+                    || "Product "
+                    + product.id;
+
+                select.appendChild(
+                    option
+                );
+
+            }
+        );
+
+        document.getElementById(
+            "productSection"
+        ).style.display =
+            "block";
+
+        showMessage(
+            products.length
+            + " product(s) loaded.",
+            true
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            error.message,
+            false
+        );
+    }
+}
+
+
+/* =========================================================
+   SELECT PRODUCT
+   ========================================================= */
+
+function selectProduct() {
+
+    const select =
+        document.getElementById(
+            "productSelect"
+        );
+
+    const productId =
+        select.value;
+
+    if (!productId) {
+
+        document.getElementById(
+            "uploadSection"
+        ).style.display =
+            "none";
+
+        document.getElementById(
+            "existingSection"
+        ).style.display =
+            "none";
+
+        document.getElementById(
+            "productInfo"
+        ).style.display =
+            "none";
+
+        selectedProduct = null;
+
+        return;
+    }
+
+    const option =
+        select.options[
+            select.selectedIndex
+        ];
+
+    selectedProduct = {
+
+        id: productId,
+
+        name: option.textContent
+
+    };
+
+    document.getElementById(
+        "productName"
+    ).textContent =
+        selectedProduct.name;
+
+    document.getElementById(
+        "productPrice"
+    ).textContent =
+        "Product ID: "
+        + selectedProduct.id;
+
+    document.getElementById(
+        "productInfo"
+    ).style.display =
+        "block";
+
+    document.getElementById(
+        "uploadSection"
+    ).style.display =
+        "block";
+
+    document.getElementById(
+        "existingSection"
+    ).style.display =
+        "block";
+
+    selectedFiles = [];
+
+    document.getElementById(
+        "photoInput"
+    ).value = "";
+
+    document.getElementById(
+        "previewGrid"
+    ).innerHTML = "";
+
+    loadExistingPhotos();
+}
+
+
+/* =========================================================
+   PREVIEW SELECTED PHOTOS
+   ========================================================= */
+
+function previewSelectedPhotos() {
+
+    const input =
+        document.getElementById(
+            "photoInput"
+        );
+
+    selectedFiles =
+        Array.from(input.files);
+
+    const grid =
+        document.getElementById(
+            "previewGrid"
+        );
+
+    grid.innerHTML = "";
+
+    selectedFiles.forEach(
+        (file, index) => {
+
+            const reader =
+                new FileReader();
+
+            reader.onload =
+                function(event) {
+
+                    const card =
+                        document.createElement(
+                            "div"
+                        );
+
+                    card.className =
+                        "preview-card";
+
+                    card.innerHTML = `
+                        <img
+                            src="${event.target.result}"
+                            alt="Selected product photo">
+
+                        <button
+                            class="remove-button"
+                            onclick="removeSelectedPhoto(${index})">
+
+                            REMOVE
+
+                        </button>
+                    `;
+
+                    grid.appendChild(
+                        card
+                    );
+                };
+
+            reader.readAsDataURL(
+                file
+            );
+        }
+    );
+}
+
+
+/* =========================================================
+   REMOVE SELECTED PHOTO
+   ========================================================= */
+
+function removeSelectedPhoto(index) {
+
+    selectedFiles.splice(
+        index,
+        1
+    );
+
+    const dataTransfer =
+        new DataTransfer();
+
+    selectedFiles.forEach(
+        file => {
+
+            dataTransfer.items.add(
+                file
+            );
+
+        }
+    );
+
+    document.getElementById(
+        "photoInput"
+    ).files =
+        dataTransfer.files;
+
+    previewSelectedPhotos();
+}
+
+
+/* =========================================================
+   UPLOAD PHOTOS
+   ========================================================= */
+
+async function uploadPhotos() {
+
+    if (!seller || !seller.id) {
+
+        showMessage(
+            "Seller account is not available.",
+            false
+        );
+
+        return;
+    }
+
+    if (!selectedProduct) {
+
+        showMessage(
+            "Please select a product first.",
+            false
+        );
+
+        return;
+    }
+
+    if (selectedFiles.length === 0) {
+
+        showMessage(
+            "Please select at least one photo.",
+            false
+        );
+
+        return;
+    }
+
+    const formData =
+        new FormData();
+
+    selectedFiles.forEach(
+        file => {
+
+            formData.append(
+                "images",
+                file
+            );
+
+        }
+    );
+
+    try {
+
+        showMessage(
+            "Uploading product photos...",
+            true
+        );
+
+        const response =
+            await fetch(
+                "/api/sellers/"
+                + encodeURIComponent(
+                    seller.id
+                )
+                + "/products/"
+                + encodeURIComponent(
+                    selectedProduct.id
+                )
+                + "/images/upload",
+                {
+                    method: "POST",
+
+                    body: formData
+                }
+            );
+
+        const text =
+            await response.text();
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Upload failed. HTTP "
+                + response.status
+                + " "
+                + text
+            );
+        }
+
+        showMessage(
+            "Product photos uploaded successfully.",
+            true
+        );
+
+        selectedFiles = [];
+
+        document.getElementById(
+            "photoInput"
+        ).value = "";
+
+        document.getElementById(
+            "previewGrid"
+        ).innerHTML = "";
+
+        loadExistingPhotos();
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            error.message,
+            false
+        );
+    }
+}
+
+
+/* =========================================================
+   LOAD EXISTING PHOTOS
+   ========================================================= */
+
+async function loadExistingPhotos() {
+
+    if (!seller || !seller.id) {
+        return;
+    }
+
+    if (!selectedProduct) {
+        return;
+    }
+
+    const container =
+        document.getElementById(
+            "existingPhotos"
+        );
+
+    container.innerHTML =
+        '<div class="loading">Loading photos...</div>';
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/sellers/"
+                + encodeURIComponent(
+                    seller.id
+                )
+                + "/products/"
+                + encodeURIComponent(
+                    selectedProduct.id
+                )
+                + "/images"
+            );
+
+        if (!response.ok) {
+
+            const text =
+                await response.text();
+
+            throw new Error(
+                "Unable to load existing photos. HTTP "
+                + response.status
+                + " "
+                + text
+            );
+        }
+
+        const images =
+            await response.json();
+
+        container.innerHTML = "";
+
+        if (!images || images.length === 0) {
+
+            container.innerHTML =
+                '<div class="empty">'
+                + 'No product photos uploaded yet.'
+                + '</div>';
+
+            return;
+        }
+
+        images.forEach(
+            (imageUrl, index) => {
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+                card.className =
+                    "photo-card";
+
+                const badge =
+                    index === 0
+                    ? '<div class="main-badge">MAIN PHOTO</div>'
+                    : "";
+
+                card.innerHTML = `
+                    ${badge}
+
+                    <img
+                        src="${imageUrl}"
+                        alt="Product photo">
+
+                    <div class="photo-actions">
+
+                        ${
+                            index === 0
+                            ? ""
+                            : `
+                            <button
+                                class="success"
+                                onclick="setMainPhoto(${index})">
+
+                                SET AS MAIN
+
+                            </button>
+                            `
+                        }
+
+                        <button
+                            class="danger"
+                            onclick="deletePhoto('${escapeForAttribute(imageUrl)}')">
+
+                            DELETE PHOTO
+
+                        </button>
+
+                    </div>
+                `;
+
+                container.appendChild(
+                    card
+                );
+            }
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        container.innerHTML =
+            '<div class="empty">'
+            + error.message
+            + '</div>';
+    }
+}
+
+
+/* =========================================================
+   SET MAIN PHOTO
+   ========================================================= */
+
+function setMainPhoto(index) {
+
+    showMessage(
+        "Main photo ordering will be added in the next step.",
+        true
+    );
+}
+
+
+/* =========================================================
+   DELETE PHOTO
+   ========================================================= */
+
+async function deletePhoto(imageUrl) {
+
+    if (!seller || !seller.id) {
+
+        showMessage(
+            "Seller account is not available.",
+            false
+        );
+
+        return;
+    }
+
+    if (!confirm(
+        "Delete this product photo?"
+    )) {
+        return;
+    }
+
+    try {
+
+        const formData =
+            new FormData();
+
+        formData.append(
+            "imageUrl",
+            imageUrl
+        );
+
+        const response =
+            await fetch(
+                "/api/sellers/"
+                + encodeURIComponent(
+                    seller.id
+                )
+                + "/products/"
+                + encodeURIComponent(
+                    selectedProduct.id
+                )
+                + "/images",
+                {
+                    method: "DELETE",
+
+                    body: formData
+                }
+            );
+
+        const text =
+            await response.text();
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Delete failed. HTTP "
+                + response.status
+                + " "
+                + text
+            );
+        }
+
+        showMessage(
+            "Photo deleted successfully.",
+            true
+        );
+
+        loadExistingPhotos();
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage(
+            error.message,
+            false
+        );
+    }
+}
+
+
+/* =========================================================
+   MESSAGE
+   ========================================================= */
+
+function showMessage(
+    message,
+    success
+) {
+
+    const element =
+        document.getElementById(
+            "message"
+        );
+
+    element.textContent =
+        message;
+
+    element.style.display =
+        "block";
+
+    element.style.background =
+        success
+        ? "#dcfce7"
+        : "#fee2e2";
+
+    element.style.color =
+        success
+        ? "#166534"
+        : "#991b1b";
+}
+
+
+/* =========================================================
+   ESCAPE IMAGE URL
+   ========================================================= */
+
+function escapeForAttribute(value) {
+
+    return value
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'");
+}
+
+</script>
+
+</body>
+</html>

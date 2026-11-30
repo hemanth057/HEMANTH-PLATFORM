@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>HEMANTH - My Profile</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #202122;
+    color: white;
+}
+
+.header {
+    height: 72px;
+    background: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #f59e0b;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+button,
+.btn {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.home {
+    background: #0b0f16;
+    color: white;
+}
+
+.logout {
+    background: #ef2929;
+    color: white;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: #111111;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+h1 {
+    margin-top: 0;
+}
+
+.email {
+    color: #9ca3af;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: 700;
+    color: #d1d5db;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    background: #202124;
+    color: white;
+    font-size: 15px;
+}
+
+.save {
+    margin-top: 25px;
+    background: #f59e0b;
+    color: #111827;
+}
+
+.message {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 10px;
+    display: none;
+}
+
+.success {
+    background: #14532d;
+}
+
+.error {
+    background: #7f1d1d;
+}
+
+@media(max-width:700px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .header {
+        padding: 0 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        HEMANTH <span>●</span>
+    </div>
+
+    <div class="header-buttons">
+
+        <button class="home"
+                onclick="goHome()">
+            Home
+        </button>
+
+        <button class="logout"
+                onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>My Profile</h1>
+
+        <div id="email"
+             class="email">
+            Loading...
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field full">
+
+                <label>
+                    Full Name
+                </label>
+
+                <input
+                    id="fullName"
+                    type="text"
+                    placeholder="Enter your full name">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Mobile
+                </label>
+
+                <input
+                    id="mobile"
+                    type="tel"
+                    placeholder="Enter mobile number">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Date of Birth
+                </label>
+
+                <input
+                    id="dateOfBirth"
+                    type="date">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Gender
+                </label>
+
+                <select id="gender">
+
+                    <option value="">
+                        Select
+                    </option>
+
+                    <option value="MALE">
+                        Male
+                    </option>
+
+                    <option value="FEMALE">
+                        Female
+                    </option>
+
+                    <option value="OTHER">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Profile Image URL
+                </label>
+
+                <input
+                    id="profileImage"
+                    type="text"
+                    placeholder="Optional">
+
+            </div>
+
+        </div>
+
+        <button class="save"
+                onclick="saveProfile()">
+
+            Save Profile
+
+        </button>
+
+        <div id="message"
+             class="message"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+const API = "/api/customers/profile";
+
+function getToken() {
+
+    return localStorage.getItem("token")
+        || localStorage.getItem("jwt")
+        || localStorage.getItem("accessToken");
+
+}
+
+function authHeaders() {
+
+    const token = getToken();
+
+    return {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+    };
+
+}
+
+function showMessage(
+        text,
+        success) {
+
+    const box =
+        document.getElementById("message");
+
+    box.textContent = text;
+
+    box.className =
+        "message " +
+        (success ? "success" : "error");
+
+    box.style.display = "block";
+}
+
+async function loadProfile() {
+
+    const token = getToken();
+
+    if (!token) {
+
+        window.location.href =
+            "/customer-auth.html";
+
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(API, {
+                headers: authHeaders()
+            });
+
+        if (response.status === 401
+                || response.status === 403) {
+
+            logout();
+            return;
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to load profile."
+            );
+        }
+
+        const profile =
+            await response.json();
+
+        document.getElementById("email")
+            .textContent =
+            profile.email || "";
+
+        document.getElementById("fullName")
+            .value =
+            profile.fullName || "";
+
+        document.getElementById("mobile")
+            .value =
+            profile.mobile || "";
+
+        document.getElementById("dateOfBirth")
+            .value =
+            profile.dateOfBirth || "";
+
+        document.getElementById("gender")
+            .value =
+            profile.gender || "";
+
+        document.getElementById("profileImage")
+            .value =
+            profile.profileImage || "";
+
+    } catch (error) {
+
+        showMessage(
+            error.message,
+            false
+        );
+    }
+}
+
+async function saveProfile() {
+
+    const data = {
+
+        fullName:
+            document.getElementById(
+                "fullName"
+            ).value,
+
+        mobile:
+            document.getElementById(
+                "mobile"
+            ).value,
+
+        dateOfBirth:
+            document.getElementById(
+                "dateOfBirth"
+            ).value,
+
+        gender:
+            document.getElementById(
+                "gender"
+            ).value,
+
+        profileImage:
+            document.getElementById(
+                "profileImage"
+            ).value
+
+    };
+
+    try {
+
+        const response =
+            await fetch(API, {
+
+                method: "PUT",
+
+                headers:
+                    authHeaders(),
+
+                body:
+                    JSON.stringify(data)
+
+            });
+
+        const result =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.message
+                || "Profile update failed."
+            );
+        }
+
+        showMessage(
+            "Profile saved successfully.",
+            true
+        );
+
+    } catch (error) {
+
+        showMessage(
+            error.message,
+            false
+        );
+    }
+}
+
+function logout() {
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("jwt");
+    localStorage.removeItem("accessToken");
+
+    window.location.href =
+        "/customer-auth.html";
+}
+
+function goHome() {
+
+    window.location.href =
+        "/marketplace.html";
+}
+
+loadProfile();
+
+</script>
+
+</body>
+</html>

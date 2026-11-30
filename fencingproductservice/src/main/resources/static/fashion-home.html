@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f1eb">
+<title>HEMANTH | Fashion</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f5f1;color:#191817;font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+
+header{
+ height:78px;background:#fff;display:flex;
+ align-items:center;justify-content:space-between;
+ padding:0 5.5%;position:relative;z-index:5;
+ border-bottom:1px solid #eeeae4
+}
+.logo{font-size:25px;font-weight:700;letter-spacing:-1.5px}
+.logo span{display:block;font-size:8px;letter-spacing:3px;margin-top:4px;font-weight:600}
+nav{display:flex;align-items:center;gap:38px}
+nav a{font-size:12px;letter-spacing:1px}
+nav a:hover{opacity:.55}
+.header-actions{display:flex;align-items:center;gap:22px}
+.header-actions a{font-size:12px}
+.header-actions svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6}
+.menu{display:none;border:0;background:none;font-size:25px}
+
+.hero{
+ min-height:calc(100vh - 78px);
+ display:grid;grid-template-columns:56% 44%;
+ background:#f5f1eb;overflow:hidden
+}
+.hero-copy{
+ display:flex;flex-direction:column;justify-content:center;
+ align-items:flex-start;padding:7% 8% 7% 12%;
+ position:relative;z-index:1
+}
+.eyebrow{font-size:10px;letter-spacing:4px;font-weight:600;color:#8d7762}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(52px,6.5vw,100px);
+ line-height:1.02;font-weight:400;letter-spacing:-3px;
+ margin:27px 0 24px;max-width:650px
+}
+.hero h1 em{font-weight:400;color:#9b8068}
+.hero-copy p{
+ max-width:390px;color:#716b64;font-size:13px;
+ line-height:2;margin:0 0 35px
+}
+.shop-button{
+ display:inline-flex;align-items:center;gap:30px;
+ padding:17px 25px;background:#171615;color:#fff;
+ font-size:11px;font-weight:600;letter-spacing:2px;
+ transition:.25s
+}
+.shop-button:hover{background:#9b8068;transform:translateY(-2px)}
+.shop-button span{font-size:18px}
+.hero-note{
+ margin-top:65px;color:#8b837b;font-size:10px;
+ letter-spacing:1px;line-height:1.8
+}
+.hero-image{
+ position:relative;min-height:600px;
+ background:#b6a18c;overflow:hidden
+}
+.hero-image img{
+ width:100%;height:100%;position:absolute;inset:0;
+ object-fit:cover;object-position:center 25%
+}
+.image-caption{
+ position:absolute;bottom:35px;left:35px;
+ background:#ffffffdf;padding:15px 20px;
+ font-size:10px;letter-spacing:2px
+}
+.side-index{
+ position:absolute;right:25px;top:50%;
+ transform:translateY(-50%);
+ writing-mode:vertical-rl;font-size:10px;
+ letter-spacing:3px;color:#fff
+}
+.bottom-strip{
+ display:flex;justify-content:space-between;gap:20px;
+ padding:22px 6%;background:#fff;
+ color:#716b64;font-size:10px;letter-spacing:1.5px
+}
+.bottom-strip span{white-space:nowrap}
+
+@media(max-width:800px){
+ header{height:68px;padding:0 20px}
+ nav{display:none}
+ .menu{display:block}
+ .header-actions{gap:13px}
+ .header-actions .signin{display:none}
+ .hero{grid-template-columns:1fr}
+ .hero-copy{padding:65px 8% 45px}
+ .hero h1{font-size:clamp(53px,12vw,82px);letter-spacing:-2px}
+ .hero-note{margin-top:35px}
+ .hero-image{min-height:570px}
+ .bottom-strip{flex-wrap:wrap;justify-content:center;text-align:center}
+}
+@media(max-width:420px){
+ .hero-image{min-height:440px}
+ .hero-copy{padding:55px 7% 35px}
+ .hero h1{font-size:53px}
+ .image-caption{left:15px;bottom:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="/fashion-home.html" class="logo">
+  HEMANTH<span>FASHION HOUSE</span>
+ </a>
+
+ <nav>
+  <a href="/fashion-home.html">HOME</a>
+  <a href="/fashion.html">SHOP</a>
+  <a href="/fashion.html">COLLECTION</a>
+  <a href="/marketplace.html">MARKETPLACE</a>
+ </nav>
+
+ <div class="header-actions">
+  <a href="/fashion.html" aria-label="Search">
+   <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+  </a>
+  <a href="/customer-cart.html" aria-label="Shopping cart">
+   <svg viewBox="0 0 24 24"><path d="M3 3h2l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+  </a>
+  <a class="signin" href="/customer-auth.html">SIGN IN</a>
+ </div>
+
+ <button class="menu" onclick="location.href='/fashion.html'" aria-label="Open shop">☰</button>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="hero-copy">
+   <div class="eyebrow">HEMANTH FASHION — THE NEW COLLECTION</div>
+
+   <h1>
+    The Art of<br>
+    <em>Everyday</em><br>
+    Elegance.
+   </h1>
+
+   <p>
+    Discover a world of timeless style. Explore clothing,
+    footwear, bags and accessories selected for every
+    moment and every expression of you.
+   </p>
+
+   <a class="shop-button" href="/fashion.html">
+    SHOP NOW <span>→</span>
+   </a>
+
+   <div class="hero-note">
+    STYLE IS A WAY TO SAY WHO YOU ARE.<br>
+    WITHOUT HAVING TO SPEAK.
+   </div>
+  </div>
+
+  <div class="hero-image">
+   <img
+    src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=90"
+    alt="Fashion editorial model wearing an elegant contemporary outfit"
+    fetchpriority="high"
+    onerror="this.style.display='none';this.parentElement.style.background='#b6a18c'">
+
+   <div class="image-caption">THE NEW SEASON · 2026</div>
+   <div class="side-index">HEMANTH — STYLE / 001</div>
+  </div>
+ </section>
+
+ <section class="bottom-strip">
+  <span>CONTEMPORARY STYLE</span>
+  <span>DISCOVER YOUR LOOK</span>
+  <span>FASHION FOR EVERYONE</span>
+  <span>HEMANTH FASHION HOUSE</span>
+ </section>
+</main>
+
+</body>
+</html>

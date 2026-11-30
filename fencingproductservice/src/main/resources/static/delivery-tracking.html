@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Track delivery | HEMANTH</title>
+  <style>
+    body {
+      font: 16px Arial, sans-serif;
+      background: #0b1220;
+      color: #f4f7fb;
+      margin: 0;
+      padding: 24px;
+    }
+    .card {
+      max-width: 720px;
+      margin: 20px auto;
+      background: #152238;
+      padding: 24px;
+      border-radius: 14px;
+    }
+    input, button {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #526078;
+    }
+    input {
+      width: min(100%, 430px);
+      background: #0d1728;
+      color: white;
+    }
+    button {
+      background: #ff9f0a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .muted { color: #b8c4d6; }
+    .status {
+      font-size: 22px;
+      font-weight: bold;
+      color: #36c58a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Track your delivery</h1>
+    <p class="muted">
+      Enter the order ID from your checkout receipt. Tracking refreshes every
+      8 seconds while this page is open.
+    </p>
+
+    <input id="orderId" placeholder="Order ID">
+    <button onclick="loadOrder()">Track</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    let timer;
+
+    async function loadOrder() {
+      const id = document.getElementById('orderId').value.trim();
+
+      if (!id) {
+        alert('Enter an order ID');
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          '/api/local-delivery/marketplace-orders/' + encodeURIComponent(id)
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            response.status === 404
+              ? 'Order not found'
+              : 'Unable to load order'
+          );
+        }
+
+        const order = await response.json();
+        const money = value => '₹' + Number(value || 0).toFixed(2);
+
+        document.getElementById('result').innerHTML = `
+          <hr>
+          <p class="status">${order.status || '—'}</p>
+
+          <div class="grid">
+            <p><b>Order:</b><br>${escapeHtml(order.orderId)}</p>
+            <p><b>Partner:</b><br>${escapeHtml(
+              order.deliveryPartnerName || order.deliveryPartnerId || 'Not assigned'
+            )}</p>
+            <p><b>Pickup:</b><br>${escapeHtml(order.pickupAddress || '—')}</p>
+            <p><b>Delivery:</b><br>${escapeHtml(order.deliveryAddress || '—')}</p>
+            <p><b>Distance:</b><br>${
+              order.distanceKm == null
+                ? 'Not calculated'
+                : Number(order.distanceKm).toFixed(1) + ' km'
+            }</p>
+            <p><b>Delivery fee:</b><br>${money(order.deliveryCharge)}</p>
+            <p><b>Fee details:</b><br>
+              Base ${money(order.baseDeliveryFee)} +
+              distance ${money(order.distanceFee)} +
+              service ${money(order.serviceFee)} −
+              discount ${money(order.discount)}
+            </p>
+          </div>
+
+          ${
+            order.partnerLatitude != null
+              ? `<p>
+                  <a target="_blank" rel="noopener"
+                     href="https://www.google.com/maps?q=${order.partnerLatitude},${order.partnerLongitude}">
+                    View partner's latest location on map
+                  </a>
+                </p>`
+              : ''
+          }
+
+          ${
+            !['DELIVERED', 'CANCELLED', 'NOT_DELIVERED'].includes(order.status)
+              ? '<button onclick="cancelOrder()">Cancel order</button>'
+              : ''
+          }
+
+          <p class="muted">
+            Last updated: ${escapeHtml(order.updatedAt || '—')}
+          </p>
+        `;
+      } catch (error) {
+        document.getElementById('result').textContent = error.message;
+      }
+    }
+
+    async function cancelOrder() {
+      const id = document.getElementById('orderId').value.trim();
+      const reason = prompt('Reason for cancellation (optional):');
+
+      if (reason === null) return;
+
+      const response = await fetch(
+        '/api/local-delivery/marketplace-orders/' +
+          encodeURIComponent(id) +
+          '/cancel',
+        {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reason })
+        }
+      );
+
+      if (!response.ok) {
+        alert((await response.text()) || 'Could not cancel');
+        return;
+      }
+
+      loadOrder();
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[character]));
+    }
+
+    document.getElementById('orderId').addEventListener('keydown', event => {
+      if (event.key === 'Enter') loadOrder();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEMANTH Travel Booking</title>
+
+<style>
+:root {
+    --bg: #080d17;
+    --panel: #111a29;
+    --panel2: #19263a;
+    --line: #304057;
+    --text: #f7f9fc;
+    --muted: #a6b3c5;
+    --orange: #ff9f0a;
+    --green: #29c58a;
+    --red: #ef7474;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input, select { font: inherit; }
+
+header {
+    background: #070b13;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.container {
+    width: min(1150px, 94%);
+    margin: auto;
+}
+
+.navbar {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.logo span { color: var(--orange); }
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 3px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-buttons button {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.nav-buttons button.active {
+    color: var(--orange);
+    border-color: var(--orange);
+}
+
+main { padding: 25px 0 60px; }
+
+.notice {
+    background: #2b210f;
+    border: 1px solid #75531d;
+    color: #ffdc9b;
+    padding: 13px;
+    border-radius: 11px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+    font-size: 13px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #172740, #101827 65%, #292014);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.1;
+    margin: 13px 0;
+}
+
+.hero h1 span { color: var(--orange); }
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.tabs {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.tab {
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: #0a1220;
+    color: white;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tab.active {
+    background: var(--orange);
+    color: #17110a;
+    border-color: var(--orange);
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 20px;
+    border-radius: 17px;
+    margin-top: 17px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.field label {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.field input, .field select {
+    width: 100%;
+    padding: 13px;
+    background: #091321;
+    color: white;
+    border: 1px solid #40516b;
+    border-radius: 9px;
+}
+
+.primary {
+    background: var(--orange);
+    color: #17110a;
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 19px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.secondary {
+    background: #26364d;
+    color: white;
+    border: 1px solid #465975;
+    padding: 11px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.primary:hover { filter: brightness(1.1); }
+
+.search-action {
+    margin-top: 15px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 27px 0 12px;
+}
+
+.section-title h2 { margin: 0; }
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.tag {
+    background: #493514;
+    color: #ffdc9b;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.result {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 17px;
+}
+
+.result-top, .result-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.operator {
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.times {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.time {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.fare {
+    color: var(--orange);
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin: 13px 0;
+}
+
+.filters select {
+    padding: 10px;
+    background: var(--panel);
+    color: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.seats {
+    display: grid;
+    grid-template-columns: repeat(4, 58px);
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto;
+}
+
+.seat {
+    height: 43px;
+    background: #172b42;
+    border: 1px solid #62758e;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.seat.selected {
+    background: var(--orange);
+    color: black;
+}
+
+.seat.taken {
+    background: #414b5b;
+    color: #9aa4b2;
+    cursor: not-allowed;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 17px;
+}
+
+.success {
+    background: #102a21;
+    border: 1px solid #287b59;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.booking {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.booking strong { color: var(--orange); }
+
+.hidden { display: none !important; }
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 22px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width:750px) {
+    .grid, .results { grid-template-columns: 1fr 1fr; }
+    .two-columns { grid-template-columns: 1fr; }
+}
+
+@media(max-width:480px) {
+    .grid, .results { grid-template-columns: 1fr; }
+    .navbar { padding: 12px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <div class="logo">
+            HEMANTH<span>.</span>
+            <small>TRAVEL • BOOK • GO</small>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="active" id="searchNav">Search</button>
+            <button id="bookingsNav">My Bookings</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+<div class="notice">
+    <b>DEMO MODE:</b> All operators, schedules, fares, seat availability
+    and booking references are simulated. This application does not
+    connect to live transport providers or real payment systems.
+    Demo tickets are not valid for travel.
+</div>
+
+<section class="hero">
+    <div class="eyebrow">HEMANTH TRAVEL EXPERIENCE</div>
+    <h1>Plan your journey.<br><span>Travel your way.</span></h1>
+    <p>
+        Search simulated bus, train and flight journeys.
+        Select seats, enter passenger details and complete
+        a safe demonstration booking.
+    </p>
+
+    <div class="tabs">
+        <button class="tab active" data-mode="bus">🚌 Bus</button>
+        <button class="tab" data-mode="train">🚆 Train</button>
+        <button class="tab" data-mode="flight">✈️ Flights</button>
+    </div>
+</section>
+
+<section id="searchSection">
+
+<div class="card">
+    <h2 id="searchTitle">Search Bus Tickets</h2>
+
+    <form id="searchForm">
+        <div class="grid">
+
+            <div class="field">
+                <label id="fromLabel">FROM CITY</label>
+                <input id="from" value="Bengaluru" required>
+            </div>
+
+            <div class="field">
+                <label id="toLabel">TO CITY</label>
+                <input id="to" value="Hyderabad" required>
+            </div>
+
+            <div class="field">
+                <label>JOURNEY DATE</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="field">
+                <label>PASSENGERS</label>
+                <select id="passengers">
+                    <option value="1">1 Passenger</option>
+                    <option value="2">2 Passengers</option>
+                    <option value="3">3 Passengers</option>
+                    <option value="4">4 Passengers</option>
+                    <option value="5">5 Passengers</option>
+                    <option value="6">6 Passengers</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="search-action">
+            <button class="primary" type="submit">
+                Search Journeys →
+            </button>
+        </div>
+    </form>
+</div>
+
+<div id="resultsSection" class="hidden">
+    <div class="section-title">
+        <div>
+            <h2 id="resultsHeading">Available Journeys</h2>
+            <div class="muted" id="resultsDescription"></div>
+        </div>
+        <span class="tag">MOCK RESULTS</span>
+    </div>
+
+    <div class="filters">
+        <select id="sort">
+            <option value="recommended">Recommended</option>
+            <option value="low">Lowest fare</option>
+            <option value="early">Earliest departure</option>
+        </select>
+
+        <select id="filter">
+            <option value="all">All types</option>
+            <option value="ac">AC only</option>
+            <option value="sleeper">Sleeper</option>
+            <option value="seater">Seater</option>
+        </select>
+    </div>
+
+    <div id="results" class="results"></div>
+</div>
+</section>
+
+<section id="bookingSection" class="hidden">
+
+    <div class="section-title">
+        <h2>Complete Your Journey</h2>
+        <span class="tag">DEMO BOOKING</span>
+    </div>
+
+    <div class="panel" id="seatPanel">
+        <h3>Choose Your Seats / Berths</h3>
+        <p class="muted">
+            Grey seats are unavailable in this demonstration.
+            Select the required number of seats.
+        </p>
+
+        <div class="seats" id="seatGrid"></div>
+        <p class="muted" id="seatStatus"></p>
+    </div>
+
+    <div class="panel">
+        <h3>Passenger Details</h3>
+        <div class="two-columns" id="passengerFields"></div>
+
+        <div class="two-columns" style="margin-top:15px">
+            <div class="field">
+                <label>MOBILE NUMBER</label>
+                <input id="mobile" maxlength="10" inputmode="numeric">
+            </div>
+
+            <div class="field">
+                <label>EMAIL ADDRESS</label>
+                <input id="email" type="email">
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Fare Summary</h3>
+
+        <div class="summary">
+            <span>Journey fare</span>
+            <b id="journeyFare"></b>
+        </div>
+
+        <div class="summary">
+            <span>Convenience fee</span>
+            <b>₹0</b>
+        </div>
+
+        <div class="summary">
+            <b>Total demo amount</b>
+            <b class="fare" id="totalFare"></b>
+        </div>
+
+        <p class="muted">No money will be collected.</p>
+
+        <div class="actions">
+            <button class="secondary" id="backResults">
+                Back
+            </button>
+
+            <button class="primary" id="continuePayment">
+                Continue →
+            </button>
+        </div>
+    </div>
+
+</section>
+
+<section id="paymentSection" class="hidden">
+    <div class="panel">
+        <h2>HEMANTH Demo Checkout</h2>
+
+        <div class="notice">
+            SIMULATED PAYMENT ONLY. No bank, UPI, card, wallet
+            or payment gateway is contacted.
+        </div>
+
+        <div class="summary">
+            <span>Journey</span>
+            <b id="paymentJourney"></b>
+        </div>
+
+        <div class="summary">
+            <span>Selected seats</span>
+            <b id="paymentSeats"></b>
+        </div>
+
+        <div class="summary">
+            <span>Total</span>
+            <b class="fare" id="paymentTotal"></b>
+        </div>
+
+        <h3>Select Demo Payment Method</h3>
+
+        <div class="two-columns">
+            <label><input type="radio" name="method"
+                value="UPI demo" checked> UPI demo</label>
+
+            <label><input type="radio" name="method"
+                value="Card demo"> Card demo</label>
+
+            <label><input type="radio" name="method"
+                value="Net banking demo"> Net banking demo</label>
+
+            <label><input type="radio" name="method"
+                value="Wallet demo"> Wallet demo</label>
+        </div>
+
+        <div class="actions">
+            <button class="secondary" id="backDetails">Back</button>
+            <button class="primary" id="confirmBooking">
+                Simulate Payment & Confirm
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="confirmationSection" class="hidden">
+    <div class="success">
+        <div class="eyebrow">DEMO BOOKING CONFIRMED</div>
+        <h2>Your test journey is ready!</h2>
+
+        <p class="muted">
+            This is not a real ticket and cannot be used for boarding.
+        </p>
+
+        <div id="ticketDetails"></div>
+
+        <div class="actions">
+            <button class="secondary" id="printTicket">Print Ticket</button>
+            <button class="primary" id="anotherBooking">
+                New Search
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="bookingsSection" class="hidden">
+    <div class="section-title">
+        <h2>My Demo Bookings</h2>
+        <span class="tag">LOCAL HISTORY</span>
+    </div>
+    <div id="bookingList"></div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 HEMANTH Travel · Development simulator · Not for actual travel.
+    </div>
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let mode = "bus";
+let journeys = [];
+let selectedJourney = null;
+let selectedSeats = [];
+let searchData = {};
+
+const modeNames = {
+    bus: "Bus",
+    train: "Train",
+    flight: "Flight"
+};
+
+const today = new Date();
+const todayString = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().slice(0, 10);
+
+$("date").min = todayString;
+$("date").value = todayString;
+
+function money(paise) {
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0
+    }).format(paise / 100);
+}
+
+function showSection(id) {
+    [
+        "searchSection",
+        "bookingSection",
+        "paymentSection",
+        "confirmationSection",
+        "bookingsSection"
+    ].forEach(section => $(section).classList.add("hidden"));
+
+    $(id).classList.remove("hidden");
+}
+
+function getBookings() {
+    try {
+        return JSON.parse(
+            localStorage.getItem("hemanthDemoBookings") || "[]"
+        );
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveBookings(bookings) {
+    localStorage.setItem(
+        "hemanthDemoBookings",
+        JSON.stringify(bookings)
+    );
+}
+
+$("searchNav").onclick = () => {
+    $("searchNav").classList.add("active");
+    $("bookingsNav").classList.remove("active");
+    showSection("searchSection");
+};
+
+$("bookingsNav").onclick = () => {
+    $("bookingsNav").classList.add("active");
+    $("searchNav").classList.remove("active");
+    renderBookings();
+    showSection("bookingsSection");
+};
+
+document.querySelectorAll("[data-mode]").forEach(button => {
+    button.onclick = () => {
+        mode = button.dataset.mode;
+
+        document.querySelectorAll("[data-mode]").forEach(item => {
+            item.classList.toggle("active", item === button);
+        });
+
+        $("searchTitle").textContent =
+            "Search " + modeNames[mode] + " Tickets";
+
+        $("fromLabel").textContent =
+            mode === "train" ? "FROM STATION" :
+            mode === "flight" ? "FROM AIRPORT / CITY" :
+            "FROM CITY";
+
+        $("toLabel").textContent =
+            mode === "train" ? "TO STATION" :
+            mode === "flight" ? "TO AIRPORT / CITY" :
+            "TO CITY";
+
+        $("resultsSection").classList.add("hidden");
+    };
+});
+
+/*
+ * All entries below are fictional test fixtures.
+ * They are not actual operator or transport schedules.
+ */
+
+function getMockJourneys() {
+
+    if (mode === "bus") {
+        return [
+            {
+                id: "HM-B01",
+                operator: "HEMANTH Demo Travels",
+                type: "AC Sleeper",
+                depart: "21:30",
+                arrive: "06:15",
+                duration: "9h 15m",
+                fare: 89900,
+                seats: 12
+            },
+            {
+                id: "HM-B02",
+                operator: "Sample Express",
+                type: "Non-AC Sleeper",
+                depart: "22:15",
+                arrive: "07:30",
+                duration: "9h 15m",
+                fare: 69900,
+                seats: 8
+            },
+            {
+                id: "HM-B03",
+                operator: "Demo Royal Coaches",
+                type: "AC Seater",
+                depart: "20:45",
+                arrive: "05:50",
+                duration: "9h 05m",
+                fare: 59900,
+                seats: 16
+            },
+            {
+                id: "HM-B04",
+                operator: "Test Line Travels",
+                type: "AC Sleeper",
+                depart: "23:00",
+                arrive: "08:10",
+                duration: "9h 10m",
+                fare: 99900,
+                seats: 6
+            }
+        ];
+    }
+
+    if (mode === "train") {
+        return [
+            {
+                id: "HM-T126",
+                operator: "HEMANTH Express Demo",
+                type: "Superfast · 2A / 3A / SL",
+                depart: "18:40",
+                arrive: "05:25",
+                duration: "10h 45m",
+                fare: 125000,
+                seats: 42
+            },
+            {
+                id: "HM-T208",
+                operator: "Deccan Sample Demo",
+                type: "Express · CC / 2S",
+                depart: "20:10",
+                arrive: "07:00",
+                duration: "10h 50m",
+                fare: 78000,
+                seats: 55
+            },
+            {
+                id: "HM-T310",
+                operator: "Southern Demo",
+                type: "Overnight · 3A / SL",
+                depart: "21:25",
+                arrive: "08:15",
+                duration: "10h 50m",
+                fare: 95000,
+                seats: 31
+            }
+        ];
+    }
+
+    return [
+        {
+            id: "HM-F601",
+            operator: "HEMANTH Air Demo",
+            type: "Non-stop · Economy",
+            depart: "06:20",
+            arrive: "08:00",
+            duration: "1h 40m",
+            fare: 425000,
+            seats: 9
+        },
+        {
+            id: "HM-F214",
+            operator: "Sample Airways",
+            type: "Non-stop · Economy",
+            depart: "10:45",
+            arrive: "12:30",
+            duration: "1h 45m",
+            fare: 489000,
+            seats: 14
+        },
+        {
+            id: "HM-F883",
+            operator: "Demo Wings",
+            type: "1 stop · Economy",
+            depart: "17:10",
+            arrive: "20:40",
+            duration: "3h 30m",
+            fare: 365000,
+            seats: 18
+        }
+    ];
+}
+
+$("searchForm").onsubmit = event => {
+    event.preventDefault();
+
+    const from = $("from").value.trim();
+    const to = $("to").value.trim();
+    const date = $("date").value;
+    const count = Number($("passengers").value);
+
+    if (!from || !to || from.toLowerCase() === to.toLowerCase()) {
+        alert("Please enter different starting and destination places.");
+        return;
+    }
+
+    if (!date || date < todayString) {
+        alert("Please select a valid journey date.");
+        return;
+    }
+
+    searchData = { from, to, date, count };
+    journeys = getMockJourneys();
+
+    $("resultsHeading").textContent =
+        modeNames[mode] + " journeys: " + from + " → " + to;
+
+    $("resultsDescription").textContent =
+        date + " · " + count + " passenger(s) · Simulated inventory";
+
+    renderResults();
+
+    $("resultsSection").classList.remove("hidden");
+    $("resultsSection").scrollIntoView({ behavior: "smooth" });
+};
+
+function renderResults() {
+    let list = [...journeys];
+
+    const filter = $("filter").value;
+    const sort = $("sort").value;
+
+    if (filter === "ac") {
+        list = list.filter(item => /AC/i.test(item.type));
+    }
+
+    if (filter === "sleeper") {
+        list = list.filter(item => /sleeper/i.test(item.type));
+    }
+
+    if (filter === "seater") {
+        list = list.filter(item => /seater|chair/i.test(item.type));
+    }
+
+    if (sort === "low") {
+        list.sort((a, b) => a.fare - b.fare);
+    }
+
+    if (sort === "early") {
+        list.sort((a, b) => a.depart.localeCompare(b.depart));
+    }
+
+    $("results").innerHTML = "";
+
+    if (list.length === 0) {
+        $("results").textContent = "No matching demo journeys.";
+        return;
+    }
+
+    list.forEach(journey => {
+        const card = document.createElement("article");
+        card.className = "result";
+
+        const top = document.createElement("div");
+        top.className = "result-top";
+
+        const name = document.createElement("div");
+        name.className = "operator";
+        name.textContent = journey.operator;
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "MOCK";
+
+        top.append(name, tag);
+
+        const type = document.createElement("p");
+        type.className = "muted";
+        type.textContent = journey.type;
+
+        const times = document.createElement("div");
+        times.className = "times";
+
+        const departure = document.createElement("strong");
+        departure.className = "time";
+        departure.textContent = journey.depart;
+
+        const duration = document.createElement("span");
+        duration.className = "muted";
+        duration.textContent = journey.duration;
+
+        const arrival = document.createElement("strong");
+        arrival.className = "time";
+        arrival.textContent = journey.arrive;
+
+        times.append(departure, duration, arrival);
+
+        const bottom = document.createElement("div");
+        bottom.className = "result-bottom";
+
+        const fare = document.createElement("strong");
+        fare.className = "fare";
+        fare.textContent = money(journey.fare);
+
+        const seats = document.createElement("span");
+        seats.className = "muted";
+        seats.textContent = journey.seats + " demo seats";
+
+        const select = document.createElement("button");
+        select.className = "primary";
+        select.textContent = "Select";
+
+        select.onclick = () => selectJourney(journey);
+
+        bottom.append(fare, seats, select);
+        card.append(top, type, times, bottom);
+
+        $("results").appendChild(card);
+    });
+}
+
+$("sort").onchange = renderResults;
+$("filter").onchange = renderResults;
+
+function selectJourney(journey) {
+    selectedJourney = journey;
+    selectedSeats = [];
+
+    $("seatGrid").innerHTML = "";
+    $("passengerFields").innerHTML = "";
+
+    const seatTotal = mode === "flight" ? 24 :
+                      mode === "train" ? 32 : 24;
+
+    for (let i = 1; i <= seatTotal; i++) {
+        const seat = document.createElement("button");
+        seat.className = "seat";
+
+        if (mode === "train") {
+            seat.textContent = "S" + i;
+        } else if (mode === "flight") {
+            seat.textContent =
+                Math.ceil(i / 6) + "-" +
+                String.fromCharCode(65 + ((i - 1) % 6));
+        } else {
+            seat.textContent = String(i);
+        }
+
+        if ([3, 8, 13, 19].includes(i)) {
+            seat.classList.add("taken");
+        } else {
+            seat.onclick = () => toggleSeat(seat);
+        }
+
+        $("seatGrid").appendChild(seat);
+    }
+
+    $("seatPanel").classList.toggle("hidden", mode === "flight");
+
+    for (let i = 1; i <= searchData.count; i++) {
+        const nameField = document.createElement("div");
+        nameField.className = "field";
+
+        const nameLabel = document.createElement("label");
+        nameLabel.textContent = "PASSENGER " + i + " NAME";
+
+        const nameInput = document.createElement("input");
+        nameInput.className = "passengerName";
+        nameInput.required = true;
+        nameInput.placeholder = "Full name";
+
+        nameField.append(nameLabel, nameInput);
+
+        const ageField = document.createElement("div");
+        ageField.className = "field";
+
+        const ageLabel = document.createElement("label");
+        ageLabel.textContent = "AGE";
+
+        const ageInput = document.createElement("input");
+        ageInput.className = "passengerAge";
+        ageInput.type = "number";
+        ageInput.min = "1";
+        ageInput.max = "120";
+        ageInput.required = true;
+        ageInput.placeholder = "Age";
+
+        ageField.append(ageLabel, ageInput);
+
+        $("passengerFields").append(nameField, ageField);
+    }
+
+    $("mobile").value = "";
+    $("email").value = "";
+
+    updateFare();
+    showSection("bookingSection");
+}
+
+function toggleSeat(button) {
+    const value = button.textContent;
+
+    if (selectedSeats.includes(value)) {
+        selectedSeats = selectedSeats.filter(x => x !== value);
+        button.classList.remove("selected");
+    } else {
+        if (selectedSeats.length >= searchData.count) {
+            alert("You can select only " + searchData.count + " seats.");
+            return;
+        }
+
+        selectedSeats.push(value);
+        button.classList.add("selected");
+    }
+
+    updateFare();
+}
+
+function updateFare() {
+    const total = selectedJourney.fare * searchData.count;
+
+    $("seatStatus").textContent =
+        selectedSeats.length + " of " + searchData.count +
+        " required seats selected.";
+
+    $("journeyFare").textContent = money(total);
+    $("totalFare").textContent = money(total);
+}
+
+$("backResults").onclick = () => showSection("searchSection");
+
+$("continuePayment").onclick = () => {
+    const names = [
+        ...document.querySelectorAll(".passengerName")
+    ];
+
+    const ages = [
+        ...document.querySelectorAll(".passengerAge")
+    ];
+
+    if (names.some(input => !input.value.trim())) {
+        alert("Enter all passenger names.");
+        return;
+    }
+
+    if (ages.some(input =>
+        !input.value || Number(input.value) < 1 ||
+        Number(input.value) > 120
+    )) {
+        alert("Enter valid passenger ages.");
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test($("mobile").value)) {
+        alert("Enter a valid 10-digit mobile number.");
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value)) {
+        alert("Enter a valid email address.");
+        return;
+    }
+
+    if (mode !== "flight" &&
+        selectedSeats.length !== searchData.count) {
+        alert("Please select exactly " + searchData.count + " seats.");
+        return;
+    }
+
+    $("paymentJourney").textContent =
+        searchData.from + " → " + searchData.to;
+
+    $("paymentSeats").textContent =
+        selectedSeats.join(", ") || "Demo auto-assigned";
+
+    $("paymentTotal").textContent =
+        money(selectedJourney.fare * searchData.count);
+
+    showSection("paymentSection");
+};
+
+$("backDetails").onclick = () => showSection("bookingSection");
+
+$("confirmBooking").onclick = () => {
+    const method = document.querySelector(
+        'input[name="method"]:checked'
+    ).value;
+
+    const booking = {
+        reference: "HEM-DEMO-" +
+            Date.now().toString().slice(-9),
+
+        mode: mode,
+        from: searchData.from,
+        to: searchData.to,
+        date: searchData.date,
+        passengers: searchData.count,
+        operator: selectedJourney.operator,
+        service: selectedJourney.id,
+        departure: selectedJourney.depart,
+        arrival: selectedJourney.arrive,
+        seats: selectedSeats,
+        fare: selectedJourney.fare * searchData.count,
+        payment: method,
+        status: "DEMO CONFIRMED",
+        created: new Date().toISOString()
+    };
+
+    const bookings = getBookings();
+    bookings.unshift(booking);
+    saveBookings(bookings);
+
+    renderTicket(booking);
+    showSection("confirmationSection");
+};
+
+function renderTicket(booking) {
+    $("ticketDetails").innerHTML = "";
+
+    const details = [
+        ["Reference", booking.reference],
+        ["Travel mode", booking.mode.toUpperCase()],
+        ["Operator", booking.operator],
+        ["Route", booking.from + " → " + booking.to],
+        ["Journey date", booking.date],
+        ["Departure", booking.departure],
+        ["Arrival", booking.arrival],
+        ["Seats", booking.seats.join(", ") || "Demo auto seat"],
+        ["Passengers", booking.passengers],
+        ["Demo fare", money(booking.fare)],
+        ["Demo payment", booking.payment],
+        ["Ticket status", "NOT VALID FOR TRAVEL"]
+    ];
+
+    details.forEach(([label, value]) => {
+        const row = document.createElement("div");
+        row.className = "summary";
+
+        const left = document.createElement("span");
+        left.textContent = label;
+
+        const right = document.createElement("b");
+        right.textContent = value;
+
+        row.append(left, right);
+        $("ticketDetails").appendChild(row);
+    });
+}
+
+$("printTicket").onclick = () => window.print();
+
+$("anotherBooking").onclick = () => {
+    showSection("searchSection");
+    $("resultsSection").classList.add("hidden");
+};
+
+function renderBookings() {
+    const bookings = getBookings();
+    $("bookingList").innerHTML = "";
+
+    if (bookings.length === 0) {
+        $("bookingList").textContent =
+            "No demo bookings yet.";
+        return;
+    }
+
+    bookings.forEach(booking => {
+        const card = document.createElement("div");
+        card.className = "booking";
+
+        const reference = document.createElement("strong");
+        reference.textContent = booking.reference;
+
+        const route = document.createElement("p");
+        route.textContent =
+            booking.mode.toUpperCase() + " · " +
+            booking.from + " → " + booking.to;
+
+        const date = document.createElement("p");
+        date.textContent =
+            booking.date + " · " + booking.operator;
+
+        const status = document.createElement("p");
+        status.textContent =
+            money(booking.fare) + " · " + booking.status;
+
+        const cancel = document.createElement("button");
+        cancel.className = "secondary";
+        cancel.textContent = "Cancel demo booking";
+
+        cancel.onclick = () => {
+            if (booking.status === "DEMO CANCELLED") {
+                return;
+            }
+
+            if (confirm("Cancel this demo booking?")) {
+                booking.status = "DEMO CANCELLED";
+                saveBookings(bookings);
+                renderBookings();
+            }
+        };
+
+        card.append(reference, route, date, status, cancel);
+        $("bookingList").appendChild(card);
+    });
+}
+</script>
+
+</body>
+</html>

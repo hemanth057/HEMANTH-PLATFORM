@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Seller Dashboard — HEMANTH</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .brand-subtitle {
+            margin-top: 5px;
+            color: #d1d5db;
+            font-size: 13px;
+        }
+
+        .logout-button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .welcome-title {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .welcome-email {
+            margin-top: 8px;
+            color: #6b7280;
+        }
+
+        .seller-id {
+            margin-top: 7px;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns:
+                repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .stat-value {
+            margin-top: 8px;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        .action-card h3 {
+            margin-top: 0;
+        }
+
+        .action-card p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .action-button {
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .action-button:hover {
+            opacity: 0.9;
+        }
+
+        .disabled-button {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .section h2 {
+            margin-top: 0;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .product-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #f3f4f6;
+            display: block;
+        }
+
+        .product-no-image {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f4f6;
+            color: #9ca3af;
+        }
+
+        .product-content {
+            padding: 17px;
+        }
+
+        .product-name {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .product-price {
+            margin-top: 7px;
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .product-stock {
+            margin-top: 7px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .product-category {
+            margin-top: 5px;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .manage-button {
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            padding: 11px;
+            background: #111827;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 13px;
+        }
+
+        .message {
+            display: none;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 35px;
+            color: #6b7280;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 900px) {
+
+            .stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 12px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="header-inner">
+
+        <div>
+
+            <div class="brand">
+                HEMANTH — SELLER CENTER
+            </div>
+
+            <div class="brand-subtitle">
+                Manage your HEMANTH marketplace store
+            </div>
+
+        </div>
+
+
+        <button
+            class="logout-button"
+            onclick="logout()">
+
+            LOGOUT
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- MESSAGE -->
+
+    <div
+        id="message"
+        class="message">
+    </div>
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome-card">
+
+        <div
+            id="sellerName"
+            class="welcome-title">
+
+            Loading seller...
+
+        </div>
+
+        <div
+            id="sellerEmail"
+            class="welcome-email">
+        </div>
+
+        <div
+            id="sellerId"
+            class="seller-id">
+        </div>
+
+    </div>
+
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Total Products
+            </div>
+
+            <div
+                id="totalProducts"
+                class="stat-value">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Total Stock
+            </div>
+
+            <div
+                id="totalStock"
+                class="stat-value">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Low Stock
+            </div>
+
+            <div
+                id="lowStockProducts"
+                class="stat-value">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                Featured Products
+            </div>
+
+            <div
+                id="featuredProducts"
+                class="stat-value">
+
+                0
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SELLER ACTIONS -->
+
+    <div class="dashboard-grid">
+
+
+        <div class="action-card">
+
+            <h3>
+                My Products
+            </h3>
+
+            <p>
+                View and manage the products
+                listed by your store.
+            </p>
+
+            <button
+                class="action-button"
+                onclick="scrollToProducts()">
+
+                VIEW PRODUCTS
+
+            </button>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <h3>
+                Product Photos
+            </h3>
+
+            <p>
+                Upload multiple product images
+                and manage your product gallery.
+            </p>
+
+            <button
+                class="action-button"
+                onclick="openPhotoManager()">
+
+                MANAGE PHOTOS
+
+            </button>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <h3>
+                Orders
+            </h3>
+
+            <p>
+                Seller order management will be
+                connected here.
+            </p>
+
+            <button
+                class="action-button disabled-button"
+                disabled>
+
+                COMING SOON
+
+            </button>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <h3>
+                Sales
+            </h3>
+
+            <p>
+                Sales analytics and seller
+                earnings will appear here.
+            </p>
+
+            <button
+                class="action-button disabled-button"
+                disabled>
+
+                COMING SOON
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+
+    <div
+        id="productsSection"
+        class="section">
+
+        <h2>
+            My Products
+        </h2>
+
+        <div
+            id="products"
+            class="products">
+
+            <div class="loading">
+                Loading your products...
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+"use strict";
+
+
+/*
+ * Existing HEMANTH login token.
+ */
+const TOKEN_KEY =
+    "hemanthAccessToken";
+
+
+/*
+ * API Gateway.
+ */
+const API =
+    "http://localhost:8082";
+
+
+let token =
+    localStorage.getItem(
+        TOKEN_KEY
+    ) || "";
+
+
+let dashboard =
+    null;
+
+
+/* =====================================================
+   MESSAGE
+   ===================================================== */
+
+function showMessage(
+    message,
+    success
+) {
+
+    const element =
+        document.getElementById(
+            "message"
+        );
+
+
+    element.textContent =
+        message;
+
+
+    element.style.display =
+        "block";
+
+
+    if (success) {
+
+        element.style.background =
+            "#dcfce7";
+
+        element.style.color =
+            "#166534";
+
+    } else {
+
+        element.style.background =
+            "#fee2e2";
+
+        element.style.color =
+            "#991b1b";
+
+    }
+
+}
+
+
+/* =====================================================
+   AUTHENTICATED API REQUEST
+   ===================================================== */
+
+async function apiRequest(
+    path,
+    options = {}
+) {
+
+    token =
+        localStorage.getItem(
+            TOKEN_KEY
+        ) || "";
+
+
+    if (!token) {
+
+        throw new Error(
+            "Please login to HEMANTH first."
+        );
+
+    }
+
+
+    const headers = {
+
+        ...(options.headers || {})
+
+    };
+
+
+    headers["Authorization"] =
+        "Bearer " + token;
+
+
+    const response =
+        await fetch(
+            API + path,
+            {
+                ...options,
+                headers: headers
+            }
+        );
+
+
+    const text =
+        await response.text();
+
+
+    let data = null;
+
+
+    if (text) {
+
+        try {
+
+            data =
+                JSON.parse(text);
+
+        } catch {
+
+            data =
+                text;
+
+        }
+
+    }
+
+
+    if (!response.ok) {
+
+        if (
+            response.status === 401
+            || response.status === 403
+        ) {
+
+            throw new Error(
+                "Your login session has expired. Please login again."
+            );
+
+        }
+
+
+        throw new Error(
+            "Request failed. HTTP "
+            + response.status
+            + " "
+            + (
+                typeof data === "string"
+                    ? data
+                    : JSON.stringify(data)
+            )
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+/* =====================================================
+   INITIAL LOAD
+   ===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadDashboard();
+
+    }
+);
+
+
+/* =====================================================
+   LOAD SELLER DASHBOARD
+   ===================================================== */
+
+async function loadDashboard() {
+
+    try {
+
+        showMessage(
+            "Loading your seller dashboard...",
+            true
+        );
+
+
+        dashboard =
+            await apiRequest(
+                "/api/sellers/me/dashboard"
+            );
+
+
+        const seller =
+            dashboard.seller;
+
+
+        document.getElementById(
+            "sellerName"
+        ).textContent =
+            seller.name
+            || seller.sellerName
+            || seller.businessName
+            || "My Store";
+
+
+        document.getElementById(
+            "sellerEmail"
+        ).textContent =
+            seller.email
+            || "";
+
+
+        document.getElementById(
+            "sellerId"
+        ).textContent =
+            seller.id
+                ? "Seller ID: " + seller.id
+                : "";
+
+
+        document.getElementById(
+            "totalProducts"
+        ).textContent =
+            dashboard.totalProducts
+            || 0;
+
+
+        document.getElementById(
+            "totalStock"
+        ).textContent =
+            dashboard.totalStock
+            || 0;
+
+
+        document.getElementById(
+            "lowStockProducts"
+        ).textContent =
+            dashboard.lowStockProducts
+            || 0;
+
+
+        document.getElementById(
+            "featuredProducts"
+        ).textContent =
+            dashboard.featuredProducts
+            || 0;
+
+
+        renderProducts(
+            dashboard.products
+            || []
+        );
+
+
+        showMessage(
+            "Seller dashboard loaded successfully.",
+            true
+        );
+
+
+    } catch (error) {
+
+        console.error(error);
+
+
+        showMessage(
+            error.message,
+            false
+        );
+
+
+        document.getElementById(
+            "sellerName"
+        ).textContent =
+            "Seller dashboard unavailable";
+
+
+        document.getElementById(
+            "products"
+        ).innerHTML =
+            '<div class="empty">'
+            + 'Unable to load seller dashboard.'
+            + '</div>';
+
+    }
+
+}
+
+
+/* =====================================================
+   RENDER PRODUCTS
+   ===================================================== */
+
+function renderProducts(
+    products
+) {
+
+    const container =
+        document.getElementById(
+            "products"
+        );
+
+
+    container.innerHTML = "";
+
+
+    if (
+        !products
+        || products.length === 0
+    ) {
+
+        container.innerHTML =
+            '<div class="empty">'
+            + 'You have no active products yet.'
+            + '</div>';
+
+        return;
+
+    }
+
+
+    products.forEach(
+        function(product) {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "product-card";
+
+
+            /*
+             * Use the first product image
+             * when available.
+             */
+            const imageUrl =
+                product.images
+                && product.images.length > 0
+                    ? product.images[0]
+                    : "";
+
+
+            if (imageUrl) {
+
+                const image =
+                    document.createElement(
+                        "img"
+                    );
+
+
+                image.className =
+                    "product-image";
+
+
+                image.src =
+                    imageUrl.startsWith(
+                        "/uploads/"
+                    )
+                        ? "http://localhost:8084"
+                          + imageUrl
+                        : imageUrl;
+
+
+                image.alt =
+                    product.name
+                    || "Product";
+
+
+                card.appendChild(
+                    image
+                );
+
+            } else {
+
+                const noImage =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                noImage.className =
+                    "product-no-image";
+
+
+                noImage.textContent =
+                    "No product image";
+
+
+                card.appendChild(
+                    noImage
+                );
+
+            }
+
+
+            const content =
+                document.createElement(
+                    "div"
+                );
+
+
+            content.className =
+                "product-content";
+
+
+            const name =
+                document.createElement(
+                    "div"
+                );
+
+
+            name.className =
+                "product-name";
+
+
+            name.textContent =
+                product.name
+                || "Unnamed Product";
+
+
+            content.appendChild(
+                name
+            );
+
+
+            const price =
+                document.createElement(
+                    "div"
+                );
+
+
+            price.className =
+                "product-price";
+
+
+            if (
+                product.pricePaise
+                !== undefined
+                && product.pricePaise !== null
+            ) {
+
+                price.textContent =
+                    "₹"
+                    + (
+                        Number(
+                            product.pricePaise
+                        ) / 100
+                    ).toLocaleString(
+                        "en-IN",
+                        {
+                            minimumFractionDigits: 2
+                        }
+                    );
+
+            } else {
+
+                price.textContent =
+                    "Price not available";
+
+            }
+
+
+            content.appendChild(
+                price
+            );
+
+
+            const stock =
+                document.createElement(
+                    "div"
+                );
+
+
+            stock.className =
+                "product-stock";
+
+
+            stock.textContent =
+                "Stock: "
+                + (
+                    product.stock
+                    ?? 0
+                );
+
+
+            content.appendChild(
+                stock
+            );
+
+
+            const category =
+                document.createElement(
+                    "div"
+                );
+
+
+            category.className =
+                "product-category";
+
+
+            category.textContent =
+                product.category
+                || "Category not specified";
+
+
+            content.appendChild(
+                category
+            );
+
+
+            const photoButton =
+                document.createElement(
+                    "button"
+                );
+
+
+            photoButton.className =
+                "manage-button";
+
+
+            photoButton.textContent =
+                "MANAGE PRODUCT PHOTOS";
+
+
+            photoButton.onclick =
+                function() {
+
+                    openPhotoManager(
+                        product.id
+                    );
+
+                };
+
+
+            content.appendChild(
+                photoButton
+            );
+
+
+            card.appendChild(
+                content
+            );
+
+
+            container.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   OPEN PHOTO MANAGER
+   ===================================================== */
+
+function openPhotoManager(
+    productId
+) {
+
+    if (productId) {
+
+        window.location.href =
+            "/seller-product-images.html"
+            + "?productId="
+            + encodeURIComponent(
+                productId
+            );
+
+        return;
+
+    }
+
+
+    window.location.href =
+        "/seller-product-images.html";
+
+}
+
+
+/* =====================================================
+   SCROLL TO PRODUCTS
+   ===================================================== */
+
+function scrollToProducts() {
+
+    document.getElementById(
+        "productsSection"
+    ).scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================================
+   LOGOUT
+   ===================================================== */
+
+function logout() {
+
+    localStorage.removeItem(
+        TOKEN_KEY
+    );
+
+
+    window.location.href =
+        "/";
+
+}
+
+</script>
+
+</body>
+
+</html>

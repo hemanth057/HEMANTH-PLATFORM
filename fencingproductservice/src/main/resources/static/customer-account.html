@@ -1,0 +1,2942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HEMANTH - My Account</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f5f6f8;
+            color: #1f2937;
+        }
+
+        .header {
+            background: #111827;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #f59e0b;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-button {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .home-btn {
+            background: white;
+            color: #111827;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, #111827, #374151);
+            color: white;
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #d1d5db;
+        }
+
+        .account-grid {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 25px;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 15px;
+        }
+
+        .menu-button {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 14px;
+            text-align: left;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .menu-button:hover,
+        .menu-button.active {
+            background: #f3f4f6;
+        }
+
+        .content {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            min-height: 500px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .profile-card {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .profile-image {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            overflow: hidden;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #111827;
+        }
+
+        input[readonly] {
+            background: #f3f4f6;
+        }
+
+        .primary-btn {
+            border: none;
+            background: #111827;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .primary-btn:hover {
+            background: #000;
+        }
+
+        .address-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .address-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .address-type {
+            font-weight: 800;
+        }
+
+        .default-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .address-text {
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .empty {
+            padding: 45px 20px;
+            text-align: center;
+            color: #6b7280;
+            border: 1px dashed #d1d5db;
+            border-radius: 12px;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .quick-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 22px;
+            cursor: pointer;
+            background: white;
+        }
+
+        .quick-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .quick-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .quick-card h3 {
+            margin-bottom: 5px;
+        }
+
+        .quick-card p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .order-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .wishlist-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .success {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .loading {
+            color: #6b7280;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 850px) {
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+
+        /* ==========================================================
+           HEMANTH MY ACCOUNT — PROFESSIONAL CUSTOMER DASHBOARD DESIGN
+           Presentation-only styling.
+        ========================================================== */
+
+        body {
+            background: #f1f5f9;
+            color: #182b40;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            padding: 15px clamp(18px, 5vw, 76px);
+            background: linear-gradient(110deg, #081a2d, #123b5a);
+            box-shadow: 0 8px 28px rgba(5,24,42,.2);
+            border-bottom: 1px solid rgba(255,255,255,.13);
+        }
+
+        .logo {
+            font-size: 25px;
+            letter-spacing: -.7px;
+        }
+
+        .logo span {
+            color: #ffb12b;
+        }
+
+        .header-right {
+            gap: 9px;
+        }
+
+        .header-button {
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 13px;
+            transition: transform .2s, filter .2s, box-shadow .2s;
+        }
+
+        .header-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 9px 18px rgba(0,0,0,.16);
+        }
+
+        .home-btn {
+            background: #fff;
+            color: #102c47;
+        }
+
+        .logout-btn {
+            background: #d94b54;
+            color: #fff;
+        }
+
+        .container {
+            width: min(1380px, calc(100% - 42px));
+            max-width: none;
+            margin: 30px auto 65px;
+        }
+
+        .welcome {
+            min-height: 190px;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: clamp(28px, 4vw, 48px);
+            border-radius: 24px;
+            margin-bottom: 25px;
+            background:
+                linear-gradient(100deg, rgba(8,31,52,.97), rgba(13,65,95,.84) 64%, rgba(18,76,104,.54)),
+                url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=86") center/cover;
+            box-shadow: 0 18px 45px rgba(13,42,67,.17);
+        }
+
+        .welcome::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            right: 5%;
+            top: -50px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.22);
+            box-shadow: 0 0 0 28px rgba(255,255,255,.04), 0 0 0 58px rgba(255,255,255,.025);
+        }
+
+        .welcome h1 {
+            font-size: clamp(27px, 3.2vw, 40px);
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #d4e5f3;
+            font-size: 14px;
+        }
+
+        .account-grid {
+            grid-template-columns: 285px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .sidebar,
+        .content {
+            border: 1px solid #e0e8f0;
+            border-radius: 19px;
+            background: #fff;
+            box-shadow: 0 9px 28px rgba(15,41,66,.065);
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 105px;
+            padding: 20px;
+        }
+
+        .sidebar h3 {
+            font-size: 17px;
+            color: #17334e;
+            margin: 3px 8px 16px;
+        }
+
+        .menu-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 12px 14px;
+            border-radius: 11px;
+            color: #53677d;
+            font-size: 13px;
+            font-weight: 750;
+            margin-bottom: 5px;
+            transition: background .2s, color .2s, transform .2s;
+        }
+
+        .menu-button:hover {
+            background: #f0f6fb;
+            color: #14527c;
+            transform: translateX(2px);
+        }
+
+        .menu-button.active {
+            background: linear-gradient(100deg, #e7f2fa, #f4f8fc);
+            color: #0d4c79;
+            box-shadow: inset 3px 0 #efa42b;
+        }
+
+        .content {
+            padding: clamp(20px, 3vw, 34px);
+            min-height: 600px;
+        }
+
+        .section-title {
+            font-size: 25px;
+            color: #142e48;
+            letter-spacing: -.5px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: #718298;
+            line-height: 1.6;
+            margin: 8px 0 25px;
+        }
+
+        .profile-card {
+            grid-template-columns: 135px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .profile-image {
+            width: 118px;
+            height: 118px;
+            border: 4px solid #eef4f8;
+            background: linear-gradient(135deg, #d9eaf5, #f6f8fb);
+            color: #1a5b85;
+            box-shadow: 0 8px 22px rgba(20,62,94,.12);
+        }
+
+        .form-grid {
+            gap: 17px;
+        }
+
+        .form-group {
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            color: #344a61;
+        }
+
+        .form-group input,
+        .form-group select {
+            min-height: 46px;
+            padding: 12px 13px;
+            border: 1px solid #d8e1ea;
+            border-radius: 10px;
+            background: #fbfdff;
+            color: #21364b;
+            font-size: 14px;
+            transition: border .2s, box-shadow .2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2879ad;
+            box-shadow: 0 0 0 3px rgba(40,121,173,.1);
+        }
+
+        input[readonly] {
+            background: #f0f4f8;
+            color: #718096;
+        }
+
+        .primary-btn {
+            margin-top: 17px;
+            padding: 13px 20px;
+            border-radius: 10px;
+            background: linear-gradient(120deg, #123f62, #0c2d49);
+            box-shadow: 0 8px 18px rgba(12,45,73,.15);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .primary-btn:hover {
+            background: linear-gradient(120deg, #1c5b84, #104065);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 23px rgba(12,45,73,.2);
+        }
+
+        .quick-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .quick-card {
+            min-height: 155px;
+            padding: 21px;
+            border: 1px solid #e2eaf1;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #fff, #f7fafc);
+            transition: transform .25s, box-shadow .25s, border-color .25s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-5px);
+            border-color: #b7d1e3;
+            box-shadow: 0 16px 30px rgba(21,57,86,.1);
+        }
+
+        .quick-icon {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #e8f2f9;
+            font-size: 23px;
+            margin-bottom: 14px;
+        }
+
+        .quick-card h3 {
+            font-size: 15px;
+            color: #193b58;
+            margin-bottom: 7px;
+        }
+
+        .quick-card p {
+            font-size: 12px;
+            line-height: 1.55;
+            color: #73859a;
+        }
+
+        .address-card,
+        .order-card,
+        .wishlist-card {
+            border: 1px solid #e0e8ef;
+            border-radius: 14px;
+            padding: 19px;
+            background: #fff;
+            box-shadow: 0 5px 17px rgba(18,47,73,.04);
+            margin-bottom: 13px;
+        }
+
+        .address-card:hover,
+        .order-card:hover,
+        .wishlist-card:hover {
+            border-color: #c6d9e7;
+            box-shadow: 0 10px 24px rgba(18,47,73,.08);
+        }
+
+        .address-type {
+            color: #183c59;
+        }
+
+        .default-badge {
+            background: #e5f7ed;
+            color: #16754a;
+        }
+
+        .address-text {
+            font-size: 13px;
+            color: #5c7085;
+        }
+
+        .status {
+            background: #fff4d8;
+            color: #92620b;
+        }
+
+        .empty {
+            background: #f9fbfd;
+            border-color: #d8e3ed;
+            font-size: 13px;
+        }
+
+        .message {
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .success {
+            background: #e8f8ef;
+            color: #137448;
+            border: 1px solid #bfe9d0;
+        }
+
+        .error {
+            background: #fff0ef;
+            color: #b42318;
+            border: 1px solid #f5c8c2;
+        }
+
+        .loading {
+            color: #72849a;
+            font-size: 13px;
+        }
+
+        @media(max-width:980px) {
+            .account-grid {
+                grid-template-columns: 235px minmax(0, 1fr);
+            }
+
+            .quick-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width:850px) {
+            .container {
+                width: calc(100% - 28px);
+                margin: 20px auto 45px;
+            }
+
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .sidebar h3 {
+                grid-column: 1/-1;
+            }
+
+            .menu-button {
+                justify-content: center;
+                text-align: center;
+                padding: 10px 7px;
+                font-size: 11px;
+            }
+
+            .content {
+                padding: 22px;
+            }
+
+            .profile-card {
+                grid-template-columns: 110px minmax(0, 1fr);
+            }
+        }
+
+        @media(max-width:560px) {
+            .header {
+                padding: 13px 16px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .header-button {
+                padding: 9px 11px;
+                font-size: 11px;
+            }
+
+            .welcome {
+                min-height: 155px;
+                padding: 24px;
+            }
+
+            .sidebar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                padding: 12px;
+            }
+
+            .menu-button {
+                justify-content: flex-start;
+            }
+
+            .profile-card {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-image {
+                width: 92px;
+                height: 92px;
+            }
+
+            .form-grid,
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .content {
+                padding: 18px;
+            }
+        }
+
+        /* ==========================================================
+           HEMANTH ONE — CUSTOMER PROFILE EXPERIENCE
+           ========================================================== */
+
+        .profile-section-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .profile-section-heading .section-subtitle {
+            margin-bottom: 0;
+        }
+
+        .profile-eyebrow,
+        .form-kicker {
+            display: block;
+            margin-bottom: 8px;
+            color: #b0792e;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+        }
+
+        .profile-heading-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border: 1px solid #dce8f0;
+            border-radius: 999px;
+            background: #f7fafc;
+            color: #4a647b;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .profile-heading-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #1c9b68;
+            box-shadow: 0 0 0 4px #e1f5eb;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: minmax(225px, .78fr) minmax(0, 1.7fr);
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .profile-identity-card {
+            position: relative;
+            isolation: isolate;
+            min-height: 510px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 20px 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 20px;
+            color: #fff;
+            background: linear-gradient(155deg, #0b233a 0%, #123f60 62%, #1b5a78 100%);
+            box-shadow: 0 14px 32px rgba(13,43,67,.14);
+        }
+
+        .profile-identity-card::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 260px;
+            height: 260px;
+            top: -132px;
+            right: -118px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 24px rgba(255,255,255,.035),
+                0 0 0 52px rgba(255,255,255,.025);
+        }
+
+        .profile-identity-card::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            left: -60px;
+            bottom: -145px;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+            box-shadow: 0 0 0 22px rgba(255,255,255,.025);
+        }
+
+        .profile-identity-top {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #c3d8e8;
+        }
+
+        .identity-overline {
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .identity-menu-dots {
+            font-size: 17px;
+            letter-spacing: 2px;
+            color: #aac4d8;
+        }
+
+        .identity-orbit {
+            position: absolute;
+            z-index: -1;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .identity-orbit-one {
+            width: 170px;
+            height: 170px;
+            top: 85px;
+            left: -110px;
+        }
+
+        .identity-orbit-two {
+            width: 125px;
+            height: 125px;
+            top: 120px;
+            right: -78px;
+        }
+
+        .profile-avatar-wrap {
+            position: relative;
+            margin-top: 52px;
+        }
+
+        .profile-image {
+            width: 126px;
+            height: 126px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 5px solid rgba(255,255,255,.82);
+            border-radius: 50%;
+            color: #123b5a;
+            background: linear-gradient(145deg, #f8e4c3, #d5e8f2);
+            font-size: 42px;
+            font-weight: 900;
+            box-shadow:
+                0 13px 28px rgba(0,0,0,.25),
+                inset 0 1px 0 rgba(255,255,255,.8);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-avatar-indicator {
+            position: absolute;
+            right: 7px;
+            bottom: 7px;
+            width: 18px;
+            height: 18px;
+            border: 3px solid #153f5d;
+            border-radius: 50%;
+            background: #31b77b;
+        }
+
+        .profile-identity-copy {
+            width: 100%;
+            margin-top: 20px;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .identity-caption {
+            color: #ffd18b;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 1.7px;
+        }
+
+        .profile-identity-copy h3 {
+            margin: 9px 0 6px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 850;
+            letter-spacing: -.4px;
+        }
+
+        .profile-identity-copy p {
+            margin: 0;
+            color: #c4d7e6;
+            font-size: 11px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .identity-divider {
+            width: 100%;
+            height: 1px;
+            margin: 25px 0 18px;
+            background: rgba(255,255,255,.15);
+        }
+
+        .identity-benefit-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-align: left;
+        }
+
+        .identity-benefit-icon {
+            width: 35px;
+            height: 35px;
+            flex: 0 0 35px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.17);
+            border-radius: 11px;
+            color: #ffd18b;
+            background: rgba(255,255,255,.08);
+            font-size: 17px;
+        }
+
+        .identity-benefit-row strong {
+            display: block;
+            color: #fff;
+            font-size: 11px;
+        }
+
+        .identity-benefit-row small {
+            display: block;
+            margin-top: 4px;
+            color: #c0d4e3;
+            font-size: 9px;
+            line-height: 1.4;
+        }
+
+        .identity-card-footer {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: auto;
+            padding-top: 25px;
+            color: #a8c3d8;
+        }
+
+        .identity-card-footer span {
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+        }
+
+        .identity-card-footer strong {
+            color: #f5d6a5;
+            font-size: 11px;
+        }
+
+        .profile-form-card {
+            min-width: 0;
+            padding: 24px;
+            border: 1px solid #e0e8f0;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: 0 8px 25px rgba(15,41,66,.055);
+        }
+
+        .profile-form-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        .profile-form-heading h3 {
+            margin: 0;
+            color: #17344f;
+            font-size: 19px;
+            font-weight: 850;
+            letter-spacing: -.4px;
+        }
+
+        .profile-form-heading p {
+            margin: 6px 0 0;
+            color: #7b8da0;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .edit-label {
+            padding: 7px 9px;
+            border: 1px solid #dceaf3;
+            border-radius: 7px;
+            color: #27648a;
+            background: #f1f7fb;
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .profile-field-section {
+            padding: 18px 0 20px;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        .profile-field-section-last {
+            padding-bottom: 4px;
+            border-bottom: 0;
+        }
+
+        .profile-field-section-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 16px;
+        }
+
+        .field-section-icon {
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            color: #1c5d85;
+            background: #eaf3f9;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .profile-field-section-title strong {
+            display: block;
+            color: #29445c;
+            font-size: 12px;
+            font-weight: 850;
+        }
+
+        .profile-field-section-title small {
+            display: block;
+            margin-top: 3px;
+            color: #91a0ae;
+            font-size: 10px;
+        }
+
+        .profile-form-card .form-grid {
+            gap: 15px 17px;
+        }
+
+        .profile-form-card .form-group {
+            min-width: 0;
+            gap: 7px;
+        }
+
+        .profile-form-card .form-group label {
+            color: #42586e;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .profile-form-card .form-group input,
+        .profile-form-card .form-group select {
+            min-height: 44px;
+            padding: 11px 12px;
+            border: 1px solid #dce5ed;
+            border-radius: 9px;
+            color: #203b54;
+            background: #fbfcfe;
+            font-size: 12px;
+            transition: border .18s, box-shadow .18s, background .18s;
+        }
+
+        .profile-form-card .form-group input:focus,
+        .profile-form-card .form-group select:focus {
+            outline: 0;
+            border-color: #4284aa;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(48,119,160,.1);
+        }
+
+        .profile-form-card .form-group input[readonly] {
+            color: #64788b;
+            background: #f1f5f8;
+            border-color: #e1e8ee;
+            cursor: not-allowed;
+        }
+
+        .field-hint {
+            margin-top: 0;
+            color: #91a0ae;
+            font-size: 9px;
+            line-height: 1.45;
+        }
+
+        .profile-form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 17px;
+            border-top: 1px solid #edf1f5;
+        }
+
+        .save-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #75889a;
+            font-size: 9px;
+            line-height: 1.5;
+        }
+
+        .save-note-icon {
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #178356;
+            background: #e7f7ef;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .profile-save-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            margin-top: 0;
+            padding: 12px 17px;
+            white-space: nowrap;
+        }
+
+        #profileMessage {
+            margin-top: 13px;
+        }
+
+        #profileMessage.message.success {
+            display: block;
+            background: #e9f8ef;
+            color: #137448;
+            border: 1px solid #bfe9d0;
+        }
+
+        #profileMessage.message.error {
+            display: block;
+            background: #fff0ef;
+            color: #b42318;
+            border: 1px solid #f5c8c2;
+        }
+
+        @media(max-width:1080px) {
+            .profile-layout {
+                grid-template-columns: minmax(205px,.72fr) minmax(0,1.55fr);
+            }
+
+            .profile-form-card {
+                padding: 20px;
+            }
+
+            .profile-form-card .form-grid {
+                gap: 13px;
+            }
+        }
+
+        @media(max-width:850px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-identity-card {
+                min-height: unset;
+                display: grid;
+                grid-template-columns: 100px minmax(0,1fr);
+                align-items: center;
+                column-gap: 18px;
+                padding: 20px;
+            }
+
+            .profile-identity-top {
+                grid-column: 1/-1;
+                margin-bottom: 14px;
+            }
+
+            .profile-avatar-wrap {
+                grid-column: 1;
+                grid-row: 2;
+                margin: 0;
+            }
+
+            .profile-image {
+                width: 88px;
+                height: 88px;
+                border-width: 4px;
+                font-size: 30px;
+            }
+
+            .profile-avatar-indicator {
+                right: 3px;
+                bottom: 3px;
+            }
+
+            .profile-identity-copy {
+                grid-column: 2;
+                grid-row: 2;
+                margin: 0;
+                text-align: left;
+            }
+
+            .profile-identity-copy h3 {
+                font-size: 18px;
+            }
+
+            .identity-divider {
+                grid-column: 1/-1;
+                margin: 17px 0 13px;
+            }
+
+            .identity-benefit-row {
+                grid-column: 1/-1;
+            }
+
+            .identity-card-footer {
+                grid-column: 1/-1;
+                margin-top: 16px;
+                padding-top: 13px;
+                border-top: 1px solid rgba(255,255,255,.13);
+            }
+        }
+
+        @media(max-width:560px) {
+            .profile-section-heading {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .profile-heading-chip {
+                align-self: flex-start;
+            }
+
+            .profile-form-card {
+                padding: 17px;
+            }
+
+            .profile-form-heading {
+                gap: 9px;
+            }
+
+            .profile-form-heading h3 {
+                font-size: 17px;
+            }
+
+            .profile-form-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .profile-save-btn {
+                width: 100%;
+            }
+
+            .save-note {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        HEMANTH <span>●</span>
+    </div>
+
+    <div class="header-right">
+        <button class="header-button home-btn" onclick="goHome()">
+            ← Marketplace
+        </button>
+
+        <button class="header-button logout-btn" onclick="logout()">
+            Logout
+        </button>
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <div class="welcome">
+        <h1 id="welcomeName">
+            My Account
+        </h1>
+
+        <p id="welcomeEmail">
+            Loading customer account...
+        </p>
+    </div>
+
+
+    <div class="account-grid">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h3>My Account</h3>
+
+            <button class="menu-button active"
+                    onclick="showSection('overview', this)">
+                🏠 Overview
+            </button>
+
+            <button class="menu-button"
+                    onclick="showSection('profile', this)">
+                👤 My Profile
+            </button>
+
+            <button class="menu-button"
+                    onclick="showSection('addresses', this)">
+                📍 My Addresses
+            </button>
+
+            <button class="menu-button"
+                    onclick="showSection('orders', this)">
+                📦 My Orders
+            </button>
+
+            <button class="menu-button"
+                    onclick="showSection('cart', this)">
+                🛒 My Cart
+            </button>
+
+            <button class="menu-button"
+                    onclick="showSection('wishlist', this)">
+                ❤️ Wishlist
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="content">
+
+
+            <!-- OVERVIEW -->
+
+            <section id="overview" class="section active">
+
+                <h2 class="section-title">
+                    Account Overview
+                </h2>
+
+                <p class="section-subtitle">
+                    Manage your HEMANTH shopping account.
+                </p>
+
+                <div class="quick-grid">
+
+                    <div class="quick-card"
+                         onclick="activateMenu('profile')">
+
+                        <div class="quick-icon">👤</div>
+
+                        <h3>Profile</h3>
+
+                        <p>
+                            Manage your personal information.
+                        </p>
+
+                    </div>
+
+
+                    <div class="quick-card"
+                         onclick="activateMenu('addresses')">
+
+                        <div class="quick-icon">📍</div>
+
+                        <h3>Addresses</h3>
+
+                        <p>
+                            Manage delivery addresses.
+                        </p>
+
+                    </div>
+
+
+                    <div class="quick-card"
+                         onclick="activateMenu('orders')">
+
+                        <div class="quick-icon">📦</div>
+
+                        <h3>Orders</h3>
+
+                        <p>
+                            View your previous orders.
+                        </p>
+
+                    </div>
+
+
+                    <div class="quick-card"
+                         onclick="activateMenu('cart')">
+
+                        <div class="quick-icon">🛒</div>
+
+                        <h3>Cart</h3>
+
+                        <p>
+                            Continue shopping and checkout.
+                        </p>
+
+                    </div>
+
+
+                    <div class="quick-card"
+                         onclick="activateMenu('wishlist')">
+
+                        <div class="quick-icon">❤️</div>
+
+                        <h3>Wishlist</h3>
+
+                        <p>
+                            View your saved products.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE -->
+
+            <section id="profile" class="section">
+
+                <div class="profile-section-heading">
+                    <div>
+                        <span class="profile-eyebrow">YOUR HEMANTH ACCOUNT</span>
+                        <h2 class="section-title">Personal profile</h2>
+                        <p class="section-subtitle">
+                            Keep your contact details and personal information up to date.
+                        </p>
+                    </div>
+
+                    <span class="profile-heading-chip">
+                        <span class="profile-heading-dot"></span>
+                        Customer details
+                    </span>
+                </div>
+
+                <div class="profile-layout">
+
+                    <!-- CUSTOMER IDENTITY CARD -->
+
+                    <aside class="profile-identity-card">
+
+                        <div class="identity-orbit identity-orbit-one"></div>
+                        <div class="identity-orbit identity-orbit-two"></div>
+
+                        <div class="profile-identity-top">
+                            <span class="identity-overline">HEMANTH ONE</span>
+                            <span class="identity-menu-dots" aria-hidden="true">•••</span>
+                        </div>
+
+                        <div class="profile-avatar-wrap">
+
+                            <div
+                                class="profile-image"
+                                id="profileImageContainer"
+                                aria-label="Customer profile image">
+                                H
+                            </div>
+
+                            <span
+                                class="profile-avatar-indicator"
+                                title="Customer account">
+                            </span>
+
+                        </div>
+
+                        <div class="profile-identity-copy">
+
+                            <span class="identity-caption">
+                                CUSTOMER PROFILE
+                            </span>
+
+                            <h3 id="profileDisplayName">Your name</h3>
+
+                            <p id="profileDisplayEmail">Your email address</p>
+
+                        </div>
+
+                        <div class="identity-divider"></div>
+
+                        <div class="identity-benefit-row">
+
+                            <span class="identity-benefit-icon" aria-hidden="true">✦</span>
+
+                            <span>
+                                <strong>One connected account</strong>
+
+                                <small>
+                                    Use your HEMANTH account across services
+                                </small>
+                            </span>
+
+                        </div>
+
+                        <div class="identity-card-footer">
+                            <span>ACCOUNT AREA</span>
+                            <strong>Personal information</strong>
+                        </div>
+
+                    </aside>
+
+
+                    <!-- PERSONAL INFORMATION FORM -->
+
+                    <div class="profile-form-card">
+
+                        <div class="profile-form-heading">
+
+                            <div>
+                                <span class="form-kicker">PROFILE SETTINGS</span>
+                                <h3>Personal information</h3>
+                                <p>
+                                    Review your details and save any changes.
+                                </p>
+                            </div>
+
+                            <span class="edit-label">EDIT DETAILS</span>
+
+                        </div>
+
+
+                        <!-- CONTACT INFORMATION -->
+
+                        <div class="profile-field-section">
+
+                            <div class="profile-field-section-title">
+
+                                <span class="field-section-icon" aria-hidden="true">01</span>
+
+                                <div>
+                                    <strong>Contact information</strong>
+                                    <small>
+                                        Your account email and contact number
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group full">
+                                    <label for="profileEmail">Email address</label>
+
+                                    <input
+                                        id="profileEmail"
+                                        type="email"
+                                        readonly
+                                        autocomplete="email">
+
+                                    <span class="field-hint">
+                                        Your registered email is used for account communication.
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="fullName">Full name</label>
+
+                                    <input
+                                        id="fullName"
+                                        type="text"
+                                        maxlength="100"
+                                        placeholder="Enter your full name"
+                                        autocomplete="name">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="mobile">Mobile number</label>
+
+                                    <input
+                                        id="mobile"
+                                        type="tel"
+                                        maxlength="20"
+                                        placeholder="Enter mobile number"
+                                        autocomplete="tel">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PERSONAL DETAILS -->
+
+                        <div class="profile-field-section profile-field-section-last">
+
+                            <div class="profile-field-section-title">
+
+                                <span class="field-section-icon" aria-hidden="true">02</span>
+
+                                <div>
+                                    <strong>Personal details</strong>
+                                    <small>
+                                        Optional information for your customer profile
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="dateOfBirth">Date of birth</label>
+
+                                    <input
+                                        id="dateOfBirth"
+                                        type="date"
+                                        autocomplete="bday">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="gender">Gender</label>
+
+                                    <select id="gender" autocomplete="sex">
+                                        <option value="">Select gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group full">
+                                    <label for="profileImage">Profile image URL</label>
+
+                                    <input
+                                        id="profileImage"
+                                        type="url"
+                                        placeholder="https://example.com/your-photo.jpg"
+                                        autocomplete="url">
+
+                                    <span class="field-hint">
+                                        Paste a public image URL to display your profile photo.
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="profile-form-actions">
+
+                            <span class="save-note">
+                                <span class="save-note-icon" aria-hidden="true">✓</span>
+                                Your changes are saved to your HEMANTH profile.
+                            </span>
+
+                            <button
+                                class="primary-btn profile-save-btn"
+                                type="button"
+                                onclick="saveProfile()">
+
+                                <span>Save changes</span>
+                                <span aria-hidden="true">→</span>
+
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            id="profileMessage"
+                            class="message"
+                            role="status"
+                            aria-live="polite">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADDRESSES -->
+
+            <section id="addresses" class="section">
+
+                <h2 class="section-title">
+                    My Addresses
+                </h2>
+
+                <p class="section-subtitle">
+                    Your saved delivery addresses.
+                </p>
+
+                <div id="addressesContainer">
+
+                    <div class="loading">
+                        Loading addresses...
+                    </div>
+
+                </div>
+
+                <button
+                    class="primary-btn"
+                    onclick="alert('Address creation page will be connected next.')">
+
+                    + Add New Address
+
+                </button>
+
+            </section>
+
+
+            <!-- ORDERS -->
+
+            <section id="orders" class="section">
+
+                <h2 class="section-title">
+                    My Orders
+                </h2>
+
+                <p class="section-subtitle">
+                    View your HEMANTH orders.
+                </p>
+
+                <div id="ordersContainer">
+
+                    <div class="loading">
+                        Loading orders...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CART -->
+
+            <section id="cart" class="section">
+
+                <h2 class="section-title">
+                    My Cart
+                </h2>
+
+                <p class="section-subtitle">
+                    Continue shopping with HEMANTH.
+                </p>
+
+                <div class="empty">
+
+                    <h3>
+                        🛒 Your cart
+                    </h3>
+
+                    <p style="margin-top:10px;">
+                        Your existing HEMANTH cart will be connected here.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        onclick="openMarketplace()">
+
+                        Continue Shopping
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- WISHLIST -->
+
+            <section id="wishlist" class="section">
+
+                <h2 class="section-title">
+                    My Wishlist
+                </h2>
+
+                <p class="section-subtitle">
+                    Products you saved for later.
+                </p>
+
+                <div id="wishlistContainer">
+
+                    <div class="loading">
+                        Loading wishlist...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /*
+     * ============================================================
+     * HEMANTH CUSTOMER ACCOUNT
+     * ============================================================
+     *
+     * This page uses the JWT created by the existing
+     * customer authentication system.
+     *
+     * We DO NOT create another login system here.
+     */
+
+
+    const PRODUCT_API = window.location.origin;
+
+    const ORDER_API = "http://localhost:8082";
+
+
+    /*
+     * ------------------------------------------------------------
+     * GET JWT TOKEN
+     * ------------------------------------------------------------
+     *
+     * The login page stores the token as hemanth_token,
+     * token and jwt. Other compatibility keys are retained.
+     */
+
+    function getToken() {
+
+        const possibleKeys = [
+            "hemanth_token",
+            "token",
+            "jwt",
+            "accessToken",
+            "jwtToken",
+            "authToken",
+            "customerToken"
+        ];
+
+        for (const key of possibleKeys) {
+
+            const value =
+                localStorage.getItem(key) ||
+                sessionStorage.getItem(key);
+
+            if (value && value.trim()) {
+                return value.trim();
+            }
+        }
+
+        return null;
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * AUTH HEADERS
+     * ------------------------------------------------------------
+     */
+
+    function authHeaders() {
+
+        const token = getToken();
+
+        return {
+            "Content-Type": "application/json",
+            "Authorization":
+                token
+                    ? "Bearer " + token
+                    : ""
+        };
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * CHECK LOGIN
+     * ------------------------------------------------------------
+     */
+
+    function checkLogin() {
+
+        const token = getToken();
+
+        if (!token) {
+
+            alert(
+                "Please login to your HEMANTH account."
+            );
+
+            window.location.href =
+                "customer-auth.html";
+
+            return false;
+        }
+
+        return true;
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * LOAD CUSTOMER IDENTITY
+     * ------------------------------------------------------------
+     */
+
+    async function loadCustomer() {
+
+        try {
+
+            const response =
+                await fetch(
+                    PRODUCT_API +
+                    "/api/customers/me",
+                    {
+                        headers: authHeaders()
+                    }
+                );
+
+            if (response.status === 401 ||
+                response.status === 403) {
+
+                logout();
+
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    "Unable to load customer."
+                );
+            }
+
+            const data =
+                await response.json();
+
+            const email =
+                data.email || "";
+
+            document.getElementById(
+                "welcomeEmail"
+            ).textContent = email;
+
+            if (email) {
+
+                document.getElementById(
+                    "profileEmail"
+                ).value = email;
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            document.getElementById(
+                "welcomeEmail"
+            ).textContent =
+                "Customer account";
+        }
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * LOAD PROFILE
+     * ------------------------------------------------------------
+     */
+
+    async function loadProfile() {
+
+        try {
+
+            const response =
+                await fetch(
+                    PRODUCT_API +
+                    "/api/customers/profile",
+                    {
+                        headers: authHeaders()
+                    }
+                );
+
+            if (!response.ok) {
+                throw new Error(
+                    "Unable to load profile."
+                );
+            }
+
+            const profile =
+                await response.json();
+
+            document.getElementById(
+                "profileEmail"
+            ).value =
+                profile.email || "";
+
+            document.getElementById(
+                "fullName"
+            ).value =
+                profile.fullName || "";
+
+            document.getElementById(
+                "mobile"
+            ).value =
+                profile.mobile || "";
+
+            document.getElementById(
+                "dateOfBirth"
+            ).value =
+                profile.dateOfBirth || "";
+
+            document.getElementById(
+                "gender"
+            ).value =
+                profile.gender || "";
+
+            document.getElementById(
+                "profileImage"
+            ).value =
+                profile.profileImage || "";
+
+
+            // Update customer identity card.
+
+            const displayName =
+                (profile.fullName || "").trim() || "Your name";
+
+            const displayEmail =
+                profile.email ||
+                document.getElementById("profileEmail").value ||
+                "Your email address";
+
+            document.getElementById("profileDisplayName").textContent =
+                displayName;
+
+            document.getElementById("profileDisplayEmail").textContent =
+                displayEmail;
+
+            document.getElementById("welcomeName").textContent =
+                profile.fullName
+                    ? "Welcome, " + profile.fullName
+                    : "My Account";
+
+
+            // Display customer profile photo or initials.
+
+            const avatar =
+                document.getElementById("profileImageContainer");
+
+            if (profile.profileImage) {
+
+                avatar.innerHTML =
+                    `<img src="${escapeHtml(profile.profileImage)}"
+                          alt="Profile photo"
+                          onerror="this.parentElement.textContent='H';">`;
+
+            } else {
+
+                const initials = displayName
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map(part => part.charAt(0).toUpperCase())
+                    .join("") || "H";
+
+                avatar.textContent = initials;
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+        }
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * SAVE PROFILE
+     * ------------------------------------------------------------
+     */
+
+    async function saveProfile() {
+
+        const message =
+            document.getElementById(
+                "profileMessage"
+            );
+
+        message.className =
+            "message";
+
+        message.textContent =
+            "Saving profile...";
+
+        try {
+
+            const body = {
+
+                fullName:
+                    document.getElementById(
+                        "fullName"
+                    ).value,
+
+                mobile:
+                    document.getElementById(
+                        "mobile"
+                    ).value,
+
+                profileImage:
+                    document.getElementById(
+                        "profileImage"
+                    ).value,
+
+                dateOfBirth:
+                    document.getElementById(
+                        "dateOfBirth"
+                    ).value,
+
+                gender:
+                    document.getElementById(
+                        "gender"
+                    ).value
+            };
+
+
+            const response =
+                await fetch(
+                    PRODUCT_API +
+                    "/api/customers/profile",
+                    {
+                        method: "PUT",
+                        headers: authHeaders(),
+                        body: JSON.stringify(body)
+                    }
+                );
+
+
+            if (!response.ok) {
+
+                const text =
+                    await response.text();
+
+                throw new Error(text);
+            }
+
+
+            const result =
+                await response.json();
+
+
+            message.className =
+                "message success";
+
+            message.textContent =
+                result.message ||
+                "Profile updated successfully.";
+
+
+            await loadProfile();
+
+        } catch (error) {
+
+            console.error(error);
+
+            message.className =
+                "message error";
+
+            message.textContent =
+                "Unable to update profile. Please try again.";
+        }
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * LOAD ADDRESSES
+     * ------------------------------------------------------------
+     */
+
+    async function loadAddresses() {
+
+        const container =
+            document.getElementById(
+                "addressesContainer"
+            );
+
+        try {
+
+            const response =
+                await fetch(
+                    PRODUCT_API +
+                    "/api/customers/addresses",
+                    {
+                        headers: authHeaders()
+                    }
+                );
+
+            if (!response.ok) {
+                throw new Error(
+                    "Unable to load addresses."
+                );
+            }
+
+            const addresses =
+                await response.json();
+
+
+            if (!addresses ||
+                addresses.length === 0) {
+
+                container.innerHTML = `
+                    <div class="empty">
+                        <h3>No addresses saved</h3>
+                        <p style="margin-top:8px;">
+                            Add your first delivery address.
+                        </p>
+                    </div>
+                `;
+
+                return;
+            }
+
+
+            container.innerHTML =
+                addresses.map(address => {
+
+                    const fullAddress = [
+
+                        address.houseNumber,
+                        address.street,
+                        address.landmark,
+                        address.city,
+                        address.state,
+                        address.pincode,
+                        address.country
+
+                    ]
+                    .filter(Boolean)
+                    .join(", ");
+
+
+                    return `
+                        <div class="address-card">
+
+                            <div class="address-top">
+
+                                <span class="address-type">
+                                    ${escapeHtml(
+                                        address.addressType ||
+                                        "Address"
+                                    )}
+                                </span>
+
+                                ${
+                                    address.defaultAddress
+                                    ?
+                                    `<span class="default-badge">
+                                        Default
+                                    </span>`
+                                    :
+                                    ""
+                                }
+
+                            </div>
+
+                            <strong>
+                                ${escapeHtml(
+                                    address.fullName || ""
+                                )}
+                            </strong>
+
+                            <div class="address-text">
+
+                                ${escapeHtml(fullAddress)}
+
+                                <br>
+
+                                Mobile:
+                                ${escapeHtml(
+                                    address.mobile || ""
+                                )}
+
+                            </div>
+
+                        </div>
+                    `;
+
+                }).join("");
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            container.innerHTML = `
+                <div class="empty">
+                    Unable to load addresses.
+                </div>
+            `;
+        }
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * LOAD ORDERS
+     * ------------------------------------------------------------
+     */
+
+    async function loadOrders() {
+
+        const container =
+            document.getElementById(
+                "ordersContainer"
+            );
+
+        try {
+
+            const response =
+                await fetch(
+                    ORDER_API +
+                    "/api/orders/my",
+                    {
+                        headers: authHeaders()
+                    }
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load orders."
+                );
+            }
+
+
+            const orders =
+                await response.json();
+
+
+            if (!orders ||
+                orders.length === 0) {
+
+                container.innerHTML = `
+                    <div class="empty">
+
+                        <h3>
+                            📦 No orders yet
+                        </h3>
+
+                        <p style="margin-top:8px;">
+                            Your HEMANTH orders will appear here.
+                        </p>
+
+                    </div>
+                `;
+
+                return;
+            }
+
+
+            container.innerHTML =
+                orders.map(order => {
+
+                    const orderId =
+                        order.id ||
+                        order.orderId ||
+                        "Order";
+
+
+                    const status =
+                        order.status ||
+                        "PROCESSING";
+
+
+                    return `
+                        <div class="order-card">
+
+                            <div class="order-top">
+
+                                <strong>
+                                    Order #${escapeHtml(
+                                        String(orderId)
+                                    )}
+                                </strong>
+
+                                <span class="status">
+                                    ${escapeHtml(
+                                        String(status)
+                                    )}
+                                </span>
+
+                            </div>
+
+                            <p>
+                                Amount:
+                                ₹${escapeHtml(
+                                    String(
+                                        order.totalAmount ||
+                                        order.total ||
+                                        order.amount ||
+                                        "0"
+                                    )
+                                )}
+                            </p>
+
+                        </div>
+                    `;
+
+                }).join("");
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            container.innerHTML = `
+                <div class="empty">
+
+                    <h3>
+                        Orders could not be loaded
+                    </h3>
+
+                    <p style="margin-top:8px;">
+                        Your existing order system is still available.
+                    </p>
+
+                </div>
+            `;
+        }
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * LOAD WISHLIST
+     * ------------------------------------------------------------
+     */
+
+    async function loadWishlist() {
+
+        const container =
+            document.getElementById(
+                "wishlistContainer"
+            );
+
+        try {
+
+            const response =
+                await fetch(
+                    PRODUCT_API +
+                    "/api/customers/wishlist",
+                    {
+                        headers: authHeaders()
+                    }
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load wishlist."
+                );
+            }
+
+
+            const wishlist =
+                await response.json();
+
+
+            if (!wishlist ||
+                wishlist.length === 0) {
+
+                container.innerHTML = `
+                    <div class="empty">
+
+                        <h3>
+                            ❤️ Wishlist is empty
+                        </h3>
+
+                        <p style="margin-top:8px;">
+                            Save products you want to buy later.
+                        </p>
+
+                    </div>
+                `;
+
+                return;
+            }
+
+
+            container.innerHTML =
+                wishlist.map(item => {
+
+                    return `
+                        <div class="wishlist-card">
+
+                            <strong>
+                                ${escapeHtml(
+                                    item.productName ||
+                                    item.name ||
+                                    "Saved Product"
+                                )}
+                            </strong>
+
+                            <p style="margin-top:8px;">
+                                Product ID:
+                                ${escapeHtml(
+                                    String(
+                                        item.productId ||
+                                        ""
+                                    )
+                                )}
+                            </p>
+
+                        </div>
+                    `;
+
+                }).join("");
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            container.innerHTML = `
+                <div class="empty">
+
+                    <h3>
+                        ❤️ Wishlist
+                    </h3>
+
+                    <p style="margin-top:8px;">
+                        Your wishlist section is ready.
+                    </p>
+
+                </div>
+            `;
+        }
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * SECTION NAVIGATION
+     * ------------------------------------------------------------
+     */
+
+    function showSection(
+        sectionId,
+        button
+    ) {
+
+        document
+            .querySelectorAll(".section")
+            .forEach(section => {
+
+                section.classList.remove(
+                    "active"
+                );
+
+            });
+
+
+        document
+            .querySelectorAll(".menu-button")
+            .forEach(menu => {
+
+                menu.classList.remove(
+                    "active"
+                );
+
+            });
+
+
+        const section =
+            document.getElementById(
+                sectionId
+            );
+
+        if (section) {
+
+            section.classList.add(
+                "active"
+            );
+        }
+
+
+        if (button) {
+
+            button.classList.add(
+                "active"
+            );
+        }
+
+
+        if (sectionId === "profile") {
+            loadProfile();
+        }
+
+        if (sectionId === "addresses") {
+            loadAddresses();
+        }
+
+        if (sectionId === "orders") {
+            loadOrders();
+        }
+
+        if (sectionId === "wishlist") {
+            loadWishlist();
+        }
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * ACTIVATE MENU FROM QUICK CARD
+     * ------------------------------------------------------------
+     */
+
+    function activateMenu(sectionId) {
+
+        const buttons =
+            document.querySelectorAll(
+                ".menu-button"
+            );
+
+
+        let selectedButton = null;
+
+
+        buttons.forEach(button => {
+
+            const text =
+                button.textContent
+                    .toLowerCase();
+
+            if (
+                (sectionId === "profile" &&
+                    text.includes("profile"))
+                ||
+                (sectionId === "addresses" &&
+                    text.includes("addresses"))
+                ||
+                (sectionId === "orders" &&
+                    text.includes("orders"))
+                ||
+                (sectionId === "cart" &&
+                    text.includes("cart"))
+                ||
+                (sectionId === "wishlist" &&
+                    text.includes("wishlist"))
+            ) {
+
+                selectedButton = button;
+            }
+
+        });
+
+
+        showSection(
+            sectionId,
+            selectedButton
+        );
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * HOME
+     * ------------------------------------------------------------
+     */
+
+    function goHome() {
+
+        window.location.href =
+            "marketplace.html";
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * MARKETPLACE
+     * ------------------------------------------------------------
+     */
+
+    function openMarketplace() {
+
+        window.location.href =
+            "marketplace.html";
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * LOGOUT
+     * ------------------------------------------------------------
+     */
+
+    function logout() {
+
+        const keys = [
+            "hemanth_token",
+            "token",
+            "jwt",
+            "accessToken",
+            "jwtToken",
+            "authToken",
+            "customerToken"
+        ];
+
+
+        keys.forEach(key => {
+
+            localStorage.removeItem(key);
+            sessionStorage.removeItem(key);
+
+        });
+
+        localStorage.removeItem("hemanth_email");
+        sessionStorage.removeItem("hemanth_email");
+
+
+        window.location.href =
+            "customer-auth.html";
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * HTML SAFETY
+     * ------------------------------------------------------------
+     */
+
+    function escapeHtml(value) {
+
+        if (value === null ||
+            value === undefined) {
+
+            return "";
+        }
+
+
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+
+    /*
+     * ------------------------------------------------------------
+     * PAGE START
+     * ------------------------------------------------------------
+     */
+
+    window.addEventListener(
+        "DOMContentLoaded",
+        async function() {
+
+            if (!checkLogin()) {
+                return;
+            }
+
+            await loadCustomer();
+
+            await loadProfile();
+
+            await loadAddresses();
+
+            await loadOrders();
+
+            await loadWishlist();
+
+        }
+    );
+
+</script>
+
+</body>
+</html>

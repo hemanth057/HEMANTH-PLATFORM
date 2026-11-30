@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEMANTH - Grocery Orders</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f5;color:#18251d;font-family:Arial,sans-serif}
+header{background:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #0000000c}
+.brand{font-size:20px;font-weight:bold;color:#16834a}
+header a{color:#16834a;text-decoration:none;font-weight:bold}
+main{max-width:950px;margin:30px auto;padding:0 16px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#68756d;margin-bottom:25px}
+.order-card{background:white;border-radius:13px;padding:20px;margin-bottom:18px;box-shadow:0 4px 18px #00000008}
+.order-head{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:1px solid #e8eee9;padding-bottom:15px}
+.order-id{font-weight:bold;overflow-wrap:anywhere}
+.muted{font-size:13px;color:#758078;margin-top:6px}
+.status{padding:6px 10px;border-radius:20px;background:#e8f7ed;color:#176c39;font-size:12px;font-weight:bold;height:max-content}
+.status.pending{background:#fff5d9;color:#805b00}
+.status.failed{background:#fff0ef;color:#b42318}
+.item{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid #edf1ee}
+.item img{width:65px;height:65px;object-fit:cover;border-radius:9px;background:#f2f4f2}
+.item-info{flex:1;min-width:0}
+.item-name{font-weight:bold;overflow-wrap:anywhere}
+.item-detail{font-size:13px;color:#68756d;margin-top:5px}
+.item-price{font-weight:bold;white-space:nowrap}
+.order-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px}
+.total{font-size:19px;font-weight:bold;color:#16834a}
+.payment{font-size:13px;color:#68756d;margin-top:7px}
+.address{font-size:13px;color:#68756d;margin-top:12px;line-height:1.5}
+button{border:0;border-radius:8px;padding:11px 16px;background:#16834a;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+#message{padding:16px;background:white;border-radius:10px;color:#68756d;line-height:1.5}
+.empty{text-align:center;padding:40px 20px}
+.empty h2{margin-bottom:8px}
+.empty p{color:#68756d}
+a.shop{display:inline-block;margin-top:15px;padding:12px 18px;background:#16834a;color:white;text-decoration:none;border-radius:8px;font-weight:bold}
+@media(max-width:520px){header{padding:15px}.order-card{padding:15px}.item img{width:54px;height:54px}.item-price{font-size:13px}}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">HEMANTH GROCERY</div>
+    <a href="/marketplace.html">Continue shopping</a>
+</header>
+
+<main>
+    <h1>My Grocery Orders</h1>
+    <p class="subtitle">View your grocery purchases and payment status.</p>
+
+    <div id="message">Loading your grocery orders...</div>
+    <div id="orders"></div>
+</main>
+
+<script>
+const ORDER_API = "http://localhost:8085/api/marketplace/orders";
+
+function getToken(){
+    return localStorage.getItem("jwtToken")
+        || sessionStorage.getItem("jwtToken")
+        || localStorage.getItem("token")
+        || sessionStorage.getItem("token")
+        || "";
+}
+
+function money(paise){
+    return new Intl.NumberFormat("en-IN",{
+        style:"currency",
+        currency:"INR"
+    }).format((Number(paise)||0)/100);
+}
+
+function safe(value){
+    return String(value ?? "").replace(/[&<>"']/g, function(c){
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        }[c];
+    });
+}
+
+function dateText(value){
+    if(!value) return "Date unavailable";
+    const date = new Date(value);
+    if(Number.isNaN(date.getTime())) return "Date unavailable";
+    return date.toLocaleString("en-IN");
+}
+
+function paymentClass(status){
+    const value = String(status||"").toUpperCase();
+    if(value === "MOCK_CONFIRMED" || value === "PAID") return "";
+    if(value === "FAILED") return "failed";
+    return "pending";
+}
+
+function statusText(status){
+    const value = String(status||"PENDING").toUpperCase();
+    if(value === "MOCK_CONFIRMED") return "DEMO PAID";
+    return value.replaceAll("_"," ");
+}
+
+function imageMarkup(url, name){
+    if(!url || !/^https?:\/\//i.test(url)){
+        return '<div style="width:65px;height:65px;background:#f2f4f2;border-radius:9px"></div>';
+    }
+    return '<img src="'+safe(url)+'" alt="'+safe(name)+'" loading="lazy" onerror="this.style.display=\'none\'">';
+}
+
+function renderOrder(order){
+    const items = Array.isArray(order.items) ? order.items : [];
+    const paymentStatus = order.paymentStatus || "PENDING";
+    const orderStatus = order.status || "PENDING";
+
+    const itemHtml = items.map(item => {
+        const quantity = Number(item.quantity)||0;
+        const price = Number(item.pricePaise)||0;
+        const lineTotal = quantity * price;
+
+        return `
+        <div class="item">
+            ${imageMarkup(item.imageUrl,item.productName)}
+            <div class="item-info">
+                <div class="item-name">${safe(item.productName || "Grocery product")}</div>
+                <div class="item-detail">
+                    Quantity: ${quantity} · Unit price: ${money(price)}
+                </div>
+            </div>
+            <div class="item-price">${money(lineTotal)}</div>
+        </div>`;
+    }).join("");
+
+    return `
+    <section class="order-card">
+        <div class="order-head">
+            <div>
+                <div class="order-id">Order: ${safe(order.id)}</div>
+                <div class="muted">${safe(dateText(order.createdAt))}</div>
+            </div>
+            <span class="status ${paymentClass(paymentStatus)}">
+                ${safe(statusText(orderStatus))}
+            </span>
+        </div>
+
+        <div>${itemHtml || '<p class="muted">No item details available.</p>'}</div>
+
+        <div class="order-bottom">
+            <div>
+                <div class="muted">Payment status</div>
+                <strong>${safe(statusText(paymentStatus))}</strong>
+                <div class="payment">
+                    ${String(paymentStatus).toUpperCase()==="MOCK_CONFIRMED"
+                        ? "Demo payment only · No real money charged"
+                        : "Payment method: Pending or not recorded"}
+                </div>
+            </div>
+            <div class="total">${money(order.totalPaise)}</div>
+        </div>
+
+        <div class="address">
+            <strong>Delivery address:</strong><br>
+            ${safe(order.address || "Address unavailable")}
+        </div>
+    </section>`;
+}
+
+async function loadOrders(){
+    const token = getToken();
+    const message = document.getElementById("message");
+    const container = document.getElementById("orders");
+
+    if(!token){
+        message.textContent = "Please log in to view your grocery orders.";
+        return;
+    }
+
+    try{
+        const response = await fetch(ORDER_API + "/my",{
+            method:"GET",
+            headers:{
+                "Authorization":"Bearer "+token,
+                "Accept":"application/json"
+            }
+        });
+
+        if(!response.ok){
+            throw new Error(
+                response.status===401
+                    ? "Your login session has expired. Please log in again."
+                    : "Could not load orders. Server response: "+response.status
+            );
+        }
+
+        const orders = await response.json();
+
+        message.style.display="none";
+
+        if(!Array.isArray(orders) || orders.length===0){
+            container.innerHTML=`
+                <div class="order-card empty">
+                    <h2>No grocery orders yet</h2>
+                    <p>Your grocery orders will appear here after checkout.</p>
+                    <a class="shop" href="/marketplace.html">Shop groceries</a>
+                </div>`;
+            return;
+        }
+
+        container.innerHTML=orders.map(renderOrder).join("");
+
+    }catch(error){
+        message.textContent=error.message;
+        message.style.color="#b42318";
+    }
+}
+
+loadOrders();
+</script>
+
+</body>
+</html>

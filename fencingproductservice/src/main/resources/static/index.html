@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HEMANTH | Super App</title>
+
+<style>
+:root {
+    --navy: #101a2d;
+    --orange: #f47721;
+    --background: #f5f6f8;
+    --text: #172033;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.hero {
+    padding: 65px 7%;
+    background: linear-gradient(120deg, #101a2d, #263d5d);
+    color: white;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #d0d9e8;
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+.hero button {
+    margin-top: 15px;
+    background: var(--orange);
+    border: none;
+    padding: 14px 25px;
+    border-radius: 7px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #687386;
+}
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.module {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid #e5e8ed;
+    transition: .2s;
+}
+
+.module:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #00000012;
+}
+
+.module .symbol {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.module h3 {
+    margin: 5px 0 10px;
+}
+
+.module p {
+    color: #687386;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 44px;
+}
+
+.module a {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--navy);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.account {
+    background: #fff;
+    padding: 28px;
+    border-radius: 12px;
+    margin-top: 35px;
+    border: 1px solid #e5e8ed;
+}
+
+.account a {
+    color: #e96919;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 16px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 45px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">HEMANTH<span>.</span></div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/marketplace.html">Marketplace</a>
+        <a href="/movies.html">Movies</a>
+        <a href="/customer-account.html">My Account</a>
+        <a href="/customer-auth.html">Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Welcome to HEMANTH Super App</h1>
+
+    <p>
+        One platform for shopping, travel, entertainment,
+        grocery, goods transport and delivery services.
+        Everything connected through one HEMANTH account.
+    </p>
+
+    <button onclick="location.href='/marketplace.html'">
+        Explore Marketplace
+    </button>
+</section>
+
+<main class="container">
+
+    <div class="section-heading">
+        <h2>Explore Our Services</h2>
+        <p>All your everyday services in one place.</p>
+    </div>
+
+    <div class="modules">
+
+        <div class="module">
+            <div class="symbol">🛍️</div>
+            <h3>Shopping Marketplace</h3>
+            <p>Discover products, sellers, categories and online shopping.</p>
+            <a href="/marketplace.html">Explore Shopping</a>
+        </div>
+
+        <div class="module">
+            <div class="symbol">🚌</div>
+            <h3>Bus Tickets</h3>
+            <p>Bus search, seat selection, passenger booking and tracking.</p>
+            <a href="/bus-seat-selection.html?tripId=DEMO-001">
+                Open Bus Booking
+            </a>
+        </div>
+
+        <div class="module">
+            <div class="symbol">🎬</div>
+            <h3>Movie Tickets</h3>
+            <p>Explore movies, theatres, shows and seat reservations.</p>
+            <a href="/movies.html">Explore Movies</a>
+        </div>
+
+        <div class="module">
+            <div class="symbol">🥬</div>
+            <h3>Grocery</h3>
+            <p>Shop grocery products and manage your grocery orders.</p>
+            <a href="/grocery.html">Explore Grocery</a>
+        </div>
+
+        <div class="module">
+            <div class="symbol">🚚</div>
+            <h3>Goods Transport</h3>
+            <p>Book goods transportation and manage logistics.</p>
+            <a href="/goods-transport.html">Explore Transport</a>
+        </div>
+
+        <div class="module">
+            <div class="symbol">📦</div>
+            <h3>Local Delivery</h3>
+            <p>Discover local delivery services and order fulfilment.</p>
+            <a href="/local-delivery.html">Explore Delivery</a>
+        </div>
+
+        <div class="module">
+            <div class="symbol">👗</div>
+            <h3>Fashion</h3>
+            <p>Explore clothing, fashion and lifestyle products.</p>
+            <a href="/fashion.html">Explore Fashion</a>
+        </div>
+
+        <div class="module">
+            <div class="symbol">📱</div>
+            <h3>Electronics</h3>
+            <p>Discover electronic products and accessories.</p>
+            <a href="/electronics.html">Explore Electronics</a>
+        </div>
+
+        <div class="module">
+            <div class="symbol">🌾</div>
+            <h3>Agriculture</h3>
+            <p>Explore agricultural products and services.</p>
+            <a href="/agriculture.html">Explore Agriculture</a>
+        </div>
+
+        <div class="module">
+            <div class="symbol">🛋️</div>
+            <h3>Furniture</h3>
+            <p>Explore furniture and home furnishing products.</p>
+            <a href="/furniture.html">Explore Furniture</a>
+        </div>
+
+    </div>
+
+    <div class="account">
+        <h2>Your HEMANTH Account</h2>
+        <p>Use your existing HEMANTH customer account.</p>
+        <a href="/customer-auth.html">Login / Register</a>
+        &nbsp; | &nbsp;
+        <a href="/customer-account.html">My Account</a>
+        &nbsp; | &nbsp;
+        <a href="/customer-cart.html">My Cart</a>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 HEMANTH Super App. All rights reserved.
+    <br>
+    One Platform. Multiple Services. One Experience.
+</footer>
+
+</body>
+</html>

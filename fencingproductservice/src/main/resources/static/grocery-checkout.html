@@ -1,0 +1,863 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grocery Checkout | HEMANTH</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f5f6fa;
+            color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.06);
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .address {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .address.selected {
+            border: 2px solid #16834a;
+            background: #f0fff5;
+        }
+
+        button {
+            padding: 13px 20px;
+            border: 0;
+            border-radius: 8px;
+            background: #16834a;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .secondary {
+            background: #444;
+        }
+
+        .muted {
+            color: #777;
+        }
+
+        .total {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .error {
+            color: #a00000;
+            background: #ffecec;
+        }
+
+        .success {
+            color: #075d2d;
+            background: #eaffef;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        a {
+            color: #16834a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Grocery Checkout</h1>
+
+    <p class="muted">
+        Review your Grocery cart and select your delivery address.
+    </p>
+
+    <div id="message" class="message"></div>
+
+    <section class="panel">
+        <h2>Your Grocery Cart</h2>
+        <div id="cartItems">Loading cart...</div>
+
+        <p class="total">
+            Total: ₹<span id="cartTotal">0.00</span>
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>Select Delivery Address</h2>
+
+        <div id="addressList">
+            Loading saved addresses...
+        </div>
+
+        <p>
+            <a href="/customer-addresses.html">
+                Manage saved addresses
+            </a>
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>Demo Payment</h2>
+
+        <p>
+            This is a demonstration checkout.
+            No real money will be collected.
+        </p>
+
+        <p>
+            Payment mode: <strong>DEMO ONLY</strong>
+        </p>
+
+        <button
+            id="placeOrderButton"
+            onclick="placeGroceryOrder()"
+            disabled>
+            Confirm Grocery Order
+        </button>
+
+        <button
+            class="secondary"
+            onclick="window.location.href='/grocery.html'">
+            Continue Shopping
+        </button>
+    </section>
+
+    <section
+        id="confirmation"
+        class="panel hidden">
+
+        <h2>Grocery Order Confirmed!</h2>
+
+        <div id="confirmationDetails"></div>
+
+        <p>
+            Payment status:
+            <strong>DEMO PAID</strong>
+        </p>
+
+        <p>
+            No real payment was collected.
+        </p>
+
+        <button onclick="loadGroceryOrders()">
+            View My Grocery Orders
+        </button>
+    </section>
+
+    <section
+        id="orderHistory"
+        class="panel hidden">
+
+        <h2>My Grocery Orders</h2>
+
+        <div id="ordersList"></div>
+
+    </section>
+
+</div>
+
+<script>
+
+    // =====================================================
+    // API CONFIGURATION
+    // =====================================================
+
+    const CART_API = "/api/cart";
+
+    const ADDRESS_API = "/api/customers/addresses";
+
+    const CHECKOUT_API =
+        "/api/grocery/checkout/demo/complete";
+
+    const ORDERS_API = "/api/grocery/orders";
+
+
+    // =====================================================
+    // PAGE STATE
+    // =====================================================
+
+    let cart = null;
+
+    let addresses = [];
+
+    let selectedAddressId = null;
+
+    let checkoutRequestId = null;
+
+
+    // =====================================================
+    // AUTHENTICATION
+    // =====================================================
+
+    function getToken() {
+
+        return (
+            localStorage.getItem("hemanth_token")
+            || localStorage.getItem("token")
+            || localStorage.getItem("jwt")
+            || localStorage.getItem("accessToken")
+            || sessionStorage.getItem("token")
+            || sessionStorage.getItem("jwt")
+            || ""
+        );
+    }
+
+
+    function getAuthHeaders() {
+
+        const token = getToken();
+
+        return {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        };
+    }
+
+
+    // =====================================================
+    // MESSAGE DISPLAY
+    // =====================================================
+
+    function showMessage(message, type) {
+
+        const box = document.getElementById("message");
+
+        box.textContent = message;
+
+        box.className = "message " + type;
+
+        box.style.display = "block";
+    }
+
+
+    function hideMessage() {
+
+        const box = document.getElementById("message");
+
+        box.style.display = "none";
+    }
+
+
+    // =====================================================
+    // API RESPONSE HANDLING
+    // =====================================================
+
+    async function apiRequest(url, options = {}) {
+
+        const response = await fetch(url, {
+            ...options,
+
+            headers: {
+                ...getAuthHeaders(),
+                ...(options.headers || {})
+            }
+        });
+
+        if (response.status === 401 ||
+            response.status === 403) {
+
+            throw new Error(
+                "Your login session expired. Please log in again."
+            );
+        }
+
+        const text = await response.text();
+
+        let data = {};
+
+        if (text) {
+
+            try {
+                data = JSON.parse(text);
+            } catch {
+                data = { message: text };
+            }
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                data.error ||
+                "Request failed."
+            );
+        }
+
+        return data;
+    }
+
+
+    // =====================================================
+    // LOAD CART
+    //
+    // Existing repository endpoint:
+    // GET /api/cart
+    // =====================================================
+
+    async function loadCart() {
+
+        const data = await apiRequest(CART_API);
+
+        cart = data;
+
+        renderCart();
+    }
+
+
+    // =====================================================
+    // RENDER CART
+    // =====================================================
+
+    function renderCart() {
+
+        const container =
+            document.getElementById("cartItems");
+
+        container.replaceChildren();
+
+        const items =
+            cart && Array.isArray(cart.items)
+                ? cart.items
+                : [];
+
+        if (items.length === 0) {
+
+            container.textContent =
+                "Your Grocery cart is empty.";
+
+            document.getElementById("cartTotal")
+                .textContent = "0.00";
+
+            document.getElementById(
+                "placeOrderButton"
+            ).disabled = true;
+
+            return;
+        }
+
+        let totalPaise = 0;
+
+        items.forEach(item => {
+
+            const quantity =
+                Number(item.quantity || 0);
+
+            const pricePaise =
+                Number(item.pricePaise || 0);
+
+            const lineTotal =
+                quantity * pricePaise;
+
+            totalPaise += lineTotal;
+
+            const row =
+                document.createElement("div");
+
+            row.className = "item";
+
+            const name =
+                document.createElement("span");
+
+            name.textContent =
+                (item.productName || "Grocery Product")
+                + " × "
+                + quantity;
+
+            const price =
+                document.createElement("strong");
+
+            price.textContent =
+                "₹" + (lineTotal / 100).toFixed(2);
+
+            row.append(name, price);
+
+            container.appendChild(row);
+        });
+
+        document.getElementById("cartTotal")
+            .textContent =
+                (totalPaise / 100).toFixed(2);
+
+        document.getElementById(
+            "placeOrderButton"
+        ).disabled = !selectedAddressId;
+    }
+
+
+    // =====================================================
+    // LOAD CUSTOMER ADDRESSES
+    //
+    // Existing repository endpoint:
+    // GET /api/customers/addresses
+    // =====================================================
+
+    async function loadAddresses() {
+
+        const data = await apiRequest(ADDRESS_API);
+
+        addresses = Array.isArray(data) ? data : [];
+
+        renderAddresses();
+    }
+
+
+    // =====================================================
+    // RENDER ADDRESSES
+    // =====================================================
+
+    function renderAddresses() {
+
+        const container =
+            document.getElementById("addressList");
+
+        container.replaceChildren();
+
+        if (!addresses.length) {
+
+            container.textContent =
+                "No saved delivery address found. "
+                + "Please add an address before checkout.";
+
+            return;
+        }
+
+        addresses.forEach(address => {
+
+            const card =
+                document.createElement("div");
+
+            card.className = "address";
+
+            if (address.addressId === selectedAddressId) {
+                card.classList.add("selected");
+            }
+
+            const receiver =
+                document.createElement("strong");
+
+            receiver.textContent =
+                address.receiverName || "Customer";
+
+            const details =
+                document.createElement("p");
+
+            details.textContent = [
+                address.house,
+                address.street,
+                address.village,
+                address.city,
+                address.state,
+                address.pincode
+            ].filter(Boolean).join(", ");
+
+            const mobile =
+                document.createElement("p");
+
+            mobile.textContent =
+                "Mobile: " + (address.mobile || "");
+
+            card.append(receiver, details, mobile);
+
+            card.addEventListener("click", () => {
+
+                selectAddress(address.addressId);
+
+            });
+
+            container.appendChild(card);
+
+        });
+
+        const defaultAddress =
+            addresses.find(a => a.defaultAddress);
+
+        if (!selectedAddressId && defaultAddress) {
+
+            selectAddress(defaultAddress.addressId);
+
+        } else if (!selectedAddressId && addresses.length) {
+
+            selectAddress(addresses[0].addressId);
+
+        }
+    }
+
+
+    // =====================================================
+    // SELECT ADDRESS
+    // =====================================================
+
+    function selectAddress(addressId) {
+
+        selectedAddressId = addressId;
+
+        renderAddresses();
+
+        document.getElementById(
+            "placeOrderButton"
+        ).disabled = !cart ||
+            !cart.items ||
+            cart.items.length === 0;
+    }
+
+
+    // =====================================================
+    // CHECKOUT REQUEST ID
+    // =====================================================
+
+    function getCheckoutRequestId() {
+
+        if (checkoutRequestId) {
+            return checkoutRequestId;
+        }
+
+        try {
+
+            checkoutRequestId =
+                sessionStorage.getItem(
+                    "grocery_checkout_request_id"
+                );
+
+            if (!checkoutRequestId) {
+
+                checkoutRequestId =
+                    crypto.randomUUID();
+
+                sessionStorage.setItem(
+                    "grocery_checkout_request_id",
+                    checkoutRequestId
+                );
+            }
+
+        } catch (error) {
+
+            checkoutRequestId =
+                "grocery-" +
+                Date.now() +
+                "-" +
+                Math.random().toString(36).slice(2);
+        }
+
+        return checkoutRequestId;
+    }
+
+
+    // =====================================================
+    // COMPLETE GROCERY DEMO CHECKOUT
+    //
+    // POST /api/grocery/checkout/demo/complete
+    // =====================================================
+
+    async function placeGroceryOrder() {
+
+        hideMessage();
+
+        if (!getToken()) {
+
+            window.location.href =
+                "/customer-auth.html";
+
+            return;
+        }
+
+        if (!selectedAddressId) {
+
+            showMessage(
+                "Please select a delivery address.",
+                "error"
+            );
+
+            return;
+        }
+
+        if (!cart ||
+            !Array.isArray(cart.items) ||
+            cart.items.length === 0) {
+
+            showMessage(
+                "Your Grocery cart is empty.",
+                "error"
+            );
+
+            return;
+        }
+
+        const button =
+            document.getElementById(
+                "placeOrderButton"
+            );
+
+        button.disabled = true;
+
+        button.textContent =
+            "Processing demo order...";
+
+        try {
+
+            const requestId =
+                getCheckoutRequestId();
+
+            const response = await apiRequest(
+                CHECKOUT_API,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Idempotency-Key": requestId
+                    },
+
+                    body: JSON.stringify({
+                        addressId: selectedAddressId
+                    })
+                }
+            );
+
+            sessionStorage.removeItem(
+                "grocery_checkout_request_id"
+            );
+
+            checkoutRequestId = null;
+
+            showConfirmation(response);
+
+            await loadCart();
+
+        } catch (error) {
+
+            showMessage(
+                error.message,
+                "error"
+            );
+
+        } finally {
+
+            button.disabled = false;
+
+            button.textContent =
+                "Confirm Grocery Order";
+
+        }
+    }
+
+
+    // =====================================================
+    // SHOW ORDER CONFIRMATION
+    // =====================================================
+
+    function showConfirmation(order) {
+
+        document.getElementById(
+            "confirmation"
+        ).classList.remove("hidden");
+
+        const container =
+            document.getElementById(
+                "confirmationDetails"
+            );
+
+        container.replaceChildren();
+
+        const details = [
+            "Order Number: " + order.orderNumber,
+
+            "Order Status: " + order.orderStatus,
+
+            "Payment Mode: " + order.paymentMode,
+
+            "Payment Status: " + order.paymentStatus,
+
+            "Total: ₹" +
+                (Number(order.totalPaise || 0) / 100)
+                .toFixed(2)
+        ];
+
+        details.forEach(value => {
+
+            const p = document.createElement("p");
+
+            p.textContent = value;
+
+            container.appendChild(p);
+
+        });
+
+        document.getElementById(
+            "confirmation"
+        ).scrollIntoView({
+            behavior: "smooth"
+        });
+
+        showMessage(
+            "Your Grocery order has been confirmed. "
+            + "This is a demo payment only.",
+            "success"
+        );
+    }
+
+
+    // =====================================================
+    // LOAD GROCERY ORDER HISTORY
+    //
+    // GET /api/grocery/orders
+    // =====================================================
+
+    async function loadGroceryOrders() {
+
+        try {
+
+            const orders =
+                await apiRequest(ORDERS_API);
+
+            const section =
+                document.getElementById("orderHistory");
+
+            const container =
+                document.getElementById("ordersList");
+
+            section.classList.remove("hidden");
+
+            container.replaceChildren();
+
+            if (!orders.length) {
+
+                container.textContent =
+                    "No Grocery orders found.";
+
+                return;
+            }
+
+            orders.forEach(order => {
+
+                const card =
+                    document.createElement("div");
+
+                card.className = "item";
+
+                const info =
+                    document.createElement("span");
+
+                info.textContent =
+                    order.orderNumber +
+                    " — " +
+                    order.orderStatus +
+                    " — " +
+                    order.paymentStatus;
+
+                const total =
+                    document.createElement("strong");
+
+                total.textContent =
+                    "₹" +
+                    (Number(order.totalPaise || 0) / 100)
+                    .toFixed(2);
+
+                card.append(info, total);
+
+                container.appendChild(card);
+
+            });
+
+            section.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        } catch (error) {
+
+            showMessage(
+                error.message,
+                "error"
+            );
+
+        }
+    }
+
+
+    // =====================================================
+    // INITIALIZE PAGE
+    // =====================================================
+
+    async function initializeCheckout() {
+
+        if (!getToken()) {
+
+            window.location.href =
+                "/customer-auth.html";
+
+            return;
+        }
+
+        try {
+
+            await Promise.all([
+                loadCart(),
+                loadAddresses()
+            ]);
+
+        } catch (error) {
+
+            showMessage(
+                error.message,
+                "error"
+            );
+
+        }
+    }
+
+    initializeCheckout();
+
+</script>
+
+</body>
+</html>

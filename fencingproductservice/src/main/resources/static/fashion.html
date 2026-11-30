@@ -1,0 +1,1508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24202c">
+<title>HEMANTH Fashion | Clothing, Footwear & Accessories</title>
+
+<style>
+:root{
+--dark:#24202c;
+--dark2:#393044;
+--pink:#d94678;
+--pinklight:#fff0f5;
+--gold:#f5c66b;
+--text:#282333;
+--muted:#77717e;
+--border:#e8e2e8;
+--bg:#f7f5f7;
+--white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+header{
+background:var(--dark);color:white;position:sticky;top:0;
+z-index:50;box-shadow:0 2px 8px #0002
+}
+.header-inner{
+max-width:1550px;margin:auto;padding:13px 22px;
+display:flex;align-items:center;justify-content:space-between;
+gap:15px;flex-wrap:wrap
+}
+.logo{font-size:24px;font-weight:900;color:white}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-size:10px;color:#ddd;letter-spacing:2px;margin-top:4px}
+.nav{display:flex;gap:7px;flex-wrap:wrap}
+.nav a{
+color:white;border:1px solid #665c6c;border-radius:5px;
+padding:9px 11px;font-size:12px
+}
+.nav a:hover{background:#51455b}
+
+.hero{
+background:linear-gradient(115deg,#211b29,#453044 58%,#795064);
+color:white;padding:34px 22px;overflow:hidden
+}
+.hero-inner,.container{max-width:1550px;margin:auto}
+.hero-inner{
+display:grid;grid-template-columns:1.02fr .98fr;
+align-items:center;gap:34px
+}
+.hero-copy{padding:22px 0}
+.hero small{color:#ffe0ad;font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(36px,5vw,62px);line-height:1.04;margin:15px 0}
+.hero p{max-width:650px;line-height:1.8;color:#f7eaf0;font-size:14px}
+.hero-photo-wrap{
+min-height:360px;height:clamp(330px,36vw,500px);
+position:relative;border-radius:14px;overflow:hidden;
+box-shadow:0 18px 45px #0004
+}
+.hero-photo{
+width:100%;height:100%;object-fit:cover;
+object-position:center 35%;display:block
+}
+.hero-photo-label{
+position:absolute;left:18px;bottom:18px;padding:13px 17px;
+border-radius:8px;background:#211b29d9;color:white;
+display:grid;gap:5px;backdrop-filter:blur(8px)
+}
+.hero-photo-label span{font-size:10px;letter-spacing:2px;color:#f5c66b}
+.hero-photo-label strong{font-size:17px}
+.hero-trust{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.hero-trust span{
+border:1px solid #ffffff55;border-radius:20px;padding:7px 10px;
+color:#f7eaf0;font-size:10px
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-btn{
+display:inline-block;background:var(--gold);color:#28202b;
+padding:13px 19px;border-radius:25px;font-size:13px;font-weight:bold
+}
+.hero-btn.secondary{background:transparent;border:1px solid white;color:white}
+
+.container{padding:20px 22px}
+.notice{
+background:white;border:1px solid var(--border);border-radius:8px;
+padding:13px 15px;font-size:12px;line-height:1.7;margin-bottom:17px
+}
+.message{display:none;padding:12px 15px;border-radius:7px;margin-bottom:15px;font-size:13px}
+.message.success{display:block;background:#dcfce7;color:#166534}
+.message.error{display:block;background:#fee2e2;color:#991b1b}
+
+.section{margin:23px 0}
+.heading{
+display:flex;justify-content:space-between;align-items:end;
+gap:12px;flex-wrap:wrap;margin-bottom:13px
+}
+.heading h2{margin:0;font-size:21px}
+.subtext{font-size:12px;color:var(--muted);margin-top:5px}
+
+.category-grid{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px
+}
+.category-card{
+position:relative;min-height:190px;overflow:hidden;border:0;
+border-radius:10px;padding:0;color:white;text-align:left;
+background:#332b37;isolation:isolate;box-shadow:0 4px 14px #241b2b18
+}
+.category-card img{
+position:absolute;inset:0;z-index:-2;width:100%;height:100%;
+object-fit:cover;transition:transform .35s ease
+}
+.category-card:after{
+content:"";position:absolute;inset:0;z-index:-1;
+background:linear-gradient(0deg,#17131bcf 0%,#17131b12 78%)
+}
+.category-card span{
+position:absolute;left:15px;bottom:15px;font-size:17px;
+font-weight:800;letter-spacing:.2px;text-shadow:0 2px 5px #0008
+}
+.category-card:hover img{transform:scale(1.06)}
+.category-card:hover,.category-card.active{outline:3px solid var(--pink);outline-offset:2px}
+.category-card.active:after{
+background:linear-gradient(0deg,#7e244dcc 0%,#17131b12 82%)
+}
+
+.filter-panel{
+background:white;border:1px solid var(--border);
+border-radius:8px;padding:18px
+}
+.filter-grid{
+display:grid;grid-template-columns:2fr repeat(4,minmax(120px,1fr));gap:11px
+}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:11px;font-weight:bold;color:#6c6470}
+.field input,.field select{
+width:100%;height:41px;padding:9px;border:1px solid #cfc8d0;
+border-radius:5px;background:white;color:var(--text);min-width:0
+}
+.field input:focus,.field select:focus{outline:2px solid var(--pink)}
+.price-fields{display:flex;gap:7px}
+.location-row{
+display:grid;grid-template-columns:repeat(2,minmax(150px,230px));
+gap:10px;margin-top:12px
+}
+.filter-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:20px;padding:10px 17px;font-size:12px;font-weight:bold}
+.btn-primary{background:var(--pink);color:white}
+.btn-secondary{background:#eee9ef;color:#29232d}
+.brand-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.brand-chip{
+border:1px solid var(--border);background:white;padding:7px 12px;
+border-radius:18px;font-size:11px
+}
+.brand-chip:hover{border-color:var(--pink);color:var(--pink)}
+
+.products-heading{
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;flex-wrap:wrap;background:white;border:1px solid var(--border);
+border-radius:7px;padding:14px;margin-bottom:12px
+}
+.products-heading h2{font-size:19px;margin:0}
+#count{font-size:12px;color:var(--muted)}
+.products{
+display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px
+}
+.product-card{
+background:white;border:1px solid var(--border);border-radius:7px;
+overflow:hidden;display:flex;flex-direction:column;min-width:0;
+transition:box-shadow .2s,transform .2s
+}
+.product-card:hover{box-shadow:0 5px 17px #0002;transform:translateY(-2px)}
+.photo{
+height:235px;background:#fff;display:flex;justify-content:center;
+align-items:center;position:relative;overflow:hidden;
+border-bottom:1px solid #eee;cursor:pointer
+}
+.photo img{width:100%;height:100%;object-fit:contain;padding:8px}
+.no-photo{font-size:12px;color:#777;text-align:center;padding:15px}
+.stock{
+position:absolute;top:8px;left:8px;background:#dcfce7;color:#166534;
+padding:5px 7px;border-radius:4px;font-size:10px;font-weight:bold
+}
+.stock.low{background:#fef3c7;color:#92400e}
+.stock.out{background:#fee2e2;color:#991b1b}
+.product-body{padding:12px;display:flex;flex-direction:column;flex:1}
+.product-brand{font-size:11px;font-weight:bold;color:var(--pink);text-transform:uppercase}
+.product-category{font-size:10px;color:#7b6473;margin-top:5px;text-transform:uppercase}
+.product-name{font-size:13px;font-weight:bold;line-height:1.5;margin:8px 0;min-height:38px}
+.product-name:hover{color:var(--pink)}
+.description{font-size:11px;line-height:1.5;color:var(--muted);min-height:32px}
+.price-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:10px}
+.price{font-size:20px;font-weight:bold}
+.mrp{font-size:11px;color:var(--muted);text-decoration:line-through}
+.unit{font-size:10px;color:var(--muted)}
+.variant{font-size:11px;color:#625765;line-height:1.5;margin-top:8px}
+.meta{
+border-top:1px solid #eee;margin-top:10px;padding-top:9px;
+display:grid;gap:5px;font-size:10px;color:var(--muted)
+}
+.seller{color:#3d3442;font-weight:bold}
+.actions{
+display:grid;grid-template-columns:1fr 1fr;gap:7px;
+margin-top:auto;padding-top:12px
+}
+.action{border-radius:18px;padding:9px 6px;font-size:10px;font-weight:bold}
+.cart{background:#f8dca2;border:1px solid #eac46f;color:#322b20}
+.wishlist{background:white;border:1px solid #d6cbd4;color:#493342}
+.details{grid-column:1/-1;background:var(--pink);border:1px solid var(--pink);color:white}
+.action:disabled{opacity:.45;cursor:not-allowed}
+
+.empty{
+grid-column:1/-1;background:white;border:1px dashed #d7cbd5;
+border-radius:8px;padding:45px 20px;text-align:center;color:#777
+}
+.loading{
+grid-column:1/-1;text-align:center;padding:40px;color:#777;
+background:white;border-radius:7px
+}
+.pagination{
+display:flex;justify-content:center;align-items:center;
+gap:9px;flex-wrap:wrap;margin:22px 0
+}
+.pagination button{
+border:1px solid #d4cbd4;background:white;padding:9px 15px;border-radius:5px
+}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.page-number{padding:9px 12px!important}
+.page-number.active{background:var(--dark);color:white}
+
+footer{
+background:var(--dark);color:#ddd;text-align:center;
+padding:26px;margin-top:30px;font-size:12px
+}
+
+@media(max-width:1200px){
+.products{grid-template-columns:repeat(4,minmax(0,1fr))}
+.filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:850px){
+.hero-inner{grid-template-columns:1fr}
+.hero-photo-wrap{height:340px;min-height:0}
+.products{grid-template-columns:repeat(3,minmax(0,1fr))}
+.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.container{padding:12px}
+.hero{padding:25px 15px}
+.hero-copy{padding:8px 0}
+.hero-photo-wrap{height:270px}
+.hero-trust{gap:6px}
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.category-card{min-height:155px}
+.category-card span{left:11px;bottom:11px;font-size:15px}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.photo{height:165px}
+.product-body{padding:9px}
+.product-name{font-size:12px}
+.price{font-size:17px}
+.filter-grid{grid-template-columns:1fr}
+.location-row{grid-template-columns:1fr 1fr}
+.actions{grid-template-columns:1fr}
+.details{grid-column:auto}
+}
+@media(max-width:360px){
+.products{grid-template-columns:1fr}
+.photo{height:220px}
+.category-grid{grid-template-columns:1fr 1fr}
+.category-card{min-height:135px}
+}
+
+
+/* HEMANTH full-screen fashion storefront refinement */
+:root{
+--fashion-plum:#211a27;
+--fashion-rose:#d84c80;
+--fashion-blush:#faedf2;
+--fashion-gold:#f0c778;
+--fashion-ink:#29232f;
+--fashion-line:#e9e1e7;
+}
+html{scroll-behavior:smooth;}
+body{min-width:320px;background:#faf8fa;overflow-x:hidden;}
+header{width:100%;}
+.header-inner{width:100%;max-width:none;padding:13px clamp(16px,3vw,52px);}
+.logo{font-size:26px;letter-spacing:.3px;}
+.logo small{font-size:10px;letter-spacing:2.5px;}
+.nav{gap:8px;}
+.nav a{padding:10px 14px;border-radius:22px;transition:background .2s,border-color .2s,transform .2s;}
+.nav a:hover{background:var(--pink);border-color:var(--pink);transform:translateY(-1px);}
+.hero{padding:clamp(38px,5vw,72px) clamp(16px,3vw,52px);background:
+radial-gradient(circle at 80% 8%,#8a536b66,transparent 28%),
+linear-gradient(120deg,#1d1724 0%,#38283a 52%,#75485d 100%);}
+.hero-inner{width:100%;max-width:none;grid-template-columns:minmax(0,1fr) minmax(480px,.95fr);gap:clamp(24px,4vw,70px);}
+.hero-copy{padding:30px 0;max-width:760px;}
+.hero small{font-size:11px;letter-spacing:3.5px;color:#f5dba9;}
+.hero h1{font-size:clamp(42px,5.4vw,76px);letter-spacing:-1.8px;max-width:760px;}
+.hero p{font-size:15px;max-width:620px;color:#f7eaf0;}
+.hero-photo-wrap{height:clamp(350px,37vw,560px);min-height:350px;overflow:visible;border-radius:0;box-shadow:none;isolation:isolate;}
+.hero-photo-main{position:absolute;inset:0 17% 0 0;border-radius:18px;overflow:hidden;box-shadow:0 25px 65px #100b1680;transform:perspective(1100px) rotateY(-5deg) rotateX(1deg);}
+.hero-photo{width:100%;height:100%;object-fit:cover;object-position:center 33%;}
+.hero-photo-side{position:absolute;right:0;width:34%;height:45%;border-radius:14px;overflow:hidden;border:5px solid #fff8;box-shadow:0 18px 35px #100b1670;transform:perspective(900px) rotateY(-7deg);}
+.hero-photo-side img{width:100%;height:100%;object-fit:cover;display:block;}
+.hero-photo-side-top{top:7%;}
+.hero-photo-side-bottom{bottom:7%;right:2%;}
+.hero-photo-label{left:5%;bottom:7%;z-index:3;background:#211b29e8;border:1px solid #ffffff38;box-shadow:0 10px 30px #0004;padding:15px 19px;}
+.hero-photo-label strong{font-size:18px;}
+.hero-photo-stamp{position:absolute;top:5%;left:-3%;z-index:4;width:82px;height:82px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--fashion-gold);color:#302332;font-weight:900;font-size:11px;line-height:1.2;letter-spacing:1px;box-shadow:0 8px 25px #0004;transform:rotate(-12deg);}
+.hero-trust span{font-size:11px;padding:8px 13px;background:#ffffff0d;}
+.hero-btn{padding:14px 22px;transition:transform .2s,box-shadow .2s;}
+.hero-btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px #0003;}
+.container{width:100%;max-width:none;padding:clamp(18px,2.6vw,42px) clamp(16px,3vw,52px);}
+.notice{border-radius:12px;padding:15px 18px;background:linear-gradient(110deg,#fff,#fff8fb);border-color:#f0dce5;}
+.section{margin:clamp(24px,3vw,44px) 0;}
+.section-kicker{font-size:10px;font-weight:900;letter-spacing:2.5px;color:var(--pink);margin-bottom:7px;}
+.heading h2{font-size:clamp(22px,2vw,30px);letter-spacing:-.5px;}
+.subtext{font-size:13px;}
+.department-note{font-size:11px;color:#8a6c7b;background:#fff0f5;border:1px solid #f2d9e4;border-radius:20px;padding:9px 13px;}
+.category-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:15px;}
+.category-card{min-height:clamp(150px,14vw,220px);border-radius:13px;box-shadow:0 7px 22px #3a253010;transition:transform .25s,box-shadow .25s;}
+.category-card img{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .3s;}
+.category-card:after{background:linear-gradient(0deg,#18121bcc 0%,#17131b05 76%);}
+.category-card:hover{transform:translateY(-4px);box-shadow:0 15px 30px #3a253020;}
+.category-card:hover img{transform:scale(1.09);filter:saturate(1.08);}
+.category-card span{left:16px;bottom:16px;font-size:clamp(14px,1.2vw,18px);}
+.category-card.active{outline:3px solid var(--pink);outline-offset:2px;}
+.fashion-perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:19px;}
+.fashion-perks>div{display:grid;grid-template-columns:34px 1fr;align-items:center;column-gap:9px;background:#fff;border:1px solid var(--fashion-line);border-radius:10px;padding:13px 15px;}
+.perk-icon{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--fashion-blush);color:var(--pink);font-size:18px;}
+.fashion-perks strong{font-size:12px;color:#352c39;}
+.fashion-perks small{font-size:10px;color:#827985;margin-top:3px;}
+.filter-panel{border-radius:13px;box-shadow:0 8px 28px #382d3908;padding:clamp(15px,2vw,24px);}
+.filter-grid{grid-template-columns:minmax(240px,2fr) repeat(4,minmax(135px,1fr));gap:13px;}
+.field input,.field select{height:45px;border-radius:8px;padding:10px 12px;border-color:#ded5dd;}
+.field input:focus,.field select:focus{outline:2px solid #e9a1bc;border-color:var(--pink);}
+.btn{padding:11px 19px;transition:transform .2s,background .2s;}
+.btn:hover{transform:translateY(-1px);}
+.btn-primary{background:var(--pink);}
+.brand-chip{padding:8px 14px;border-radius:20px;transition:background .2s;}
+.brand-chip:hover{background:#fff0f5;}
+.products-heading{border-radius:12px;padding:17px 19px;box-shadow:0 4px 18px #382d3908;}
+.products-heading h2{font-size:23px;text-transform:capitalize;}
+.products{grid-template-columns:repeat(6,minmax(0,1fr));gap:15px;}
+.product-card{border-radius:12px;border-color:#ebe5ea;box-shadow:0 3px 14px #31233408;transition:transform .24s,box-shadow .24s;}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 15px 34px #31233418;}
+.photo{height:clamp(190px,18vw,270px);background:linear-gradient(180deg,#fff,#faf8fa);}
+.photo img{width:100%;height:100%;object-fit:contain;padding:11px;transition:transform .35s;}
+.product-card:hover .photo img{transform:scale(1.035);}
+.stock{border-radius:20px;padding:6px 9px;}
+.product-body{padding:14px;}
+.product-brand{font-size:10px;letter-spacing:.8px;}
+.product-name{font-size:14px;line-height:1.45;min-height:40px;}
+.description{font-size:11px;}
+.price{font-size:21px;color:#2c2530;}
+.actions{gap:8px;padding-top:14px;}
+.action{padding:10px 8px;font-size:11px;transition:transform .2s,filter .2s;}
+.action:hover{transform:translateY(-1px);filter:brightness(.97);}
+.cart{background:#f6dca6;border-color:#edca7c;}
+.wishlist{border-radius:20px;}
+.details{border-radius:20px;background:var(--pink);border-color:var(--pink);}
+.pagination button{border-radius:20px;padding:10px 17px;}
+.page-number.active{background:var(--fashion-plum);}
+footer{margin-top:0;padding:30px 16px;}
+@media(max-width:1450px){.category-grid{grid-template-columns:repeat(4,minmax(0,1fr));}.products{grid-template-columns:repeat(5,minmax(0,1fr));}}
+@media(max-width:1180px){.hero-inner{grid-template-columns:minmax(0,1fr) minmax(380px,.9fr);}.category-grid{grid-template-columns:repeat(4,minmax(0,1fr));}.products{grid-template-columns:repeat(4,minmax(0,1fr));}.filter-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;}.hero-photo-wrap{height:clamp(300px,50vw,450px);max-width:850px;width:100%;margin:0 auto;}.hero-copy{padding:10px 0 20px;}.fashion-perks{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:650px){.header-inner{justify-content:center;padding:12px 14px;}.logo{width:100%;text-align:center;}.nav{justify-content:center;}.nav a{font-size:11px;padding:8px 10px;}.hero{padding:28px 15px 34px;}.hero h1{font-size:clamp(38px,10vw,54px);}.hero p{font-size:13px;}.hero-photo-wrap{height:285px;min-height:285px;}.hero-photo-main{right:16%;}.hero-photo-side{width:34%;height:43%;border-width:3px;}.hero-photo-stamp{width:63px;height:63px;font-size:9px;left:-1%;}.hero-photo-label{left:3%;bottom:5%;padding:10px 12px;}.hero-photo-label strong{font-size:14px;}.container{padding:12px 13px;}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.category-card{min-height:145px;}.category-card span{font-size:14px;left:12px;bottom:12px;}.department-note{width:100%;}.fashion-perks{gap:8px;}.fashion-perks>div{padding:10px;grid-template-columns:28px 1fr;column-gap:7px;}.perk-icon{width:27px;height:27px;font-size:15px;}.fashion-perks strong{font-size:10px;}.fashion-perks small{font-size:9px;}.filter-grid{grid-template-columns:1fr;}.location-row{grid-template-columns:1fr 1fr;}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}.photo{height:180px;}.product-body{padding:10px;}.product-name{font-size:12px;min-height:35px;}.price{font-size:18px;}.actions{grid-template-columns:1fr 1fr;}.details{grid-column:1/-1;}}
+@media(max-width:380px){.products{grid-template-columns:1fr;}.photo{height:230px;}.category-card{min-height:130px;}.fashion-perks{grid-template-columns:1fr;}}
+
+
+/* HEMANTH fashion: light, premium storefront finish */
+:root{
+ --dark:#253044;--dark2:#38465e;--pink:#b56c91;--pinklight:#fff4f8;
+ --gold:#e5bf79;--text:#253044;--muted:#6f7b8c;--border:#e5eaf0;--bg:#f6f8fb;
+ --fashion-plum:#253044;--fashion-rose:#b56c91;--fashion-blush:#fff1f6;
+ --fashion-gold:#efd49b;--fashion-ink:#253044;--fashion-line:#e5eaf0;
+}
+body{background:#f7f9fc;color:#253044;}
+header{background:#ffffff;color:#253044;border-bottom:1px solid #e8edf3;box-shadow:0 3px 16px #26354b0b;}
+.logo{color:#26354b;}
+.logo small{color:#778396;}
+.nav a{background:#f3f5f8;color:#344158;border:1px solid #e6eaf0;}
+.nav a:hover{background:#e8eef8;color:#253044;border-color:#cdd8e8;}
+.hero{color:#26354b;background:radial-gradient(circle at 83% 12%,#d8e9f7 0,transparent 28%),radial-gradient(circle at 7% 90%,#fae8ef 0,transparent 30%),linear-gradient(118deg,#fffaf4 0%,#f1f6fc 53%,#f9edf2 100%);}
+.hero small{color:#9b6c41;}
+.hero h1{color:#253044;}
+.hero p{color:#566477;}
+.hero-trust span{color:#526176;border-color:#d9e2ec;background:#ffffff8c;}
+.hero-btn{background:#263b57;color:#fff;}
+.hero-btn.secondary{background:#ffffffb5;border-color:#cbd6e3;color:#33445d;}
+.hero-photo-main{box-shadow:0 25px 65px #3b50652b;}
+.hero-photo-side{border-color:#ffffffed;box-shadow:0 18px 35px #3b50652a;}
+.hero-photo-label{background:#ffffffed;color:#26354b;border-color:#ffffff;box-shadow:0 10px 30px #3b50651d;}
+.hero-photo-label span{color:#a77a4d;}
+.hero-photo-stamp{background:#e8d5a7;color:#3d4653;box-shadow:0 8px 25px #3b506522;}
+.notice{background:linear-gradient(110deg,#fff,#f7fbff);border-color:#e2eaf3;color:#516075;}
+.section-kicker{color:#a66b8a;}
+.department-note{background:#fff5f8;border-color:#f0dce7;color:#91617b;}
+.category-card.active{outline-color:#b56c91;}
+.category-card.active:after{background:linear-gradient(0deg,#34465dbb 0%,#202b3c0a 78%);}
+.category-card:after{background:linear-gradient(0deg,#1f2d42b8 0%,#202b3c03 78%);}
+.filter-panel,.products-heading,.fashion-perks>div{background:#fff;border-color:#e6ebf1;}
+.field input,.field select{border-color:#dce4ed;background:#fff;color:#26354b;}
+.field input:focus,.field select:focus{outline:2px solid #d8b1c8;border-color:#b56c91;}
+.btn-primary,.details{background:#b56c91;border-color:#b56c91;}
+.btn-secondary{background:#eff3f8;color:#33445d;}
+.brand-chip{background:#fff;border-color:#e3e9f0;color:#41516a;}
+.brand-chip:hover{background:#fff5f8;border-color:#d6a9c0;color:#9a5d7e;}
+.products-heading{box-shadow:0 4px 18px #31435a08;}
+.product-card{background:#fff;border-color:#e6ebf1;}
+.photo{background:linear-gradient(180deg,#fff,#f8fafd);}
+.product-brand{color:#a66b8a;}
+.price{color:#26354b;}
+.cart{background:#f3e4bd;border-color:#e8d19a;color:#4b412b;}
+.wishlist{background:#fff;border-color:#d9e0e8;color:#4c5b70;}
+.pagination button{background:#fff;border-color:#dfe6ee;color:#40516a;}
+.page-number.active{background:#26354b;color:#fff;}
+footer{background:#253044;color:#eef2f8;}
+.demo-tag{display:inline-flex;align-items:center;gap:4px;background:#fff5df;color:#866126;border:1px solid #efdfb8;border-radius:14px;padding:4px 8px;font-size:9px;font-weight:800;letter-spacing:.3px;margin-top:7px;width:max-content;}
+.catalogue-status{font-size:12px;color:#64748b;}
+@media(max-width:650px){.hero{background:linear-gradient(145deg,#fffaf4,#f1f6fc 60%,#faedf3);}.hero p{color:#566477;}}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<a class="logo" href="/marketplace.html">
+HEMANTH<span>.</span>
+<small>FASHION MARKETPLACE</small>
+</a>
+<nav class="nav">
+<a href="/marketplace.html">Marketplace</a>
+<a href="/electronics.html">Electronics</a>
+<a href="/furniture.html">Home & Living</a>
+<a href="/grocery.html">Grocery</a>
+<a href="/customer-cart.html">Cart</a>
+<a href="/customer-wishlist.html">Wishlist</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-inner">
+<div class="hero-copy">
+<small>HEMANTH FASHION EXCHANGE</small>
+<h1>Find Your Style.<br>Wear Your Confidence.</h1>
+<p>
+Explore men's, women's and kids' fashion, footwear, watches, bags
+and accessories. Product prices, variants, stock and seller details
+are displayed from actual marketplace listings.
+</p>
+<div class="hero-actions">
+<a class="hero-btn" href="#catalogue">Explore Fashion</a>
+<a class="hero-btn secondary" href="/seller-products.html">Sell Fashion Products</a>
+</div>
+<div class="hero-trust">
+<span>Real seller listings</span>
+<span>Product details from sellers</span>
+<span>Secure marketplace shopping</span>
+</div>
+</div>
+<div class="hero-photo-wrap" aria-label="Fashion editorial image collection">
+<div class="hero-photo-main">
+<img class="hero-photo" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1300&q=90" alt="Curated clothing collection in soft neutral tones" fetchpriority="high" onerror="this.style.display='none'">
+</div>
+<div class="hero-photo-side hero-photo-side-top">
+<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85"
+alt="Women's fashion and outfit styling" loading="lazy" onerror="this.style.display='none'">
+</div>
+<div class="hero-photo-side hero-photo-side-bottom">
+<img src="https://images.unsplash.com/photo-1704637397849-a2bc7d985958?auto=format&fit=crop&w=700&q=85"
+alt="Necklace and earrings product photography" loading="lazy" onerror="this.style.display='none'">
+</div>
+<div class="hero-photo-label">
+<span>THE NEW EDIT</span>
+<strong>Everyday style, elevated.</strong>
+</div>
+<div class="hero-photo-stamp">STYLE<br>YOUR<br>STORY</div>
+</div>
+</div>
+</section>
+
+<main class="container">
+
+<div class="notice">
+<strong>Fashion marketplace catalogue:</strong>
+Products, prices, stock and seller information are loaded from your Product Service.
+The HEMANTH starter catalogue is clearly labelled as demo inventory; seller listings remain separate.
+Product photos use real photography, and missing seller photos are never replaced with fake stock.
+</div>
+
+<div id="message" class="message" role="status"></div>
+
+<section class="section fashion-departments">
+<div class="heading">
+<div>
+<div class="section-kicker">THE HEMANTH FASHION EDIT</div>
+<h2>Discover your next look</h2>
+<div class="subtext">Shop real seller-listed styles across clothing, footwear, bags and accessories</div>
+</div>
+<div class="department-note">16 fashion departments · Live product catalogue</div>
+</div>
+<div class="category-grid" id="categoryGrid"></div>
+<div class="fashion-perks" aria-label="Marketplace shopping information">
+<div><span class="perk-icon">◈</span><strong>Seller-listed products</strong><small>Browse current marketplace listings</small></div>
+<div><span class="perk-icon">◇</span><strong>Product photographs</strong><small>See images uploaded with listings</small></div>
+<div><span class="perk-icon">↗</span><strong>Style by category</strong><small>Filter by type, brand and location</small></div>
+<div><span class="perk-icon">◎</span><strong>Size & color details</strong><small>Shown when supplied by the seller</small></div>
+</div>
+</section>
+
+<section class="section filter-panel" id="catalogue">
+<div class="heading">
+<div>
+<h2>Find Your Fashion</h2>
+<div class="subtext">Search by product name, brand, SKU, color, or material</div>
+</div>
+</div>
+
+<div class="filter-grid">
+<div class="field">
+<label for="keyword">SEARCH PRODUCTS</label>
+<input id="keyword" type="search" placeholder="Search shirts, shoes, dresses, brands...">
+</div>
+
+<div class="field">
+<label for="subcategory">CATEGORY</label>
+<select id="subcategory">
+<option value="">All Fashion</option>
+</select>
+</div>
+
+<div class="field">
+<label for="brand">BRAND</label>
+<select id="brand">
+<option value="">All brands</option>
+</select>
+</div>
+
+<div class="field">
+<label for="sort">SORT BY</label>
+<select id="sort">
+<option value="recommended">Recommended</option>
+<option value="newest">Newest</option>
+<option value="price-low">Price: Low to High</option>
+<option value="price-high">Price: High to Low</option>
+<option value="name">Product Name</option>
+<option value="stock">Stock: High to Low</option>
+</select>
+</div>
+
+<div class="field">
+<label for="availability">AVAILABILITY</label>
+<select id="availability">
+<option value="all">All products</option>
+<option value="available">In stock</option>
+<option value="unavailable">Unavailable</option>
+</select>
+</div>
+
+<div class="field">
+<label for="minPrice">MINIMUM PRICE (₹)</label>
+<input id="minPrice" type="number" min="0" placeholder="Minimum price">
+</div>
+
+<div class="field">
+<label for="maxPrice">MAXIMUM PRICE (₹)</label>
+<input id="maxPrice" type="number" min="0" placeholder="Maximum price">
+</div>
+</div>
+
+<div class="location-row">
+<div class="field">
+<label for="state">STATE</label>
+<select id="state">
+<option value="">All states</option>
+</select>
+</div>
+<div class="field">
+<label for="city">CITY</label>
+<select id="city">
+<option value="">All cities</option>
+</select>
+</div>
+</div>
+
+<div class="filter-actions">
+<button class="btn btn-primary" id="apply" type="button">Apply Filters</button>
+<button class="btn btn-secondary" id="clear" type="button">Clear Filters</button>
+</div>
+
+<div class="brand-strip" id="brandStrip"></div>
+</section>
+
+<section class="section" id="productsSection">
+<div class="products-heading">
+<div>
+<div class="section-kicker">SHOP THE LIVE COLLECTION</div>
+<h2>Fashion products</h2>
+<div class="subtext">Explore live seller listings, product photos, sizes, colors and prices</div>
+</div>
+<span id="count">Loading products...</span>
+</div>
+
+<div class="products" id="products" aria-live="polite">
+<div class="loading">Loading seller-listed fashion products...</div>
+</div>
+
+<div class="pagination">
+<button id="prev" type="button" disabled>Previous</button>
+<div id="pageNumbers"></div>
+<span id="pageInfo">Page 1</span>
+<button id="next" type="button" disabled>Next</button>
+</div>
+</section>
+
+</main>
+
+<footer>
+© HEMANTH Marketplace · Fashion Exchange · Seller listings and labelled demo catalogue
+</footer>
+
+<script>
+"use strict";
+
+const CATEGORY = "Fashion";
+const PAGE_SIZE = 50;
+
+const DEFAULT_CATEGORIES = [
+"Men", "Women", "Kids", "Ethnic Wear", "Western Wear",
+"Party Wear", "Formal Wear", "Footwear", "Bags", "Watches",
+"Jewelry", "Accessories", "Sportswear", "Nightwear", "Innerwear"
+];
+
+const state = {
+products: [],
+filtered: [],
+page: 1,
+brands: [],
+department: ""
+};
+
+const $ = id => document.getElementById(id);
+
+function token(){
+return (
+localStorage.getItem("token") ||
+localStorage.getItem("hemanth_token") ||
+localStorage.getItem("jwt") ||
+localStorage.getItem("accessToken") ||
+sessionStorage.getItem("token") ||
+sessionStorage.getItem("jwt") ||
+""
+).trim();
+}
+
+function esc(value){
+return String(value ?? "").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[c]);
+}
+
+function money(value){
+const number=Number(value);
+if(!Number.isFinite(number)) return "Price unavailable";
+
+return new Intl.NumberFormat("en-IN",{
+style:"currency",
+currency:"INR",
+maximumFractionDigits:2
+}).format(number);
+}
+
+function productId(product){
+return product.id || product._id || "";
+}
+
+function productImage(product){
+if(Array.isArray(product.images)){
+for(const image of product.images){
+if(typeof image==="string" && image.trim()) return image.trim();
+
+if(image && typeof image==="object"){
+const url=image.url || image.imageUrl || image.src;
+if(typeof url==="string" && url.trim()) return url.trim();
+}
+}
+}
+return product.imageUrl || "";
+}
+
+function priceOf(product){
+return Number(product.price || 0);
+}
+
+function stockOf(product){
+return Number(product.stock || 0);
+}
+
+function showMessage(message,type="success"){
+const box=$("message");
+box.textContent=message;
+box.className="message "+type;
+}
+
+function populateCategories(){
+const select=$("subcategory");
+select.innerHTML='<option value="">All Fashion</option>';
+
+DEFAULT_CATEGORIES.forEach(name=>{
+const option=document.createElement("option");
+option.value=name;
+option.textContent=name;
+select.appendChild(option);
+});
+
+const categories=[
+{name:"All Fashion",value:"",image:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85",alt:"Clothing collection on a rack"},
+{name:"Men's Clothing",value:"Men",image:"https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=900&q=85",alt:"Men's casual clothing"},
+{name:"Women's Clothing",value:"Women",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85",alt:"Women's fashion collection"},
+{name:"Kids' Clothing",value:"Kids",image:"https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=900&q=85",alt:"Children's clothing"},
+{name:"Ethnic Wear",value:"Ethnic Wear",image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85",alt:"Traditional Indian saree"},
+{name:"Western Wear",value:"Western Wear",image:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85",alt:"Contemporary western outfits"},
+{name:"Party Wear",value:"Party Wear",image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85",alt:"Women's occasion dress"},
+{name:"Formal Wear",value:"Formal Wear",image:"https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=900&q=85",alt:"Formal fashion outfit"},
+{name:"Footwear",value:"Footwear",image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85",alt:"Neutral canvas sneakers"},
+{name:"Bags & Handbags",value:"Bags",image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85",alt:"Handbags and bags"},
+{name:"Watches",value:"Watches",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",alt:"Analog wristwatch"},
+{name:"Jewelry",value:"Jewelry",image:"https://images.unsplash.com/photo-1704637397849-a2bc7d985958?auto=format&fit=crop&w=900&q=85",alt:"Necklace and earrings"},
+{name:"Accessories",value:"Accessories",image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85",alt:"Fashion accessories"},
+{name:"Sportswear",value:"Sportswear",image:"https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=900&q=85",alt:"Sportswear and activewear"},
+{name:"Nightwear",value:"Nightwear",image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",alt:"Comfortable relaxed clothing"},
+{name:"Innerwear",value:"Innerwear",image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85",alt:"Folded basic clothing essentials"}
+];
+
+$("categoryGrid").innerHTML=categories.map((category,index)=>`
+<button
+class="category-card ${index===0?"active":""}"
+type="button"
+data-category="${esc(category.value)}"
+aria-label="Shop ${esc(category.name)}">
+<img src="${esc(category.image)}"
+alt="${esc(category.alt)}"
+loading="${index===0?"eager":"lazy"}"
+onerror="this.style.display='none'">
+<span>${esc(category.name)}</span>
+</button>
+`).join("");
+}
+
+function setSelect(id,values,label){
+const select=$(id);
+const previous=select.value;
+
+const unique=[...new Set(values.filter(Boolean))]
+.sort((a,b)=>String(a).localeCompare(String(b)));
+
+select.innerHTML=`<option value="">All ${esc(label)}</option>`+
+unique.map(value=>`
+<option value="${esc(value)}">${esc(value)}</option>
+`).join("");
+
+if(unique.includes(previous)) select.value=previous;
+}
+
+function populateFacets(){
+setSelect(
+"subcategory",
+state.products.map(p=>p.subcategory||p.productType||""),
+"categories"
+);
+
+setSelect(
+"brand",
+state.products.map(p=>p.brand||p.manufacturer||""),
+"brands"
+);
+
+setSelect(
+"state",
+state.products.map(p=>p.state||""),
+"states"
+);
+
+updateCities();
+
+const brands=[...new Set(
+state.products.map(p=>p.brand||p.manufacturer).filter(Boolean)
+)].sort();
+
+$("brandStrip").innerHTML=brands.slice(0,35).map(brand=>`
+<button class="brand-chip"
+type="button"
+data-brand="${esc(brand)}">
+${esc(brand)}
+</button>
+`).join("");
+}
+
+function updateCities(){
+const selectedState=$("state").value;
+
+const cities=state.products
+.filter(p=>!selectedState||p.state===selectedState)
+.map(p=>p.city||"");
+
+setSelect("city",cities,"cities");
+}
+
+const DEPARTMENT_ALIASES = {
+Men:["Men","Men's Clothing","Mens Clothing","Men Clothing"],
+Women:["Women","Women's Clothing","Womens Clothing","Women Clothing"],
+Kids:["Kids","Kids Clothing","Boys Clothing","Girls Clothing"],
+"Ethnic Wear":["Ethnic Wear","Sarees","Kurtas","Sherwanis"],
+"Western Wear":["Western Wear"],
+"Party Wear":["Party Wear","Wedding Wear"],
+"Formal Wear":["Formal Wear"],
+Footwear:["Footwear","Sneakers","Sandals","Formal Shoes","Slippers"],
+Bags:["Bags","Handbags","Backpacks","Wallets","Travel Bags","School Bags"],
+Watches:["Watches","Men Watches","Women Watches"],
+Jewelry:["Jewelry","Necklaces","Earrings","Bracelets","Rings"],
+Accessories:["Accessories","Fashion Accessories","Belts","Sunglasses","Caps","Scarves"],
+Sportswear:["Sportswear","Activewear"],
+Nightwear:["Nightwear","Sleepwear"],
+Innerwear:["Innerwear"]
+};
+
+function normalizeCategory(value){
+return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
+
+function matchesDepartment(product,department){
+const aliases=(DEPARTMENT_ALIASES[department]||[department]).map(normalizeCategory);
+const productCategories=[product.subcategory,product.productType,product.productCategory]
+.map(normalizeCategory).filter(Boolean);
+return aliases.some(alias=>productCategories.includes(alias));
+}
+
+function applyFilters(){
+const keyword=$("keyword").value.trim().toLowerCase();
+const subcategory=$("subcategory").value;
+const brand=$("brand").value;
+const selectedState=$("state").value;
+const city=$("city").value;
+const availability=$("availability").value;
+const sort=$("sort").value;
+
+const min=$("minPrice").value===""
+?null:Number($("minPrice").value);
+
+const max=$("maxPrice").value===""
+?null:Number($("maxPrice").value);
+
+if((min!==null&&min<0)||(max!==null&&max<0)){
+showMessage("Price cannot be negative.","error");
+return;
+}
+
+if(min!==null&&max!==null&&min>max){
+showMessage("Minimum price cannot exceed maximum price.","error");
+return;
+}
+
+state.filtered=state.products.filter(p=>{
+const searchable=[
+p.name,p.brand,p.manufacturer,p.description,
+p.subcategory,p.productType,p.modelNumber,p.sku,
+p.color,p.material,p.size,p.city,p.state,p.sellerName,
+...(Array.isArray(p.searchKeywords)?p.searchKeywords:[])
+].join(" ").toLowerCase();
+
+const stock=stockOf(p);
+const price=priceOf(p);
+
+return (
+(!keyword||searchable.includes(keyword))&&
+(!state.department||matchesDepartment(p,state.department))&&
+(!subcategory||
+String(p.subcategory||p.productType||"").toLowerCase()===
+subcategory.toLowerCase())&&
+(!brand||(p.brand||p.manufacturer)===brand)&&
+(!selectedState||p.state===selectedState)&&
+(!city||p.city===city)&&
+(min===null||price>=min)&&
+(max===null||price<=max)&&
+(
+availability==="all"||
+(availability==="available"&&stock>0)||
+(availability==="unavailable"&&stock<=0)
+)
+);
+});
+
+if(sort==="price-low"){
+state.filtered.sort((a,b)=>priceOf(a)-priceOf(b));
+}else if(sort==="price-high"){
+state.filtered.sort((a,b)=>priceOf(b)-priceOf(a));
+}else if(sort==="name"){
+state.filtered.sort((a,b)=>
+String(a.name||"").localeCompare(String(b.name||""))
+);
+}else if(sort==="newest"){
+state.filtered.sort((a,b)=>
+new Date(b.createdAt||0)-new Date(a.createdAt||0)
+);
+}else if(sort==="stock"){
+state.filtered.sort((a,b)=>stockOf(b)-stockOf(a));
+}else{
+state.filtered.sort((a,b)=>
+Number(Boolean(b.featured))-Number(Boolean(a.featured))
+);
+}
+
+state.page=1;
+renderProducts();
+}
+
+function productCard(product){
+const id=productId(product);
+const image=productImage(product);
+const stock=stockOf(product);
+const price=priceOf(product);
+const mrp=Number(product.mrp||0);
+
+const detailsUrl=
+"/marketplace-product.html?id="+encodeURIComponent(id);
+
+const stockClass=stock<=0?"out":stock<=5?"low":"";
+
+const stockText=stock<=0
+?"Currently unavailable"
+:stock<=5
+?"Low stock: "+stock
+:"Seller stock: "+stock;
+
+const options=[
+product.size?"Size: "+product.size:"",
+product.color?"Color: "+product.color:"",
+product.material?"Material: "+product.material:"",
+product.condition?"Condition: "+product.condition:""
+].filter(Boolean).join(" · ");
+
+return `
+<article class="product-card">
+<div class="photo" data-open="${esc(id)}">
+${
+image
+?`
+<img
+src="${esc(image)}"
+alt="${esc(product.name||"Fashion product")}"
+loading="lazy"
+onerror="
+this.style.display='none';
+this.nextElementSibling.style.display='block';
+">
+<div class="no-photo" style="display:none">
+Product photo unavailable
+</div>
+`
+:`
+<div class="no-photo">
+Seller photo not provided
+</div>
+`
+}
+<span class="stock ${stockClass}">
+${esc(stockText)}
+</span>
+</div>
+
+<div class="product-body">
+<div class="product-brand">
+${esc(product.brand||product.manufacturer||"Brand not specified")}
+</div>
+${product.sellerType==="DEMO" ? '<span class="demo-tag">HEMANTH DEMO LISTING</span>' : ''}
+
+<div class="product-category">
+${esc(product.subcategory||product.productType||"Fashion")}
+</div>
+
+<a class="product-name" href="${detailsUrl}">
+${esc(product.name||"Fashion product")}
+</a>
+
+<div class="description">
+${esc(product.description||"Seller-listed fashion product.")}
+</div>
+
+<div class="price-row">
+<span class="price">${money(price)}</span>
+<span class="unit">${esc(product.unit||"piece")}</span>
+</div>
+
+${
+mrp>price&&price>0
+?`<div class="mrp">MRP: ${money(mrp)}</div>`
+:""
+}
+
+${
+options
+?`<div class="variant">${esc(options)}</div>`
+:""
+}
+
+<div class="meta">
+<div>
+Seller:
+<span class="seller">
+${esc(product.sellerName||"Marketplace seller")}
+</span>
+</div>
+<div>
+Location:
+${esc([product.city,product.state].filter(Boolean).join(", ")||"Not specified")}
+</div>
+<div>SKU: ${esc(product.sku||"Not provided")}</div>
+<div>Minimum order: ${Number(product.minimumOrder||1)}</div>
+</div>
+
+<div class="actions">
+<button
+class="action cart"
+type="button"
+data-cart="${esc(id)}"
+${stock<=0?"disabled":""}>
+Add to Cart
+</button>
+
+<button
+class="action wishlist"
+type="button"
+data-wishlist="${esc(id)}">
+Wishlist
+</button>
+
+<button
+class="action details"
+type="button"
+data-details="${esc(id)}">
+View Product Details
+</button>
+</div>
+</div>
+</article>`;
+}
+
+function renderProducts(){
+const totalPages=Math.max(
+1,
+Math.ceil(state.filtered.length/PAGE_SIZE)
+);
+
+state.page=Math.min(state.page,totalPages);
+
+const start=(state.page-1)*PAGE_SIZE;
+const visible=state.filtered.slice(start,start+PAGE_SIZE);
+
+$("count").textContent=
+state.filtered.length.toLocaleString("en-IN")+
+" matching seller product(s)";
+
+$("pageInfo").textContent=
+`Page ${state.page} of ${totalPages}`;
+
+$("prev").disabled=state.page<=1;
+$("next").disabled=state.page>=totalPages;
+
+const numbers=$("pageNumbers");
+numbers.innerHTML="";
+
+const first=Math.max(1,state.page-2);
+const last=Math.min(totalPages,state.page+2);
+
+for(let page=first;page<=last;page++){
+const button=document.createElement("button");
+
+button.type="button";
+button.className="page-number"+
+(page===state.page?" active":"");
+button.textContent=page;
+
+button.addEventListener("click",()=>{
+state.page=page;
+renderProducts();
+$("productsSection").scrollIntoView({behavior:"smooth"});
+});
+
+numbers.appendChild(button);
+}
+
+if(!visible.length){
+$("products").innerHTML=`
+<div class="empty">
+<h3>No fashion products found</h3>
+<p>
+No matching Fashion listings are available for these filters.
+Choose another department, clear filters, or add products through the seller catalogue.
+</p>
+</div>`;
+return;
+}
+
+$("products").innerHTML=visible.map(productCard).join("");
+}
+
+/*
+ * Guest cart storage.
+ * The key and item properties are compatible with the
+ * guest-cart format used by the Fashion product detail page.
+ */
+function readGuestCart(){
+try{
+const saved=JSON.parse(localStorage.getItem("hemanth_guest_cart")||"[]");
+return Array.isArray(saved)?saved:[];
+}catch(error){
+console.error("Could not read guest cart:",error);
+return [];
+}
+}
+
+function saveGuestCart(cart){
+localStorage.setItem("hemanth_guest_cart",JSON.stringify(cart));
+}
+
+async function addToCart(id,button){
+if(!id){
+showMessage("This product does not have a valid product ID.","error");
+return;
+}
+
+const product=state.products.find(
+item=>String(productId(item))===String(id)
+);
+
+if(!product){
+showMessage("Product could not be found. Please refresh the catalogue.","error");
+return;
+}
+
+const stock=stockOf(product);
+
+if(stock<=0){
+showMessage("This product is currently out of stock.","error");
+return;
+}
+
+const oldText=button?button.textContent:"Add to Cart";
+
+if(button){
+button.disabled=true;
+button.textContent="Adding...";
+}
+
+try{
+const jwt=token();
+
+/* GUEST CUSTOMER: save locally and do not redirect to login. */
+if(!jwt){
+const cart=readGuestCart();
+const idString=String(id);
+
+const existing=cart.find(item=>
+String(item.productId||item.productID||item.id||"")===idString
+);
+
+const image=productImage(product);
+const price=priceOf(product);
+
+if(existing){
+const nextQuantity=Number(existing.quantity||existing.qty||1)+1;
+
+if(nextQuantity>stock){
+throw new Error("Requested quantity exceeds available stock.");
+}
+
+existing.productId=idString;
+existing.id=idString;
+existing.productName=product.name||"Fashion product";
+existing.name=product.name||"Fashion product";
+existing.priceRupees=price;
+existing.price=price;
+existing.image=image;
+existing.imageUrl=image;
+existing.quantity=nextQuantity;
+existing.sellerName=product.sellerName||"Marketplace seller";
+}else{
+cart.push({
+productId:idString,
+id:idString,
+productName:product.name||"Fashion product",
+name:product.name||"Fashion product",
+priceRupees:price,
+price:price,
+image:image,
+imageUrl:image,
+quantity:1,
+sellerName:product.sellerName||"Marketplace seller"
+});
+}
+
+saveGuestCart(cart);
+
+showMessage("Product added to your guest cart.");
+
+if(button){
+button.textContent="Added";
+}
+
+setTimeout(()=>{
+location.href="/customer-cart.html";
+},500);
+
+return;
+}
+
+/* LOGGED-IN CUSTOMER: retain the existing server cart API. */
+const response=await fetch(
+"/api/cart/"+encodeURIComponent(id),
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Accept":"application/json",
+"Authorization":"Bearer "+jwt
+},
+body:JSON.stringify({quantity:1})
+}
+);
+
+if(response.status===401){
+throw new Error("Your login session has expired. Please sign in again.");
+}
+
+if(!response.ok){
+const body=await response.text();
+throw new Error(body||"Cart request failed: HTTP "+response.status);
+}
+
+showMessage("Product added to your cart.");
+
+if(button){
+button.textContent="Added";
+}
+
+setTimeout(()=>{
+location.href="/customer-cart.html";
+},500);
+
+}catch(error){
+console.error("Fashion Add to Cart failed:",error);
+showMessage(error.message||"Unable to add product to cart.","error");
+
+if(button){
+button.disabled=false;
+button.textContent=oldText;
+}
+}
+}
+
+async function addToWishlist(id){
+const jwt=token();
+
+if(!jwt){
+sessionStorage.setItem(
+"hemanth_return_after_login",
+"/customer-wishlist.html"
+);
+location.href="/customer-auth.html";
+return;
+}
+
+if(!id){
+showMessage("This product does not have a valid product ID.","error");
+return;
+}
+
+try{
+const response=await fetch(
+"/api/customers/wishlist/"+encodeURIComponent(id),
+{
+method:"POST",
+headers:{
+"Authorization":"Bearer "+jwt,
+"Accept":"application/json"
+}
+}
+);
+
+if(response.status===401){
+throw new Error("Your login session has expired. Please sign in again.");
+}
+
+if(!response.ok){
+throw new Error("Wishlist request failed: HTTP "+response.status);
+}
+
+showMessage("Product added to your wishlist.");
+
+}catch(error){
+console.error("Wishlist request failed:",error);
+showMessage(error.message||"Unable to update wishlist.","error");
+}
+}
+
+$("products").addEventListener("click",event=>{
+const cart=event.target.closest("[data-cart]");
+const wishlist=event.target.closest("[data-wishlist]");
+const details=event.target.closest("[data-details]");
+const photo=event.target.closest("[data-open]");
+
+if(cart){
+addToCart(cart.dataset.cart,cart);
+}else if(wishlist){
+addToWishlist(wishlist.dataset.wishlist);
+}else if(details){
+location.href=
+"/marketplace-product.html?id="+
+encodeURIComponent(details.dataset.details);
+}else if(photo){
+location.href=
+"/marketplace-product.html?id="+
+encodeURIComponent(photo.dataset.open);
+}
+});
+
+$("categoryGrid").addEventListener("click",event=>{
+const button=event.target.closest("[data-category]");
+if(!button)return;
+
+document.querySelectorAll(".category-card").forEach(item=>item.classList.remove("active"));
+button.classList.add("active");
+
+state.department=button.dataset.category||"";
+$("subcategory").value="";
+applyFilters();
+
+if(state.department){
+const count=state.filtered.length;
+if(count===0){
+showMessage("No current listings are available in "+button.textContent.trim()+" yet. Check the Product Service catalogue or add listings through the seller workflow.","error");
+}else{
+showMessage(count+" product(s) found in "+button.textContent.trim()+".","success");
+}
+}else{
+showMessage("Showing all Fashion products.","success");
+}
+});
+
+$("brandStrip").addEventListener("click",event=>{
+const button=event.target.closest("[data-brand]");
+if(!button)return;
+
+$("brand").value=button.dataset.brand;
+applyFilters();
+});
+
+$("apply").addEventListener("click",applyFilters);
+
+$("clear").addEventListener("click",()=>{
+[
+"keyword","subcategory","brand","state","city",
+"minPrice","maxPrice"
+].forEach(id=>$(id).value="");
+
+$("availability").value="all";
+$("sort").value="recommended";
+state.department="";
+
+document.querySelectorAll(".category-card").forEach(item=>{
+item.classList.remove("active");
+});
+
+document.querySelector(
+'.category-card[data-category=""]'
+)?.classList.add("active");
+
+applyFilters();
+});
+
+["keyword","minPrice","maxPrice"].forEach(id=>{
+$(id).addEventListener("keydown",event=>{
+if(event.key==="Enter")applyFilters();
+});
+});
+
+$("subcategory").addEventListener("change",()=>{
+state.department="";
+document.querySelectorAll(".category-card").forEach(item=>item.classList.remove("active"));
+document.querySelector('.category-card[data-category=""]')?.classList.add("active");
+applyFilters();
+});
+
+["brand","availability","sort","city"].forEach(id=>{
+$(id).addEventListener("change",applyFilters);
+});
+
+$("state").addEventListener("change",()=>{
+updateCities();
+applyFilters();
+});
+
+$("prev").addEventListener("click",()=>{
+if(state.page>1){
+state.page--;
+renderProducts();
+$("productsSection").scrollIntoView({behavior:"smooth"});
+}
+});
+
+$("next").addEventListener("click",()=>{
+const total=Math.max(
+1,
+Math.ceil(state.filtered.length/PAGE_SIZE)
+);
+
+if(state.page<total){
+state.page++;
+renderProducts();
+$("productsSection").scrollIntoView({behavior:"smooth"});
+}
+});
+
+async function fetchJsonArray(url){
+const response=await fetch(url,{
+method:"GET",
+headers:{"Accept":"application/json"},
+cache:"no-store"
+});
+if(!response.ok)throw new Error("Product API returned HTTP "+response.status+" for "+url);
+const data=await response.json();
+if(!Array.isArray(data))throw new Error("Unexpected product API response from "+url);
+return data;
+}
+
+async function loadProducts(){
+$("products").innerHTML='<div class="loading">Loading Fashion products from Product Service...</div>';
+$("count").textContent="Checking catalogue...";
+
+try{
+let data=await fetchJsonArray("/api/products/category/"+encodeURIComponent(CATEGORY));
+
+// Some installations may have products available through the general endpoint
+// even when the category endpoint is temporarily returning an empty result.
+if(data.length===0){
+try{
+const all=await fetchJsonArray("/api/products");
+data=all.filter(product=>String(product.category||product.categoryName||"").trim().toLowerCase()==="fashion");
+}catch(fallbackError){
+console.warn("Fashion all-products fallback was unavailable:",fallbackError);
+}
+}
+
+state.products=data.filter(product=>
+product&&product.active!==false&&productId(product)
+);
+
+populateFacets();
+applyFilters();
+
+if(state.products.length){
+const demoCount=state.products.filter(p=>p.sellerType==="DEMO").length;
+const sellerCount=state.products.length-demoCount;
+showMessage("Loaded "+state.products.length+" Fashion listings: "+sellerCount+" seller listing(s) and "+demoCount+" HEMANTH demo listing(s).","success");
+}else{
+$("count").textContent="0 Fashion products loaded";
+$("products").innerHTML=`
+<div class="empty">
+<h3>No Fashion records were returned by Product Service</h3>
+<p>The page and departments are ready, but the live Fashion collection is empty. Check the Product Service startup log for “HEMANTH Fashion catalogue complete”, then verify /api/products/category/Fashion.</p>
+</div>`;
+}
+
+}catch(error){
+console.error("Fashion catalogue error:",error);
+$("count").textContent="Catalogue unavailable";
+$("products").innerHTML=`
+<div class="empty">
+<h3>Unable to load Fashion products</h3>
+<p>${esc(error.message)}</p>
+<p>Check that Product Service is running and the API Gateway forwards /api/products.</p>
+<button class="btn btn-primary" id="retry" type="button">Try Again</button>
+</div>`;
+$("retry")?.addEventListener("click",loadProducts);
+}
+}
+
+populateCategories();
+loadProducts();
+
+</script>
+</body>
+</html>

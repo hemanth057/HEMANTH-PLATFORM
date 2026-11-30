@@ -1,0 +1,37 @@
+
+{
+  "products": [
+    {
+      "name": "",
+      "sku": "",
+      "description": "",
+      "brand": "",
+      "manufacturer": "",
+      "modelNumber": "",
+      "category": "",
+      "subcategory": "",
+      "productType": "",
+      "unit": "Piece",
+      "size": "",
+      "color": "",
+      "material": "",
+      "weight": "",
+      "dimensions": "",
+      "condition": "New",
+      "warranty": "",
+      "countryOfOrigin": "",
+      "price": 0,
+      "mrp": 0,
+      "minimumOrder": 1,
+      "images": [],
+      "supplierId": "",
+      "supplierSku": "",
+      "deliveryAvailable": false,
+      "estimatedDeliveryMinutes": null,
+      "deliveryArea": "",
+      "bulletPoints": [],
+      "searchKeywords": [],
+      "specifications": {}
+    }
+  ]
+}

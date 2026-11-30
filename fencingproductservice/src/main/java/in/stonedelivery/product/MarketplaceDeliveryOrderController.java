@@ -1,0 +1,156 @@
+package in.stonedelivery.product;
+
+import java.time.Instant;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/local-delivery/marketplace-orders")
+public class MarketplaceDeliveryOrderController {
+
+    private final MarketplaceDeliveryOrderRepository repository;
+
+    public MarketplaceDeliveryOrderController(
+            MarketplaceDeliveryOrderRepository repository) {
+        this.repository = repository;
+    }
+
+    @PostMapping
+    public ResponseEntity<?> create(
+            @RequestBody MarketplaceDeliveryOrder order) {
+
+        if (order == null
+                || blank(order.getOrderId())
+                || blank(order.getServiceType())
+                || blank(order.getCustomerId())
+                || blank(order.getDeliveryAddress())) {
+
+            return ResponseEntity.badRequest().body(
+                    Map.of("message",
+                            "orderId, serviceType, customerId and deliveryAddress are required"));
+        }
+
+        order.setOrderId(order.getOrderId().trim());
+        order.setServiceType(
+                order.getServiceType().trim().toUpperCase(Locale.ROOT));
+
+        if (repository.findByOrderId(order.getOrderId()).isPresent()) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(
+                    Map.of("message",
+                            "Delivery already exists for this order"));
+        }
+
+        order.setId(null);
+        order.setStatus("REQUESTED");
+        order.setCreatedAt(Instant.now());
+        order.setUpdatedAt(Instant.now());
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(repository.save(order));
+    }
+
+    @GetMapping("/available")
+    public Object available() {
+        return repository.findByStatusOrderByCreatedAtAsc("REQUESTED");
+    }
+
+    @GetMapping("/partner/{partnerId}")
+    public Object partnerOrders(@PathVariable String partnerId) {
+        return repository.findByDeliveryPartnerIdOrderByCreatedAtDesc(
+                partnerId);
+    }
+
+    @GetMapping("/customer/{customerId}")
+    public Object customerHistory(@PathVariable String customerId) {
+        return repository.findByCustomerIdOrderByCreatedAtDesc(customerId);
+    }
+
+    @GetMapping("/{orderId}")
+    public ResponseEntity<?> byOrder(@PathVariable String orderId) {
+        return repository.findByOrderId(orderId)
+                .<ResponseEntity<?>>map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{orderId}/accept")
+    public ResponseEntity<?> accept(
+            @PathVariable String orderId,
+            @RequestBody Map<String, String> body) {
+
+        String partnerId = body == null ? null : body.get("deliveryPartnerId");
+        ResponseEntity<?> response = update(orderId, "ACCEPTED", partnerId);
+        if (response.getStatusCode().is2xxSuccessful()) {
+            MarketplaceDeliveryOrder order = repository.findByOrderId(orderId).orElse(null);
+            if (order != null && body != null) {
+                try { if (body.get("distanceKm") != null) order.setDistanceKm(Double.valueOf(body.get("distanceKm"))); } catch (NumberFormatException ignored) { }
+                try { if (body.get("deliveryCharge") != null) order.setDeliveryCharge(Double.valueOf(body.get("deliveryCharge"))); } catch (NumberFormatException ignored) { }
+                order.setUpdatedAt(Instant.now());
+                repository.save(order);
+                return ResponseEntity.ok(order);
+            }
+        }
+        return response;
+    }
+
+    @PutMapping("/{orderId}/status")
+    public ResponseEntity<?> status(
+            @PathVariable String orderId,
+            @RequestBody Map<String, String> body) {
+
+        String status = body == null ? null : body.get("status");
+
+        if (status == null
+                || !Set.of(
+                        "PICKED_UP",
+                        "OUT_FOR_DELIVERY",
+                        "DELIVERED",
+                        "NOT_DELIVERED",
+                        "CANCELLED")
+                .contains(status.toUpperCase(Locale.ROOT))) {
+
+            return ResponseEntity.badRequest().body(
+                    Map.of("message", "Unsupported delivery status"));
+        }
+
+        return update(orderId, status.toUpperCase(Locale.ROOT), null);
+    }
+
+    private ResponseEntity<?> update(
+            String orderId,
+            String status,
+            String partnerId) {
+
+        MarketplaceDeliveryOrder order =
+                repository.findByOrderId(orderId).orElse(null);
+
+        if (order == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        if ("ACCEPTED".equals(status)) {
+            if (!"REQUESTED".equals(order.getStatus())
+                    || blank(partnerId)) {
+
+                return ResponseEntity.badRequest().body(
+                        Map.of("message",
+                                "Only requested orders can be accepted; deliveryPartnerId is required"));
+            }
+
+            order.setDeliveryPartnerId(partnerId.trim());
+        }
+
+        order.setStatus(status);
+        order.setUpdatedAt(Instant.now());
+
+        return ResponseEntity.ok(repository.save(order));
+    }
+
+    private boolean blank(String value) {
+        return value == null || value.trim().isEmpty();
+    }
+}

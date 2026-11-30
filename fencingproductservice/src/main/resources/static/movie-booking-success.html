@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choose Theatre | HEMANTH CINEMAS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090a12;color:#f7f7fc;font-family:Arial,sans-serif}
+nav{padding:18px 5%;background:#121421;display:flex;justify-content:space-between;align-items:center}
+nav a{color:white;text-decoration:none;font-weight:bold}.brand{font-weight:900}.brand span{color:#b76cff}
+main{max-width:1100px;margin:35px auto;padding:0 18px}
+.panel{background:#171927;border:1px solid #303347;border-radius:13px;padding:20px;margin:16px 0}
+h1{font-size:30px;margin:5px 0 20px}h2{font-size:19px}
+.muted{color:#a8adc1;font-size:13px}
+.movie{display:flex;gap:18px;align-items:center}
+.movie img{width:100px;height:145px;object-fit:cover;border-radius:8px}
+select,input{background:#0d0f18;color:white;border:1px solid #42465a;padding:12px;border-radius:8px;width:100%}
+label{display:block;font-size:12px;color:#b8bbca;margin-bottom:7px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dates,.times{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+button{cursor:pointer}
+.choice{background:#252a3e;color:white;border:1px solid #454a60;border-radius:8px;padding:11px 15px}
+.choice.active,.time.active{background:#ed3e6b;border-color:#ed3e6b}
+.theatre{background:#141725;border:1px solid #35394d;border-radius:11px;padding:17px;margin:12px 0}
+.theatre h3{margin:0 0 7px}.time{background:#22283b;border:1px solid #51566d;color:white;border-radius:8px;padding:11px 15px}
+.time small{display:block;color:#c6c8d4;margin-top:5px}
+.btn{background:#ed3e6b;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold}
+.status{padding:15px;background:#171927;border-radius:9px;color:#aeb2c6;margin:15px 0}
+.error{color:#ff9aa9}.empty{padding:20px;text-align:center;color:#ffcf91}
+@media(max-width:600px){.filters{grid-template-columns:1fr}.movie{align-items:flex-start}}
+</style>
+</head>
+<body>
+<nav>
+<a class="brand" href="/movies.html">HEMANTH <span>CINEMAS</span></a>
+<div><a href="/movies.html">Movies</a> &nbsp; <a href="/movie-my-bookings.html">My Bookings</a></div>
+</nav>
+<main>
+<a href="/movies.html" class="muted">← Back to movies</a>
+<h1>Choose your theatre and show</h1>
+
+<section class="panel movie">
+<img id="poster" alt="Movie poster">
+<div>
+<h2 id="movieTitle">Loading movie...</h2>
+<p class="muted" id="movieInfo"></p>
+<p class="muted">Select your city, date, theatre and showtime.</p>
+</div>
+</section>
+
+<section class="panel">
+<div class="filters">
+<div>
+<label for="city">Choose city</label>
+<select id="city"><option value="">Loading cities...</option></select>
+</div>
+<div>
+<label for="date">Choose date</label>
+<input id="date" type="date">
+</div>
+</div>
+<div id="status" class="status">Loading available theatres...</div>
+</section>
+
+<section id="theatres"></section>
+</main>
+<script>
+const API="/api/movie-shows";
+const params=new URLSearchParams(location.search);
+const token=localStorage.getItem("token")||localStorage.getItem("jwtToken")||localStorage.getItem("accessToken")||sessionStorage.getItem("token")||sessionStorage.getItem("jwtToken")||"";
+let movie={};
+let allShows=[];
+let selectedShow=null;
+
+try{
+ movie=JSON.parse(localStorage.getItem("hem_selected_movie")||localStorage.getItem("hem_movie")||"{}");
+}catch(e){movie={};}
+
+const title=document.getElementById("movieTitle");
+const poster=document.getElementById("poster");
+const info=document.getElementById("movieInfo");
+const citySelect=document.getElementById("city");
+const dateInput=document.getElementById("date");
+const statusBox=document.getElementById("status");
+const theatreArea=document.getElementById("theatres");
+
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function localDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
+
+const movieId=String(movie.id||movie.tmdbId||params.get("movieId")||params.get("tmdbMovieId")||"");
+const movieTitle=movie.title||params.get("title")||"Selected Movie";
+
+title.textContent=movieTitle;
+info.textContent=(movie.language||"")+(movie.rating?" · ★ "+Number(movie.rating).toFixed(1)+"/10":"");
+poster.src=movie.posterUrl||"";
+poster.onerror=()=>{poster.style.display="none";};
+
+const today=new Date();
+dateInput.min=localDate(today);
+dateInput.value=localDate(today);
+
+async function loadShows(){
+ statusBox.className="status";
+ statusBox.textContent="Loading theatre schedules...";
+ theatreArea.innerHTML="";
+ selectedShow=null;
+
+ try{
+  const response=await fetch(API);
+  if(!response.ok)throw new Error("Show service returned HTTP "+response.status);
+  allShows=await response.json();
+  if(!Array.isArray(allShows))throw new Error("Unexpected show response");
+
+  const cities=[...new Set(allShows.filter(s=>s.active!==false&&s.city).map(s=>s.city))].sort();
+  citySelect.innerHTML='<option value="">Select city</option>'+cities.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+  if(cities.length===1)citySelect.value=cities[0];
+  renderShows();
+ }catch(e){
+  statusBox.className="status error";
+  statusBox.textContent="Could not load theatre schedules: "+e.message;
+ }
+}
+
+function renderShows(){
+ const city=citySelect.value;
+ const date=dateInput.value;
+ theatreArea.innerHTML="";
+ selectedShow=null;
+
+ if(!city){
+  statusBox.textContent="Choose a city to view theatres.";
+  return;
+ }
+
+ // MovieShow.movieId must match the selected movie ID.
+ // TMDB IDs and existing local MongoDB movie IDs are not automatically interchangeable.
+ const matching=allShows.filter(s=>
+  s.active!==false &&
+  String(s.city||"").toLowerCase()===city.toLowerCase() &&
+  String(s.showDate||"")===date &&
+  String(s.movieId||"")===movieId
+ );
+
+ if(!matching.length){
+  statusBox.className="status empty";
+  statusBox.innerHTML="No configured theatre shows match this movie, city and date.<br><br>Your TMDB movie ID is <strong>"+esc(movieId||"not available")+"</strong>. Add a MovieShow record with this exact movieId, or map the TMDB movie to your local movie record. No fake showtimes are displayed.";
+  return;
+ }
+
+ statusBox.className="status";
+ statusBox.textContent=matching.length+" show(s) available for "+movieTitle;
+
+ const groups={};
+ matching.forEach(s=>{
+  const key=s.theatre||"Theatre";
+  if(!groups[key])groups[key]=[];
+  groups[key].push(s);
+ });
+
+ Object.entries(groups).forEach(([theatre,shows])=>{
+  const first=shows[0];
+  const card=document.createElement("section");
+  card.className="theatre";
+  card.innerHTML=`<h3>${esc(theatre)}</h3>
+   <div class="muted">${esc(first.city)} · ${esc(first.screen||"Screen")}</div>
+   <div class="times"></div>`;
+  const timeArea=card.querySelector(".times");
+
+  shows.forEach(show=>{
+   const b=document.createElement("button");
+   b.className="time";
+   b.type="button";
+   b.innerHTML=esc(show.showTime||"Showtime")+"<small>₹"+(Number(show.ticketPricePaise||0)/100).toFixed(2)+" / seat</small>";
+   b.addEventListener("click",()=>{
+    selectedShow=show;
+    document.querySelectorAll(".time").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    const confirm=document.getElementById("continueBooking");
+    if(confirm)confirm.remove();
+    const next=document.createElement("button");
+    next.id="continueBooking";
+    next.className="btn";
+    next.style.marginTop="15px";
+    next.textContent="Continue to seat selection";
+    next.onclick=()=>{
+     localStorage.setItem("hem_selected_show",JSON.stringify(selectedShow));
+     location.href="/movie-seat-selection.html?showId="+encodeURIComponent(show.id);
+    };
+    card.appendChild(next);
+   });
+   timeArea.appendChild(b);
+  });
+  theatreArea.appendChild(card);
+ });
+}
+
+citySelect.addEventListener("change",renderShows);
+dateInput.addEventListener("change",renderShows);
+loadShows();
+</script>
+</body>
+</html>

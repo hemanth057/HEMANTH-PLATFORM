@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Share delivery location</title>
+  <style>
+    body {
+      font: 16px Arial, sans-serif;
+      background: #0b1220;
+      color: #f4f7fb;
+      margin: 0;
+      padding: 24px;
+    }
+    .card {
+      max-width: 640px;
+      margin: 20px auto;
+      background: #152238;
+      padding: 24px;
+      border-radius: 14px;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #526078;
+    }
+    input {
+      background: #0d1728;
+      color: white;
+    }
+    button {
+      background: #ff9f0a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .muted { color: #b8c4d6; }
+    #message { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Share delivery location</h1>
+    <p class="muted">
+      Enter the delivery order ID, then start sharing. Your browser will ask
+      for location permission. Keep this page open while sharing.
+    </p>
+
+    <label for="orderId">Order ID</label>
+    <input id="orderId" placeholder="Enter delivery order ID">
+
+    <button id="startButton" onclick="startSharing()">Start sharing</button>
+    <button id="stopButton" onclick="stopSharing()" disabled>Stop sharing</button>
+
+    <p id="message" class="muted">Location sharing is stopped.</p>
+  </main>
+
+  <script>
+    let watchId = null;
+    let lastSentAt = 0;
+
+    async function sendLocation(position) {
+      const orderId = document.getElementById('orderId').value.trim();
+
+      if (!orderId) {
+        setMessage('Enter an order ID first.');
+        stopSharing();
+        return;
+      }
+
+      // Avoid sending updates more often than once every 10 seconds.
+      const now = Date.now();
+      if (now - lastSentAt < 10000) return;
+      lastSentAt = now;
+
+      const payload = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude
+      };
+
+      try {
+        const response = await fetch(
+          '/api/local-delivery/marketplace-orders/' +
+            encodeURIComponent(orderId) +
+            '/partner-location',
+          {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }
+        );
+
+        if (!response.ok) {
+          setMessage('Location update failed: HTTP ' + response.status);
+          return;
+        }
+
+        setMessage(
+          'Location shared at ' + new Date().toLocaleTimeString() +
+          '\nLatitude: ' + payload.latitude.toFixed(6) +
+          '\nLongitude: ' + payload.longitude.toFixed(6)
+        );
+      } catch (error) {
+        setMessage('Could not send location: ' + error.message);
+      }
+    }
+
+    function startSharing() {
+      if (!document.getElementById('orderId').value.trim()) {
+        setMessage('Enter an order ID first.');
+        return;
+      }
+
+      if (!('geolocation' in navigator)) {
+        setMessage('This browser does not support geolocation.');
+        return;
+      }
+
+      if (watchId !== null) return;
+
+      watchId = navigator.geolocation.watchPosition(
+        sendLocation,
+        error => {
+          setMessage('Could not get location: ' + error.message);
+        },
+        {
+          enableHighAccuracy: true,
+          maximumAge: 5000,
+          timeout: 15000
+        }
+      );
+
+      document.getElementById('startButton').disabled = true;
+      document.getElementById('stopButton').disabled = false;
+      setMessage('Requesting location permission…');
+    }
+
+    function stopSharing() {
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+
+      document.getElementById('startButton').disabled = false;
+      document.getElementById('stopButton').disabled = true;
+      setMessage('Location sharing is stopped.');
+    }
+
+    function setMessage(message) {
+      document.getElementById('message').textContent = message;
+    }
+  </script>
+</body>
+</html>

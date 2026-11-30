@@ -1,0 +1,1094 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEMANTH Travel | Bus, Train & Flights</title>
+
+<style>
+:root{
+ --bg:#080d18;--panel:#111a2b;--panel2:#162238;
+ --line:#263650;--text:#f4f7fb;--muted:#9baac0;
+ --orange:#ff8a24;--orange2:#ffb15c;--green:#31c48d;
+ --red:#ff6677;--blue:#63a7ff;--radius:18px;
+ --shadow:0 18px 55px #0006;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(circle at 80% -10%,#20345b 0,transparent 34%),var(--bg);
+ color:var(--text);
+ font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1200px;margin:auto;padding:0 22px}
+.topbar{
+ position:sticky;top:0;z-index:20;
+ background:#080d18ef;backdrop-filter:blur(16px);
+ border-bottom:1px solid #ffffff12
+}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:23px;font-weight:900;letter-spacing:1.4px}
+.brand b{color:var(--orange)}
+.navright{display:flex;align-items:center;gap:10px}
+.pill{
+ border:1px solid var(--line);border-radius:999px;
+ padding:9px 14px;color:var(--muted);background:transparent
+}
+.pill:hover,.pill.active{color:white;border-color:var(--orange)}
+.hero{padding:42px 0 24px}
+.eyebrow{color:var(--orange2);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.08;margin:10px 0}
+.hero p{color:var(--muted);max-width:680px;margin:0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 16px}
+.tab{
+ background:var(--panel);border:1px solid var(--line);
+ color:var(--muted);padding:13px 21px;border-radius:13px;font-weight:800
+}
+.tab.active{
+ background:linear-gradient(135deg,#ff922f,#ff7417);
+ color:#1a1008;border-color:transparent;
+ box-shadow:0 8px 25px #ff842633
+}
+.searchbox{
+ background:linear-gradient(145deg,#17243a,#101a2b);
+ border:1px solid #34445e;border-radius:var(--radius);
+ padding:20px;box-shadow:var(--shadow)
+}
+.searchgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.field{min-width:0}
+.field label{
+ display:block;color:var(--muted);font-size:11px;
+ text-transform:uppercase;letter-spacing:1px;font-weight:800;margin:0 0 7px
+}
+.field input,.field select{
+ width:100%;background:#0b1322;color:white;
+ border:1px solid #34445e;border-radius:11px;padding:13px;outline:none;min-height:48px
+}
+.field input:focus,.field select:focus{
+ border-color:var(--orange);box-shadow:0 0 0 3px #ff8a2420
+}
+.search-actions{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin-top:16px;flex-wrap:wrap
+}
+.hint{color:var(--muted);font-size:12px}
+.primary{
+ border:0;border-radius:12px;padding:13px 23px;
+ font-weight:900;color:#201306;
+ background:linear-gradient(135deg,var(--orange2),var(--orange));
+ box-shadow:0 8px 20px #ff8a2433
+}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.secondary{
+ background:#1a2941;border:1px solid #34445e;
+ color:white;border-radius:10px;padding:10px 14px
+}
+.sectionhead{
+ display:flex;justify-content:space-between;align-items:end;
+ gap:12px;margin:34px 0 15px
+}
+.sectionhead h2{font-size:23px;margin:0}
+.sectionhead p{color:var(--muted);font-size:13px;margin:3px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+ border:1px solid var(--line);color:var(--muted);
+ border-radius:999px;padding:7px 11px;background:#101a2b;font-size:12px
+}
+.chip.selected{color:#ffd2a4;border-color:#a75d20;background:#3a2516}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:18px;margin:18px 0 50px}
+.filters,.results,.card,.panel{
+ background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)
+}
+.filters{padding:17px;height:max-content;position:sticky;top:88px}
+.filters h3{margin:0 0 14px}
+.filtergroup{padding:13px 0;border-top:1px solid #ffffff12}
+.filtergroup strong{display:block;font-size:13px;margin-bottom:9px}
+.filtergroup label{
+ display:flex;gap:8px;color:var(--muted);font-size:13px;margin:8px 0
+}
+.filtergroup input{accent-color:var(--orange)}
+.results{padding:15px;min-height:200px}
+.resulttop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.resulttop select{
+ background:#0b1322;color:white;border:1px solid var(--line);
+ border-radius:9px;padding:9px
+}
+.tripcard{
+ display:grid;grid-template-columns:1fr auto;gap:15px;padding:17px;
+ border:1px solid #2b3a53;border-radius:15px;
+ background:linear-gradient(135deg,#152238,#101a2b);margin:11px 0
+}
+.tripname{font-weight:900;font-size:16px}
+.sub{font-size:12px;color:var(--muted)}
+.route{display:flex;align-items:center;gap:13px;margin:14px 0}
+.time{font-size:20px;font-weight:900}
+.routebar{height:2px;background:#40516d;flex:1;position:relative}
+.routebar:after{
+ content:"";position:absolute;left:50%;top:-4px;
+ width:10px;height:10px;border-radius:50%;background:var(--orange)
+}
+.price{text-align:right;font-size:22px;font-weight:900}
+.price small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.cardactions{display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.notice{
+ border:1px dashed #52627b;border-radius:13px;padding:18px;
+ color:var(--muted);background:#0b1423;margin:12px 0
+}
+.notice strong{color:white}
+.status{
+ font-size:11px;color:#ffd5a6;background:#4a2d16;
+ padding:5px 8px;border-radius:999px
+}
+.booking{display:none;margin:20px 0 55px}
+.booking.show{display:block}
+.bookinggrid{display:grid;grid-template-columns:1fr 330px;gap:18px}
+.panel{padding:20px}
+.panel h3{margin:0 0 14px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formgrid .field.full{grid-column:1/-1}
+.summaryline{
+ display:flex;justify-content:space-between;padding:9px 0;
+ border-bottom:1px solid #ffffff12;color:var(--muted)
+}
+.summaryline b{color:white}
+.stepper{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
+.step{
+ font-size:12px;padding:7px 10px;border:1px solid var(--line);
+ border-radius:99px;color:var(--muted)
+}
+.step.current{color:#ffd2a4;border-color:var(--orange)}
+.footer{
+ border-top:1px solid #ffffff12;padding:25px 0 40px;
+ color:var(--muted);font-size:12px
+}
+.modalback{
+ display:none;position:fixed;inset:0;background:#000a;z-index:40;
+ align-items:center;justify-content:center;padding:18px
+}
+.modalback.show{display:flex}
+.modal{
+ max-width:560px;width:100%;background:#111c2e;
+ border:1px solid #40516d;border-radius:18px;
+ padding:22px;max-height:90vh;overflow:auto
+}
+.modalhead{display:flex;justify-content:space-between;align-items:center}
+.close{border:0;background:transparent;color:white;font-size:25px}
+.toast{
+ position:fixed;right:20px;bottom:20px;z-index:60;
+ background:#16243a;border:1px solid #40516d;border-radius:12px;
+ padding:13px 17px;max-width:360px;display:none;box-shadow:var(--shadow)
+}
+.toast.show{display:block}
+.empty{text-align:center;padding:35px 12px;color:var(--muted)}
+.empty b{display:block;color:white;font-size:18px;margin-bottom:6px}
+
+/* PAYMENT METHODS */
+.payment-methods{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin:15px 0
+}
+.payment-option{
+ display:flex;align-items:center;gap:12px;padding:17px;
+ background:#0b1423;border:1px solid #34445e;
+ border-radius:13px;cursor:pointer
+}
+.payment-option:has(input:checked){
+ border-color:#ff8a24;background:#302116
+}
+.payment-option input{
+ accent-color:#ff8a24;width:18px;height:18px
+}
+.payment-option strong,.payment-option small{display:block}
+.payment-option small{
+ color:#9baac0;font-size:11px;margin-top:4px
+}
+#payNowBtn{display:block;width:100%;margin-top:15px}
+
+@media(max-width:850px){
+ .searchgrid{grid-template-columns:1fr 1fr}
+ .layout{grid-template-columns:1fr}
+ .filters{position:static}
+ .bookinggrid{grid-template-columns:1fr}
+ .tripcard{grid-template-columns:1fr}
+ .price{text-align:left}
+ .cardactions{justify-content:flex-start}
+}
+@media(max-width:560px){
+ .payment-methods{grid-template-columns:1fr}
+ .wrap{padding:0 14px}
+ .nav{height:62px}
+ .navright .pill{display:none}
+ .hero{padding-top:28px}
+ .searchgrid,.formgrid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .searchbox{padding:14px}
+ .tab{flex:1;padding:11px 9px}
+ .route{gap:8px}
+ .time{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+ <div class="wrap nav">
+  <div class="brand">HEMANTH<b>.</b></div>
+  <div class="navright">
+   <button class="pill" id="myBookingsBtn">My Bookings</button>
+   <button class="pill" id="apiStatusBtn">API status</button>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+<section class="hero">
+ <div class="eyebrow">Travel smarter • Travel together</div>
+ <h1>Every journey, <span style="color:var(--orange)">one place.</span></h1>
+ <p>Compare journeys, choose what works for you and manage your travel in one HEMANTH experience.</p>
+
+ <div class="tabs" role="tablist">
+  <button class="tab active" data-mode="bus">▰ Bus</button>
+  <button class="tab" data-mode="train">▤ Train</button>
+  <button class="tab" data-mode="flight">✈ Flights</button>
+ </div>
+
+ <div class="searchbox">
+  <div class="searchgrid">
+   <div class="field">
+    <label>From</label>
+    <input id="from" list="cities" placeholder="Leaving from" value="Bengaluru">
+   </div>
+   <div class="field">
+    <label>To</label>
+    <input id="to" list="cities" placeholder="Going to" value="Hyderabad">
+   </div>
+   <div class="field">
+    <label>Departure</label>
+    <input id="depart" type="date">
+   </div>
+   <div class="field" id="returnWrap" style="display:none">
+    <label>Return</label>
+    <input id="returnDate" type="date">
+   </div>
+   <div class="field">
+    <label>Passengers</label>
+    <select id="passengers">
+     <option value="1">1 passenger</option>
+     <option value="2">2 passengers</option>
+     <option value="3">3 passengers</option>
+     <option value="4">4 passengers</option>
+     <option value="5">5 passengers</option>
+     <option value="6">6 passengers</option>
+     <option value="7">7 passengers</option>
+     <option value="8">8 passengers</option>
+     <option value="9">9 passengers</option>
+    </select>
+   </div>
+   <div class="field" id="classWrap">
+    <label id="classLabel">Bus type</label>
+    <select id="travelClass">
+     <option value="">Any type</option>
+     <option>AC Sleeper</option>
+     <option>Non-AC Sleeper</option>
+     <option>AC Seater</option>
+     <option>Non-AC Seater</option>
+     <option>Semi-Sleeper</option>
+    </select>
+   </div>
+   <div class="field" id="tripTypeWrap" style="display:none">
+    <label>Trip type</label>
+    <select id="tripType">
+     <option value="oneway">One way</option>
+     <option value="roundtrip">Round trip</option>
+    </select>
+   </div>
+   <div class="field" id="flightClassWrap" style="display:none">
+    <label>Cabin</label>
+    <select id="flightClass">
+     <option>Economy</option>
+     <option>Premium Economy</option>
+     <option>Business</option>
+     <option>First</option>
+    </select>
+   </div>
+  </div>
+
+  <datalist id="cities">
+   <option>Bengaluru</option><option>Hyderabad</option>
+   <option>Chennai</option><option>Mumbai</option>
+   <option>Delhi</option><option>Pune</option>
+   <option>Vijayawada</option><option>Kochi</option>
+   <option>Visakhapatnam</option><option>Goa</option>
+   <option>Kolkata</option><option>Ahmedabad</option>
+  </datalist>
+
+  <div class="search-actions">
+   <span class="hint" id="searchHint">Search connected bus inventory.</span>
+   <button class="primary" id="searchBtn">Search buses →</button>
+  </div>
+ </div>
+</section>
+
+<section class="sectionhead">
+ <div>
+  <h2 id="resultsTitle">Popular journeys</h2>
+  <p id="resultsSubtitle">Choose a travel mode and search your route.</p>
+ </div>
+ <div class="chips">
+  <span class="chip selected">India</span>
+  <span class="chip">Secure checkout</span>
+  <span class="chip">Booking support</span>
+ </div>
+</section>
+
+<div class="layout" id="resultsLayout">
+ <aside class="filters">
+  <h3>Refine search</h3>
+  <div class="filtergroup">
+   <strong>Departure time</strong>
+   <label><input type="checkbox" class="filter" value="morning"> Morning (6 AM–12 PM)</label>
+   <label><input type="checkbox" class="filter" value="afternoon"> Afternoon (12–6 PM)</label>
+   <label><input type="checkbox" class="filter" value="night"> Night (6 PM–6 AM)</label>
+  </div>
+  <div class="filtergroup">
+   <strong>Options</strong>
+   <label><input type="checkbox" id="nonstop"> Non-stop only (flights)</label>
+   <label><input type="checkbox" id="acOnly"> AC only (bus)</label>
+  </div>
+  <div class="filtergroup">
+   <strong>Sort by</strong>
+   <select id="sort" style="width:100%;background:#0b1322;color:white;border:1px solid var(--line);padding:10px;border-radius:9px">
+    <option value="recommended">Recommended</option>
+    <option value="price">Lowest price</option>
+    <option value="duration">Shortest duration</option>
+    <option value="departure">Departure time</option>
+   </select>
+  </div>
+  <button class="secondary" id="clearFilters">Clear filters</button>
+ </aside>
+
+ <section class="results">
+  <div class="resulttop">
+   <div>
+    <b id="resultCount">No search yet</b>
+    <div class="sub" id="routeSummary">Your search results will appear here.</div>
+   </div>
+   <select id="resultSort">
+    <option value="recommended">Recommended</option>
+    <option value="price">Lowest fare</option>
+    <option value="duration">Shortest journey</option>
+   </select>
+  </div>
+  <div id="resultList">
+   <div class="empty"><b>Your next trip starts here</b>Enter your route and travel date, then search.</div>
+  </div>
+ </section>
+</div>
+
+<section class="booking" id="bookingSection">
+ <div class="sectionhead">
+  <div>
+   <h2>Complete your booking</h2>
+   <p>Review the journey and enter traveller details.</p>
+  </div>
+ </div>
+
+ <div class="bookinggrid">
+  <div class="panel">
+   <div class="stepper">
+    <span class="step current">1 Traveller details</span>
+    <span class="step">2 Review</span>
+    <span class="step">3 Payment</span>
+   </div>
+
+   <h3>Passenger information</h3>
+
+   <form id="travellerForm">
+    <div class="formgrid">
+     <div class="field">
+      <label>Full name</label>
+      <input id="travellerName" required maxlength="80" placeholder="Name as on ID">
+     </div>
+     <div class="field">
+      <label>Age</label>
+      <input id="travellerAge" type="number" min="1" max="120" required placeholder="Age">
+     </div>
+     <div class="field">
+      <label>Mobile number</label>
+      <input id="travellerPhone" type="tel" pattern="[6-9][0-9]{9}" required placeholder="10-digit Indian mobile">
+     </div>
+     <div class="field">
+      <label>Email</label>
+      <input id="travellerEmail" type="email" required placeholder="name@example.com">
+     </div>
+     <div class="field full">
+      <div class="notice">
+       Enter traveller details exactly as required by the operating provider.
+       Additional ID or passenger fields may be required by a live provider.
+      </div>
+     </div>
+    </div>
+
+    <div class="search-actions">
+     <button type="button" class="secondary" id="backResults">Back to results</button>
+     <button class="primary" type="submit">Review booking →</button>
+    </div>
+   </form>
+
+   <!-- COMPLETE REVIEW AND PAYMENT SECTION -->
+   <div id="reviewPanel" style="display:none">
+
+    <h3>Review your journey</h3>
+
+    <div id="reviewDetails" class="notice"></div>
+
+    <div class="notice">
+     <strong>Fare summary</strong>
+     <div id="paymentFareSummary"></div>
+    </div>
+
+    <h3 style="margin-top:22px">Choose payment method</h3>
+
+    <div class="payment-methods">
+
+     <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="UPI" checked>
+      <span>
+       <strong>UPI</strong>
+       <small>Google Pay · PhonePe · Paytm · BHIM</small>
+      </span>
+     </label>
+
+     <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="CARD">
+      <span>
+       <strong>Credit / Debit Card</strong>
+       <small>Visa · Mastercard · RuPay</small>
+      </span>
+     </label>
+
+     <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="NETBANKING">
+      <span>
+       <strong>Net Banking</strong>
+       <small>Pay through your bank</small>
+      </span>
+     </label>
+
+     <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="WALLET">
+      <span>
+       <strong>Wallets</strong>
+       <small>Wallets supported by the payment gateway</small>
+      </span>
+     </label>
+
+    </div>
+
+    <div class="notice">
+     <strong>Secure payment</strong>
+     <p>
+      Payments will be processed through the configured payment gateway.
+      Your booking will be confirmed only after the backend verifies payment
+      and the travel provider confirms the reservation.
+      This page does not collect card or UPI credentials.
+     </p>
+    </div>
+
+    <button class="secondary" id="editTraveller" type="button">
+     Edit passenger details
+    </button>
+
+    <button class="primary" id="payNowBtn" type="button">
+     Continue to secure payment →
+    </button>
+
+    <div id="paymentMessage" class="notice" style="display:none"></div>
+
+   </div>
+  </div>
+
+  <aside class="panel">
+   <h3>Fare summary</h3>
+   <div id="fareSummary" class="notice">Select a result to see the fare breakdown.</div>
+   <div class="summaryline"><span>Support</span><b>HEMANTH Help</b></div>
+   <div class="summaryline"><span>Payment</span><b>Secure gateway</b></div>
+   <p class="sub">Final fare, taxes, convenience fees and cancellation terms are supplied by the booking provider before payment.</p>
+  </aside>
+ </div>
+</section>
+
+<section class="sectionhead">
+ <div>
+  <h2>Travel with clarity</h2>
+  <p>Real inventory and ticket issuance require authorised operator connections.</p>
+ </div>
+</section>
+
+<div class="chips" style="margin-bottom:30px">
+ <span class="chip">Bus operator API</span>
+ <span class="chip">Railway authorised partner API</span>
+ <span class="chip">Airline / GDS API</span>
+ <span class="chip">Payment gateway</span>
+ <span class="chip">Verified webhooks</span>
+ <span class="chip">Customer support</span>
+</div>
+</main>
+
+<footer class="footer">
+ <div class="wrap">
+  © <span id="year"></span> HEMANTH Travel. Independent travel platform.
+  Provider fares, availability, schedules and rules are authoritative.
+ </div>
+</footer>
+
+<div class="modalback" id="modal">
+ <div class="modal">
+  <div class="modalhead">
+   <h2 id="modalTitle">My Bookings</h2>
+   <button class="close" id="closeModal">×</button>
+  </div>
+  <div id="modalBody"></div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = {
+ baseUrl:"http://localhost:8085",
+ busSearch:"/api/bus/search",
+ trainSearch:"/api/trains/search",
+ flightSearch:"/api/flights/search",
+ myBookings:"/api/bookings/me",
+ bookingCreate:"/api/bookings",
+ tracking:"/api/tracking/public/"
+};
+
+const $ = id => document.getElementById(id);
+
+let mode="bus";
+let results=[];
+let selected=null;
+let traveller=null;
+let lastSearch=null;
+
+const today=new Date();
+today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+
+$("depart").min=today.toISOString().slice(0,10);
+$("depart").value=$("depart").min;
+$("returnDate").min=$("depart").min;
+$("year").textContent=new Date().getFullYear();
+
+function endpoint(path){
+ return API.baseUrl.replace(/\/$/,"")+path;
+}
+
+function toast(msg){
+ $("toast").textContent=msg;
+ $("toast").classList.add("show");
+ setTimeout(()=>$("toast").classList.remove("show"),4200);
+}
+
+function escapeHtml(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function setMode(next){
+ mode=next;
+
+ document.querySelectorAll(".tab").forEach(b=>{
+  b.classList.toggle("active",b.dataset.mode===mode);
+ });
+
+ $("returnWrap").style.display=
+  (mode==="flight" && $("tripType").value==="roundtrip")?"block":"none";
+
+ $("tripTypeWrap").style.display=mode==="flight"?"block":"none";
+ $("flightClassWrap").style.display=mode==="flight"?"block":"none";
+ $("classWrap").style.display=mode==="flight"?"none":"block";
+
+ $("classLabel").textContent=mode==="bus"?"Bus type":"Train class";
+
+ $("travelClass").innerHTML=mode==="bus"
+ ? '<option value="">Any type</option><option>AC Sleeper</option><option>Non-AC Sleeper</option><option>AC Seater</option><option>Non-AC Seater</option><option>Semi-Sleeper</option>'
+ : '<option value="">Any class</option><option>1A</option><option>2A</option><option>3A</option><option>3E</option><option>SL</option><option>CC</option><option>EC</option>';
+
+ $("searchBtn").textContent="Search "+(mode==="flight"?"flights":mode==="train"?"trains":"buses")+" →";
+
+ $("searchHint").textContent=mode==="bus"
+ ? "Search connected bus inventory."
+ : mode==="train"
+ ? "Rail search requires an authorised railway API connection."
+ : "Flight search requires an airline or GDS API connection.";
+
+ $("resultsTitle").textContent=mode==="bus"?"Bus journeys":mode==="train"?"Train journeys":"Flight options";
+ $("resultsSubtitle").textContent="Search provider inventory for your route.";
+ $("resultList").innerHTML='<div class="empty"><b>Ready when you are</b>Enter route and date, then search.</div>';
+
+ results=[];
+ selected=null;
+ $("resultCount").textContent="No search yet";
+ $("bookingSection").classList.remove("show");
+}
+
+document.querySelectorAll(".tab").forEach(b=>{
+ b.addEventListener("click",()=>setMode(b.dataset.mode));
+});
+
+$("tripType").addEventListener("change",()=>{
+ $("returnWrap").style.display=
+  (mode==="flight" && $("tripType").value==="roundtrip")?"block":"none";
+});
+
+$("searchBtn").addEventListener("click",search);
+
+async function search(){
+
+ const from=$("from").value.trim();
+ const to=$("to").value.trim();
+ const date=$("depart").value;
+
+ if(!from||!to||!date){
+  toast("Enter origin, destination and departure date.");
+  return;
+ }
+
+ if(from.toLowerCase()===to.toLowerCase()){
+  toast("Origin and destination must be different.");
+  return;
+ }
+
+ if(date<$("depart").min){
+  toast("Choose today or a future date.");
+  return;
+ }
+
+ if(mode==="flight" && $("tripType").value==="roundtrip"
+ && (!$("returnDate").value||$("returnDate").value<date)){
+  toast("Return date must be on or after departure.");
+  return;
+ }
+
+ lastSearch={
+  from,to,date,
+  passengers:Number($("passengers").value),
+  mode,
+  returnDate:$("returnDate").value,
+  tripType:$("tripType").value,
+  travelClass:mode==="flight"?$("flightClass").value:$("travelClass").value
+ };
+
+ $("searchBtn").disabled=true;
+ $("searchBtn").textContent="Searching…";
+ $("resultList").innerHTML='<div class="empty">Contacting HEMANTH booking service…</div>';
+
+ try{
+
+  const path=mode==="bus"?API.busSearch:
+             mode==="train"?API.trainSearch:API.flightSearch;
+
+  const url=new URL(endpoint(path),location.origin);
+
+  Object.entries({
+   from,to,date,
+   passengers:lastSearch.passengers,
+   returnDate:lastSearch.returnDate,
+   tripType:lastSearch.tripType,
+   class:lastSearch.travelClass,
+   cabin:lastSearch.travelClass
+  }).forEach(([k,v])=>{
+   if(v!==undefined&&v!==null&&v!==""){
+    url.searchParams.set(k,v);
+   }
+  });
+
+  const res=await fetch(url.toString(),{
+   headers:{"Accept":"application/json"},
+   credentials:"include"
+  });
+
+  const raw=await res.text();
+  let data;
+
+  try{data=raw?JSON.parse(raw):{}}
+  catch{data={message:raw}}
+
+  if(!res.ok){
+   throw new Error(data.message||data.error||`Booking API returned HTTP ${res.status}.`);
+  }
+
+  results=normalise(data,mode);
+
+  $("routeSummary").textContent=
+   `${from} → ${to} • ${new Date(date+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})} • ${lastSearch.passengers} passenger(s)`;
+
+  renderResults();
+
+ }catch(e){
+
+  results=[];
+  $("resultCount").textContent="Search unavailable";
+  $("routeSummary").textContent=`${from} → ${to}`;
+
+  $("resultList").innerHTML=
+   `<div class="notice"><strong>We couldn't retrieve live ${mode} results.</strong><br>${escapeHtml(e.message)}<p class="sub">Bus search uses your existing Order Service. Train and flight APIs require provider integrations.</p></div>`;
+
+ }finally{
+
+  $("searchBtn").disabled=false;
+  $("searchBtn").textContent="Search "+(mode==="flight"?"flights":mode==="train"?"trains":"buses")+" →";
+
+ }
+}
+
+function normalise(data,type){
+
+ let arr=Array.isArray(data)?data:
+  (data.results||data.content||data.trips||data.buses||data.trains||data.flights||data.data||[]);
+
+ if(!Array.isArray(arr))return[];
+
+ return arr.map((x,i)=>({
+
+  raw:x,
+
+  id:String(x.id||x.tripId||x.serviceId||x.flightNumber||x.trainNumber||i),
+
+  name:x.operatorName||x.operator||x.airlineName||x.airline||x.trainName||x.name||x.serviceName||"Travel provider",
+
+  code:x.busNumber||x.flightNumber||x.trainNumber||x.code||"",
+
+  fromTime:x.departureTime||x.departure||x.departureDateTime||x.startTime||"",
+
+  toTime:x.arrivalTime||x.arrival||x.arrivalDateTime||x.endTime||"",
+
+  duration:x.duration||x.travelDuration||"",
+
+  price:Number(
+   x.totalFare??x.fare??x.price??x.amount??
+   (x.farePaise!==undefined?Number(x.farePaise)/100:0)
+  ),
+
+  currency:x.currency||"INR",
+
+  className:x.busType||x.coachClass||x.travelClass||x.cabin||"",
+
+  seats:x.availableSeats??x.seatsAvailable??x.availability??"",
+
+  stops:x.stops??x.stopCount??"",
+
+  rating:x.rating??"",
+
+  bookable:x.bookable===true||x.available===true||x.status==="AVAILABLE",
+
+  bookingUrl:x.bookingUrl||"",
+
+  trackingCode:x.trackingCode||""
+
+ }));
+}
+
+function timeText(v){
+ if(!v)return"Time by provider";
+ let d=new Date(v);
+ return isNaN(d)?String(v):d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+}
+
+function renderResults(){
+
+ const filtered=results.filter(x=>{
+
+  if($("acOnly").checked&&mode==="bus"&&!/ac/i.test(x.className))return false;
+
+  if($("nonstop").checked&&mode==="flight"&&Number(x.stops)>0)return false;
+
+  return true;
+
+ });
+
+ const sort=$("resultSort").value||$("sort").value;
+
+ filtered.sort((a,b)=>
+  sort==="price"?a.price-b.price:
+  sort==="departure"?String(a.fromTime).localeCompare(String(b.fromTime)):
+  sort==="duration"?String(a.duration).localeCompare(String(b.duration)):0
+ );
+
+ $("resultCount").textContent=`${filtered.length} result(s)`;
+ $("resultList").innerHTML="";
+
+ if(!filtered.length){
+  $("resultList").innerHTML='<div class="empty"><b>No matching journeys</b>Try changing your search or filters.</div>';
+  return;
+ }
+
+ filtered.forEach(x=>{
+
+  const card=document.createElement("article");
+  card.className="tripcard";
+
+  const fare=x.price>0
+   ?new Intl.NumberFormat("en-IN",{style:"currency",currency:x.currency,maximumFractionDigits:0}).format(x.price)
+   :"Fare from provider";
+
+  card.innerHTML=`
+   <div>
+    <div class="tripname">${escapeHtml(x.name)} ${x.code?`<span class="sub">• ${escapeHtml(x.code)}</span>`:""}</div>
+    <div class="sub">${escapeHtml(x.className||(mode==="bus"?"Bus service":mode==="train"?"Train service":"Airline service"))} ${x.rating?`• ★ ${escapeHtml(x.rating)}`:""}</div>
+
+    <div class="route">
+     <div>
+      <div class="time">${escapeHtml(timeText(x.fromTime))}</div>
+      <div class="sub">${escapeHtml(lastSearch.from)}</div>
+     </div>
+     <div class="routebar"></div>
+     <div>
+      <div class="time">${escapeHtml(timeText(x.toTime))}</div>
+      <div class="sub">${escapeHtml(lastSearch.to)}</div>
+     </div>
+    </div>
+
+    <div class="sub">
+     ${x.duration?escapeHtml(x.duration)+" • ":""}
+     ${x.seats!==""?escapeHtml(String(x.seats))+" availability • ":""}
+     ${mode==="flight"?(Number(x.stops)===0?"Non-stop":`${escapeHtml(String(x.stops))} stop(s)`):"Provider availability"}
+    </div>
+   </div>
+
+   <div>
+    <div class="price">${escapeHtml(fare)}<small>per passenger / provider fare</small></div>
+    <div class="cardactions">
+     <button class="primary choose">View & continue</button>
+    </div>
+   </div>`;
+
+  card.querySelector(".choose").addEventListener("click",()=>selectTrip(x));
+  $("resultList").appendChild(card);
+
+ });
+}
+
+function selectTrip(x){
+
+ selected=x;
+ traveller=null;
+
+ $("bookingSection").classList.add("show");
+ $("reviewPanel").style.display="none";
+ $("travellerForm").style.display="block";
+
+ $("fareSummary").innerHTML=`
+  <div class="summaryline">
+   <span>Provider fare</span>
+   <b>${x.price>0?new Intl.NumberFormat("en-IN",{style:"currency",currency:x.currency,maximumFractionDigits:0}).format(x.price):"Not supplied"}</b>
+  </div>
+  <div class="summaryline">
+   <span>Passengers</span><b>${lastSearch.passengers}</b>
+  </div>
+  <div class="summaryline">
+   <span>Route</span><b>${escapeHtml(lastSearch.from)} → ${escapeHtml(lastSearch.to)}</b>
+  </div>
+  <p class="sub">Taxes and fees are subject to provider confirmation.</p>`;
+
+ $("bookingSection").scrollIntoView({behavior:"smooth"});
+}
+
+$("travellerForm").addEventListener("submit",e=>{
+
+ e.preventDefault();
+ if(!selected)return;
+
+ traveller={
+  name:$("travellerName").value.trim(),
+  age:Number($("travellerAge").value),
+  phone:$("travellerPhone").value.trim(),
+  email:$("travellerEmail").value.trim()
+ };
+
+ $("reviewDetails").innerHTML=`
+  <b>${escapeHtml(selected.name)}</b><br>
+  ${escapeHtml(lastSearch.from)} → ${escapeHtml(lastSearch.to)}<br>
+  ${escapeHtml(lastSearch.date)}<br><br>
+  <b>Lead traveller</b><br>
+  ${escapeHtml(traveller.name)} • ${traveller.age} years<br>
+  ${escapeHtml(traveller.phone)} • ${escapeHtml(traveller.email)}<br><br>
+  <span class="status">Ready for provider booking integration</span>`;
+
+ const fareText=selected.price>0
+  ?new Intl.NumberFormat("en-IN",{style:"currency",currency:selected.currency,maximumFractionDigits:0}).format(selected.price)
+  :"Fare not supplied by provider";
+
+ $("paymentFareSummary").innerHTML=`
+  <div class="summaryline">
+   <span>Provider fare (per passenger)</span><b>${escapeHtml(fareText)}</b>
+  </div>
+  <div class="summaryline">
+   <span>Passengers</span><b>${lastSearch.passengers}</b>
+  </div>
+  <div class="summaryline">
+   <span>Payment method</span><b id="chosenPaymentLabel">UPI</b>
+  </div>
+  <p class="sub">Final taxes and fees must be confirmed by the booking provider.</p>`;
+
+ document.querySelectorAll('input[name="paymentMethod"]').forEach(r=>{
+  r.addEventListener("change",()=>{
+   const out=$("chosenPaymentLabel");
+   if(out){
+    out.textContent=document.querySelector('input[name="paymentMethod"]:checked')?.value||"UPI";
+   }
+  });
+ });
+
+ $("paymentMessage").style.display="none";
+ $("travellerForm").style.display="none";
+ $("reviewPanel").style.display="block";
+ $("reviewPanel").scrollIntoView({behavior:"smooth"});
+
+});
+
+$("payNowBtn").addEventListener("click",()=>{
+
+ const method=document.querySelector('input[name="paymentMethod"]:checked')?.value||"UPI";
+
+ $("paymentMessage").style.display="block";
+
+ $("paymentMessage").innerHTML=`
+  <strong>Payment gateway connection required.</strong><br>
+  You selected ${escapeHtml(method)}.
+  No payment has been taken and no booking has been confirmed.
+  We must connect this button to your HEMANTH Payment Service and
+  verify the gateway webhook before enabling real payments.
+ `;
+
+});
+
+$("editTraveller").addEventListener("click",()=>{
+ $("reviewPanel").style.display="none";
+ $("travellerForm").style.display="block";
+});
+
+$("backResults").addEventListener("click",()=>{
+ $("resultsLayout").scrollIntoView({behavior:"smooth"});
+});
+
+$("clearFilters").addEventListener("click",()=>{
+ document.querySelectorAll(".filter,#nonstop,#acOnly").forEach(x=>x.checked=false);
+ $("sort").value="recommended";
+ $("resultSort").value="recommended";
+ renderResults();
+});
+
+$("sort").addEventListener("change",()=>{
+ $("resultSort").value=$("sort").value;
+ renderResults();
+});
+
+$("resultSort").addEventListener("change",()=>{
+ $("sort").value=$("resultSort").value;
+ renderResults();
+});
+
+document.querySelectorAll(".filter,#nonstop,#acOnly").forEach(x=>{
+ x.addEventListener("change",renderResults);
+});
+
+$("myBookingsBtn").addEventListener("click",()=>{
+ showModal(
+  "My Bookings",
+  '<div class="notice">Sign in to HEMANTH to view your confirmed bookings. The authenticated booking-history API is not yet configured on this page.</div><button class="secondary" id="loadBookings">Try booking history API</button>'
+ );
+
+ $("loadBookings").addEventListener("click",loadBookings);
+});
+
+async function loadBookings(){
+
+ try{
+
+  const r=await fetch(endpoint(API.myBookings),{
+   credentials:"include",
+   headers:{"Accept":"application/json"}
+  });
+
+  if(!r.ok)throw Error(`HTTP ${r.status}: sign-in or booking-history integration is required.`);
+
+  const d=await r.json();
+  const a=Array.isArray(d)?d:(d.bookings||d.data||[]);
+
+  $("modalBody").innerHTML=a.length
+   ?a.map(b=>`
+    <div class="notice">
+     <b>${escapeHtml(b.providerName||b.operator||b.airline||b.trainName||"Booking")}</b><br>
+     ${escapeHtml(b.bookingReference||b.pnr||b.ticketNumber||"Reference unavailable")}<br>
+     ${escapeHtml(b.status||"Status pending")}
+    </div>`).join("")
+   :'<div class="empty">No bookings found.</div>';
+
+ }catch(e){
+
+  $("modalBody").innerHTML=
+   `<div class="notice"><strong>Booking history unavailable.</strong><br>${escapeHtml(e.message)}</div>`;
+
+ }
+
+}
+
+$("apiStatusBtn").addEventListener("click",async()=>{
+
+ showModal("Service connection",'<div class="notice">Checking the existing bus-search API…</div>');
+
+ try{
+
+  const r=await fetch(
+   endpoint(API.busSearch)+"?from=Bengaluru&to=Hyderabad&date="+encodeURIComponent($("depart").value)+"&passengers=1",
+   {headers:{"Accept":"application/json"}}
+  );
+
+  $("modalBody").innerHTML=`
+   <div class="notice">
+    <b>Bus API response: HTTP ${r.status}</b><br>
+    ${r.ok?"Order Service endpoint is reachable.":"Endpoint responded but may require configuration or valid query parameters."}
+   </div>
+   <div class="notice">
+    <b>Train API</b><br>
+    Configured path: ${escapeHtml(API.trainSearch)} — provider connection not verified.
+   </div>
+   <div class="notice">
+    <b>Flight API</b><br>
+    Configured path: ${escapeHtml(API.flightSearch)} — provider connection not verified.
+   </div>`;
+
+ }catch(e){
+
+  $("modalBody").innerHTML=
+   `<div class="notice">Bus API connection failed: ${escapeHtml(e.message)}</div>`;
+
+ }
+
+});
+
+function showModal(title,body){
+ $("modalTitle").textContent=title;
+ $("modalBody").innerHTML=body;
+ $("modal").classList.add("show");
+}
+
+$("closeModal").addEventListener("click",()=>{
+ $("modal").classList.remove("show");
+});
+
+$("modal").addEventListener("click",e=>{
+ if(e.target===$("modal")){
+  $("modal").classList.remove("show");
+ }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,3451 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HEMANTH | Food Delivery</title>
+
+
+
+<style>
+
+:root {
+
+    --red: #e94b35;
+
+    --dark: #202124;
+
+    --muted: #777;
+
+    --bg: #fafafa;
+
+    --green: #16834a;
+
+    --border: #eee;
+
+}
+
+
+
+* { box-sizing: border-box; }
+
+
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: var(--bg);
+
+    color: var(--dark);
+
+}
+
+
+
+button, input, select { font: inherit; }
+
+button { cursor: pointer; }
+
+
+
+a { text-decoration: none; color: inherit; }
+
+
+
+.topbar {
+
+    background: white;
+
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 20;
+
+}
+
+
+
+.top-inner {
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    padding: 14px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+}
+
+
+
+.logo {
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    color: var(--red);
+
+    white-space: nowrap;
+
+}
+
+
+
+.logo span { color: #252525; }
+
+
+
+.location-box {
+
+    min-width: 190px;
+
+}
+
+
+
+.location-box label {
+
+    display: block;
+
+    font-size: 10px;
+
+    color: var(--muted);
+
+    margin-bottom: 5px;
+
+}
+
+
+
+.location-box select {
+
+    width: 100%;
+
+    border: 0;
+
+    outline: 0;
+
+    background: white;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+}
+
+
+
+.search-box {
+
+    flex: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    background: #f4f4f4;
+
+    border: 1px solid #eee;
+
+    border-radius: 10px;
+
+    padding: 0 13px;
+
+}
+
+
+
+.search-box span { font-size: 19px; }
+
+
+
+.search-box input {
+
+    width: 100%;
+
+    border: 0;
+
+    outline: 0;
+
+    background: transparent;
+
+    padding: 13px 10px;
+
+    font-size: 13px;
+
+}
+
+
+
+.top-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+}
+
+
+
+.top-actions button {
+
+    background: transparent;
+
+    border: 0;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+}
+
+
+
+.cart-top {
+
+    color: var(--red);
+
+}
+
+
+
+.cart-count {
+
+    display: inline-grid;
+
+    place-items: center;
+
+    background: var(--red);
+
+    color: white;
+
+    width: 20px;
+
+    height: 20px;
+
+    border-radius: 50%;
+
+    font-size: 11px;
+
+    margin-left: 4px;
+
+}
+
+
+
+.container {
+
+    max-width: 1250px;
+
+    width: calc(100% - 40px);
+
+    margin: 26px auto;
+
+}
+
+
+
+.breadcrumb {
+
+    color: #888;
+
+    font-size: 12px;
+
+    margin-bottom: 22px;
+
+}
+
+
+
+.hero {
+
+    border-radius: 18px;
+
+    min-height: 260px;
+
+    padding: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    overflow: hidden;
+
+    background:
+
+      linear-gradient(90deg,rgba(25,15,10,.88),rgba(25,15,10,.3)),
+
+      url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1500&q=85")
+
+      center/cover;
+
+    color: white;
+
+}
+
+
+
+.hero-content { max-width: 550px; }
+
+
+
+.hero-tag {
+
+    display: inline-block;
+
+    background: var(--red);
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+}
+
+
+
+.hero h1 {
+
+    font-size: clamp(30px,5vw,48px);
+
+    margin: 16px 0 10px;
+
+    line-height: 1.1;
+
+}
+
+
+
+.hero p {
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #f1eeee;
+
+}
+
+
+
+.hero button {
+
+    border: 0;
+
+    border-radius: 8px;
+
+    padding: 12px 18px;
+
+    background: white;
+
+    color: var(--red);
+
+    font-weight: bold;
+
+    margin-top: 8px;
+
+}
+
+
+
+.section { margin-top: 35px; }
+
+
+
+.section-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+}
+
+
+
+.section-heading h2 {
+
+    font-size: 23px;
+
+    margin: 0;
+
+}
+
+
+
+.section-heading p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin: 6px 0 0;
+
+}
+
+
+
+.city-tabs {
+
+    display: flex;
+
+    gap: 9px;
+
+    flex-wrap: wrap;
+
+    margin: 22px 0;
+
+}
+
+
+
+.city-tab {
+
+    border: 1px solid #ddd;
+
+    background: white;
+
+    border-radius: 25px;
+
+    padding: 10px 17px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+
+
+.city-tab.active {
+
+    background: var(--red);
+
+    color: white;
+
+    border-color: var(--red);
+
+}
+
+
+
+.categories {
+
+    display: grid;
+
+    grid-template-columns: repeat(8,1fr);
+
+    gap: 14px;
+
+}
+
+
+
+.category {
+
+    border: 0;
+
+    background: white;
+
+    border-radius: 13px;
+
+    padding: 12px 6px;
+
+    text-align: center;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,.035);
+
+    transition: .2s;
+
+}
+
+
+
+.category:hover,
+
+.category.active {
+
+    outline: 2px solid var(--red);
+
+}
+
+
+
+.category img {
+
+    width: 76px;
+
+    height: 76px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+}
+
+
+
+.category span {
+
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    margin-top: 9px;
+
+}
+
+
+
+.filter-bar {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin: 20px 0;
+
+}
+
+
+
+.filter-bar select,
+
+.filter-bar button {
+
+    background: white;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    padding: 10px 13px;
+
+    font-size: 12px;
+
+}
+
+
+
+.filter-bar button.active {
+
+    background: #fff0ed;
+
+    border-color: var(--red);
+
+    color: var(--red);
+
+}
+
+
+
+.restaurant-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,minmax(0,1fr));
+
+    gap: 22px;
+
+}
+
+
+
+.restaurant-card {
+
+    background: white;
+
+    border: 1px solid #eee;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    transition: .2s;
+
+    cursor: pointer;
+
+}
+
+
+
+.restaurant-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.09);
+
+}
+
+
+
+.restaurant-photo {
+
+    height: 205px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #eee;
+
+}
+
+
+
+.restaurant-photo img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: .3s;
+
+}
+
+
+
+.restaurant-card:hover .restaurant-photo img {
+
+    transform: scale(1.04);
+
+}
+
+
+
+.offer {
+
+    position: absolute;
+
+    bottom: 12px;
+
+    left: 12px;
+
+    background: #2563a8;
+
+    color: white;
+
+    padding: 6px 9px;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    border-radius: 5px;
+
+}
+
+
+
+.restaurant-info { padding: 15px; }
+
+
+
+.restaurant-title {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    align-items: start;
+
+}
+
+
+
+.restaurant-title h3 {
+
+    margin: 0;
+
+    font-size: 17px;
+
+}
+
+
+
+.rating {
+
+    background: var(--green);
+
+    color: white;
+
+    padding: 5px 7px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+}
+
+
+
+.restaurant-info p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin: 9px 0;
+
+}
+
+
+
+.restaurant-meta {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    border-top: 1px solid #eee;
+
+    padding-top: 11px;
+
+    color: #555;
+
+    font-size: 11px;
+
+}
+
+
+
+.restaurant-meta a {
+
+    color: #2563a8;
+
+    font-weight: bold;
+
+}
+
+
+
+.restaurant-meta a:hover { text-decoration: underline; }
+
+
+
+.no-results {
+
+    grid-column: 1/-1;
+
+    padding: 45px;
+
+    text-align: center;
+
+    color: #777;
+
+    background: white;
+
+    border-radius: 12px;
+
+}
+
+
+
+.footer {
+
+    background: #202124;
+
+    color: white;
+
+    padding: 30px 20px;
+
+    margin-top: 60px;
+
+}
+
+
+
+.footer-inner {
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+}
+
+
+
+.footer p {
+
+    color: #bbb;
+
+    font-size: 12px;
+
+}
+
+
+
+/* MENU MODAL */
+
+
+
+.overlay {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,.55);
+
+    z-index: 50;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 15px;
+
+}
+
+
+
+.overlay.show { display: flex; }
+
+
+
+.modal {
+
+    background: white;
+
+    width: 100%;
+
+    max-width: 850px;
+
+    max-height: 92vh;
+
+    overflow-y: auto;
+
+    border-radius: 16px;
+
+    position: relative;
+
+}
+
+
+
+.modal-header {
+
+    padding: 20px;
+
+    border-bottom: 1px solid #eee;
+
+    position: sticky;
+
+    top: 0;
+
+    background: white;
+
+    z-index: 2;
+
+}
+
+
+
+.close {
+
+    float: right;
+
+    border: 0;
+
+    background: #f3f3f3;
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 50%;
+
+    font-size: 20px;
+
+}
+
+
+
+.modal-header h2 {
+
+    margin: 0 0 7px;
+
+    font-size: 22px;
+
+}
+
+
+
+.modal-header p {
+
+    margin: 0;
+
+    color: #777;
+
+    font-size: 12px;
+
+}
+
+
+
+.menu-list { padding: 5px 20px 20px; }
+
+
+
+.menu-item {
+
+    display: grid;
+
+    grid-template-columns: 1fr 125px;
+
+    gap: 15px;
+
+    align-items: center;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid #eee;
+
+}
+
+
+
+.menu-item h4 {
+
+    margin: 0 0 7px;
+
+    font-size: 15px;
+
+}
+
+
+
+.menu-item p {
+
+    color: #777;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    margin: 6px 0;
+
+}
+
+
+
+.menu-price {
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+}
+
+
+
+.menu-photo {
+
+    width: 125px;
+
+    height: 100px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+}
+
+
+
+.add-btn {
+
+    border: 1px solid var(--green);
+
+    color: var(--green);
+
+    background: white;
+
+    padding: 8px 15px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    margin-top: 8px;
+
+}
+
+
+
+.add-btn:hover {
+
+    background: var(--green);
+
+    color: white;
+
+}
+
+
+
+.cart-overlay {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 60;
+
+    background: rgba(0,0,0,.5);
+
+    justify-content: flex-end;
+
+}
+
+
+
+.cart-overlay.show { display: flex; }
+
+
+
+.cart-panel {
+
+    width: 100%;
+
+    max-width: 440px;
+
+    background: white;
+
+    height: 100%;
+
+    overflow-y: auto;
+
+    padding: 22px;
+
+}
+
+
+
+.cart-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 1px solid #eee;
+
+    padding-bottom: 15px;
+
+}
+
+
+
+.cart-header h2 { margin: 0; }
+
+
+
+.cart-empty {
+
+    text-align: center;
+
+    padding: 55px 10px;
+
+    color: #777;
+
+}
+
+
+
+.cart-item {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #eee;
+
+}
+
+
+
+.cart-item h4 {
+
+    margin: 0 0 6px;
+
+    font-size: 13px;
+
+}
+
+
+
+.cart-item p {
+
+    margin: 0;
+
+    color: #777;
+
+    font-size: 12px;
+
+}
+
+
+
+.quantity-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 8px;
+
+}
+
+
+
+.quantity-controls button {
+
+    width: 25px;
+
+    height: 25px;
+
+    border: 1px solid #ddd;
+
+    background: white;
+
+    border-radius: 5px;
+
+}
+
+
+
+.cart-total {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-weight: bold;
+
+    padding: 18px 0;
+
+    border-top: 1px solid #eee;
+
+}
+
+
+
+.primary-btn {
+
+    width: 100%;
+
+    border: 0;
+
+    background: var(--red);
+
+    color: white;
+
+    border-radius: 9px;
+
+    padding: 13px;
+
+    font-weight: bold;
+
+}
+
+
+
+.secondary-btn {
+
+    width: 100%;
+
+    border: 1px solid #ddd;
+
+    background: white;
+
+    border-radius: 9px;
+
+    padding: 12px;
+
+    font-weight: bold;
+
+    margin-top: 9px;
+
+}
+
+
+
+.checkout-overlay {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 70;
+
+    background: rgba(0,0,0,.55);
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 15px;
+
+}
+
+
+
+.checkout-overlay.show { display: flex; }
+
+
+
+.checkout-modal {
+
+    width: 100%;
+
+    max-width: 550px;
+
+    max-height: 92vh;
+
+    overflow-y: auto;
+
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 24px;
+
+}
+
+
+
+.checkout-modal h2 { margin-top: 0; }
+
+
+
+.form-group { margin: 14px 0; }
+
+
+
+.form-group label {
+
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    margin-bottom: 7px;
+
+}
+
+
+
+.form-group input,
+
+.form-group textarea,
+
+.form-group select {
+
+    width: 100%;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    padding: 11px;
+
+    outline: none;
+
+}
+
+
+
+.form-group input:focus,
+
+.form-group textarea:focus,
+
+.form-group select:focus {
+
+    border-color: var(--red);
+
+}
+
+
+
+.payment-options {
+
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 10px;
+
+    margin: 15px 0;
+
+}
+
+
+
+.payment-option {
+
+    border: 1px solid #ddd;
+
+    border-radius: 9px;
+
+    padding: 13px 8px;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+}
+
+
+
+.payment-option.active {
+
+    border-color: var(--red);
+
+    background: #fff4f1;
+
+    color: var(--red);
+
+}
+
+
+
+.demo-note {
+
+    background: #fff8e8;
+
+    color: #856404;
+
+    padding: 11px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+}
+
+
+
+.order-success {
+
+    display: none;
+
+    text-align: center;
+
+    padding: 30px 15px;
+
+}
+
+
+
+.order-success.show { display: block; }
+
+
+
+.success-icon {
+
+    width: 65px;
+
+    height: 65px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #e8f7ed;
+
+    color: var(--green);
+
+    font-size: 30px;
+
+    margin: 0 auto 15px;
+
+}
+
+
+
+@media(max-width:900px) {
+
+    .categories { grid-template-columns: repeat(4,1fr); }
+
+    .restaurant-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+    .top-inner { flex-wrap: wrap; }
+
+    .search-box { order: 3; flex-basis: 100%; }
+
+}
+
+
+
+@media(max-width:600px) {
+
+    .restaurant-grid { grid-template-columns: 1fr; }
+
+    .hero { padding: 25px; min-height: 230px; }
+
+    .categories { grid-template-columns: repeat(4,1fr); gap: 8px; }
+
+    .category img { width: 58px; height: 58px; }
+
+    .top-inner { gap: 12px; }
+
+    .location-box { min-width: 130px; }
+
+    .payment-options { grid-template-columns: 1fr; }
+
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<header class="topbar">
+
+    <div class="top-inner">
+
+        <a class="logo" href="/marketplace.html">HEMANTH<span>.</span></a>
+
+
+
+        <div class="location-box">
+
+            <label>DELIVERY LOCATION</label>
+
+            <select id="citySelect">
+
+                <option value="Bengaluru">Bengaluru</option>
+
+                <option value="Hyderabad">Hyderabad</option>
+
+            </select>
+
+        </div>
+
+
+
+        <div class="search-box">
+
+            <span>⌕</span>
+
+            <input id="searchInput" type="text" placeholder="Search restaurants or food...">
+
+        </div>
+
+
+
+        <div class="top-actions">
+
+            <button onclick="showOrders()">My Orders</button>
+
+            <button class="cart-top" onclick="openCart()">
+
+                🛒 Cart <span class="cart-count" id="cartCount">0</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<main class="container">
+
+    <div class="breadcrumb">
+
+        <a href="/marketplace.html">Marketplace</a> / Restaurants
+
+    </div>
+
+
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">HEMANTH FOOD</span>
+
+            <h1>Good food.<br>Good mood.</h1>
+
+            <p>
+
+                Discover popular restaurants, explore delicious menus,
+
+                and order your favourite meals from Bengaluru and Hyderabad.
+
+            </p>
+
+            <button onclick="document.getElementById('restaurantSection').scrollIntoView({behavior:'smooth'})">
+
+                Explore Restaurants
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Choose your city</h2>
+
+                <p>Explore demo restaurants in your preferred city.</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="city-tabs">
+
+            <button class="city-tab active" data-city="Bengaluru">Bengaluru</button>
+
+            <button class="city-tab" data-city="Hyderabad">Hyderabad</button>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>What's on your mind?</h2>
+
+                <p>Choose a food category to explore.</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="categories" id="categories"></div>
+
+    </section>
+
+
+
+    <section class="section" id="restaurantSection">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Restaurants</h2>
+
+                <p id="restaurantSubtitle">Popular places around Bengaluru</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="filter-bar">
+
+            <select id="areaFilter">
+
+                <option value="All">All Areas</option>
+
+            </select>
+
+
+
+            <select id="priceFilter">
+
+                <option value="All">All Prices</option>
+
+                <option value="Budget">Budget</option>
+
+                <option value="Moderate">Moderate</option>
+
+                <option value="Premium">Premium</option>
+
+            </select>
+
+
+
+            <button id="vegFilter">🟢 Pure Veg</button>
+
+            <button id="clearFilters">Clear Filters</button>
+
+        </div>
+
+
+
+        <div class="restaurant-grid" id="restaurantGrid"></div>
+
+    </section>
+
+</main>
+
+
+
+<footer class="footer">
+
+    <div class="footer-inner">
+
+        <div>
+
+            <h3>HEMANTH FOOD</h3>
+
+            <p>Demo restaurant ordering experience.</p>
+
+        </div>
+
+        <div>
+
+            <p>Explore restaurants · Order food · Demo checkout</p>
+
+            <p>© 2026 HEMANTH Marketplace</p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<div class="overlay" id="menuOverlay">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <button class="close" onclick="closeMenu()">×</button>
+
+            <h2 id="menuTitle">Restaurant Menu</h2>
+
+            <p id="menuSubtitle"></p>
+
+        </div>
+
+        <div class="menu-list" id="menuList"></div>
+
+    </div>
+
+</div>
+
+
+
+<div class="cart-overlay" id="cartOverlay">
+
+    <aside class="cart-panel">
+
+        <div class="cart-header">
+
+            <h2>Your Cart</h2>
+
+            <button class="close" onclick="closeCart()">×</button>
+
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div id="cartFooter"></div>
+
+    </aside>
+
+</div>
+
+
+
+<div class="checkout-overlay" id="checkoutOverlay">
+
+    <div class="checkout-modal">
+
+        <button class="close" onclick="closeCheckout()">×</button>
+
+        <div id="checkoutForm">
+
+            <h2>Checkout</h2>
+
+            <p style="color:#777;font-size:12px;">Enter your delivery details.</p>
+
+
+
+            <div class="form-group">
+
+                <label for="customerName">Full Name</label>
+
+                <input id="customerName" type="text" placeholder="Enter your name">
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="customerPhone">Phone Number</label>
+
+                <input id="customerPhone" type="tel" placeholder="Enter phone number">
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="customerAddress">Delivery Address</label>
+
+                <textarea id="customerAddress" rows="3" placeholder="House number, street, area"></textarea>
+
+            </div>
+
+
+
+            <h3>Payment Method</h3>
+
+            <div class="payment-options">
+
+                <div class="payment-option active" data-payment="UPI">📱 UPI</div>
+
+                <div class="payment-option" data-payment="Card">💳 Card</div>
+
+                <div class="payment-option" data-payment="COD">💵 Cash on Delivery</div>
+
+            </div>
+
+
+
+            <div class="demo-note">
+
+                Demo payment only. No real money will be charged.
+
+            </div>
+
+
+
+            <div style="margin-top:18px;">
+
+                <button class="primary-btn" onclick="placeDemoOrder()">Place Demo Order</button>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="order-success" id="orderSuccess">
+
+            <div class="success-icon">✓</div>
+
+            <h2>Order placed successfully!</h2>
+
+            <p id="successMessage"></p>
+
+            <button class="primary-btn" onclick="finishOrder()">Continue Shopping</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+const categories = [
+
+    {
+
+        name: "Biryani",
+
+        image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=300&q=80"
+
+    },
+
+    {
+
+        name: "Pizza",
+
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80"
+
+    },
+
+    {
+
+        name: "Burgers",
+
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80"
+
+    },
+
+    {
+
+        name: "South Indian",
+
+        image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=300&q=80"
+
+    },
+
+    {
+
+        name: "Chinese",
+
+        image: "https://images.unsplash.com/photo-1526318896980-cf78c088247c?auto=format&fit=crop&w=300&q=80"
+
+    },
+
+    {
+
+        name: "Desserts",
+
+        image: "https://images.unsplash.com/photo-1551024506-0BCCd828d307?auto=format&fit=crop&w=300&q=80"
+
+    },
+
+    {
+
+        name: "Healthy",
+
+        image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80"
+
+    },
+
+    {
+
+        name: "Drinks",
+
+        image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=300&q=80"
+
+    }
+
+];
+
+/* =====================================================
+   PART 2 - RESTAURANT DATA, MENUS AND PAGE FUNCTIONS
+===================================================== */
+
+// Selected filters
+let selectedCity = "Bengaluru";
+let selectedCategory = "All";
+let selectedArea = "All";
+let selectedPrice = "All";
+let vegOnly = false;
+let selectedRestaurant = null;
+let selectedPayment = "UPI";
+
+// Cart and order storage
+let cart = [];
+const RESTAURANT_ORDER_HISTORY_KEY = "hemanthRestaurantOrderHistory";
+let orders = [];
+try {
+    const savedOrders = localStorage.getItem(RESTAURANT_ORDER_HISTORY_KEY);
+    orders = savedOrders ? JSON.parse(savedOrders) : [];
+    if (!Array.isArray(orders)) orders = [];
+} catch (error) {
+    console.warn("Could not load restaurant order history:", error);
+    orders = [];
+}
+
+// Image fallback
+const fallbackImage =
+    "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80";
+
+function handleImageError(img) {
+    img.onerror = null;
+    img.src = fallbackImage;
+}
+
+// Food menu templates
+const menuTemplates = {
+    "Biryani": [
+        ["Chicken Dum Biryani", 249, "Aromatic basmati rice with traditional spices."],
+        ["Veg Dum Biryani", 189, "Fragrant rice cooked with vegetables and spices."],
+        ["Paneer Biryani", 219, "Delicious paneer with seasoned basmati rice."],
+        ["Special Family Biryani", 399, "A generous portion for sharing."]
+    ],
+
+    "Pizza": [
+        ["Margherita Pizza", 199, "Classic pizza with cheese and tomato."],
+        ["Farmhouse Pizza", 279, "Fresh vegetables and mozzarella cheese."],
+        ["Paneer Tikka Pizza", 299, "Paneer tikka with a delicious pizza base."],
+        ["Deluxe Cheese Pizza", 349, "Loaded with cheese and toppings."]
+    ],
+
+    "Burgers": [
+        ["Classic Veg Burger", 129, "Crispy patty with fresh vegetables."],
+        ["Chicken Burger", 179, "Juicy chicken patty with special sauce."],
+        ["Paneer Burger", 159, "Spiced paneer patty with creamy dressing."],
+        ["Double Cheese Burger", 219, "Double patty with extra cheese."]
+    ],
+
+    "South Indian": [
+        ["Masala Dosa", 99, "Crispy dosa with potato masala."],
+        ["Idli Vada Combo", 89, "Soft idlis and crispy vada."],
+        ["Ghee Podi Dosa", 129, "Dosa topped with ghee and podi."],
+        ["South Indian Meals", 179, "Traditional meal with rice and sides."]
+    ],
+
+    "Chinese": [
+        ["Veg Fried Rice", 149, "Fried rice with fresh vegetables."],
+        ["Chicken Noodles", 189, "Stir-fried noodles with chicken."],
+        ["Paneer Manchurian", 179, "Paneer tossed in Manchurian sauce."],
+        ["Schezwan Fried Rice", 169, "Spicy rice with Schezwan seasoning."]
+    ],
+
+    "Desserts": [
+        ["Chocolate Brownie", 119, "Rich chocolate brownie."],
+        ["Chocolate Ice Cream", 99, "Creamy chocolate ice cream."],
+        ["Gulab Jamun", 79, "Traditional sweet dumplings."],
+        ["Cheesecake", 169, "Creamy cheesecake dessert."]
+    ],
+
+    "Healthy": [
+        ["Fresh Veg Salad", 149, "Fresh seasonal vegetables."],
+        ["Paneer Protein Bowl", 199, "Paneer with healthy grains."],
+        ["Fruit Bowl", 129, "Fresh seasonal fruit selection."],
+        ["Grilled Sandwich", 159, "Grilled sandwich with fresh filling."]
+    ],
+
+    "Drinks": [
+        ["Fresh Lime Soda", 69, "Refreshing lime soda."],
+        ["Cold Coffee", 119, "Chilled coffee with milk."],
+        ["Mango Shake", 129, "Creamy mango milkshake."],
+        ["Fresh Fruit Juice", 99, "Freshly prepared fruit juice."]
+    ]
+};
+
+
+// Restaurant records
+// All records below are fictional demo data.
+
+const restaurants = [
+
+    {
+        id: 1,
+        name: "Royal Biryani House",
+        city: "Bengaluru",
+        area: "Indiranagar",
+        category: "Biryani",
+        cuisine: "Biryani",
+        rating: 4.7,
+        priceLevel: "Moderate",
+        price: 250,
+        delivery: "30-40 min",
+        offer: "20% OFF",
+        veg: false,
+        image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 2,
+        name: "Andhra Spice Kitchen",
+        city: "Bengaluru",
+        area: "Whitefield",
+        category: "Biryani",
+        cuisine: "Biryani",
+        rating: 4.5,
+        priceLevel: "Moderate",
+        price: 220,
+        delivery: "35-45 min",
+        offer: "FREE DELIVERY",
+        veg: false,
+        image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 3,
+        name: "Hyderabad Dum Point",
+        city: "Hyderabad",
+        area: "Madhapur",
+        category: "Biryani",
+        cuisine: "Biryani",
+        rating: 4.8,
+        priceLevel: "Premium",
+        price: 320,
+        delivery: "25-35 min",
+        offer: "15% OFF",
+        veg: false,
+        image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 4,
+        name: "Paradise Food Corner",
+        city: "Hyderabad",
+        area: "Gachibowli",
+        category: "Biryani",
+        cuisine: "Biryani",
+        rating: 4.6,
+        priceLevel: "Moderate",
+        price: 260,
+        delivery: "30-40 min",
+        offer: "10% OFF",
+        veg: false,
+        image: "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 5,
+        name: "Italian Oven",
+        city: "Bengaluru",
+        area: "Koramangala",
+        category: "Pizza",
+        cuisine: "Pizza",
+        rating: 4.4,
+        priceLevel: "Moderate",
+        price: 280,
+        delivery: "25-35 min",
+        offer: "BUY 1 GET 1",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 6,
+        name: "Pizza Palace",
+        city: "Bengaluru",
+        area: "Jayanagar",
+        category: "Pizza",
+        cuisine: "Pizza",
+        rating: 4.3,
+        priceLevel: "Budget",
+        price: 190,
+        delivery: "30-40 min",
+        offer: "15% OFF",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 7,
+        name: "Cheese Crust Cafe",
+        city: "Hyderabad",
+        area: "Kondapur",
+        category: "Pizza",
+        cuisine: "Pizza",
+        rating: 4.5,
+        priceLevel: "Premium",
+        price: 350,
+        delivery: "25-35 min",
+        offer: "FREE DELIVERY",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 8,
+        name: "Burger Street",
+        city: "Bengaluru",
+        area: "HSR Layout",
+        category: "Burgers",
+        cuisine: "Burgers",
+        rating: 4.2,
+        priceLevel: "Budget",
+        price: 150,
+        delivery: "20-30 min",
+        offer: "10% OFF",
+        veg: false,
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 9,
+        name: "Grill House",
+        city: "Bengaluru",
+        area: "Marathahalli",
+        category: "Burgers",
+        cuisine: "Burgers",
+        rating: 4.4,
+        priceLevel: "Moderate",
+        price: 220,
+        delivery: "30-40 min",
+        offer: "20% OFF",
+        veg: false,
+        image: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 10,
+        name: "Urban Burger Hub",
+        city: "Hyderabad",
+        area: "Kukatpally",
+        category: "Burgers",
+        cuisine: "Burgers",
+        rating: 4.3,
+        priceLevel: "Budget",
+        price: 170,
+        delivery: "25-35 min",
+        offer: "FREE DELIVERY",
+        veg: false,
+        image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 11,
+        name: "Dosa Darbar",
+        city: "Bengaluru",
+        area: "Malleshwaram",
+        category: "South Indian",
+        cuisine: "South Indian",
+        rating: 4.6,
+        priceLevel: "Budget",
+        price: 100,
+        delivery: "20-30 min",
+        offer: "10% OFF",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 12,
+        name: "Udupi Grand",
+        city: "Bengaluru",
+        area: "Basavanagudi",
+        category: "South Indian",
+        cuisine: "South Indian",
+        rating: 4.7,
+        priceLevel: "Budget",
+        price: 120,
+        delivery: "20-30 min",
+        offer: "FREE DELIVERY",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 13,
+        name: "Dakshin Tiffin House",
+        city: "Hyderabad",
+        area: "Ameerpet",
+        category: "South Indian",
+        cuisine: "South Indian",
+        rating: 4.5,
+        priceLevel: "Budget",
+        price: 110,
+        delivery: "25-35 min",
+        offer: "15% OFF",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 14,
+        name: "Wok Express",
+        city: "Bengaluru",
+        area: "Electronic City",
+        category: "Chinese",
+        cuisine: "Chinese",
+        rating: 4.3,
+        priceLevel: "Moderate",
+        price: 200,
+        delivery: "30-40 min",
+        offer: "10% OFF",
+        veg: false,
+        image: "https://images.unsplash.com/photo-1526318896980-cf78c088247c?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 15,
+        name: "Dragon Bowl",
+        city: "Bengaluru",
+        area: "BTM Layout",
+        category: "Chinese",
+        cuisine: "Chinese",
+        rating: 4.4,
+        priceLevel: "Moderate",
+        price: 230,
+        delivery: "25-35 min",
+        offer: "FREE DELIVERY",
+        veg: false,
+        image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 16,
+        name: "Noodle Garden",
+        city: "Hyderabad",
+        area: "Begumpet",
+        category: "Chinese",
+        cuisine: "Chinese",
+        rating: 4.2,
+        priceLevel: "Budget",
+        price: 160,
+        delivery: "30-40 min",
+        offer: "15% OFF",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 17,
+        name: "Sweet Treat Studio",
+        city: "Bengaluru",
+        area: "Indiranagar",
+        category: "Desserts",
+        cuisine: "Desserts",
+        rating: 4.6,
+        priceLevel: "Moderate",
+        price: 180,
+        delivery: "20-30 min",
+        offer: "10% OFF",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1551024506-0BCCd828d307?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 18,
+        name: "Chocolate Factory",
+        city: "Hyderabad",
+        area: "Madhapur",
+        category: "Desserts",
+        cuisine: "Desserts",
+        rating: 4.7,
+        priceLevel: "Premium",
+        price: 280,
+        delivery: "25-35 min",
+        offer: "20% OFF",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 19,
+        name: "Fresh Bowl Cafe",
+        city: "Bengaluru",
+        area: "Whitefield",
+        category: "Healthy",
+        cuisine: "Healthy",
+        rating: 4.5,
+        priceLevel: "Moderate",
+        price: 220,
+        delivery: "25-35 min",
+        offer: "FREE DELIVERY",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 20,
+        name: "Green Plate",
+        city: "Hyderabad",
+        area: "Gachibowli",
+        category: "Healthy",
+        cuisine: "Healthy",
+        rating: 4.4,
+        priceLevel: "Moderate",
+        price: 210,
+        delivery: "30-40 min",
+        offer: "10% OFF",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 21,
+        name: "Juice Junction",
+        city: "Bengaluru",
+        area: "Jayanagar",
+        category: "Drinks",
+        cuisine: "Drinks",
+        rating: 4.2,
+        priceLevel: "Budget",
+        price: 100,
+        delivery: "15-25 min",
+        offer: "15% OFF",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 22,
+        name: "Cool Sip Cafe",
+        city: "Hyderabad",
+        area: "Kondapur",
+        category: "Drinks",
+        cuisine: "Drinks",
+        rating: 4.3,
+        priceLevel: "Budget",
+        price: 120,
+        delivery: "20-30 min",
+        offer: "FREE DELIVERY",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 23,
+        name: "Biryani Junction",
+        city: "Bengaluru",
+        area: "Electronic City",
+        category: "Biryani",
+        cuisine: "Biryani",
+        rating: 4.4,
+        priceLevel: "Budget",
+        price: 180,
+        delivery: "30-40 min",
+        offer: "10% OFF",
+        veg: false,
+        image: "https://images.unsplash.com/photo-1599043513900-ed6fe01d3833?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 24,
+        name: "Royal Tandoor Pizza",
+        city: "Hyderabad",
+        area: "Kukatpally",
+        category: "Pizza",
+        cuisine: "Pizza",
+        rating: 4.5,
+        priceLevel: "Moderate",
+        price: 260,
+        delivery: "25-35 min",
+        offer: "20% OFF",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 25,
+        name: "Spice Garden",
+        city: "Bengaluru",
+        area: "HSR Layout",
+        category: "Chinese",
+        cuisine: "Chinese",
+        rating: 4.3,
+        priceLevel: "Moderate",
+        price: 190,
+        delivery: "30-40 min",
+        offer: "FREE DELIVERY",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80"
+    },
+
+    {
+        id: 26,
+        name: "Dessert Delight",
+        city: "Hyderabad",
+        area: "Ameerpet",
+        category: "Desserts",
+        cuisine: "Desserts",
+        rating: 4.6,
+        priceLevel: "Budget",
+        price: 150,
+        delivery: "20-30 min",
+        offer: "15% OFF",
+        veg: true,
+        image: "https://images.unsplash.com/photo-1551024506-0BCCd828d307?auto=format&fit=crop&w=700&q=80"
+    }
+
+];
+
+
+// Create four menu items for each restaurant.
+// 26 restaurants x 4 items = 104 demo food items.
+
+restaurants.forEach(restaurant => {
+
+    const template = menuTemplates[restaurant.cuisine] ||
+        menuTemplates["South Indian"];
+
+    restaurant.menu = template.map((item, index) => ({
+
+        id: restaurant.id * 100 + index + 1,
+
+        name: item[0],
+
+        price: item[1],
+
+        description: item[2],
+
+        image: restaurant.image,
+
+        veg: restaurant.veg || index === 1 || index === 2
+
+    }));
+
+});
+
+
+// Utility functions
+
+function money(amount) {
+    return "₹" + Number(amount).toFixed(2);
+}
+
+function getElement(id) {
+    return document.getElementById(id);
+}
+
+
+// Render food categories
+
+function renderCategories() {
+
+    const container = getElement("categories");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    categories.forEach(category => {
+
+        const button = document.createElement("button");
+
+        button.className =
+            "category" +
+            (selectedCategory === category.name ? " active" : "");
+
+        button.innerHTML = `
+            <img
+                src="${category.image}"
+                alt="${category.name}"
+                loading="lazy"
+                onerror="handleImageError(this)"
+            >
+            <span>${category.name}</span>
+        `;
+
+        button.addEventListener("click", () => {
+            selectCategory(category.name);
+        });
+
+        container.appendChild(button);
+
+    });
+
+}
+
+
+// Select category
+
+function selectCategory(category) {
+
+    selectedCategory =
+        selectedCategory === category ? "All" : category;
+
+    renderCategories();
+    renderRestaurants();
+
+}
+
+
+// Select city
+
+function selectCity(city) {
+
+    selectedCity = city;
+
+    if (getElement("citySelect")) {
+        getElement("citySelect").value = city;
+    }
+
+    document.querySelectorAll(".city-tab").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.city === city
+        );
+
+    });
+
+    selectedArea = "All";
+
+    updateAreaOptions();
+    renderRestaurants();
+
+}
+
+
+// Change area
+
+function updateAreaOptions() {
+
+    const areaSelect = getElement("areaFilter");
+
+    if (!areaSelect) return;
+
+    const areas = [
+        ...new Set(
+            restaurants
+                .filter(r => r.city === selectedCity)
+                .map(r => r.area)
+        )
+    ];
+
+    areaSelect.innerHTML =
+        '<option value="All">All Areas</option>';
+
+    areas.forEach(area => {
+
+        const option = document.createElement("option");
+
+        option.value = area;
+        option.textContent = area;
+
+        areaSelect.appendChild(option);
+
+    });
+
+    areaSelect.value = selectedArea;
+
+}
+
+
+// Filter restaurants
+
+function getFilteredRestaurants() {
+
+    const search =
+        (getElement("searchInput")?.value || "")
+            .trim()
+            .toLowerCase();
+
+    return restaurants.filter(restaurant => {
+
+        const cityMatch =
+            restaurant.city === selectedCity;
+
+        const categoryMatch =
+            selectedCategory === "All" ||
+            restaurant.category === selectedCategory;
+
+        const areaMatch =
+            selectedArea === "All" ||
+            restaurant.area === selectedArea;
+
+        const priceMatch =
+            selectedPrice === "All" ||
+            restaurant.priceLevel === selectedPrice;
+
+        const vegMatch =
+            !vegOnly || restaurant.veg;
+
+        const searchMatch =
+            !search ||
+            restaurant.name.toLowerCase().includes(search) ||
+            restaurant.cuisine.toLowerCase().includes(search) ||
+            restaurant.area.toLowerCase().includes(search) ||
+            restaurant.menu.some(item =>
+                item.name.toLowerCase().includes(search)
+            );
+
+        return (
+            cityMatch &&
+            categoryMatch &&
+            areaMatch &&
+            priceMatch &&
+            vegMatch &&
+            searchMatch
+        );
+
+    });
+
+}
+
+
+// Render restaurant cards
+
+function renderRestaurants() {
+
+    const grid = getElement("restaurantGrid");
+
+    if (!grid) return;
+
+    const filtered = getFilteredRestaurants();
+
+    grid.innerHTML = "";
+
+    const subtitle = getElement("restaurantSubtitle");
+
+    if (subtitle) {
+        subtitle.textContent =
+            filtered.length +
+            " demo restaurants around " +
+            selectedCity;
+    }
+
+    if (filtered.length === 0) {
+
+        grid.innerHTML = `
+            <div class="no-results">
+                <h3>No restaurants found</h3>
+                <p>Try changing your search or filters.</p>
+                <button class="primary-btn"
+                    onclick="clearFilters()">
+                    Clear Filters
+                </button>
+            </div>
+        `;
+
+        return;
+    }
+
+    filtered.forEach(restaurant => {
+
+        const card = document.createElement("article");
+
+        card.className = "restaurant-card";
+
+        card.innerHTML = `
+            <div class="restaurant-photo">
+
+                <img
+                    src="${restaurant.image}"
+                    alt="${restaurant.name}"
+                    loading="lazy"
+                    onerror="handleImageError(this)"
+                >
+
+                <span class="offer">
+                    ${restaurant.offer}
+                </span>
+
+            </div>
+
+            <div class="restaurant-info">
+
+                <div class="restaurant-title">
+
+                    <h3>${restaurant.name}</h3>
+
+                    <span class="rating">
+                        ★ ${restaurant.rating}
+                    </span>
+
+                </div>
+
+                <p>
+                    ${restaurant.cuisine} · ${restaurant.area}
+                </p>
+
+                <div class="restaurant-meta">
+
+                    <span>${restaurant.delivery}</span>
+
+                    <span>${money(restaurant.price)} for one</span>
+
+                    <span>${restaurant.veg ? "🟢 Veg" : "🍗 Non-veg"}</span>
+
+                </div>
+
+                <button class="primary-btn"
+                    style="margin-top:14px"
+                    onclick="openMenu(${restaurant.id})">
+                    View Menu
+                </button>
+
+            </div>
+        `;
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+// Open restaurant menu
+
+
+// Open restaurant menu
+function openMenu(restaurantId) {
+
+    // Find the selected restaurant
+    selectedRestaurant = restaurants.find(
+        restaurant => Number(restaurant.id) === Number(restaurantId)
+    );
+
+    if (!selectedRestaurant) {
+        alert("Restaurant not found.");
+        return;
+    }
+
+    // Make sure the restaurant has menu items
+    if (!selectedRestaurant.menu || selectedRestaurant.menu.length === 0) {
+
+        const template =
+            menuTemplates[selectedRestaurant.cuisine] ||
+            menuTemplates[selectedRestaurant.category] ||
+            menuTemplates["South Indian"];
+
+        selectedRestaurant.menu = template.map((item, index) => ({
+            id: Number(selectedRestaurant.id) * 100 + index + 1,
+            name: item[0],
+            price: item[1],
+            description: item[2],
+            image: selectedRestaurant.image || fallbackImage,
+            veg: selectedRestaurant.veg || index === 1 || index === 2
+        }));
+    }
+
+    // Set restaurant details
+    getElement("menuTitle").textContent =
+        selectedRestaurant.name;
+
+    getElement("menuSubtitle").textContent =
+        selectedRestaurant.cuisine +
+        " · " +
+        selectedRestaurant.area +
+        " · ★ " +
+        selectedRestaurant.rating;
+
+    // Get menu container
+    const menuList = getElement("menuList");
+
+    if (!menuList) {
+        alert("Menu display section was not found.");
+        return;
+    }
+
+    menuList.innerHTML = "";
+
+    // Display menu items
+    selectedRestaurant.menu.forEach(item => {
+
+        const menuItem = document.createElement("div");
+
+        menuItem.className = "menu-item";
+
+        menuItem.innerHTML = `
+            <div>
+                <h4>
+                    ${item.veg ? "🟢" : "🔴"}
+                    ${item.name}
+                </h4>
+
+                <p>${item.description}</p>
+
+                <div class="menu-price">
+                    ${money(item.price)}
+                </div>
+
+                <button class="add-btn"
+                    onclick="addToCart(${selectedRestaurant.id}, ${item.id})">
+                    ADD +
+                </button>
+            </div>
+
+            <img
+                class="menu-photo"
+                src="${item.image || fallbackImage}"
+                alt="${item.name}"
+                loading="lazy"
+                onerror="handleImageError(this)"
+            >
+        `;
+
+        menuList.appendChild(menuItem);
+    });
+
+    // Open menu popup
+    getElement("menuOverlay").classList.add("show");
+}
+
+
+// Close restaurant menu
+function closeMenu() {
+    getElement("menuOverlay").classList.remove("show");
+}
+
+
+
+// Close menu
+
+function closeMenu() {
+
+    getElement("menuOverlay").classList.remove("show");
+
+}
+
+
+// Add item to cart
+
+function addToCart(restaurantId, itemId) {
+
+    const restaurant =
+        restaurants.find(r => r.id === restaurantId);
+
+    if (!restaurant) return;
+
+    const item =
+        restaurant.menu.find(m => m.id === itemId);
+
+    if (!item) return;
+
+    if (
+        cart.length > 0 &&
+        cart[0].restaurantId !== restaurantId
+    ) {
+
+        const confirmChange = confirm(
+            "Your cart contains items from another restaurant. Clear the cart and add this item?"
+        );
+
+        if (!confirmChange) return;
+
+        cart = [];
+
+    }
+
+    const existing = cart.find(
+        c => c.itemId === itemId
+    );
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+
+            restaurantId: restaurantId,
+
+            restaurant: restaurant.name,
+
+            itemId: item.id,
+
+            name: item.name,
+
+            price: item.price,
+
+            quantity: 1
+
+        });
+
+    }
+
+    updateCartCount();
+    renderCart();
+
+}
+
+
+// Update cart count
+
+function updateCartCount() {
+
+    const count = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    getElement("cartCount").textContent = count;
+
+}
+
+
+// Calculate cart total
+
+function getCartTotal() {
+
+    return cart.reduce(
+        (total, item) =>
+            total + item.price * item.quantity,
+        0
+    );
+
+}
+
+
+// Render cart
+
+function renderCart() {
+
+    const cartItems = getElement("cartItems");
+
+    const cartFooter = getElement("cartFooter");
+
+    if (!cartItems || !cartFooter) return;
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+            <div class="cart-empty">
+                <h3>Your cart is empty</h3>
+                <p>Add delicious food from a restaurant.</p>
+            </div>
+        `;
+
+        cartFooter.innerHTML = "";
+
+        return;
+    }
+
+    cartItems.innerHTML = "";
+
+    cart.forEach(item => {
+
+        const row = document.createElement("div");
+
+        row.className = "cart-item";
+
+        row.innerHTML = `
+            <div>
+
+                <h4>${item.name}</h4>
+
+                <p>${money(item.price)} each</p>
+
+                <div class="quantity-controls">
+
+                    <button onclick="changeQuantity(${item.itemId},-1)">
+                        −
+                    </button>
+
+                    <strong>${item.quantity}</strong>
+
+                    <button onclick="changeQuantity(${item.itemId},1)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+            <strong>
+                ${money(item.price * item.quantity)}
+            </strong>
+        `;
+
+        cartItems.appendChild(row);
+
+    });
+
+    const total = getCartTotal();
+
+    cartFooter.innerHTML = `
+        <div class="cart-total">
+            <span>Total</span>
+            <span>${money(total)}</span>
+        </div>
+
+        <button class="primary-btn"
+            onclick="openCheckout()">
+            Proceed to Checkout
+        </button>
+
+        <button class="secondary-btn"
+            onclick="clearCart()">
+            Clear Cart
+        </button>
+    `;
+
+}
+
+
+// Change item quantity
+
+function changeQuantity(itemId, change) {
+
+    const item = cart.find(
+        c => c.itemId === itemId
+    );
+
+    if (!item) return;
+
+    item.quantity += change;
+
+    if (item.quantity <= 0) {
+
+        cart = cart.filter(
+            c => c.itemId !== itemId
+        );
+
+    }
+
+    updateCartCount();
+    renderCart();
+
+}
+
+
+// Clear cart
+
+function clearCart() {
+
+    if (cart.length === 0) return;
+
+    if (!confirm("Are you sure you want to clear your cart?")) {
+        return;
+    }
+
+    cart = [];
+
+    updateCartCount();
+    renderCart();
+
+}
+
+
+// Open cart
+
+function openCart() {
+
+    renderCart();
+
+    getElement("cartOverlay").classList.add("show");
+
+}
+
+
+// Close cart
+
+function closeCart() {
+
+    getElement("cartOverlay").classList.remove("show");
+
+}
+
+
+// Open checkout
+
+function openCheckout() {
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty.");
+
+        return;
+    }
+
+    closeCart();
+
+    getElement("checkoutForm").style.display = "block";
+
+    getElement("orderSuccess").classList.remove("show");
+
+    getElement("checkoutOverlay").classList.add("show");
+
+}
+
+
+// Close checkout
+
+function closeCheckout() {
+
+    getElement("checkoutOverlay").classList.remove("show");
+
+}
+
+
+// Select payment method
+
+document.querySelectorAll(".payment-option").forEach(option => {
+
+    option.addEventListener("click", () => {
+
+        document.querySelectorAll(".payment-option")
+            .forEach(item => item.classList.remove("active"));
+
+        option.classList.add("active");
+
+        selectedPayment = option.dataset.payment;
+
+    });
+
+});
+
+
+// Place demo order
+
+async function placeDemoOrder() {
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty.");
+
+        return;
+    }
+
+    const name =
+        getElement("customerName").value.trim();
+
+    const phone =
+        getElement("customerPhone").value.trim();
+
+    const address =
+        getElement("customerAddress").value.trim();
+
+    if (!name || !phone || !address) {
+
+        alert("Please enter your name, phone number and delivery address.");
+
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+
+        alert("Please enter a valid 10-digit phone number.");
+
+        return;
+    }
+
+    const total = getCartTotal();
+
+    const order = {
+
+        id: "HEM" + Date.now(),
+
+        customer: name,
+
+        phone: phone,
+
+        address: address,
+
+        restaurant: cart[0].restaurant,
+
+        items: cart.map(item => ({ ...item })),
+
+        total: total,
+
+        paymentMethod: selectedPayment,
+
+        paymentStatus: "Demo payment successful",
+
+        orderStatus: "Order confirmed",
+
+        date: new Date().toLocaleString()
+
+    };
+
+    // Persist the delivery-side record in the shared backend; keep the restaurant order flow intact.
+    const restaurantRecord = restaurants.find(r => r.name === order.restaurant);
+    const pickupAddress = restaurantRecord
+        ? `${restaurantRecord.name}, ${restaurantRecord.area}, ${restaurantRecord.city}, India`
+        : `${order.restaurant}, Bengaluru, Karnataka, India`;
+    const deliveryPayload = {
+        orderId: order.id,
+        serviceType: "RESTAURANT",
+        customerId: phone,
+        customerName: name,
+        phone: phone,
+        pickupAddress: pickupAddress,
+        deliveryAddress: address,
+        items: cart.map(item => ({ name: item.name || item.itemName || item.title || "Food item", quantity: Number(item.quantity || 1) }))
+    };
+    try {
+        const token = localStorage.getItem("accessToken") || localStorage.getItem("jwtToken") || localStorage.getItem("authToken") || sessionStorage.getItem("accessToken") || sessionStorage.getItem("jwtToken") || sessionStorage.getItem("authToken");
+        const headers = { "Content-Type": "application/json" };
+        if (token) headers.Authorization = "Bearer " + token;
+        const response = await fetch("/api/local-delivery/marketplace-orders", { method: "POST", headers, body: JSON.stringify(deliveryPayload) });
+        if (!response.ok && response.status !== 409) {
+            const detail = await response.text();
+            throw new Error("Delivery API returned " + response.status + (detail ? ": " + detail : ""));
+        }
+    } catch (error) {
+        alert("Restaurant order was not submitted to Local Delivery. Please check the backend/API and try again. " + error.message);
+        return;
+    }
+
+    orders.unshift(order);
+    try {
+        localStorage.setItem(RESTAURANT_ORDER_HISTORY_KEY, JSON.stringify(orders));
+    } catch (error) {
+        console.warn("Could not save restaurant order history:", error);
+    }
+
+    getElement("successMessage").innerHTML = `
+        <strong>Order ID:</strong> ${order.id}<br><br>
+
+        <strong>Restaurant:</strong> ${order.restaurant}<br><br>
+
+        <strong>Total:</strong> ${money(order.total)}<br><br>
+
+        <strong>Payment:</strong> ${order.paymentMethod}<br><br>
+
+        This is a simulated demo order. No real payment was taken.
+    `;
+
+    getElement("checkoutForm").style.display = "none";
+
+    getElement("orderSuccess").classList.add("show");
+
+    cart = [];
+
+    updateCartCount();
+    renderCart();
+
+}
+
+
+// Finish order
+
+function finishOrder() {
+
+    closeCheckout();
+
+    getElement("customerName").value = "";
+    getElement("customerPhone").value = "";
+    getElement("customerAddress").value = "";
+
+    getElement("checkoutForm").style.display = "block";
+
+    getElement("orderSuccess").classList.remove("show");
+
+}
+
+
+// Show order history
+
+function showOrders() {
+
+    if (orders.length === 0) {
+
+        alert("You have not placed any demo orders yet.");
+
+        return;
+    }
+
+    let message = "YOUR DEMO ORDERS\n\n";
+
+    orders.forEach(order => {
+
+        message +=
+            "Order ID: " + order.id +
+            "\nRestaurant: " + order.restaurant +
+            "\nAmount: " + money(order.total) +
+            "\nStatus: " + order.orderStatus +
+            "\nPayment: " + order.paymentStatus +
+            "\nMethod: " + order.paymentMethod +
+            "\nDate: " + order.date +
+            "\n\n";
+
+    });
+
+    alert(message);
+
+}
+
+
+// Clear filters
+
+function clearFilters() {
+
+    selectedCategory = "All";
+    selectedArea = "All";
+    selectedPrice = "All";
+    vegOnly = false;
+
+    if (getElement("searchInput")) {
+        getElement("searchInput").value = "";
+    }
+
+    if (getElement("priceFilter")) {
+        getElement("priceFilter").value = "All";
+    }
+
+    if (getElement("areaFilter")) {
+        getElement("areaFilter").value = "All";
+    }
+
+    getElement("vegFilter").classList.remove("active");
+
+    renderCategories();
+    updateAreaOptions();
+    renderRestaurants();
+
+}
+
+
+// Toggle veg filter
+
+function toggleVeg() {
+
+    vegOnly = !vegOnly;
+
+    getElement("vegFilter").classList.toggle(
+        "active",
+        vegOnly
+    );
+
+    renderRestaurants();
+
+}
+
+
+// Event listeners
+
+getElement("citySelect").addEventListener("change", event => {
+
+    selectCity(event.target.value);
+
+});
+
+
+document.querySelectorAll(".city-tab").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectCity(button.dataset.city);
+
+    });
+
+});
+
+
+getElement("searchInput").addEventListener("input", () => {
+
+    renderRestaurants();
+
+});
+
+
+getElement("areaFilter").addEventListener("change", event => {
+
+    selectedArea = event.target.value;
+
+    renderRestaurants();
+
+});
+
+
+getElement("priceFilter").addEventListener("change", event => {
+
+    selectedPrice = event.target.value;
+
+    renderRestaurants();
+
+});
+
+
+getElement("vegFilter").addEventListener("click", () => {
+
+    toggleVeg();
+
+});
+
+
+getElement("clearFilters").addEventListener("click", () => {
+
+    clearFilters();
+
+});
+
+
+// Close menu when clicking outside the modal
+
+getElement("menuOverlay").addEventListener("click", event => {
+
+    if (event.target.id === "menuOverlay") {
+        closeMenu();
+    }
+
+});
+
+
+// Close cart when clicking outside the panel
+
+getElement("cartOverlay").addEventListener("click", event => {
+
+    if (event.target.id === "cartOverlay") {
+        closeCart();
+    }
+
+});
+
+
+// Initial page load
+
+renderCategories();
+
+selectCity("Bengaluru");
+
+renderCart();
+
+updateCartCount();
+
+</script>
+
+</body>
+</html>

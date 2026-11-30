@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Delivery admin overview</title>
+  <style>
+    body {
+      font: 16px Arial, sans-serif;
+      background: #0b1220;
+      color: #f4f7fb;
+      margin: 0;
+      padding: 24px;
+    }
+    main {
+      max-width: 1100px;
+      margin: 20px auto;
+      background: #152238;
+      padding: 24px;
+      border-radius: 14px;
+    }
+    input, button {
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #526078;
+      margin: 6px 4px 6px 0;
+    }
+    input {
+      width: min(100%, 600px);
+      background: #0d1728;
+      color: white;
+    }
+    button {
+      background: #ff9f0a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .muted { color: #b8c4d6; }
+    .error { color: #ff9b9b; white-space: pre-wrap; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .stat {
+      background: #0d1728;
+      padding: 16px;
+      border-radius: 10px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      overflow-wrap: anywhere;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid #34445c;
+      vertical-align: top;
+    }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Delivery admin overview</h1>
+    <p class="muted">
+      Enter an admin JWT to load the delivery overview. The token is used only
+      for these requests and is not saved by this page.
+    </p>
+
+    <label for="token">Admin JWT</label><br>
+    <input id="token" type="password" autocomplete="off"
+           placeholder="Paste admin JWT">
+    <button onclick="loadOverview()">Load overview</button>
+
+    <p id="message" class="muted"></p>
+    <section id="overview"></section>
+  </main>
+
+  <script>
+    async function loadOverview() {
+      const token = document.getElementById('token').value.trim();
+      const message = document.getElementById('message');
+      const overview = document.getElementById('overview');
+
+      if (!token) {
+        message.textContent = 'Paste an admin JWT first.';
+        return;
+      }
+
+      message.textContent = 'Loading…';
+      overview.innerHTML = '';
+
+      try {
+        const response = await fetch('/api/admin/marketplace/delivery/overview', {
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Accept': 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            response.status === 401 || response.status === 403
+              ? 'Admin access was rejected. Check the token and role.'
+              : 'Request failed with HTTP ' + response.status
+          );
+        }
+
+        const data = await response.json();
+        renderOverview(data);
+        message.textContent = 'Overview loaded.';
+      } catch (error) {
+        message.textContent = error.message;
+        message.className = 'error';
+      }
+    }
+
+    function renderOverview(data) {
+      const overview = document.getElementById('overview');
+
+      const orders = Array.isArray(data.orders) ? data.orders : [];
+      const agents = Array.isArray(data.agents) ? data.agents : [];
+
+      overview.innerHTML = `
+        <div class="stats">
+          <div class="stat">Total orders<strong>${orders.length}</strong></div>
+          <div class="stat">Delivery agents<strong>${agents.length}</strong></div>
+          <div class="stat">Requested<strong>${countStatus(orders, 'REQUESTED')}</strong></div>
+          <div class="stat">Delivered<strong>${countStatus(orders, 'DELIVERED')}</strong></div>
+        </div>
+
+        <h2>Orders</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Status</th>
+                <th>Customer</th>
+                <th>Delivery partner</th>
+                <th>Delivery fee</th>
+                <th>Updated</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${orders.map(order => `
+                <tr>
+                  <td>${escapeHtml(order.orderId || '—')}</td>
+                  <td>${escapeHtml(order.status || '—')}</td>
+                  <td>${escapeHtml(order.customerName || order.customerId || '—')}</td>
+                  <td>${escapeHtml(order.deliveryPartnerName || order.deliveryPartnerId || '—')}</td>
+                  <td>${money(order.deliveryCharge)}</td>
+                  <td>${escapeHtml(order.updatedAt || '—')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Delivery agents</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>ID</th>
+                <th>Availability</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${agents.map(agent => `
+                <tr>
+                  <td>${escapeHtml(agent.name || agent.fullName || '—')}</td>
+                  <td>${escapeHtml(agent.id || agent.driverId || '—')}</td>
+                  <td>${escapeHtml(String(agent.available ?? agent.isAvailable ?? '—'))}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function countStatus(orders, status) {
+      return orders.filter(order =>
+        String(order.status || '').toUpperCase() === status
+      ).length;
+    }
+
+    function money(value) {
+      return '₹' + Number(value || 0).toFixed(2);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[character]));
+    }
+  </script>
+</body>
+</html>

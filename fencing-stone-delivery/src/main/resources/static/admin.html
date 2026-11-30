@@ -1,0 +1,8268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="theme-color"
+        content="#0f3d32">
+
+    <title>Hemanth Fencing Stones | Admin</title>
+
+    <style>
+
+        /* =========================================================
+           DESIGN SYSTEM
+        ========================================================= */
+
+        :root {
+
+            --brand-950: #08251e;
+            --brand-900: #0b3027;
+            --brand-800: #0f3d32;
+            --brand-700: #145343;
+            --brand-600: #176b55;
+
+            --brand-soft: #eaf5f1;
+            --brand-soft-2: #f2f8f6;
+
+            --bg: #f5f7f6;
+            --surface: #ffffff;
+            --surface-2: #fafcfb;
+
+            --text: #17231f;
+            --text-2: #34413c;
+            --muted: #718078;
+            --muted-2: #98a39e;
+
+            --border: #e2e8e5;
+            --border-dark: #d5ddd9;
+
+            --success: #16824b;
+            --success-bg: #eaf8f0;
+
+            --warning: #a96600;
+            --warning-bg: #fff5e6;
+
+            --info: #2563a6;
+            --info-bg: #edf5ff;
+
+            --danger: #b83232;
+            --danger-bg: #fff0f0;
+
+            --purple: #7650a8;
+            --purple-bg: #f4effa;
+
+            --shadow-sm:
+                0 1px 3px rgba(20, 35, 28, .06);
+
+            --shadow:
+                0 6px 20px rgba(20, 35, 28, .07);
+
+            --shadow-lg:
+                0 20px 60px rgba(20, 35, 28, .16);
+
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+
+            --sidebar-width: 250px;
+        }
+
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+
+            background: var(--bg);
+            color: var(--text);
+
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: .65;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        ::selection {
+            background: #cfe9df;
+            color: var(--brand-950);
+        }
+
+
+        /* =========================================================
+           COMMON
+        ========================================================= */
+
+        .hidden {
+            display: none !important;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .small {
+            font-size: 12px;
+        }
+
+        .strong {
+            font-weight: 800;
+        }
+
+
+        /* =========================================================
+           APP
+        ========================================================= */
+
+        .app {
+            min-height: 100vh;
+        }
+
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================= */
+
+        .sidebar {
+            position: fixed;
+
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: var(--sidebar-width);
+
+            background:
+                linear-gradient(
+                    180deg,
+                    var(--brand-900) 0%,
+                    var(--brand-950) 100%
+                );
+
+            color: white;
+
+            display: flex;
+            flex-direction: column;
+
+            z-index: 100;
+        }
+
+
+        .brand {
+            padding: 23px 20px 20px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,.09);
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+
+            border-radius: 11px;
+
+            display: grid;
+            place-items: center;
+
+            background: #e7f4ef;
+
+            color: var(--brand-900);
+
+            font-size: 14px;
+            font-weight: 950;
+
+            flex: 0 0 40px;
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 900;
+
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            margin-top: 3px;
+
+            color: #a9c2b8;
+
+            font-size: 10px;
+        }
+
+
+        .nav {
+            padding: 20px 12px;
+        }
+
+        .nav-label {
+            padding:
+                0 10px
+                8px;
+
+            color: #78978b;
+
+            font-size: 9px;
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            letter-spacing: .1em;
+        }
+
+        .nav-button {
+            width: 100%;
+
+            border: 0;
+
+            background: transparent;
+
+            color: #d8e7e1;
+
+            padding: 11px 12px;
+
+            border-radius: 9px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            text-align: left;
+
+            margin-bottom: 4px;
+
+            transition:
+                background .15s,
+                color .15s,
+                transform .15s;
+        }
+
+        .nav-button:hover {
+            background:
+                rgba(255,255,255,.07);
+
+            transform:
+                translateX(1px);
+        }
+
+        .nav-button.active {
+            background: #ffffff;
+
+            color: var(--brand-900);
+
+            font-weight: 850;
+
+            box-shadow:
+                0 5px 18px rgba(0,0,0,.10);
+        }
+
+        .nav-icon {
+            width: 22px;
+
+            text-align: center;
+
+            font-size: 15px;
+        }
+
+        .nav-text {
+            flex: 1;
+        }
+
+        .nav-count {
+            min-width: 21px;
+            height: 21px;
+
+            padding: 0 6px;
+
+            border-radius: 999px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(255,255,255,.10);
+
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .nav-button.active .nav-count {
+            background: var(--brand-soft);
+
+            color: var(--brand-800);
+        }
+
+
+        .sidebar-bottom {
+            margin-top: auto;
+
+            padding: 14px;
+
+            border-top:
+                1px solid rgba(255,255,255,.09);
+        }
+
+        .admin-user {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 12px;
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+
+            flex: 0 0 35px;
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            background: #dcefe7;
+
+            color: var(--brand-900);
+
+            font-size: 12px;
+            font-weight: 950;
+        }
+
+        .admin-user-text {
+            min-width: 0;
+        }
+
+        .admin-user-name {
+            font-size: 11px;
+            font-weight: 850;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+        .admin-user-role {
+            margin-top: 1px;
+
+            color: #8faea2;
+
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .sidebar-logout {
+            width: 100%;
+
+            border:
+                1px solid rgba(255,255,255,.14);
+
+            background:
+                rgba(255,255,255,.03);
+
+            color: white;
+
+            border-radius: 8px;
+
+            padding: 9px;
+
+            font-weight: 750;
+        }
+
+        .sidebar-logout:hover {
+            background:
+                rgba(255,255,255,.08);
+        }
+
+
+        /* =========================================================
+           MAIN
+        ========================================================= */
+
+        .main {
+            min-width: 0;
+
+            width:
+                calc(100% - var(--sidebar-width));
+
+            margin-left:
+                var(--sidebar-width);
+        }
+
+
+        /* =========================================================
+           TOPBAR
+        ========================================================= */
+
+        .topbar {
+            height: 70px;
+
+            background:
+                rgba(255,255,255,.96);
+
+            backdrop-filter:
+                blur(12px);
+
+            border-bottom:
+                1px solid var(--border);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding:
+                0 30px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 50;
+        }
+
+        .topbar-left {
+            min-width: 0;
+        }
+
+        .topbar-title {
+            font-size: 18px;
+            font-weight: 900;
+
+            letter-spacing: -.02em;
+        }
+
+        .topbar-subtitle {
+            margin-top: 1px;
+
+            color: var(--muted);
+
+            font-size: 10px;
+        }
+
+        .topbar-right {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .online-status {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding:
+                7px 10px;
+
+            border-radius: 999px;
+
+            background:
+                var(--success-bg);
+
+            color:
+                var(--success);
+
+            font-size: 10px;
+            font-weight: 850;
+        }
+
+        .online-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background:
+                var(--success);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(22,130,75,.10);
+        }
+
+
+        /* =========================================================
+           CONTENT
+        ========================================================= */
+
+        .content {
+            width: 100%;
+
+            max-width: 1540px;
+
+            margin: 0 auto;
+
+            padding:
+                28px 30px 55px;
+        }
+
+
+        /* =========================================================
+           LOGIN
+        ========================================================= */
+
+        .login-page {
+            min-height:
+                calc(100vh - 70px);
+
+            display: grid;
+
+            place-items: center;
+
+            padding: 35px 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 460px;
+
+            background:
+                var(--surface);
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                20px;
+
+            box-shadow:
+                var(--shadow-lg);
+
+            padding: 34px;
+        }
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-bottom: 24px;
+        }
+
+        .login-brand-mark {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 13px;
+
+            display: grid;
+            place-items: center;
+
+            background:
+                var(--brand-soft);
+
+            color:
+                var(--brand-800);
+
+            font-size: 16px;
+            font-weight: 950;
+        }
+
+        .login-brand-name {
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .login-brand-subtitle {
+            margin-top: 2px;
+
+            color: var(--muted);
+
+            font-size: 10px;
+        }
+
+        .login-card h1 {
+            margin: 0;
+
+            font-size: 25px;
+
+            letter-spacing: -.025em;
+        }
+
+        .login-card > p {
+            margin:
+                7px 0 25px;
+
+            color: var(--muted);
+
+            font-size: 12px;
+        }
+
+        .login-message {
+            min-height: 18px;
+
+            margin-top: 10px;
+
+            color: var(--danger);
+
+            font-size: 11px;
+        }
+
+
+        /* =========================================================
+           PAGE HEADER
+        ========================================================= */
+
+        .page-header {
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 22px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+
+            font-size: 27px;
+            font-weight: 950;
+
+            letter-spacing: -.035em;
+        }
+
+        .page-header p {
+            margin:
+                5px 0 0;
+
+            color: var(--muted);
+
+            font-size: 12px;
+        }
+
+        .header-actions {
+            display: flex;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+        }
+
+
+        /* =========================================================
+           BUTTONS
+        ========================================================= */
+
+        .btn {
+            min-height: 38px;
+
+            border: 1px solid transparent;
+
+            border-radius: 9px;
+
+            padding:
+                0 13px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            font-size: 11px;
+            font-weight: 850;
+
+            transition:
+                transform .12s,
+                background .12s,
+                border-color .12s,
+                box-shadow .12s;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform:
+                translateY(-1px);
+        }
+
+        .btn-primary {
+            background:
+                var(--brand-800);
+
+            color: white;
+
+            box-shadow:
+                0 4px 10px
+                rgba(15,61,50,.14);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background:
+                var(--brand-700);
+        }
+
+        .btn-secondary {
+            background:
+                white;
+
+            color:
+                var(--text-2);
+
+            border-color:
+                var(--border-dark);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background:
+                var(--surface-2);
+        }
+
+        .btn-blue {
+            background:
+                var(--info);
+
+            color: white;
+        }
+
+        .btn-danger {
+            background:
+                var(--danger);
+
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+
+        /* =========================================================
+           FORMS
+        ========================================================= */
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+
+            margin-bottom: 6px;
+
+            color: var(--text-2);
+
+            font-size: 11px;
+            font-weight: 850;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+
+            border:
+                1px solid var(--border-dark);
+
+            background:
+                white;
+
+            color:
+                var(--text);
+
+            border-radius:
+                9px;
+
+            padding:
+                10px 11px;
+
+            outline: none;
+
+            transition:
+                border-color .12s,
+                box-shadow .12s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color:
+                #a2aaa6;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color:
+                var(--brand-600);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(23,107,85,.10);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+
+        /* =========================================================
+           KPI
+        ========================================================= */
+
+        .kpi-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 14px;
+
+            margin-bottom: 20px;
+        }
+
+        .kpi {
+            position: relative;
+
+            background:
+                white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                var(--radius);
+
+            padding:
+                17px;
+
+            box-shadow:
+                var(--shadow-sm);
+
+            overflow: hidden;
+        }
+
+        .kpi::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: 3px;
+
+            background:
+                var(--brand-600);
+        }
+
+        .kpi.warning::after {
+            background:
+                var(--warning);
+        }
+
+        .kpi.success::after {
+            background:
+                var(--success);
+        }
+
+        .kpi.info::after {
+            background:
+                var(--info);
+        }
+
+        .kpi.purple::after {
+            background:
+                var(--purple);
+        }
+
+        .kpi-top {
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            gap: 10px;
+        }
+
+        .kpi-label {
+            color:
+                var(--muted);
+
+            font-size: 10px;
+            font-weight: 900;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                .045em;
+        }
+
+        .kpi-icon {
+            width: 31px;
+            height: 31px;
+
+            border-radius: 9px;
+
+            display: grid;
+
+            place-items: center;
+
+            background:
+                var(--brand-soft);
+
+            color:
+                var(--brand-800);
+
+            font-size: 14px;
+        }
+
+        .kpi-value {
+            margin-top: 9px;
+
+            font-size: 25px;
+            font-weight: 950;
+
+            letter-spacing: -.035em;
+        }
+
+        .kpi-description {
+            margin-top: 2px;
+
+            color:
+                var(--muted);
+
+            font-size: 10px;
+        }
+
+
+        /* =========================================================
+           PANELS
+        ========================================================= */
+
+        .panel {
+            background:
+                white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                var(--radius);
+
+            box-shadow:
+                var(--shadow-sm);
+
+            margin-bottom:
+                18px;
+
+            overflow:
+                hidden;
+        }
+
+        .panel-header {
+            min-height: 67px;
+
+            padding:
+                14px 18px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            display: flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap: 15px;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .panel-subtitle {
+            margin-top: 3px;
+
+            color:
+                var(--muted);
+
+            font-size: 10px;
+        }
+
+        .panel-body {
+            padding: 18px;
+        }
+
+
+        /* =========================================================
+           TWO COLUMN DASHBOARD
+        ========================================================= */
+
+        .dashboard-grid {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.7fr)
+                minmax(280px, .8fr);
+
+            gap: 18px;
+
+            align-items: start;
+        }
+
+
+        /* =========================================================
+           ATTENTION LIST
+        ========================================================= */
+
+        .attention-list {
+            display:
+                flex;
+
+            flex-direction:
+                column;
+        }
+
+        .attention-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            padding:
+                12px 0;
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+        .attention-item:last-child {
+            border-bottom: 0;
+        }
+
+        .attention-icon {
+            width: 34px;
+            height: 34px;
+
+            flex: 0 0 34px;
+
+            border-radius: 9px;
+
+            display: grid;
+            place-items: center;
+
+            background:
+                var(--warning-bg);
+
+            color:
+                var(--warning);
+
+            font-weight: 900;
+        }
+
+        .attention-content {
+            min-width: 0;
+
+            flex: 1;
+        }
+
+        .attention-title {
+            font-size: 11px;
+            font-weight: 850;
+        }
+
+        .attention-text {
+            margin-top: 2px;
+
+            color:
+                var(--muted);
+
+            font-size: 10px;
+
+            white-space:
+                nowrap;
+
+            overflow:
+                hidden;
+
+            text-overflow:
+                ellipsis;
+        }
+
+
+        /* =========================================================
+           TABLE
+        ========================================================= */
+
+        .table-wrapper {
+            width: 100%;
+
+            overflow-x:
+                auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse:
+                collapse;
+
+            min-width:
+                920px;
+        }
+
+        th {
+            background:
+                #fafcfb;
+
+            color:
+                var(--muted);
+
+            text-align:
+                left;
+
+            padding:
+                10px 14px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            font-size: 9px;
+            font-weight: 950;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                .055em;
+        }
+
+        td {
+            padding:
+                13px 14px;
+
+            border-bottom:
+                1px solid #edf1ef;
+
+            vertical-align:
+                middle;
+
+            font-size: 11px;
+        }
+
+        tbody tr {
+            transition:
+                background .12s;
+        }
+
+        tbody tr:hover {
+            background:
+                #fbfdfc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .order-number {
+            color:
+                var(--brand-800);
+
+            font-weight:
+                950;
+
+            cursor:
+                pointer;
+
+            max-width:
+                155px;
+
+            overflow:
+                hidden;
+
+            text-overflow:
+                ellipsis;
+
+            white-space:
+                nowrap;
+        }
+
+        .customer-email {
+            max-width:
+                200px;
+
+            overflow:
+                hidden;
+
+            text-overflow:
+                ellipsis;
+
+            white-space:
+                nowrap;
+
+            color:
+                var(--muted);
+        }
+
+        .amount {
+            font-weight:
+                950;
+
+            white-space:
+                nowrap;
+        }
+
+        .product-name {
+            font-weight:
+                800;
+        }
+
+        .product-meta {
+            margin-top:
+                2px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                9px;
+        }
+
+
+        /* =========================================================
+           SEARCH
+        ========================================================= */
+
+        .search-toolbar {
+            display:
+                grid;
+
+            grid-template-columns:
+                minmax(250px, 2fr)
+                minmax(150px, 1fr)
+                minmax(150px, 1fr)
+                auto;
+
+            gap:
+                9px;
+
+            padding:
+                14px 18px;
+
+            background:
+                var(--surface-2);
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+        .search-box {
+            position:
+                relative;
+        }
+
+        .search-box input {
+            padding-left:
+                34px;
+        }
+
+        .search-icon {
+            position:
+                absolute;
+
+            left:
+                12px;
+
+            top:
+                50%;
+
+            transform:
+                translateY(-50%);
+
+            color:
+                var(--muted);
+
+            pointer-events:
+                none;
+        }
+
+        .result-bar {
+            padding:
+                9px 18px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            color:
+                var(--muted);
+
+            font-size:
+                10px;
+
+            font-weight:
+                800;
+        }
+
+
+        /* =========================================================
+           BADGES
+        ========================================================= */
+
+        .badge {
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                5px;
+
+            min-height:
+                23px;
+
+            padding:
+                4px 8px;
+
+            border-radius:
+                999px;
+
+            font-size:
+                8px;
+
+            font-weight:
+                950;
+
+            white-space:
+                nowrap;
+        }
+
+        .badge-green {
+            background:
+                var(--success-bg);
+
+            color:
+                var(--success);
+        }
+
+        .badge-orange {
+            background:
+                var(--warning-bg);
+
+            color:
+                var(--warning);
+        }
+
+        .badge-blue {
+            background:
+                var(--info-bg);
+
+            color:
+                var(--info);
+        }
+
+        .badge-red {
+            background:
+                var(--danger-bg);
+
+            color:
+                var(--danger);
+        }
+
+        .badge-purple {
+            background:
+                var(--purple-bg);
+
+            color:
+                var(--purple);
+        }
+
+        .badge-gray {
+            background:
+                #eef1ef;
+
+            color:
+                #5f6a65;
+        }
+
+
+        /* =========================================================
+           EMPTY STATE
+        ========================================================= */
+
+        .empty-state {
+            padding:
+                55px 20px;
+
+            text-align:
+                center;
+
+            color:
+                var(--muted);
+        }
+
+        .empty-icon {
+            width: 46px;
+            height: 46px;
+
+            margin:
+                0 auto 12px;
+
+            border-radius:
+                12px;
+
+            display:
+                grid;
+
+            place-items:
+                center;
+
+            background:
+                var(--brand-soft);
+
+            color:
+                var(--brand-800);
+
+            font-size:
+                18px;
+        }
+
+        .empty-title {
+            color:
+                var(--text);
+
+            font-size:
+                13px;
+
+            font-weight:
+                900;
+
+            margin-bottom:
+                3px;
+        }
+
+
+        /* =========================================================
+           QUOTATIONS
+        ========================================================= */
+
+        .quote-grid {
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap:
+                16px;
+        }
+
+        .quote-card {
+            background:
+                white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                var(--radius);
+
+            overflow:
+                hidden;
+
+            box-shadow:
+                var(--shadow-sm);
+        }
+
+        .quote-card-header {
+            padding:
+                15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f8fbfa,
+                    #f1f7f4
+                );
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+        .quote-id {
+            font-size:
+                11px;
+
+            font-weight:
+                950;
+
+            word-break:
+                break-all;
+        }
+
+        .quote-customer {
+            margin-top:
+                4px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                10px;
+        }
+
+        .quote-body {
+            padding:
+                15px;
+        }
+
+        .quote-summary {
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap:
+                7px;
+
+            margin-bottom:
+                15px;
+        }
+
+        .quote-summary-item {
+            padding:
+                9px;
+
+            background:
+                var(--surface-2);
+
+            border:
+                1px solid #edf1ef;
+
+            border-radius:
+                8px;
+        }
+
+        .quote-summary-label {
+            color:
+                var(--muted);
+
+            font-size:
+                8px;
+
+            font-weight:
+                850;
+        }
+
+        .quote-summary-value {
+            margin-top:
+                3px;
+
+            font-size:
+                10px;
+
+            font-weight:
+                850;
+
+            word-break:
+                break-word;
+        }
+
+        .quote-form-grid {
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap:
+                9px;
+        }
+
+        .quote-action {
+            margin-top:
+                13px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                9px;
+        }
+
+
+        /* =========================================================
+           SECONDARY BUSINESS SECTIONS
+        ========================================================= */
+
+        .business-grid {
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap:
+                15px;
+        }
+
+        .business-card {
+            background:
+                white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                var(--radius);
+
+            padding:
+                18px;
+
+            box-shadow:
+                var(--shadow-sm);
+        }
+
+        .business-card-icon {
+            width: 38px;
+            height: 38px;
+
+            border-radius:
+                10px;
+
+            display:
+                grid;
+
+            place-items:
+                center;
+
+            background:
+                var(--brand-soft);
+
+            color:
+                var(--brand-800);
+
+            font-size:
+                17px;
+
+            margin-bottom:
+                12px;
+        }
+
+        .business-card-title {
+            font-size:
+                13px;
+
+            font-weight:
+                900;
+        }
+
+        .business-card-value {
+            margin-top:
+                6px;
+
+            font-size:
+                23px;
+
+            font-weight:
+                950;
+        }
+
+        .business-card-text {
+            margin-top:
+                3px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                10px;
+        }
+
+
+        /* =========================================================
+           DELIVERY CARDS
+        ========================================================= */
+
+        .delivery-list {
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            gap:
+                10px;
+        }
+
+        .delivery-card {
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                11px;
+
+            padding:
+                14px;
+
+            background:
+                white;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                minmax(180px, 1fr)
+                repeat(3, minmax(120px, .6fr))
+                auto;
+
+            gap:
+                12px;
+
+            align-items:
+                center;
+        }
+
+        .delivery-order {
+            font-weight:
+                900;
+        }
+
+        .delivery-customer {
+            margin-top:
+                3px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                9px;
+
+            overflow:
+                hidden;
+
+            text-overflow:
+                ellipsis;
+
+            white-space:
+                nowrap;
+        }
+
+        .delivery-metric-label {
+            color:
+                var(--muted);
+
+            font-size:
+                8px;
+
+            font-weight:
+                850;
+
+            text-transform:
+                uppercase;
+        }
+
+        .delivery-metric-value {
+            margin-top:
+                2px;
+
+            font-size:
+                10px;
+
+            font-weight:
+                850;
+        }
+
+
+        /* =========================================================
+           DRAWER
+        ========================================================= */
+
+        .overlay {
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            background:
+                rgba(8, 37, 30, .38);
+
+            backdrop-filter:
+                blur(3px);
+
+            z-index:
+                300;
+
+            display:
+                none;
+        }
+
+        .overlay.open {
+            display:
+                block;
+        }
+
+        .drawer {
+            position:
+                absolute;
+
+            top:
+                0;
+
+            right:
+                0;
+
+            bottom:
+                0;
+
+            width:
+                min(680px, 100%);
+
+            background:
+                white;
+
+            box-shadow:
+                -20px 0 60px
+                rgba(0,0,0,.15);
+
+            overflow-y:
+                auto;
+        }
+
+        .drawer-header {
+            position:
+                sticky;
+
+            top:
+                0;
+
+            z-index:
+                5;
+
+            min-height:
+                72px;
+
+            padding:
+                15px 20px;
+
+            background:
+                rgba(255,255,255,.96);
+
+            backdrop-filter:
+                blur(12px);
+
+            border-bottom:
+                1px solid var(--border);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                15px;
+        }
+
+        .drawer-title {
+            font-size:
+                16px;
+
+            font-weight:
+                950;
+        }
+
+        .drawer-subtitle {
+            margin-top:
+                2px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                10px;
+        }
+
+        .drawer-close {
+            width:
+                35px;
+
+            height:
+                35px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                9px;
+
+            background:
+                white;
+
+            color:
+                var(--text);
+
+            font-size:
+                20px;
+        }
+
+        .drawer-close:hover {
+            background:
+                var(--surface-2);
+        }
+
+        .drawer-body {
+            padding:
+                20px;
+        }
+
+
+        /* =========================================================
+           DETAIL SECTIONS
+        ========================================================= */
+
+        .detail-section {
+            margin-bottom:
+                24px;
+        }
+
+        .detail-section-title {
+            margin-bottom:
+                9px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                9px;
+
+            font-weight:
+                950;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                .08em;
+        }
+
+        .detail-grid {
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                10px;
+
+            overflow:
+                hidden;
+        }
+
+        .detail-item {
+            padding:
+                10px 11px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            background:
+                white;
+        }
+
+        .detail-item:nth-child(odd) {
+            border-right:
+                1px solid var(--border);
+        }
+
+        .detail-label {
+            color:
+                var(--muted);
+
+            font-size:
+                8px;
+
+            font-weight:
+                800;
+
+            margin-bottom:
+                3px;
+        }
+
+        .detail-value {
+            font-size:
+                11px;
+
+            font-weight:
+                750;
+
+            word-break:
+                break-word;
+        }
+
+        .status-update {
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr auto;
+
+            gap:
+                8px;
+
+            align-items:
+                end;
+        }
+
+        .route-link {
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                7px;
+
+            margin-top:
+                10px;
+
+            padding:
+                10px 13px;
+
+            border-radius:
+                9px;
+
+            background:
+                var(--info);
+
+            color:
+                white;
+
+            text-decoration:
+                none;
+
+            font-size:
+                10px;
+
+            font-weight:
+                850;
+        }
+
+        .route-link:hover {
+            background:
+                #1f5792;
+        }
+
+        .notes-box {
+            white-space:
+                pre-wrap;
+
+            background:
+                #f7f9f8;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                9px;
+
+            padding:
+                12px;
+
+            color:
+                var(--text-2);
+
+            font-size:
+                10px;
+
+            max-height:
+                240px;
+
+            overflow:
+                auto;
+        }
+
+
+        /* =========================================================
+           TIMELINE
+        ========================================================= */
+
+        .timeline {
+            display:
+                flex;
+
+            flex-direction:
+                column;
+        }
+
+        .timeline-item {
+            position:
+                relative;
+
+            display:
+                flex;
+
+            gap:
+                11px;
+
+            padding-bottom:
+                17px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom:
+                0;
+        }
+
+        .timeline-line {
+            position:
+                absolute;
+
+            left:
+                7px;
+
+            top:
+                16px;
+
+            bottom:
+                0;
+
+            width:
+                2px;
+
+            background:
+                #dce5df;
+        }
+
+        .timeline-item:last-child
+        .timeline-line {
+            display:
+                none;
+        }
+
+        .timeline-dot {
+            position:
+                relative;
+
+            width:
+                16px;
+
+            height:
+                16px;
+
+            flex:
+                0 0 16px;
+
+            border-radius:
+                50%;
+
+            background:
+                #dce5df;
+
+            z-index:
+                1;
+        }
+
+        .timeline-item.done
+        .timeline-dot {
+            background:
+                var(--success);
+        }
+
+        .timeline-item.current
+        .timeline-dot {
+            background:
+                var(--brand-800);
+
+            box-shadow:
+                0 0 0 4px
+                var(--brand-soft);
+        }
+
+        .timeline-content strong {
+            font-size:
+                10px;
+        }
+
+        .timeline-content span {
+            display:
+                block;
+
+            margin-top:
+                1px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                9px;
+        }
+
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        .toast-container {
+            position:
+                fixed;
+
+            right:
+                20px;
+
+            bottom:
+                20px;
+
+            z-index:
+                700;
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            gap:
+                8px;
+        }
+
+        .toast {
+            min-width:
+                280px;
+
+            max-width:
+                420px;
+
+            padding:
+                12px 14px;
+
+            border-radius:
+                10px;
+
+            background:
+                #1f2b26;
+
+            color:
+                white;
+
+            box-shadow:
+                var(--shadow-lg);
+
+            font-size:
+                11px;
+
+            font-weight:
+                750;
+
+            animation:
+                toastIn .2s ease;
+        }
+
+        .toast.success {
+            background:
+                #176b40;
+        }
+
+        .toast.error {
+            background:
+                #9e3030;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform:
+                    translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 1200px) {
+
+            .kpi-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .dashboard-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .quote-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .business-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .delivery-card {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+        }
+
+
+        @media (max-width: 900px) {
+
+            :root {
+                --sidebar-width: 68px;
+            }
+
+            .sidebar {
+                width:
+                    var(--sidebar-width);
+            }
+
+            .brand {
+                padding:
+                    17px 9px;
+
+                text-align:
+                    center;
+            }
+
+            .brand-mark {
+                margin:
+                    auto;
+            }
+
+            .brand-name,
+            .brand-subtitle,
+            .nav-label,
+            .nav-text,
+            .nav-count,
+            .admin-user-text,
+            .sidebar-logout span {
+                display:
+                    none;
+            }
+
+            .nav-button {
+                justify-content:
+                    center;
+
+                padding:
+                    12px 5px;
+            }
+
+            .sidebar-bottom {
+                padding:
+                    8px;
+            }
+
+            .admin-user {
+                justify-content:
+                    center;
+            }
+
+            .main {
+                width:
+                    calc(100% - var(--sidebar-width));
+
+                margin-left:
+                    var(--sidebar-width);
+            }
+
+            .topbar {
+                padding:
+                    0 18px;
+            }
+
+            .content {
+                padding:
+                    22px 18px 45px;
+            }
+
+            .search-toolbar {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            .kpi-grid,
+            .business-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .page-header {
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+            }
+
+            .header-actions {
+                width:
+                    100%;
+            }
+
+            .header-actions .btn {
+                flex:
+                    1;
+            }
+
+            .search-toolbar {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .detail-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .detail-item:nth-child(odd) {
+                border-right:
+                    0;
+            }
+
+            .quote-summary {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .quote-form-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .status-update {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .delivery-card {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .drawer-body {
+                padding:
+                    15px;
+            }
+
+            .topbar-subtitle,
+            .online-status {
+                display:
+                    none;
+            }
+
+            .login-card {
+                padding:
+                    25px 20px;
+            }
+
+            .content {
+                padding:
+                    18px 12px 35px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- =========================================================
+         SIDEBAR
+    ========================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-row">
+
+                <div class="brand-mark">
+                    HS
+                </div>
+
+                <div>
+
+                    <div class="brand-name">
+                        Hemanth Fencing Stones
+                    </div>
+
+                    <div class="brand-subtitle">
+                        Business Administration
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <nav class="nav">
+
+            <div class="nav-label">
+                Workspace
+            </div>
+
+
+            <button
+                class="nav-button active"
+                data-section="dashboardSection"
+                type="button">
+
+                <span class="nav-icon">⌂</span>
+
+                <span class="nav-text">
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-button"
+                data-section="ordersSection"
+                type="button">
+
+                <span class="nav-icon">▤</span>
+
+                <span class="nav-text">
+                    Orders
+                </span>
+
+                <span
+                    id="navOrdersCount"
+                    class="nav-count">
+                    0
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-button"
+                data-section="quotationsSection"
+                type="button">
+
+                <span class="nav-icon">▣</span>
+
+                <span class="nav-text">
+                    Quotations
+                </span>
+
+                <span
+                    id="navQuotesCount"
+                    class="nav-count">
+                    0
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-button"
+                data-section="paymentsSection"
+                type="button">
+
+                <span class="nav-icon">₹</span>
+
+                <span class="nav-text">
+                    Payments
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-button"
+                data-section="deliverySection"
+                type="button">
+
+                <span class="nav-icon">↗</span>
+
+                <span class="nav-text">
+                    Delivery
+                </span>
+
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-user">
+
+                <div
+                    id="sidebarAvatar"
+                    class="avatar">
+                    A
+                </div>
+
+                <div class="admin-user-text">
+
+                    <div
+                        id="sidebarUserEmail"
+                        class="admin-user-name">
+                        Administrator
+                    </div>
+
+                    <div class="admin-user-role">
+                        ADMIN
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="sidebarLogout"
+                class="sidebar-logout"
+                type="button">
+
+                <span>
+                    Sign out
+                </span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================== -->
+
+    <div class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <div
+                    id="topbarTitle"
+                    class="topbar-title">
+                    Dashboard
+                </div>
+
+                <div class="topbar-subtitle">
+                    Hemanth Fencing Stones · Business Administration
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="online-status">
+
+                    <span class="online-dot"></span>
+
+                    System online
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             LOGIN
+        ====================================================== -->
+
+        <section
+            id="loginScreen"
+            class="login-page">
+
+            <div class="login-card">
+
+                <div class="login-brand">
+
+                    <div class="login-brand-mark">
+                        HS
+                    </div>
+
+                    <div>
+
+                        <div class="login-brand-name">
+                            Hemanth Fencing Stones
+                        </div>
+
+                        <div class="login-brand-subtitle">
+                            Secure business administration
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <h1>
+                    Welcome back
+                </h1>
+
+                <p>
+                    Sign in to manage orders, quotations,
+                    payments and delivery operations.
+                </p>
+
+
+                <form id="adminLoginForm">
+
+                    <div class="form-group">
+
+                        <label
+                            class="form-label"
+                            for="adminEmail">
+
+                            Administrator email
+
+                        </label>
+
+                        <input
+                            id="adminEmail"
+                            type="email"
+                            autocomplete="username"
+                            placeholder="admin@example.com"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label
+                            class="form-label"
+                            for="adminPassword">
+
+                            Password
+
+                        </label>
+
+                        <input
+                            id="adminPassword"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            required>
+
+                    </div>
+
+
+                    <button
+                        id="adminLoginButton"
+                        class="btn btn-primary btn-full"
+                        type="submit">
+
+                        Sign in to dashboard
+
+                    </button>
+
+                </form>
+
+
+                <div
+                    id="loginMessage"
+                    class="login-message">
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             APPLICATION
+        ====================================================== -->
+
+        <main
+            id="dashboardApp"
+            class="content hidden">
+
+
+            <!-- =================================================
+                 DASHBOARD
+            ================================================== -->
+
+            <section
+                id="dashboardSection"
+                class="app-section">
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h1>
+                            Dashboard
+                        </h1>
+
+                        <p>
+                            A live overview of your fencing-stone business.
+                        </p>
+
+                    </div>
+
+
+                    <div class="header-actions">
+
+                        <button
+                            id="refreshDashboard"
+                            class="btn btn-secondary"
+                            type="button">
+
+                            ↻ Refresh
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- KPI ROW -->
+
+                <div class="kpi-grid">
+
+
+                    <div class="kpi">
+
+                        <div class="kpi-top">
+
+                            <div class="kpi-label">
+                                Total orders
+                            </div>
+
+                            <div class="kpi-icon">
+                                ▤
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="kpiTotalOrders"
+                            class="kpi-value">
+                            0
+                        </div>
+
+                        <div class="kpi-description">
+                            All customer orders
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="kpi warning">
+
+                        <div class="kpi-top">
+
+                            <div class="kpi-label">
+                                New / pending
+                            </div>
+
+                            <div class="kpi-icon">
+                                !
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="kpiPending"
+                            class="kpi-value">
+                            0
+                        </div>
+
+                        <div class="kpi-description">
+                            Orders requiring attention
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="kpi success">
+
+                        <div class="kpi-top">
+
+                            <div class="kpi-label">
+                                Paid orders
+                            </div>
+
+                            <div class="kpi-icon">
+                                ₹
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="kpiPaid"
+                            class="kpi-value">
+                            0
+                        </div>
+
+                        <div class="kpi-description">
+                            Captured / confirmed payments
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="kpi info">
+
+                        <div class="kpi-top">
+
+                            <div class="kpi-label">
+                                Delivered
+                            </div>
+
+                            <div class="kpi-icon">
+                                ✓
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="kpiDelivered"
+                            class="kpi-value">
+                            0
+                        </div>
+
+                        <div class="kpi-description">
+                            Successfully delivered
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUSINESS KPI -->
+
+                <div class="business-grid">
+
+
+                    <div class="business-card">
+
+                        <div class="business-card-icon">
+                            ₹
+                        </div>
+
+                        <div class="business-card-title">
+                            Total order value
+                        </div>
+
+                        <div
+                            id="kpiRevenue"
+                            class="business-card-value">
+                            ₹0.00
+                        </div>
+
+                        <div class="business-card-text">
+                            Value of all customer orders
+                        </div>
+
+                    </div>
+
+
+                    <div class="business-card">
+
+                        <div class="business-card-icon">
+                            ◷
+                        </div>
+
+                        <div class="business-card-title">
+                            Payment pending
+                        </div>
+
+                        <div
+                            id="kpiPaymentPending"
+                            class="business-card-value">
+                            0
+                        </div>
+
+                        <div class="business-card-text">
+                            Orders awaiting payment
+                        </div>
+
+                    </div>
+
+
+                    <div class="business-card">
+
+                        <div class="business-card-icon">
+                            ▣
+                        </div>
+
+                        <div class="business-card-title">
+                            Quotations
+                        </div>
+
+                        <div
+                            id="kpiQuotes"
+                            class="business-card-value">
+                            0
+                        </div>
+
+                        <div class="business-card-text">
+                            Manual quotation requests
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="dashboard-grid"
+                    style="margin-top:18px;">
+
+
+                    <!-- RECENT ORDERS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <div class="panel-title">
+                                    Recent orders
+                                </div>
+
+                                <div class="panel-subtitle">
+                                    Latest customer activity
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="btn btn-secondary"
+                                data-section="ordersSection"
+                                type="button">
+
+                                View all
+
+                            </button>
+
+                        </div>
+
+                        <div
+                            id="dashboardRecentOrders">
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ATTENTION -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <div class="panel-title">
+                                    Needs attention
+                                </div>
+
+                                <div class="panel-subtitle">
+                                    Items that may need action
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="attentionList"
+                            class="panel-body attention-list">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ORDERS
+            ================================================== -->
+
+            <section
+                id="ordersSection"
+                class="app-section hidden">
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h1>
+                            Orders
+                        </h1>
+
+                        <p>
+                            Search, review and manage customer orders.
+                        </p>
+
+                    </div>
+
+                    <div class="header-actions">
+
+                        <button
+                            id="loadOrdersButton"
+                            class="btn btn-primary"
+                            type="button">
+
+                            ↻ Refresh orders
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+
+                    <div class="search-toolbar">
+
+
+                        <div class="search-box">
+
+                            <span class="search-icon">
+                                ⌕
+                            </span>
+
+                            <input
+                                id="orderSearch"
+                                type="search"
+                                placeholder="Search order ID, email, product, town...">
+
+                        </div>
+
+
+                        <select
+                            id="orderStatusFilter">
+
+                            <option value="ALL">
+                                All order statuses
+                            </option>
+
+                            <option value="RECEIVED">
+                                RECEIVED
+                            </option>
+
+                            <option value="CONFIRMED">
+                                CONFIRMED
+                            </option>
+
+                            <option value="PROCESSING">
+                                PROCESSING
+                            </option>
+
+                            <option value="DISPATCHED">
+                                DISPATCHED
+                            </option>
+
+                            <option value="DELIVERED">
+                                DELIVERED
+                            </option>
+
+                            <option value="CANCELLED">
+                                CANCELLED
+                            </option>
+
+                        </select>
+
+
+                        <select
+                            id="orderPaymentFilter">
+
+                            <option value="ALL">
+                                All payment statuses
+                            </option>
+
+                            <option value="PENDING">
+                                PENDING
+                            </option>
+
+                            <option value="RAZORPAY_CREATED">
+                                RAZORPAY_CREATED
+                            </option>
+
+                            <option value="PAID">
+                                PAID
+                            </option>
+
+                            <option value="CAPTURED">
+                                CAPTURED
+                            </option>
+
+                            <option value="MOCK_CREATED">
+                                MOCK_CREATED
+                            </option>
+
+                            <option value="MOCK_CONFIRMED">
+                                MOCK_CONFIRMED
+                            </option>
+
+                        </select>
+
+
+                        <button
+                            id="clearFilters"
+                            class="btn btn-secondary"
+                            type="button">
+
+                            Clear
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="orderResultCount"
+                        class="result-bar">
+
+                        No orders loaded.
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Order
+                                    </th>
+
+                                    <th>
+                                        Customer
+                                    </th>
+
+                                    <th>
+                                        Product
+                                    </th>
+
+                                    <th>
+                                        Amount
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Payment
+                                    </th>
+
+                                    <th>
+                                        Created
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody
+                                id="ordersTableBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 QUOTATIONS
+            ================================================== -->
+
+            <section
+                id="quotationsSection"
+                class="app-section hidden">
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h1>
+                            Quotations
+                        </h1>
+
+                        <p>
+                            Review manual quotation requests and prepare customer pricing.
+                        </p>
+
+                    </div>
+
+                    <div class="header-actions">
+
+                        <button
+                            id="loadQuotationsButton"
+                            class="btn btn-primary"
+                            type="button">
+
+                            ↻ Refresh quotations
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="quotationMessage"
+                    class="small muted"
+                    style="margin-bottom:12px;">
+                </div>
+
+
+                <div
+                    id="quotationList"
+                    class="quote-grid">
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 PAYMENTS
+            ================================================== -->
+
+            <section
+                id="paymentsSection"
+                class="app-section hidden">
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h1>
+                            Payments
+                        </h1>
+
+                        <p>
+                            Monitor payment state across customer orders.
+                        </p>
+
+                    </div>
+
+                    <div class="header-actions">
+
+                        <button
+                            id="refreshPayments"
+                            class="btn btn-primary"
+                            type="button">
+
+                            ↻ Refresh
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="business-grid">
+
+                    <div class="business-card">
+
+                        <div class="business-card-icon">
+                            ✓
+                        </div>
+
+                        <div class="business-card-title">
+                            Paid
+                        </div>
+
+                        <div
+                            id="paymentPaidCount"
+                            class="business-card-value">
+                            0
+                        </div>
+
+                        <div class="business-card-text">
+                            Captured or confirmed
+                        </div>
+
+                    </div>
+
+
+                    <div class="business-card">
+
+                        <div class="business-card-icon">
+                            ◷
+                        </div>
+
+                        <div class="business-card-title">
+                            Pending
+                        </div>
+
+                        <div
+                            id="paymentPendingCount"
+                            class="business-card-value">
+                            0
+                        </div>
+
+                        <div class="business-card-text">
+                            Awaiting payment
+                        </div>
+
+                    </div>
+
+
+                    <div class="business-card">
+
+                        <div class="business-card-icon">
+                            ₹
+                        </div>
+
+                        <div class="business-card-title">
+                            Paid value
+                        </div>
+
+                        <div
+                            id="paymentPaidValue"
+                            class="business-card-value">
+                            ₹0.00
+                        </div>
+
+                        <div class="business-card-text">
+                            Value of paid orders
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="panel"
+                    style="margin-top:18px;">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <div class="panel-title">
+                                Payment overview
+                            </div>
+
+                            <div class="panel-subtitle">
+                                Payment status linked to customer orders
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Order
+                                    </th>
+
+                                    <th>
+                                        Customer
+                                    </th>
+
+                                    <th>
+                                        Amount
+                                    </th>
+
+                                    <th>
+                                        Payment status
+                                    </th>
+
+                                    <th>
+                                        Order status
+                                    </th>
+
+                                    <th>
+                                        Created
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody
+                                id="paymentsTableBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 DELIVERY
+            ================================================== -->
+
+            <section
+                id="deliverySection"
+                class="app-section hidden">
+
+                <div class="page-header">
+
+                    <div>
+
+                        <h1>
+                            Delivery
+                        </h1>
+
+                        <p>
+                            Review routes, vehicles and site-access information.
+                        </p>
+
+                    </div>
+
+                    <div class="header-actions">
+
+                        <button
+                            id="refreshDelivery"
+                            class="btn btn-primary"
+                            type="button">
+
+                            ↻ Refresh
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="deliveryList"
+                    class="delivery-list">
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     ORDER DRAWER
+========================================================== -->
+
+<div
+    id="orderOverlay"
+    class="overlay">
+
+    <aside class="drawer">
+
+        <div class="drawer-header">
+
+            <div>
+
+                <div
+                    id="drawerTitle"
+                    class="drawer-title">
+                    Order details
+                </div>
+
+                <div
+                    id="drawerSubtitle"
+                    class="drawer-subtitle">
+                </div>
+
+            </div>
+
+
+            <button
+                id="closeDrawer"
+                class="drawer-close"
+                type="button">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div
+            id="drawerBody"
+            class="drawer-body">
+        </div>
+
+    </aside>
+
+</div>
+
+
+
+<!-- =========================================================
+     TOAST
+========================================================== -->
+
+<div
+    id="toastContainer"
+    class="toast-container">
+</div>
+
+
+
+<script>
+
+"use strict";
+
+
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
+const API =
+    "http://localhost:8082";
+
+
+let adminToken =
+    "";
+
+
+let allCustomerOrders =
+    [];
+
+
+let allQuotations =
+    [];
+
+
+const allowedStatuses = [
+
+    "RECEIVED",
+    "CONFIRMED",
+    "PROCESSING",
+    "DISPATCHED",
+    "DELIVERED",
+    "CANCELLED"
+
+];
+
+
+/* =========================================================
+   BASIC HELPERS
+========================================================= */
+
+function byId(id) {
+
+    return document.getElementById(id);
+
+}
+
+
+function safe(value) {
+
+    if (
+        value === null ||
+        value === undefined ||
+        value === ""
+    ) {
+
+        return "—";
+
+    }
+
+    return String(value);
+
+}
+
+
+function money(value) {
+
+    if (
+        value === null ||
+        value === undefined ||
+        value === ""
+    ) {
+
+        return "—";
+
+    }
+
+
+    const number =
+        Number(value);
+
+
+    if (!Number.isFinite(number)) {
+
+        return "—";
+
+    }
+
+
+    return new Intl.NumberFormat(
+        "en-IN",
+        {
+            style: "currency",
+            currency: "INR",
+            minimumFractionDigits: 2
+        }
+    ).format(number);
+
+}
+
+
+function formatDate(value) {
+
+    if (!value) {
+
+        return "—";
+
+    }
+
+
+    const date =
+        new Date(value);
+
+
+    if (
+        Number.isNaN(
+            date.getTime()
+        )
+    ) {
+
+        return String(value);
+
+    }
+
+
+    return date.toLocaleString(
+        "en-IN",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        }
+    );
+
+}
+
+
+function escapeHtml(value) {
+
+    return String(value)
+
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(
+    message,
+    type = ""
+) {
+
+    const toast =
+        document.createElement(
+            "div"
+        );
+
+
+    toast.className =
+        "toast " + type;
+
+
+    toast.textContent =
+        message;
+
+
+    byId(
+        "toastContainer"
+    ).appendChild(
+        toast
+    );
+
+
+    setTimeout(
+        () => {
+            toast.remove();
+        },
+        3500
+    );
+
+}
+
+
+/* =========================================================
+   API RESPONSE
+========================================================= */
+
+async function readResponse(
+    response
+) {
+
+    const text =
+        await response.text();
+
+
+    let data = null;
+
+
+    if (text) {
+
+        try {
+
+            data =
+                JSON.parse(text);
+
+        } catch {
+
+            data =
+                text;
+
+        }
+
+    }
+
+
+    if (!response.ok) {
+
+        let message =
+            "HTTP " +
+            response.status;
+
+
+        if (
+            data &&
+            typeof data === "object"
+        ) {
+
+            message =
+                data.message ||
+                data.error ||
+                message;
+
+        }
+        else if (data) {
+
+            message =
+                String(data);
+
+        }
+
+
+        throw new Error(
+            message
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+async function adminRequest(
+    path,
+    options = {}
+) {
+
+    if (!adminToken) {
+
+        throw new Error(
+            "Please sign in as administrator."
+        );
+
+    }
+
+
+    const headers = {
+
+        ...(options.headers || {}),
+
+        "Authorization":
+            "Bearer " +
+            adminToken
+
+    };
+
+
+    if (
+        options.body !== undefined
+    ) {
+
+        headers[
+            "Content-Type"
+        ] =
+            "application/json";
+
+    }
+
+
+    const response =
+        await fetch(
+            API + path,
+            {
+                ...options,
+                headers
+            }
+        );
+
+
+    return readResponse(
+        response
+    );
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+const sectionTitles = {
+
+    dashboardSection:
+        "Dashboard",
+
+    ordersSection:
+        "Orders",
+
+    quotationsSection:
+        "Quotations",
+
+    paymentsSection:
+        "Payments",
+
+    deliverySection:
+        "Delivery"
+
+};
+
+
+function openSection(
+    sectionId
+) {
+
+    document
+        .querySelectorAll(
+            ".app-section"
+        )
+        .forEach(
+            section => {
+
+                section.classList.toggle(
+                    "hidden",
+                    section.id !==
+                    sectionId
+                );
+
+            }
+        );
+
+
+    document
+        .querySelectorAll(
+            ".nav-button"
+        )
+        .forEach(
+            button => {
+
+                button.classList.toggle(
+                    "active",
+                    button.dataset.section ===
+                    sectionId
+                );
+
+            }
+        );
+
+
+    byId(
+        "topbarTitle"
+    ).textContent =
+        sectionTitles[
+            sectionId
+        ] ||
+        "Dashboard";
+
+
+    if (
+        sectionId ===
+        "dashboardSection"
+    ) {
+
+        renderDashboard();
+
+    }
+
+
+    if (
+        sectionId ===
+        "ordersSection"
+    ) {
+
+        renderOrders();
+
+    }
+
+
+    if (
+        sectionId ===
+        "paymentsSection"
+    ) {
+
+        renderPayments();
+
+    }
+
+
+    if (
+        sectionId ===
+        "deliverySection"
+    ) {
+
+        renderDelivery();
+
+    }
+
+
+    if (
+        sectionId ===
+        "quotationsSection"
+    ) {
+
+        loadQuotations();
+
+    }
+
+}
+
+
+document
+    .querySelectorAll(
+        ".nav-button"
+    )
+    .forEach(
+        button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    openSection(
+                        button.dataset.section
+                    );
+
+                }
+            );
+
+        }
+    );
+
+
+document
+    .querySelectorAll(
+        "[data-section]"
+    )
+    .forEach(
+        button => {
+
+            if (
+                button.classList.contains(
+                    "nav-button"
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    openSection(
+                        button.dataset.section
+                    );
+
+                }
+            );
+
+        }
+    );
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+async function login() {
+
+    const email =
+        byId(
+            "adminEmail"
+        ).value.trim();
+
+
+    const password =
+        byId(
+            "adminPassword"
+        ).value;
+
+
+    if (
+        !email ||
+        !password
+    ) {
+
+        byId(
+            "loginMessage"
+        ).textContent =
+            "Enter your administrator email and password.";
+
+        return;
+
+    }
+
+
+    const button =
+        byId(
+            "adminLoginButton"
+        );
+
+
+    button.disabled =
+        true;
+
+
+    button.textContent =
+        "Signing in…";
+
+
+    try {
+
+        const response =
+            await fetch(
+                API +
+                "/api/auth/login",
+                {
+                    method:
+                        "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            email,
+                            password
+                        })
+                }
+            );
+
+
+        const data =
+            await readResponse(
+                response
+            );
+
+
+        if (
+            !data ||
+            !data.accessToken
+        ) {
+
+            throw new Error(
+                "Login did not return an access token."
+            );
+
+        }
+
+
+        const role =
+            String(
+                data.role ||
+                ""
+            ).toUpperCase();
+
+
+        if (
+            role !==
+            "ADMIN"
+        ) {
+
+            throw new Error(
+                "This account does not have ADMIN access."
+            );
+
+        }
+
+
+        adminToken =
+            data.accessToken;
+
+
+        byId(
+            "sidebarUserEmail"
+        ).textContent =
+            email;
+
+
+        byId(
+            "sidebarAvatar"
+        ).textContent =
+            email
+                .charAt(0)
+                .toUpperCase();
+
+
+        byId(
+            "loginScreen"
+        ).classList.add(
+            "hidden"
+        );
+
+
+        byId(
+            "dashboardApp"
+        ).classList.remove(
+            "hidden"
+        );
+
+
+        byId(
+            "adminPassword"
+        ).value =
+            "";
+
+
+        showToast(
+            "Welcome to the admin dashboard.",
+            "success"
+        );
+
+
+        await Promise.all([
+            loadCustomerOrders(),
+            loadQuotations()
+        ]);
+
+
+        renderDashboard();
+
+
+    } catch (error) {
+
+        byId(
+            "loginMessage"
+        ).textContent =
+            error.message;
+
+    } finally {
+
+        button.disabled =
+            false;
+
+        button.textContent =
+            "Sign in to dashboard";
+
+    }
+
+}
+
+
+byId(
+    "adminLoginForm"
+).addEventListener(
+    "submit",
+    event => {
+
+        event.preventDefault();
+
+        login();
+
+    }
+);
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+function logout() {
+
+    adminToken =
+        "";
+
+    allCustomerOrders =
+        [];
+
+    allQuotations =
+        [];
+
+
+    byId(
+        "dashboardApp"
+    ).classList.add(
+        "hidden"
+    );
+
+
+    byId(
+        "loginScreen"
+    ).classList.remove(
+        "hidden"
+    );
+
+
+    byId(
+        "adminEmail"
+    ).value =
+        "";
+
+
+    byId(
+        "adminPassword"
+    ).value =
+        "";
+
+
+    byId(
+        "ordersTableBody"
+    ).replaceChildren();
+
+
+    byId(
+        "quotationList"
+    ).replaceChildren();
+
+
+    showToast(
+        "Signed out."
+    );
+
+}
+
+
+byId(
+    "sidebarLogout"
+).addEventListener(
+    "click",
+    logout
+);
+
+
+/* =========================================================
+   ORDERS
+========================================================= */
+
+async function loadCustomerOrders() {
+
+    try {
+
+        const orders =
+            await adminRequest(
+                "/api/orders/admin/all",
+                {
+                    method:
+                        "GET"
+                }
+            );
+
+
+        if (
+            !Array.isArray(
+                orders
+            )
+        ) {
+
+            throw new Error(
+                "Invalid order response."
+            );
+
+        }
+
+
+        allCustomerOrders =
+            orders;
+
+
+        renderOrders();
+
+        renderDashboard();
+
+        renderPayments();
+
+        renderDelivery();
+
+
+    } catch (error) {
+
+        showToast(
+            error.message,
+            "error"
+        );
+
+
+        if (
+            error.message.includes(
+                "401"
+            ) ||
+            error.message.includes(
+                "403"
+            )
+        ) {
+
+            logout();
+
+        }
+
+    }
+
+}
+
+
+byId(
+    "loadOrdersButton"
+).addEventListener(
+    "click",
+    async () => {
+
+        await loadCustomerOrders();
+
+        showToast(
+            "Orders refreshed.",
+            "success"
+        );
+
+    }
+);
+
+
+byId(
+    "refreshDashboard"
+).addEventListener(
+    "click",
+    async () => {
+
+        await loadCustomerOrders();
+
+        showToast(
+            "Dashboard refreshed.",
+            "success"
+        );
+
+    }
+);
+
+
+/* =========================================================
+   ORDER FILTERS
+========================================================= */
+
+function getFilteredOrders() {
+
+    const search =
+        byId(
+            "orderSearch"
+        ).value
+            .trim()
+            .toLowerCase();
+
+
+    const status =
+        byId(
+            "orderStatusFilter"
+        ).value;
+
+
+    const payment =
+        byId(
+            "orderPaymentFilter"
+        ).value;
+
+
+    return allCustomerOrders.filter(
+        order => {
+
+            const searchable = [
+
+                order.id,
+
+                order.customerEmail,
+
+                order.productName,
+
+                order.deliveryTown,
+
+                order.deliveryAddress,
+
+                order.status,
+
+                order.paymentStatus,
+
+                order.size,
+
+                order.notes
+
+            ]
+                .map(
+                    value =>
+                        safe(value)
+                            .toLowerCase()
+                )
+                .join(" ");
+
+
+            const matchesSearch =
+                !search ||
+                searchable.includes(
+                    search
+                );
+
+
+            const matchesStatus =
+                status === "ALL" ||
+                String(
+                    order.status ||
+                    ""
+                ).toUpperCase() ===
+                status;
+
+
+            const matchesPayment =
+                payment === "ALL" ||
+                String(
+                    order.paymentStatus ||
+                    "PENDING"
+                ).toUpperCase() ===
+                payment;
+
+
+            return (
+                matchesSearch &&
+                matchesStatus &&
+                matchesPayment
+            );
+
+        }
+    );
+
+}
+
+
+function renderOrders() {
+
+    const body =
+        byId(
+            "ordersTableBody"
+        );
+
+
+    body.replaceChildren();
+
+
+    const filtered =
+        getFilteredOrders();
+
+
+    byId(
+        "orderResultCount"
+    ).textContent =
+        "Showing " +
+        filtered.length +
+        " of " +
+        allCustomerOrders.length +
+        " orders";
+
+
+    if (
+        !filtered.length
+    ) {
+
+        const row =
+            document.createElement(
+                "tr"
+            );
+
+
+        const cell =
+            document.createElement(
+                "td"
+            );
+
+
+        cell.colSpan =
+            8;
+
+
+        cell.innerHTML = `
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    ⌕
+                </div>
+
+                <div class="empty-title">
+                    No orders found
+                </div>
+
+                <div>
+                    Try changing your search or filters.
+                </div>
+
+            </div>
+
+        `;
+
+
+        row.appendChild(
+            cell
+        );
+
+
+        body.appendChild(
+            row
+        );
+
+
+        return;
+
+    }
+
+
+    const sorted =
+        [...filtered].sort(
+            (a, b) =>
+                new Date(
+                    b.createdAt || 0
+                ) -
+                new Date(
+                    a.createdAt || 0
+                )
+        );
+
+
+    sorted.forEach(
+        order => {
+
+            body.appendChild(
+                createOrderRow(
+                    order
+                )
+            );
+
+        }
+    );
+
+}
+
+
+byId(
+    "orderSearch"
+).addEventListener(
+    "input",
+    renderOrders
+);
+
+
+byId(
+    "orderStatusFilter"
+).addEventListener(
+    "change",
+    renderOrders
+);
+
+
+byId(
+    "orderPaymentFilter"
+).addEventListener(
+    "change",
+    renderOrders
+);
+
+
+byId(
+    "clearFilters"
+).addEventListener(
+    "click",
+    () => {
+
+        byId(
+            "orderSearch"
+        ).value =
+            "";
+
+        byId(
+            "orderStatusFilter"
+        ).value =
+            "ALL";
+
+        byId(
+            "orderPaymentFilter"
+        ).value =
+            "ALL";
+
+        renderOrders();
+
+    }
+);
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+function statusBadge(
+    status
+) {
+
+    const value =
+        String(
+            status ||
+            "RECEIVED"
+        ).toUpperCase();
+
+
+    let cls =
+        "badge-gray";
+
+
+    if (
+        value ===
+        "DELIVERED"
+    ) {
+
+        cls =
+            "badge-green";
+
+    }
+    else if (
+        value === "PROCESSING" ||
+        value === "CONFIRMED" ||
+        value === "DISPATCHED"
+    ) {
+
+        cls =
+            "badge-blue";
+
+    }
+    else if (
+        value ===
+        "CANCELLED"
+    ) {
+
+        cls =
+            "badge-red";
+
+    }
+    else if (
+        value ===
+        "RECEIVED"
+    ) {
+
+        cls =
+            "badge-orange";
+
+    }
+
+
+    const badge =
+        document.createElement(
+            "span"
+        );
+
+
+    badge.className =
+        "badge " + cls;
+
+
+    badge.textContent =
+        value;
+
+
+    return badge;
+
+}
+
+
+function paymentBadge(
+    status
+) {
+
+    const value =
+        String(
+            status ||
+            "PENDING"
+        ).toUpperCase();
+
+
+    let cls =
+        "badge-gray";
+
+
+    if (
+        value === "PAID" ||
+        value === "CAPTURED" ||
+        value === "MOCK_CONFIRMED"
+    ) {
+
+        cls =
+            "badge-green";
+
+    }
+    else if (
+        value ===
+        "RAZORPAY_CREATED"
+    ) {
+
+        cls =
+            "badge-blue";
+
+    }
+    else if (
+        value === "PENDING" ||
+        value === "MOCK_CREATED"
+    ) {
+
+        cls =
+            "badge-orange";
+
+    }
+
+
+    const badge =
+        document.createElement(
+            "span"
+        );
+
+
+    badge.className =
+        "badge " + cls;
+
+
+    badge.textContent =
+        value;
+
+
+    return badge;
+
+}
+
+
+/* =========================================================
+   ORDER ROW
+========================================================= */
+
+function createOrderRow(
+    order
+) {
+
+    const row =
+        document.createElement(
+            "tr"
+        );
+
+
+    const orderCell =
+        document.createElement(
+            "td"
+        );
+
+
+    const orderNumber =
+        document.createElement(
+            "div"
+        );
+
+
+    orderNumber.className =
+        "order-number";
+
+
+    orderNumber.textContent =
+        "#" +
+        safe(order.id);
+
+
+    orderNumber.title =
+        safe(order.id);
+
+
+    orderNumber.addEventListener(
+        "click",
+        () => {
+
+            openOrderDrawer(
+                order
+            );
+
+        }
+    );
+
+
+    orderCell.append(
+        orderNumber
+    );
+
+
+    const customerCell =
+        document.createElement(
+            "td"
+        );
+
+
+    const customer =
+        document.createElement(
+            "div"
+        );
+
+
+    customer.className =
+        "customer-email";
+
+
+    customer.textContent =
+        safe(
+            order.customerEmail
+        );
+
+
+    customer.title =
+        safe(
+            order.customerEmail
+        );
+
+
+    customerCell.append(
+        customer
+    );
+
+
+    const productCell =
+        document.createElement(
+            "td"
+        );
+
+
+    productCell.innerHTML = `
+
+        <div class="product-name">
+            ${escapeHtml(
+                safe(order.productName)
+            )}
+        </div>
+
+        <div class="product-meta">
+            ${escapeHtml(
+                safe(order.quantity)
+            )}
+            ×
+            ${escapeHtml(
+                safe(order.size)
+            )}
+        </div>
+
+    `;
+
+
+    const amountCell =
+        document.createElement(
+            "td"
+        );
+
+
+    amountCell.className =
+        "amount";
+
+
+    amountCell.textContent =
+        money(
+            order.totalPrice
+        );
+
+
+    const statusCell =
+        document.createElement(
+            "td"
+        );
+
+
+    statusCell.append(
+        statusBadge(
+            order.status
+        )
+    );
+
+
+    const paymentCell =
+        document.createElement(
+            "td"
+        );
+
+
+    paymentCell.append(
+        paymentBadge(
+            order.paymentStatus
+        )
+    );
+
+
+    const dateCell =
+        document.createElement(
+            "td"
+        );
+
+
+    dateCell.textContent =
+        formatDate(
+            order.createdAt
+        );
+
+
+    const actionCell =
+        document.createElement(
+            "td"
+        );
+
+
+    const viewButton =
+        document.createElement(
+            "button"
+        );
+
+
+    viewButton.className =
+        "btn btn-secondary";
+
+
+    viewButton.textContent =
+        "View";
+
+
+    viewButton.addEventListener(
+        "click",
+        () => {
+
+            openOrderDrawer(
+                order
+            );
+
+        }
+    );
+
+
+    actionCell.append(
+        viewButton
+    );
+
+
+    row.append(
+        orderCell,
+        customerCell,
+        productCell,
+        amountCell,
+        statusCell,
+        paymentCell,
+        dateCell,
+        actionCell
+    );
+
+
+    return row;
+
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function renderDashboard() {
+
+    const total =
+        allCustomerOrders.length;
+
+
+    const pending =
+        allCustomerOrders.filter(
+            order => {
+
+                const status =
+                    String(
+                        order.status ||
+                        ""
+                    ).toUpperCase();
+
+
+                return (
+                    status ===
+                    "RECEIVED" ||
+                    status ===
+                    "CONFIRMED"
+                );
+
+            }
+        ).length;
+
+
+    const paid =
+        allCustomerOrders.filter(
+            order => {
+
+                const status =
+                    String(
+                        order.paymentStatus ||
+                        ""
+                    ).toUpperCase();
+
+
+                return (
+                    status === "PAID" ||
+                    status === "CAPTURED" ||
+                    status === "MOCK_CONFIRMED"
+                );
+
+            }
+        ).length;
+
+
+    const delivered =
+        allCustomerOrders.filter(
+            order =>
+                String(
+                    order.status ||
+                    ""
+                ).toUpperCase() ===
+                "DELIVERED"
+        ).length;
+
+
+    const revenue =
+        allCustomerOrders.reduce(
+            (sum, order) =>
+                sum +
+                (
+                    Number(
+                        order.totalPrice
+                    ) || 0
+                ),
+            0
+        );
+
+
+    const paymentPending =
+        allCustomerOrders.filter(
+            order => {
+
+                const status =
+                    String(
+                        order.paymentStatus ||
+                        "PENDING"
+                    ).toUpperCase();
+
+
+                return !(
+                    status === "PAID" ||
+                    status === "CAPTURED" ||
+                    status === "MOCK_CONFIRMED"
+                );
+
+            }
+        ).length;
+
+
+    byId(
+        "kpiTotalOrders"
+    ).textContent =
+        total;
+
+
+    byId(
+        "kpiPending"
+    ).textContent =
+        pending;
+
+
+    byId(
+        "kpiPaid"
+    ).textContent =
+        paid;
+
+
+    byId(
+        "kpiDelivered"
+    ).textContent =
+        delivered;
+
+
+    byId(
+        "kpiRevenue"
+    ).textContent =
+        money(
+            revenue
+        );
+
+
+    byId(
+        "kpiPaymentPending"
+    ).textContent =
+        paymentPending;
+
+
+    byId(
+        "kpiQuotes"
+    ).textContent =
+        allQuotations.length;
+
+
+    byId(
+        "navOrdersCount"
+    ).textContent =
+        total;
+
+
+    byId(
+        "navQuotesCount"
+    ).textContent =
+        allQuotations.length;
+
+
+    renderRecentOrders();
+
+    renderAttention();
+
+}
+
+
+/* =========================================================
+   RECENT ORDERS
+========================================================= */
+
+function renderRecentOrders() {
+
+    const container =
+        byId(
+            "dashboardRecentOrders"
+        );
+
+
+    container.replaceChildren();
+
+
+    const recent =
+        [...allCustomerOrders]
+            .sort(
+                (a, b) =>
+                    new Date(
+                        b.createdAt || 0
+                    ) -
+                    new Date(
+                        a.createdAt || 0
+                    )
+            )
+            .slice(
+                0,
+                6
+            );
+
+
+    if (
+        !recent.length
+    ) {
+
+        container.innerHTML = `
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    ▤
+                </div>
+
+                <div class="empty-title">
+                    No customer orders yet
+                </div>
+
+                <div>
+                    Orders will appear here when customers place them.
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const wrapper =
+        document.createElement(
+            "div"
+        );
+
+
+    wrapper.className =
+        "table-wrapper";
+
+
+    const table =
+        document.createElement(
+            "table"
+        );
+
+
+    table.innerHTML = `
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    Order
+                </th>
+
+                <th>
+                    Customer
+                </th>
+
+                <th>
+                    Product
+                </th>
+
+                <th>
+                    Amount
+                </th>
+
+                <th>
+                    Status
+                </th>
+
+                <th>
+                </th>
+
+            </tr>
+
+        </thead>
+
+    `;
+
+
+    const body =
+        document.createElement(
+            "tbody"
+        );
+
+
+    recent.forEach(
+        order => {
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.innerHTML = `
+
+                <td>
+
+                    <div class="order-number">
+                        #${escapeHtml(
+                            safe(order.id)
+                        )}
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    <div class="customer-email">
+                        ${escapeHtml(
+                            safe(
+                                order.customerEmail
+                            )
+                        )}
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    <div class="product-name">
+                        ${escapeHtml(
+                            safe(
+                                order.productName
+                            )
+                        )}
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    <span class="amount">
+                        ${escapeHtml(
+                            money(
+                                order.totalPrice
+                            )
+                        )}
+                    </span>
+
+                </td>
+
+
+                <td></td>
+
+
+                <td>
+
+                    <button
+                        class="btn btn-secondary"
+                        type="button">
+
+                        View
+
+                    </button>
+
+                </td>
+
+            `;
+
+
+            row.children[4].append(
+                statusBadge(
+                    order.status
+                )
+            );
+
+
+            row.children[5]
+                .querySelector(
+                    "button"
+                )
+                .addEventListener(
+                    "click",
+                    () => {
+
+                        openOrderDrawer(
+                            order
+                        );
+
+                    }
+                );
+
+
+            body.append(
+                row
+            );
+
+        }
+    );
+
+
+    table.append(
+        body
+    );
+
+
+    wrapper.append(
+        table
+    );
+
+
+    container.append(
+        wrapper
+    );
+
+}
+
+
+/* =========================================================
+   ATTENTION
+========================================================= */
+
+function renderAttention() {
+
+    const container =
+        byId(
+            "attentionList"
+        );
+
+
+    container.replaceChildren();
+
+
+    const items = [];
+
+
+    const pendingOrders =
+        allCustomerOrders.filter(
+            order =>
+                String(
+                    order.status ||
+                    ""
+                ).toUpperCase() ===
+                "RECEIVED"
+        );
+
+
+    if (
+        pendingOrders.length
+    ) {
+
+        items.push({
+
+            icon:
+                "!",
+
+            title:
+                pendingOrders.length +
+                " new order(s)",
+
+            text:
+                "Review and confirm incoming customer orders."
+
+        });
+
+    }
+
+
+    const pendingPayments =
+        allCustomerOrders.filter(
+            order => {
+
+                const payment =
+                    String(
+                        order.paymentStatus ||
+                        "PENDING"
+                    ).toUpperCase();
+
+
+                return (
+                    payment ===
+                    "PENDING" ||
+                    payment ===
+                    "RAZORPAY_CREATED"
+                );
+
+            }
+        );
+
+
+    if (
+        pendingPayments.length
+    ) {
+
+        items.push({
+
+            icon:
+                "₹",
+
+            title:
+                pendingPayments.length +
+                " payment(s) pending",
+
+            text:
+                "Check payment status before processing."
+
+        });
+
+    }
+
+
+    if (
+        allQuotations.length
+    ) {
+
+        items.push({
+
+            icon:
+                "▣",
+
+            title:
+                allQuotations.length +
+                " quotation request(s)",
+
+            text:
+                "Review manual quotation requests."
+
+        });
+
+    }
+
+
+    if (
+        !items.length
+    ) {
+
+        container.innerHTML = `
+
+            <div class="empty-state"
+                 style="padding:30px 10px;">
+
+                <div class="empty-icon">
+                    ✓
+                </div>
+
+                <div class="empty-title">
+                    All clear
+                </div>
+
+                <div>
+                    No immediate actions are waiting.
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    items.forEach(
+        item => {
+
+            const element =
+                document.createElement(
+                    "div"
+                );
+
+
+            element.className =
+                "attention-item";
+
+
+            element.innerHTML = `
+
+                <div class="attention-icon">
+                    ${escapeHtml(
+                        item.icon
+                    )}
+                </div>
+
+                <div class="attention-content">
+
+                    <div class="attention-title">
+                        ${escapeHtml(
+                            item.title
+                        )}
+                    </div>
+
+                    <div class="attention-text">
+                        ${escapeHtml(
+                            item.text
+                        )}
+                    </div>
+
+                </div>
+
+            `;
+
+
+            container.append(
+                element
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   PAYMENTS
+========================================================= */
+
+function renderPayments() {
+
+    const body =
+        byId(
+            "paymentsTableBody"
+        );
+
+
+    if (!body) {
+        return;
+    }
+
+
+    body.replaceChildren();
+
+
+    let paidCount = 0;
+
+    let pendingCount = 0;
+
+    let paidValue = 0;
+
+
+    const orders =
+        [...allCustomerOrders]
+            .sort(
+                (a, b) =>
+                    new Date(
+                        b.createdAt || 0
+                    ) -
+                    new Date(
+                        a.createdAt || 0
+                    )
+            );
+
+
+    orders.forEach(
+        order => {
+
+            const payment =
+                String(
+                    order.paymentStatus ||
+                    "PENDING"
+                ).toUpperCase();
+
+
+            const isPaid =
+                payment === "PAID" ||
+                payment === "CAPTURED" ||
+                payment === "MOCK_CONFIRMED";
+
+
+            if (isPaid) {
+
+                paidCount++;
+
+                paidValue +=
+                    Number(
+                        order.totalPrice
+                    ) || 0;
+
+            }
+            else {
+
+                pendingCount++;
+
+            }
+
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.innerHTML = `
+
+                <td>
+
+                    <div class="order-number">
+                        #${escapeHtml(
+                            safe(order.id)
+                        )}
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    <div class="customer-email">
+                        ${escapeHtml(
+                            safe(
+                                order.customerEmail
+                            )
+                        )}
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    <span class="amount">
+                        ${escapeHtml(
+                            money(
+                                order.totalPrice
+                            )
+                        )}
+                    </span>
+
+                </td>
+
+
+                <td></td>
+
+
+                <td></td>
+
+
+                <td>
+                    ${escapeHtml(
+                        formatDate(
+                            order.createdAt
+                        )
+                    )}
+                </td>
+
+
+                <td>
+
+                    <button
+                        class="btn btn-secondary"
+                        type="button">
+
+                        View
+
+                    </button>
+
+                </td>
+
+            `;
+
+
+            row.children[3].append(
+                paymentBadge(
+                    payment
+                )
+            );
+
+
+            row.children[4].append(
+                statusBadge(
+                    order.status
+                )
+            );
+
+
+            row.children[6]
+                .querySelector(
+                    "button"
+                )
+                .addEventListener(
+                    "click",
+                    () => {
+
+                        openOrderDrawer(
+                            order
+                        );
+
+                    }
+                );
+
+
+            body.append(
+                row
+            );
+
+        }
+    );
+
+
+    byId(
+        "paymentPaidCount"
+    ).textContent =
+        paidCount;
+
+
+    byId(
+        "paymentPendingCount"
+    ).textContent =
+        pendingCount;
+
+
+    byId(
+        "paymentPaidValue"
+    ).textContent =
+        money(
+            paidValue
+        );
+
+}
+
+
+byId(
+    "refreshPayments"
+).addEventListener(
+    "click",
+    async () => {
+
+        await loadCustomerOrders();
+
+        showToast(
+            "Payment information refreshed.",
+            "success"
+        );
+
+    }
+);
+
+
+/* =========================================================
+   DELIVERY
+========================================================= */
+
+function parseDeliveryNotes(
+    notes
+) {
+
+    const result = {};
+
+
+    if (!notes) {
+
+        return result;
+
+    }
+
+
+    String(notes)
+        .split(/\r?\n/)
+        .forEach(
+            line => {
+
+                const index =
+                    line.indexOf(":");
+
+
+                if (
+                    index === -1
+                ) {
+
+                    return;
+
+                }
+
+
+                const key =
+                    line
+                        .slice(
+                            0,
+                            index
+                        )
+                        .trim();
+
+
+                const value =
+                    line
+                        .slice(
+                            index + 1
+                        )
+                        .trim();
+
+
+                if (key) {
+
+                    result[key] =
+                        value;
+
+                }
+
+            }
+        );
+
+
+    return result;
+
+}
+
+
+function renderDelivery() {
+
+    const container =
+        byId(
+            "deliveryList"
+        );
+
+
+    if (!container) {
+        return;
+    }
+
+
+    container.replaceChildren();
+
+
+    const deliveryOrders =
+        [...allCustomerOrders]
+            .sort(
+                (a, b) =>
+                    new Date(
+                        b.createdAt || 0
+                    ) -
+                    new Date(
+                        a.createdAt || 0
+                    )
+            );
+
+
+    if (
+        !deliveryOrders.length
+    ) {
+
+        container.innerHTML = `
+
+            <div class="panel">
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ↗
+                    </div>
+
+                    <div class="empty-title">
+                        No delivery orders
+                    </div>
+
+                    <div>
+                        Delivery information will appear here after customers place orders.
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    deliveryOrders.forEach(
+        order => {
+
+            const details =
+                parseDeliveryNotes(
+                    order.notes
+                );
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "delivery-card";
+
+
+            const routeUrl =
+                createRouteUrl(
+                    details
+                );
+
+
+            card.innerHTML = `
+
+                <div>
+
+                    <div class="delivery-order">
+                        #${escapeHtml(
+                            safe(order.id)
+                        )}
+                    </div>
+
+                    <div class="delivery-customer">
+                        ${escapeHtml(
+                            safe(
+                                order.customerEmail
+                            )
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="delivery-metric-label">
+                        Distance
+                    </div>
+
+                    <div class="delivery-metric-value">
+                        ${escapeHtml(
+                            details[
+                                "Google road distance"
+                            ]
+                                ? details[
+                                    "Google road distance"
+                                ] + " km"
+                                : safe(
+                                    order.distanceKm
+                                )
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="delivery-metric-label">
+                        Vehicle
+                    </div>
+
+                    <div class="delivery-metric-value">
+                        ${escapeHtml(
+                            safe(
+                                details[
+                                    "Preferred vehicle"
+                                ]
+                            )
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="delivery-metric-label">
+                        Destination
+                    </div>
+
+                    <div class="delivery-metric-value">
+                        ${escapeHtml(
+                            safe(
+                                order.deliveryTown
+                            )
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <button
+                        class="btn btn-secondary delivery-view"
+                        type="button">
+
+                        View
+
+                    </button>
+
+                </div>
+
+            `;
+
+
+            card
+                .querySelector(
+                    ".delivery-view"
+                )
+                .addEventListener(
+                    "click",
+                    () => {
+
+                        openOrderDrawer(
+                            order
+                        );
+
+                    }
+                );
+
+
+            if (routeUrl) {
+
+                const route =
+                    document.createElement(
+                        "a"
+                    );
+
+
+                route.className =
+                    "route-link";
+
+
+                route.href =
+                    routeUrl;
+
+
+                route.target =
+                    "_blank";
+
+
+                route.rel =
+                    "noopener noreferrer";
+
+
+                route.textContent =
+                    "Maps";
+
+
+                card.lastElementChild
+                    .appendChild(
+                        route
+                    );
+
+            }
+
+
+            container.append(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+byId(
+    "refreshDelivery"
+).addEventListener(
+    "click",
+    async () => {
+
+        await loadCustomerOrders();
+
+        showToast(
+            "Delivery information refreshed.",
+            "success"
+        );
+
+    }
+);
+
+
+/* =========================================================
+   QUOTATIONS
+========================================================= */
+
+async function loadQuotations() {
+
+    if (!adminToken) {
+        return;
+    }
+
+
+    const message =
+        byId(
+            "quotationMessage"
+        );
+
+
+    message.textContent =
+        "Loading quotation requests…";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/admin/quotations"
+            );
+
+
+        const quotations =
+            await readResponse(
+                response
+            );
+
+
+        if (
+            !Array.isArray(
+                quotations
+            )
+        ) {
+
+            throw new Error(
+                "Invalid quotation response."
+            );
+
+        }
+
+
+        allQuotations =
+            quotations;
+
+
+        renderQuotations(
+            quotations
+        );
+
+
+        message.textContent =
+            quotations.length +
+            " quotation request(s).";
+
+
+        renderDashboard();
+
+
+    } catch (error) {
+
+        message.textContent =
+            error.message;
+
+
+        showToast(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+byId(
+    "loadQuotationsButton"
+).addEventListener(
+    "click",
+    loadQuotations
+);
+
+
+function renderQuotations(
+    quotations
+) {
+
+    const container =
+        byId(
+            "quotationList"
+        );
+
+
+    container.replaceChildren();
+
+
+    if (
+        !quotations.length
+    ) {
+
+        container.innerHTML = `
+
+            <div class="panel"
+                 style="grid-column:1/-1;">
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ▣
+                    </div>
+
+                    <div class="empty-title">
+                        No quotation requests
+                    </div>
+
+                    <div>
+                        New manual quotation requests will appear here.
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    quotations.forEach(
+        quote => {
+
+            container.append(
+                createQuotationCard(
+                    quote
+                )
+            );
+
+        }
+    );
+
+}
+
+
+function createQuotationCard(
+    item
+) {
+
+    const card =
+        document.createElement(
+            "article"
+        );
+
+
+    card.className =
+        "quote-card";
+
+
+    const header =
+        document.createElement(
+            "div"
+        );
+
+
+    header.className =
+        "quote-card-header";
+
+
+    header.innerHTML = `
+
+        <div class="quote-id">
+            Quotation #${escapeHtml(
+                safe(item.id)
+            )}
+        </div>
+
+        <div class="quote-customer">
+
+            ${escapeHtml(
+                safe(
+                    item.customerName
+                )
+            )}
+
+            ·
+
+            ${escapeHtml(
+                safe(
+                    item.phone
+                )
+            )}
+
+        </div>
+
+    `;
+
+
+    card.append(
+        header
+    );
+
+
+    const body =
+        document.createElement(
+            "div"
+        );
+
+
+    body.className =
+        "quote-body";
+
+
+    const summary =
+        document.createElement(
+            "div"
+        );
+
+
+    summary.className =
+        "quote-summary";
+
+
+    addQuoteSummary(
+        summary,
+        "Product",
+        item.product
+    );
+
+
+    addQuoteSummary(
+        summary,
+        "Quantity",
+        item.quantity
+    );
+
+
+    addQuoteSummary(
+        summary,
+        "Dimensions",
+        item.dimensions
+    );
+
+
+    addQuoteSummary(
+        summary,
+        "Delivery",
+        item.deliveryTown
+    );
+
+
+    addQuoteSummary(
+        summary,
+        "Transport",
+        item.transportPreference
+    );
+
+
+    addQuoteSummary(
+        summary,
+        "Status",
+        item.status ||
+        "NEW"
+    );
+
+
+    body.append(
+        summary
+    );
+
+
+    const form =
+        document.createElement(
+            "div"
+        );
+
+
+    form.className =
+        "quote-form-grid";
+
+
+    const fields = {};
+
+
+    fields.status =
+        addQuoteInput(
+            form,
+            "Status",
+            item.status ||
+            "NEW"
+        );
+
+
+    fields.stoneTotal =
+        addQuoteInput(
+            form,
+            "Stone total (₹)",
+            item.stoneTotal,
+            "number"
+        );
+
+
+    fields.transportCharge =
+        addQuoteInput(
+            form,
+            "Transport charge (₹)",
+            item.transportCharge,
+            "number"
+        );
+
+
+    fields.workerCharge =
+        addQuoteInput(
+            form,
+            "Worker charge (₹)",
+            item.workerCharge,
+            "number"
+        );
+
+
+    fields.taxAmount =
+        addQuoteInput(
+            form,
+            "Tax amount (₹)",
+            item.taxAmount,
+            "number"
+        );
+
+
+    fields.grandTotal =
+        addQuoteInput(
+            form,
+            "Grand total (₹)",
+            item.grandTotal,
+            "number"
+        );
+
+
+    fields.lorryOwner =
+        addQuoteInput(
+            form,
+            "Lorry owner",
+            item.lorryOwner ||
+            ""
+        );
+
+
+    fields.vehicleNumber =
+        addQuoteInput(
+            form,
+            "Vehicle number",
+            item.vehicleNumber ||
+            ""
+        );
+
+
+    fields.driverPhone =
+        addQuoteInput(
+            form,
+            "Driver phone",
+            item.driverPhone ||
+            ""
+        );
+
+
+    fields.deliveryNotes =
+        addQuoteInput(
+            form,
+            "Delivery notes",
+            item.deliveryNotes ||
+            ""
+        );
+
+
+    body.append(
+        form
+    );
+
+
+    const actionRow =
+        document.createElement(
+            "div"
+        );
+
+
+    actionRow.className =
+        "quote-action";
+
+
+    const save =
+        document.createElement(
+            "button"
+        );
+
+
+    save.className =
+        "btn btn-primary";
+
+
+    save.textContent =
+        "Save quotation";
+
+
+    save.type =
+        "button";
+
+
+    const message =
+        document.createElement(
+            "span"
+        );
+
+
+    message.className =
+        "small muted";
+
+
+    actionRow.append(
+        save,
+        message
+    );
+
+
+    save.addEventListener(
+        "click",
+        async () => {
+
+            const payload = {
+
+                status:
+                    fields.status.value.trim(),
+
+                lorryOwner:
+                    fields.lorryOwner.value.trim(),
+
+                vehicleNumber:
+                    fields.vehicleNumber.value.trim(),
+
+                driverPhone:
+                    fields.driverPhone.value.trim(),
+
+                deliveryNotes:
+                    fields.deliveryNotes.value.trim()
+
+            };
+
+
+            [
+
+                "stoneTotal",
+                "transportCharge",
+                "workerCharge",
+                "taxAmount",
+                "grandTotal"
+
+            ].forEach(
+                key => {
+
+                    const raw =
+                        fields[
+                            key
+                        ].value.trim();
+
+
+                    if (
+                        raw !== ""
+                    ) {
+
+                        payload[
+                            key
+                        ] =
+                            Number(raw);
+
+                    }
+
+                }
+            );
+
+
+            save.disabled =
+                true;
+
+
+            message.textContent =
+                "Saving…";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/admin/quotations/" +
+                        encodeURIComponent(
+                            item.id
+                        ),
+                        {
+
+                            method:
+                                "PATCH",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json"
+
+                            },
+
+                            body:
+                                JSON.stringify(
+                                    payload
+                                )
+
+                        }
+                    );
+
+
+                await readResponse(
+                    response
+                );
+
+
+                message.textContent =
+                    "Saved";
+
+
+                message.style.color =
+                    "var(--success)";
+
+
+                showToast(
+                    "Quotation saved.",
+                    "success"
+                );
+
+
+            } catch (error) {
+
+                message.textContent =
+                    error.message;
+
+
+                message.style.color =
+                    "var(--danger)";
+
+            } finally {
+
+                save.disabled =
+                    false;
+
+            }
+
+        }
+    );
+
+
+    body.append(
+        actionRow
+    );
+
+
+    card.append(
+        body
+    );
+
+
+    return card;
+
+}
+
+
+function addQuoteSummary(
+    container,
+    label,
+    value
+) {
+
+    const item =
+        document.createElement(
+            "div"
+        );
+
+
+    item.className =
+        "quote-summary-item";
+
+
+    item.innerHTML = `
+
+        <div class="quote-summary-label">
+            ${escapeHtml(
+                label
+            )}
+        </div>
+
+        <div class="quote-summary-value">
+            ${escapeHtml(
+                safe(value)
+            )}
+        </div>
+
+    `;
+
+
+    container.append(
+        item
+    );
+
+}
+
+
+function addQuoteInput(
+    container,
+    labelText,
+    value,
+    type = "text"
+) {
+
+    const wrapper =
+        document.createElement(
+            "div"
+        );
+
+
+    const label =
+        document.createElement(
+            "label"
+        );
+
+
+    label.className =
+        "form-label";
+
+
+    label.textContent =
+        labelText;
+
+
+    const input =
+        document.createElement(
+            "input"
+        );
+
+
+    input.type =
+        type;
+
+
+    input.value =
+        value === null ||
+        value === undefined
+            ? ""
+            : String(value);
+
+
+    if (
+        type ===
+        "number"
+    ) {
+
+        input.min =
+            "0";
+
+        input.step =
+            "0.01";
+
+    }
+
+
+    label.append(
+        input
+    );
+
+
+    wrapper.append(
+        label
+    );
+
+
+    container.append(
+        wrapper
+    );
+
+
+    return input;
+
+}
+
+
+/* =========================================================
+   ORDER DRAWER
+========================================================= */
+
+function openOrderDrawer(
+    order
+) {
+
+    const details =
+        parseDeliveryNotes(
+            order.notes
+        );
+
+
+    byId(
+        "drawerTitle"
+    ).textContent =
+        "Order #" +
+        safe(order.id);
+
+
+    byId(
+        "drawerSubtitle"
+    ).textContent =
+        safe(
+            order.customerEmail
+        );
+
+
+    const body =
+        byId(
+            "drawerBody"
+        );
+
+
+    body.replaceChildren();
+
+
+    /* SUMMARY */
+
+    appendDetailSection(
+        body,
+        "Order summary",
+        [
+
+            [
+                "Order ID",
+                order.id
+            ],
+
+            [
+                "Customer",
+                order.customerEmail
+            ],
+
+            [
+                "Product",
+                order.productName
+            ],
+
+            [
+                "Quantity",
+                order.quantity
+            ],
+
+            [
+                "Stone size",
+                order.size
+            ],
+
+            [
+                "Price per stone",
+                money(
+                    order.pricePerStone
+                )
+            ],
+
+            [
+                "Total amount",
+                money(
+                    order.totalPrice
+                )
+            ],
+
+            [
+                "Created",
+                formatDate(
+                    order.createdAt
+                )
+            ]
+
+        ]
+    );
+
+
+    /* PAYMENT */
+
+    appendDetailSection(
+        body,
+        "Payment",
+        [
+
+            [
+                "Payment status",
+                order.paymentStatus ||
+                "PENDING"
+            ],
+
+            [
+                "Amount",
+                money(
+                    order.totalPrice
+                )
+            ],
+
+            [
+                "Currency",
+                order.currency ||
+                "INR"
+            ]
+
+        ]
+    );
+
+
+    /* STATUS */
+
+    const statusSection =
+        document.createElement(
+            "div"
+        );
+
+
+    statusSection.className =
+        "detail-section";
+
+
+    const statusTitle =
+        document.createElement(
+            "div"
+        );
+
+
+    statusTitle.className =
+        "detail-section-title";
+
+
+    statusTitle.textContent =
+        "Order status";
+
+
+    statusSection.append(
+        statusTitle
+    );
+
+
+    const statusUpdate =
+        document.createElement(
+            "div"
+        );
+
+
+    statusUpdate.className =
+        "status-update";
+
+
+    const select =
+        document.createElement(
+            "select"
+        );
+
+
+    allowedStatuses.forEach(
+        status => {
+
+            const option =
+                new Option(
+                    status,
+                    status
+                );
+
+
+            if (
+                status ===
+                String(
+                    order.status ||
+                    "RECEIVED"
+                ).toUpperCase()
+            ) {
+
+                option.selected =
+                    true;
+
+            }
+
+
+            select.append(
+                option
+            );
+
+        }
+    );
+
+
+    const saveButton =
+        document.createElement(
+            "button"
+        );
+
+
+    saveButton.className =
+        "btn btn-primary";
+
+
+    saveButton.textContent =
+        "Save status";
+
+
+    saveButton.addEventListener(
+        "click",
+        async () => {
+
+            const newStatus =
+                select.value;
+
+
+            saveButton.disabled =
+                true;
+
+
+            saveButton.textContent =
+                "Saving…";
+
+
+            try {
+
+                const updated =
+                    await adminRequest(
+                        "/api/orders/" +
+                        encodeURIComponent(
+                            order.id
+                        ) +
+                        "/status",
+                        {
+
+                            method:
+                                "PUT",
+
+                            body:
+                                JSON.stringify({
+                                    status:
+                                        newStatus
+                                })
+
+                        }
+                    );
+
+
+                order.status =
+                    updated &&
+                    updated.status
+                        ? updated.status
+                        : newStatus;
+
+
+                showToast(
+                    "Order status saved.",
+                    "success"
+                );
+
+
+                closeOrderDrawer();
+
+
+                await loadCustomerOrders();
+
+
+            } catch (error) {
+
+                showToast(
+                    error.message,
+                    "error"
+                );
+
+            } finally {
+
+                saveButton.disabled =
+                    false;
+
+                saveButton.textContent =
+                    "Save status";
+
+            }
+
+        }
+    );
+
+
+    statusUpdate.append(
+        select,
+        saveButton
+    );
+
+
+    statusSection.append(
+        statusUpdate
+    );
+
+
+    body.append(
+        statusSection
+    );
+
+
+    /* TIMELINE */
+
+    const timelineSection =
+        document.createElement(
+            "div"
+        );
+
+
+    timelineSection.className =
+        "detail-section";
+
+
+    const timelineTitle =
+        document.createElement(
+            "div"
+        );
+
+
+    timelineTitle.className =
+        "detail-section-title";
+
+
+    timelineTitle.textContent =
+        "Order progress";
+
+
+    timelineSection.append(
+        timelineTitle
+    );
+
+
+    timelineSection.append(
+        createTimeline(
+            order.status
+        )
+    );
+
+
+    body.append(
+        timelineSection
+    );
+
+
+    /* DELIVERY */
+
+    const deliveryValues = [
+
+        [
+            "Delivery town",
+            order.deliveryTown
+        ],
+
+        [
+            "Delivery address",
+            order.deliveryAddress
+        ],
+
+        [
+            "Road distance",
+            details[
+                "Google road distance"
+            ]
+                ? details[
+                    "Google road distance"
+                ] + " km"
+                : order.distanceKm
+        ],
+
+        [
+            "Estimated route time",
+            details[
+                "Estimated route duration"
+            ]
+                ? details[
+                    "Estimated route duration"
+                ] + " minutes"
+                : "—"
+        ],
+
+        [
+            "Source location",
+            details[
+                "Source address"
+            ]
+        ],
+
+        [
+            "Destination",
+            details[
+                "Destination address"
+            ]
+        ],
+
+        [
+            "Vehicle",
+            details[
+                "Preferred vehicle"
+            ]
+        ],
+
+        [
+            "Road condition",
+            details[
+                "Road condition"
+            ]
+        ],
+
+        [
+            "Turning space",
+            details[
+                "Turning space"
+            ]
+        ],
+
+        [
+            "Entry width",
+            details[
+                "Entry width"
+            ]
+        ],
+
+        [
+            "Unloading",
+            details[
+                "Unloading location"
+            ]
+        ],
+
+        [
+            "Vehicle access",
+            details[
+                "Vehicle access confirmed"
+            ]
+        ],
+
+        [
+            "Unloading confirmed",
+            details[
+                "Unloading confirmed"
+            ]
+        ]
+
+    ];
+
+
+    appendDetailSection(
+        body,
+        "Delivery & route",
+        deliveryValues
+    );
+
+
+    const routeUrl =
+        createRouteUrl(
+            details
+        );
+
+
+    if (routeUrl) {
+
+        const route =
+            document.createElement(
+                "a"
+            );
+
+
+        route.className =
+            "route-link";
+
+
+        route.href =
+            routeUrl;
+
+
+        route.target =
+            "_blank";
+
+
+        route.rel =
+            "noopener noreferrer";
+
+
+        route.textContent =
+            "📍 Open route in Google Maps";
+
+
+        body
+            .lastElementChild
+            .appendChild(
+                route
+            );
+
+    }
+
+
+    /* CUSTOMER NOTE */
+
+    if (
+        details[
+            "Customer note"
+        ]
+    ) {
+
+        appendNotesSection(
+            body,
+            "Customer note",
+            details[
+                "Customer note"
+            ]
+        );
+
+    }
+
+
+    /* RAW NOTES */
+
+    if (
+        order.notes
+    ) {
+
+        appendNotesSection(
+            body,
+            "Stored delivery information",
+            order.notes
+        );
+
+    }
+
+
+    byId(
+        "orderOverlay"
+    ).classList.add(
+        "open"
+    );
+
+}
+
+
+function appendDetailSection(
+    parent,
+    title,
+    values
+) {
+
+    const section =
+        document.createElement(
+            "div"
+        );
+
+
+    section.className =
+        "detail-section";
+
+
+    const titleElement =
+        document.createElement(
+            "div"
+        );
+
+
+    titleElement.className =
+        "detail-section-title";
+
+
+    titleElement.textContent =
+        title;
+
+
+    section.append(
+        titleElement
+    );
+
+
+    const grid =
+        document.createElement(
+            "div"
+        );
+
+
+    grid.className =
+        "detail-grid";
+
+
+    values.forEach(
+        pair => {
+
+            appendDetail(
+                grid,
+                pair[0],
+                pair[1]
+            );
+
+        }
+    );
+
+
+    section.append(
+        grid
+    );
+
+
+    parent.append(
+        section
+    );
+
+
+    return section;
+
+}
+
+
+function appendDetail(
+    container,
+    label,
+    value
+) {
+
+    const item =
+        document.createElement(
+            "div"
+        );
+
+
+    item.className =
+        "detail-item";
+
+
+    const labelElement =
+        document.createElement(
+            "div"
+        );
+
+
+    labelElement.className =
+        "detail-label";
+
+
+    labelElement.textContent =
+        label;
+
+
+    const valueElement =
+        document.createElement(
+            "div"
+        );
+
+
+    valueElement.className =
+        "detail-value";
+
+
+    valueElement.textContent =
+        safe(value);
+
+
+    item.append(
+        labelElement,
+        valueElement
+    );
+
+
+    container.append(
+        item
+    );
+
+}
+
+
+function appendNotesSection(
+    parent,
+    title,
+    value
+) {
+
+    const section =
+        document.createElement(
+            "div"
+        );
+
+
+    section.className =
+        "detail-section";
+
+
+    const titleElement =
+        document.createElement(
+            "div"
+        );
+
+
+    titleElement.className =
+        "detail-section-title";
+
+
+    titleElement.textContent =
+        title;
+
+
+    const box =
+        document.createElement(
+            "div"
+        );
+
+
+    box.className =
+        "notes-box";
+
+
+    box.textContent =
+        safe(value);
+
+
+    section.append(
+        titleElement,
+        box
+    );
+
+
+    parent.append(
+        section
+    );
+
+}
+
+
+/* =========================================================
+   ORDER TIMELINE
+========================================================= */
+
+function createTimeline(
+    currentStatus
+) {
+
+    const container =
+        document.createElement(
+            "div"
+        );
+
+
+    container.className =
+        "timeline";
+
+
+    const statuses = [
+
+        "RECEIVED",
+        "CONFIRMED",
+        "PROCESSING",
+        "DISPATCHED",
+        "DELIVERED"
+
+    ];
+
+
+    const current =
+        String(
+            currentStatus ||
+            "RECEIVED"
+        ).toUpperCase();
+
+
+    const currentIndex =
+        statuses.indexOf(
+            current
+        );
+
+
+    statuses.forEach(
+        (status, index) => {
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "timeline-item";
+
+
+            if (
+                current !==
+                "CANCELLED" &&
+                currentIndex >= 0 &&
+                index <
+                currentIndex
+            ) {
+
+                item.classList.add(
+                    "done"
+                );
+
+            }
+
+
+            if (
+                current ===
+                status
+            ) {
+
+                item.classList.add(
+                    "current"
+                );
+
+            }
+
+
+            const dot =
+                document.createElement(
+                    "div"
+                );
+
+
+            dot.className =
+                "timeline-dot";
+
+
+            const line =
+                document.createElement(
+                    "div"
+                );
+
+
+            line.className =
+                "timeline-line";
+
+
+            const content =
+                document.createElement(
+                    "div"
+                );
+
+
+            content.className =
+                "timeline-content";
+
+
+            const strong =
+                document.createElement(
+                    "strong"
+                );
+
+
+            strong.textContent =
+                status;
+
+
+            const text =
+                document.createElement(
+                    "span"
+                );
+
+
+            if (
+                current ===
+                status
+            ) {
+
+                text.textContent =
+                    "Current status";
+
+            }
+            else if (
+                currentIndex >= 0 &&
+                index <
+                currentIndex
+            ) {
+
+                text.textContent =
+                    "Completed";
+
+            }
+            else {
+
+                text.textContent =
+                    "Upcoming";
+
+            }
+
+
+            content.append(
+                strong,
+                text
+            );
+
+
+            item.append(
+                dot,
+                line,
+                content
+            );
+
+
+            container.append(
+                item
+            );
+
+        }
+    );
+
+
+    if (
+        current ===
+        "CANCELLED"
+    ) {
+
+        const item =
+            document.createElement(
+                "div"
+            );
+
+
+        item.className =
+            "timeline-item current";
+
+
+        const dot =
+            document.createElement(
+                "div"
+            );
+
+
+        dot.className =
+            "timeline-dot";
+
+
+        const content =
+            document.createElement(
+                "div"
+            );
+
+
+        content.className =
+            "timeline-content";
+
+
+        const strong =
+            document.createElement(
+                "strong"
+            );
+
+
+        strong.textContent =
+            "CANCELLED";
+
+
+        const text =
+            document.createElement(
+                "span"
+            );
+
+
+        text.textContent =
+            "Order cancelled";
+
+
+        content.append(
+            strong,
+            text
+        );
+
+
+        item.append(
+            dot,
+            content
+        );
+
+
+        container.append(
+            item
+        );
+
+    }
+
+
+    return container;
+
+}
+
+
+/* =========================================================
+   GOOGLE MAPS ROUTE
+========================================================= */
+
+function createRouteUrl(
+    details
+) {
+
+    const originLat =
+        Number(
+            details[
+                "Source latitude"
+            ]
+        );
+
+
+    const originLng =
+        Number(
+            details[
+                "Source longitude"
+            ]
+        );
+
+
+    const destinationLat =
+        Number(
+            details[
+                "Destination latitude"
+            ]
+        );
+
+
+    const destinationLng =
+        Number(
+            details[
+                "Destination longitude"
+            ]
+        );
+
+
+    if (
+        !Number.isFinite(
+            originLat
+        ) ||
+        !Number.isFinite(
+            originLng
+        ) ||
+        !Number.isFinite(
+            destinationLat
+        ) ||
+        !Number.isFinite(
+            destinationLng
+        )
+    ) {
+
+        return null;
+
+    }
+
+
+    return (
+
+        "https://www.google.com/maps/dir/?api=1" +
+
+        "&origin=" +
+
+        encodeURIComponent(
+            originLat +
+            "," +
+            originLng
+        ) +
+
+        "&destination=" +
+
+        encodeURIComponent(
+            destinationLat +
+            "," +
+            destinationLng
+        ) +
+
+        "&travelmode=driving"
+
+    );
+
+}
+
+
+/* =========================================================
+   DRAWER CLOSE
+========================================================= */
+
+function closeOrderDrawer() {
+
+    byId(
+        "orderOverlay"
+    ).classList.remove(
+        "open"
+    );
+
+}
+
+
+byId(
+    "closeDrawer"
+).addEventListener(
+    "click",
+    closeOrderDrawer
+);
+
+
+byId(
+    "orderOverlay"
+).addEventListener(
+    "click",
+    event => {
+
+        if (
+            event.target ===
+            byId(
+                "orderOverlay"
+            )
+        ) {
+
+            closeOrderDrawer();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key ===
+            "Escape"
+        ) {
+
+            closeOrderDrawer();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INITIAL STATE
+========================================================= */
+
+byId(
+    "loginScreen"
+).classList.remove(
+    "hidden"
+);
+
+
+byId(
+    "dashboardApp"
+).classList.add(
+    "hidden"
+);
+
+</script>
+
+</body>
+
+</html>

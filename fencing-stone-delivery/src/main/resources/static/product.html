@@ -1,0 +1,2780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HEMANTH — Products</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        /* ================= HEADER ================= */
+
+        .top-header {
+            background: #111827;
+            color: white;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 10px 18px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            min-width: 265px;
+        }
+
+        .brand-title {
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: .3px;
+        }
+
+        .brand-subtitle {
+            font-size: 10px;
+            color: #9ca3af;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+
+        .search-area {
+            flex: 1;
+            display: flex;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .search-area input {
+            width: 100%;
+            height: 42px;
+            border: 0;
+            outline: 0;
+            padding: 0 15px;
+            background: white;
+            color: #111827;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .search-button {
+            width: 54px;
+            border: 0;
+            background: #fbbf24;
+            cursor: pointer;
+            font-size: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-button {
+            background: #1f2937;
+            border: 1px solid #4b5563;
+            color: white;
+            padding: 10px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .header-button:hover {
+            background: #374151;
+        }
+
+        .cart-button {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -6px;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 50%;
+            background: #ef4444;
+            color: white;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ================= CATEGORY NAV ================= */
+
+        .category-nav {
+            background: #1f2937;
+            color: white;
+            min-height: 43px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0 18px;
+            overflow-x: auto;
+            border-bottom: 1px solid #374151;
+        }
+
+        .category-nav a {
+            padding: 12px 13px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            color: #d1d5db;
+            cursor: pointer;
+        }
+
+        .category-nav a:hover,
+        .category-nav a.active {
+            background: #374151;
+            color: white;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            background:
+                radial-gradient(circle at 90% 30%, rgba(245,158,11,.28), transparent 30%),
+                linear-gradient(110deg, #07111f, #172333);
+            color: white;
+            padding: 58px max(6vw, 35px);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 7px 11px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 58px);
+            margin: 0 0 10px;
+            line-height: 1;
+        }
+
+        .hero p {
+            max-width: 720px;
+            color: #cbd5e1;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        /* ================= TOOLBAR ================= */
+
+        .toolbar {
+            background: white;
+            border-bottom: 1px solid #d1d5db;
+            padding: 12px max(4vw, 20px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .result-message {
+            color: #4b5563;
+            font-size: 13px;
+        }
+
+        .result-message.error {
+            color: #b91c1c;
+        }
+
+        .sort-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sort-area select {
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            padding: 8px 12px;
+            background: white;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main-layout {
+            max-width: 1500px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 16px;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            align-self: start;
+            overflow: hidden;
+            position: sticky;
+            top: 135px;
+        }
+
+        .sidebar-title {
+            font-weight: 900;
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .sidebar-content {
+            padding: 8px 0;
+        }
+
+        .side-category {
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .side-category:hover {
+            background: #f3f4f6;
+        }
+
+        .side-subcategory {
+            padding: 7px 14px 7px 27px;
+            color: #4b5563;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .side-subcategory:hover {
+            color: #111827;
+            background: #f9fafb;
+        }
+
+        .side-divider {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 7px 14px;
+        }
+
+        /* ================= CONTENT ================= */
+
+        .content {
+            min-width: 0;
+        }
+
+        .section-heading {
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 8px 8px 0 0;
+            padding: 17px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .section-heading span {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        /* ================= PRODUCTS ================= */
+
+        .products-grid {
+            background: white;
+            border: 1px solid #d1d5db;
+            border-top: 0;
+            padding: 18px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: .2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 25px rgba(0,0,0,.12);
+            border-color: #cbd5e1;
+        }
+
+        .product-image-wrap {
+            height: 250px;
+            background: #f8fafc;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-badge {
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            background: #111827;
+            color: white;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .product-content {
+            padding: 13px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-category {
+            font-size: 10px;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 800;
+            margin: 6px 0;
+            line-height: 1.3;
+        }
+
+        .product-description {
+            color: #6b7280;
+            font-size: 12px;
+            line-height: 1.5;
+            min-height: 36px;
+        }
+
+        .product-price {
+            margin-top: 12px;
+            font-size: 21px;
+            font-weight: 900;
+            color: #111827;
+        }
+
+        .product-unit {
+            font-size: 11px;
+            color: #6b7280;
+            font-weight: normal;
+        }
+
+        .product-seller {
+            margin-top: 7px;
+            color: #4b5563;
+            font-size: 11px;
+        }
+
+        .product-location {
+            color: #6b7280;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .product-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            margin-top: 13px;
+        }
+
+        .view-button,
+        .cart-add-button {
+            border: 0;
+            border-radius: 5px;
+            padding: 9px 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .view-button {
+            background: #111827;
+            color: white;
+        }
+
+        .cart-add-button {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .view-button:hover {
+            background: #374151;
+        }
+
+        .cart-add-button:hover {
+            background: #d97706;
+        }
+
+        /* ================= EMPTY / LOADING ================= */
+
+        .loading,
+        .empty-state,
+        .error-state {
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 60px 25px;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        .loading {
+            color: #6b7280;
+        }
+
+        .error-state h3,
+        .empty-state h3 {
+            margin-top: 0;
+        }
+
+        .error-state p {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .retry-button {
+            border: 0;
+            background: #111827;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* ================= PRODUCT DETAIL ================= */
+
+        .detail-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.72);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 30px 15px;
+        }
+
+        .detail-overlay.show {
+            display: block;
+        }
+
+        .detail-modal {
+            max-width: 1250px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .close-detail {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            z-index: 5;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 0;
+            background: #111827;
+            color: white;
+            font-size: 21px;
+            cursor: pointer;
+        }
+
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 55% 45%;
+            min-height: 650px;
+        }
+
+        /* AMAZON STYLE IMAGE GALLERY */
+
+        .gallery {
+            padding: 25px;
+            background: #f8fafc;
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            gap: 18px;
+        }
+
+        .thumbnail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .thumbnail {
+            width: 82px;
+            height: 82px;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            background: white;
+            padding: 3px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .thumbnail.active {
+            border-color: #f59e0b;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .main-image-area {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            min-height: 570px;
+        }
+
+        .main-product-image {
+            width: 100%;
+            height: 100%;
+            min-height: 570px;
+            object-fit: contain;
+            cursor: zoom-in;
+            transition: transform .25s;
+        }
+
+        .main-product-image:hover {
+            transform: scale(1.04);
+        }
+
+        /* ================= DETAIL INFO ================= */
+
+        .detail-info {
+            padding: 40px 38px;
+            overflow-y: auto;
+        }
+
+        .detail-category {
+            color: #6b7280;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .detail-title {
+            font-size: 34px;
+            line-height: 1.15;
+            margin: 10px 0;
+        }
+
+        .detail-rating {
+            color: #f59e0b;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .detail-description {
+            color: #4b5563;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .detail-price {
+            font-size: 34px;
+            font-weight: 900;
+            margin: 22px 0 5px;
+        }
+
+        .detail-price-note {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .detail-divider {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 22px 0;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 12px;
+            margin: 9px 0;
+            font-size: 13px;
+        }
+
+        .info-label {
+            min-width: 125px;
+            font-weight: 800;
+            color: #374151;
+        }
+
+        .info-value {
+            color: #4b5563;
+        }
+
+        .quantity-area {
+            margin-top: 20px;
+        }
+
+        .quantity-area label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .quantity-input {
+            width: 110px;
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+        }
+
+        .detail-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .detail-cart,
+        .detail-buy {
+            padding: 14px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 900;
+        }
+
+        .detail-cart {
+            background: #fbbf24;
+        }
+
+        .detail-buy {
+            background: #111827;
+            color: white;
+        }
+
+        /* ================= SPECS ================= */
+
+        .specifications {
+            margin-top: 25px;
+        }
+
+        .specifications h3 {
+            margin-bottom: 10px;
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .spec-table td {
+            padding: 9px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .spec-table td:first-child {
+            font-weight: 800;
+            width: 42%;
+            background: #f9fafb;
+        }
+
+        /* ================= TOAST ================= */
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #111827;
+            color: white;
+            padding: 13px 18px;
+            border-radius: 7px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.25);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: .25s;
+            z-index: 5000;
+            font-size: 13px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1100px) {
+            .products-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .brand {
+                min-width: 220px;
+            }
+
+            .detail-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                min-height: 550px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .top-header {
+                flex-wrap: wrap;
+            }
+
+            .brand {
+                width: 100%;
+            }
+
+            .search-area {
+                order: 3;
+                width: 100%;
+                max-width: none;
+            }
+
+            .header-actions {
+                position: absolute;
+                right: 12px;
+                top: 14px;
+            }
+
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 520px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image-wrap {
+                height: 280px;
+            }
+
+            .gallery {
+                grid-template-columns: 65px 1fr;
+                padding: 12px;
+            }
+
+            .thumbnail {
+                width: 60px;
+                height: 60px;
+            }
+
+            .main-image-area,
+            .main-product-image {
+                min-height: 400px;
+            }
+
+            .detail-info {
+                padding: 25px 18px;
+            }
+
+            .detail-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="top-header">
+
+    <a href="index.html" class="brand">
+        <div class="brand-title">HEMANTH — BUY • SELL • MOVE</div>
+        <div class="brand-subtitle">LOCAL MARKETPLACE • DELIVERY • LOGISTICS</div>
+    </a>
+
+    <div class="search-area">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products, categories, sellers..."
+            autocomplete="off"
+        >
+        <button class="search-button" onclick="searchProducts()">🔍</button>
+    </div>
+
+    <div class="header-actions">
+        <button class="header-button" onclick="window.location.href='my-orders.html'">
+            Orders
+        </button>
+
+        <button class="header-button cart-button" onclick="window.location.href='cart.html'">
+            🛒 Cart
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </div>
+
+</header>
+
+<!-- ================= CATEGORY NAV ================= -->
+
+<nav class="category-nav" id="categoryNav">
+
+    <a class="active" onclick="selectCategory('')">
+        All Products
+    </a>
+
+    <a onclick="selectCategory('Construction & Fencing')">
+        🧱 Construction
+    </a>
+
+    <a onclick="selectCategory('Agriculture & Farm Produce')">
+        🌾 Agriculture
+    </a>
+
+    <a onclick="selectCategory('Grocery & Daily Needs')">
+        🛒 Grocery
+    </a>
+
+    <a onclick="selectCategory('Food & Restaurants')">
+        🍛 Food
+    </a>
+
+    <a onclick="selectCategory('Healthcare')">
+        🏥 Healthcare
+    </a>
+
+    <a onclick="selectCategory('Furniture & Home')">
+        🛋️ Furniture
+    </a>
+
+    <a onclick="selectCategory('Tools & Machinery')">
+        🛠️ Tools
+    </a>
+
+    <a onclick="selectCategory('Vehicles')">
+        🚜 Vehicles
+    </a>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-badge">
+        HEMANTH MARKETPLACE
+    </div>
+
+    <h1>Discover Products</h1>
+
+    <p>
+        Buy from local sellers and businesses.
+        Find products, compare options and arrange delivery.
+    </p>
+
+</section>
+
+<!-- ================= TOOLBAR ================= -->
+
+<section class="toolbar">
+
+    <div class="result-message" id="resultMessage">
+        Loading products...
+    </div>
+
+    <div class="sort-area">
+
+        <label for="sortSelect">
+            Sort:
+        </label>
+
+        <select id="sortSelect" onchange="sortProducts()">
+            <option value="featured">Featured</option>
+            <option value="priceLow">Price: Low to High</option>
+            <option value="priceHigh">Price: High to Low</option>
+            <option value="name">Name</option>
+        </select>
+
+    </div>
+
+</section>
+
+<!-- ================= MAIN ================= -->
+
+<main class="main-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-title">
+            Shop by Category
+        </div>
+
+        <div class="sidebar-content" id="sidebarCategories">
+
+            <div
+                class="side-category"
+                onclick="selectCategory('')">
+                All Products
+            </div>
+
+            <div class="side-divider"></div>
+
+            <div
+                class="side-category"
+                onclick="selectCategory('Construction & Fencing')">
+                Construction
+            </div>
+
+            <div
+                class="side-subcategory"
+                onclick="selectSubcategory('Fencing Stones')">
+                Fencing Stones
+            </div>
+
+            <div
+                class="side-subcategory"
+                onclick="selectSubcategory('Cement')">
+                Cement
+            </div>
+
+            <div
+                class="side-subcategory"
+                onclick="selectSubcategory('Bricks')">
+                Bricks
+            </div>
+
+            <div
+                class="side-subcategory"
+                onclick="selectSubcategory('Sand')">
+                Sand
+            </div>
+
+            <div class="side-divider"></div>
+
+            <div
+                class="side-category"
+                onclick="selectCategory('Agriculture & Farm Produce')">
+                Farm
+            </div>
+
+            <div
+                class="side-subcategory"
+                onclick="selectCategory('Agriculture & Farm Produce')">
+                Farm Produce
+            </div>
+
+            <div class="side-divider"></div>
+
+            <div
+                class="side-category"
+                onclick="selectCategory('Grocery & Daily Needs')">
+                Home
+            </div>
+
+            <div
+                class="side-subcategory"
+                onclick="selectCategory('Furniture & Home')">
+                Furniture
+            </div>
+
+            <div
+                class="side-subcategory"
+                onclick="selectCategory('Grocery & Daily Needs')">
+                Grocery
+            </div>
+
+            <div class="side-divider"></div>
+
+            <div
+                class="side-category"
+                onclick="selectCategory('Tools & Machinery')">
+                Machinery
+            </div>
+
+            <div
+                class="side-subcategory"
+                onclick="selectCategory('Tools & Machinery')">
+                Tools
+            </div>
+
+            <div
+                class="side-subcategory"
+                onclick="selectCategory('Vehicles')">
+                Vehicles
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- PRODUCTS -->
+
+    <section class="content">
+
+        <div class="section-heading">
+
+            <h2 id="sectionTitle">
+                All Products
+            </h2>
+
+            <span id="productCount">
+                0 products
+            </span>
+
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+
+            <div class="loading">
+                Loading products...
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ================= PRODUCT DETAIL MODAL ================= -->
+
+<div class="detail-overlay" id="detailOverlay">
+
+    <div class="detail-modal">
+
+        <button
+            class="close-detail"
+            onclick="closeProductDetail()">
+            ×
+        </button>
+
+        <div class="detail-layout">
+
+            <!-- IMAGE GALLERY -->
+
+            <div class="gallery">
+
+                <div class="thumbnail-list" id="thumbnailList">
+                </div>
+
+                <div class="main-image-area">
+
+                    <img
+                        id="mainProductImage"
+                        class="main-product-image"
+                        src=""
+                        alt="Product"
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT INFORMATION -->
+
+            <div class="detail-info">
+
+                <div
+                    class="detail-category"
+                    id="detailCategory">
+                </div>
+
+                <h1
+                    class="detail-title"
+                    id="detailTitle">
+                </h1>
+
+                <div class="detail-rating">
+                    ★★★★★
+                    <span style="color:#6b7280;">
+                        Local seller product
+                    </span>
+                </div>
+
+                <div
+                    class="detail-description"
+                    id="detailDescription">
+                </div>
+
+                <div
+                    class="detail-price"
+                    id="detailPrice">
+                </div>
+
+                <div class="detail-price-note">
+                    Price shown per unit. Delivery may depend on location.
+                </div>
+
+                <div class="detail-divider"></div>
+
+                <div class="info-row">
+                    <div class="info-label">Seller</div>
+                    <div
+                        class="info-value"
+                        id="detailSeller">
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Location</div>
+                    <div
+                        class="info-value"
+                        id="detailLocation">
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Category</div>
+                    <div
+                        class="info-value"
+                        id="detailCategoryValue">
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Subcategory</div>
+                    <div
+                        class="info-value"
+                        id="detailSubcategory">
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Unit</div>
+                    <div
+                        class="info-value"
+                        id="detailUnit">
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Minimum order</div>
+                    <div
+                        class="info-value"
+                        id="detailMinimum">
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Stock</div>
+                    <div
+                        class="info-value"
+                        id="detailStock">
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-label">Delivery</div>
+                    <div
+                        class="info-value"
+                        id="detailDelivery">
+                    </div>
+                </div>
+
+                <div class="quantity-area">
+
+                    <label for="detailQuantity">
+                        Quantity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="detailQuantity"
+                        class="quantity-input"
+                        min="1"
+                        value="1"
+                    >
+
+                </div>
+
+                <div class="detail-actions">
+
+                    <button
+                        class="detail-cart"
+                        onclick="addCurrentProductToCart()">
+                        🛒 Add to Cart
+                    </button>
+
+                    <button
+                        class="detail-buy"
+                        onclick="buyCurrentProduct()">
+                        Buy Now
+                    </button>
+
+                </div>
+
+                <div class="specifications">
+
+                    <h3>
+                        Product Specifications
+                    </h3>
+
+                    <table class="spec-table">
+                        <tbody id="specificationTable">
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= TOAST ================= -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+    /*
+     * ============================================================
+     * HEMANTH MARKETPLACE PRODUCT PAGE
+     * ============================================================
+     *
+     * API priority:
+     *
+     * 1. API Gateway
+     *    http://localhost:8082
+     *
+     * 2. Product Service
+     *    http://localhost:8084
+     *
+     * The frontend website itself runs on:
+     *    http://localhost:8081
+     *
+     * ============================================================
+     */
+
+    const GATEWAY_URL = "http://localhost:8082";
+    const PRODUCT_SERVICE_URL = "http://localhost:8084";
+
+    let allProducts = [];
+    let visibleProducts = [];
+
+    let selectedCategory = "";
+    let selectedSubcategory = "";
+    let selectedProduct = null;
+
+    /* ============================================================
+       IMAGE HELPERS
+       ============================================================ */
+
+    const fencingStoneImages = [
+        "fencing-stone-01-closeup.png",
+        "fencing-stone-02-quarry.png",
+        "fencing-stone-03-stock.png",
+        "fencing-stone-04-product.png"
+    ];
+
+    function imageWithFallback(filename) {
+
+        return filename;
+    }
+
+    function getProductImages(product) {
+
+        let images = [];
+
+        if (product && Array.isArray(product.images)) {
+
+            product.images.forEach(function(image) {
+
+                if (image && typeof image === "string") {
+                    images.push(image);
+                }
+
+            });
+
+        }
+
+        /*
+         * Existing fencing stone photographs.
+         * These are real production photographs supplied
+         * for the project, not generated AI stone images.
+         */
+
+        const productType =
+            String(product?.productType || "").toLowerCase();
+
+        const subcategory =
+            String(product?.subcategory || "").toLowerCase();
+
+        const category =
+            String(product?.category || "").toLowerCase();
+
+        const isFencingStone =
+            productType.includes("fencing-stone") ||
+            subcategory.includes("fencing stone") ||
+            category.includes("construction");
+
+        if (images.length === 0 && isFencingStone) {
+
+            images = fencingStoneImages.slice();
+
+        }
+
+        if (images.length === 0) {
+
+            images = [
+                "fencing-stone-01-closeup.png"
+            ];
+
+        }
+
+        return images;
+    }
+
+    function normaliseImagePath(image) {
+
+        if (!image) {
+            return "fencing-stone-01-closeup.png";
+        }
+
+        if (
+            image.startsWith("http://") ||
+            image.startsWith("https://") ||
+            image.startsWith("/")
+        ) {
+            return image;
+        }
+
+        return image;
+    }
+
+    function setImageFallback(img) {
+
+        img.onerror = function() {
+
+            this.onerror = null;
+
+            /*
+             * Try images/ folder if the image is not directly
+             * inside static/.
+             */
+
+            const current = this.getAttribute("src");
+
+            if (
+                current &&
+                !current.startsWith("images/")
+            ) {
+
+                this.src = "images/" + current;
+
+                return;
+            }
+
+            /*
+             * Final fallback.
+             */
+
+            this.src = "fencing-stone-01-closeup.png";
+        };
+    }
+
+    /* ============================================================
+       API HELPERS
+       ============================================================ */
+
+    async function fetchJson(url) {
+
+        const response = await fetch(url, {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (!response.ok) {
+
+            throw new Error(
+                "HTTP " +
+                response.status +
+                " from " +
+                url
+            );
+        }
+
+        return await response.json();
+    }
+
+    async function loadProductsFromApi() {
+
+        /*
+         * First try Gateway.
+         */
+
+        try {
+
+            const data =
+                await fetchJson(
+                    GATEWAY_URL + "/api/products"
+                );
+
+            return normaliseProductResponse(data);
+
+        } catch (gatewayError) {
+
+            console.warn(
+                "Gateway product API failed:",
+                gatewayError
+            );
+
+        }
+
+        /*
+         * Fallback to Product Service directly.
+         */
+
+        try {
+
+            const data =
+                await fetchJson(
+                    PRODUCT_SERVICE_URL + "/api/products"
+                );
+
+            return normaliseProductResponse(data);
+
+        } catch (productError) {
+
+            console.error(
+                "Product Service API failed:",
+                productError
+            );
+
+            throw new Error(
+                "Product Service and API Gateway are unavailable."
+            );
+        }
+    }
+
+    function normaliseProductResponse(data) {
+
+        if (Array.isArray(data)) {
+            return data;
+        }
+
+        if (data && Array.isArray(data.content)) {
+            return data.content;
+        }
+
+        if (data && Array.isArray(data.products)) {
+            return data.products;
+        }
+
+        if (data && Array.isArray(data.data)) {
+            return data.data;
+        }
+
+        return [];
+    }
+
+    /* ============================================================
+       LOAD PRODUCTS
+       ============================================================ */
+
+    async function loadProducts() {
+
+        const grid =
+            document.getElementById("productsGrid");
+
+        const message =
+            document.getElementById("resultMessage");
+
+        grid.innerHTML = `
+            <div class="loading">
+                Loading products...
+            </div>
+        `;
+
+        message.classList.remove("error");
+
+        try {
+
+            allProducts =
+                await loadProductsFromApi();
+
+            /*
+             * Only active products should appear.
+             */
+
+            allProducts =
+                allProducts.filter(function(product) {
+
+                    return product.active !== false;
+
+                });
+
+            visibleProducts =
+                allProducts.slice();
+
+            applyFilters();
+
+        } catch (error) {
+
+            console.error(error);
+
+            message.textContent =
+                "Product service unavailable";
+
+            message.classList.add("error");
+
+            grid.innerHTML = `
+                <div class="error-state">
+
+                    <h3>
+                        Unable to load products
+                    </h3>
+
+                    <p>
+                        Please make sure API Gateway
+                        and Product Service are running.
+                    </p>
+
+                    <p style="font-size:12px;">
+                        Gateway:
+                        http://localhost:8082/api/products
+                    </p>
+
+                    <button
+                        class="retry-button"
+                        onclick="loadProducts()">
+                        Retry
+                    </button>
+
+                </div>
+            `;
+
+            updateProductCount(0);
+        }
+    }
+
+    /* ============================================================
+       FILTERING
+       ============================================================ */
+
+    function selectCategory(category) {
+
+        selectedCategory = category || "";
+        selectedSubcategory = "";
+
+        updateNavigation();
+
+        applyFilters();
+    }
+
+    function selectSubcategory(subcategory) {
+
+        selectedSubcategory =
+            subcategory || "";
+
+        selectedCategory =
+            "Construction & Fencing";
+
+        updateNavigation();
+
+        applyFilters();
+    }
+
+    function applyFilters() {
+
+        const search =
+            document.getElementById(
+                "searchInput"
+            ).value
+            .trim()
+            .toLowerCase();
+
+        visibleProducts =
+            allProducts.filter(function(product) {
+
+                const category =
+                    String(
+                        product.category || ""
+                    );
+
+                const subcategory =
+                    String(
+                        product.subcategory || ""
+                    );
+
+                const name =
+                    String(
+                        product.name || ""
+                    );
+
+                const description =
+                    String(
+                        product.description || ""
+                    );
+
+                const seller =
+                    String(
+                        product.sellerName || ""
+                    );
+
+                const categoryMatch =
+                    !selectedCategory ||
+                    category.toLowerCase()
+                        === selectedCategory.toLowerCase();
+
+                const subcategoryMatch =
+                    !selectedSubcategory ||
+                    subcategory.toLowerCase()
+                        === selectedSubcategory.toLowerCase();
+
+                const searchMatch =
+                    !search ||
+                    name.toLowerCase().includes(search) ||
+                    description.toLowerCase().includes(search) ||
+                    category.toLowerCase().includes(search) ||
+                    subcategory.toLowerCase().includes(search) ||
+                    seller.toLowerCase().includes(search);
+
+                return (
+                    categoryMatch &&
+                    subcategoryMatch &&
+                    searchMatch
+                );
+
+            });
+
+        sortProducts();
+
+        renderProducts();
+        updateHeading();
+    }
+
+    function searchProducts() {
+
+        applyFilters();
+
+    }
+
+    /* ============================================================
+       SORTING
+       ============================================================ */
+
+    function sortProducts() {
+
+        const sort =
+            document.getElementById(
+                "sortSelect"
+            ).value;
+
+        visibleProducts.sort(function(a, b) {
+
+            const priceA =
+                Number(a.pricePaise || 0);
+
+            const priceB =
+                Number(b.pricePaise || 0);
+
+            const nameA =
+                String(a.name || "")
+                    .toLowerCase();
+
+            const nameB =
+                String(b.name || "")
+                    .toLowerCase();
+
+            if (sort === "priceLow") {
+                return priceA - priceB;
+            }
+
+            if (sort === "priceHigh") {
+                return priceB - priceA;
+            }
+
+            if (sort === "name") {
+                return nameA.localeCompare(nameB);
+            }
+
+            /*
+             * Featured first.
+             */
+
+            return (
+                Number(b.featured === true) -
+                Number(a.featured === true)
+            );
+        });
+
+        if (
+            document.getElementById(
+                "productsGrid"
+            )
+        ) {
+            renderProducts();
+        }
+    }
+
+    /* ============================================================
+       RENDER PRODUCTS
+       ============================================================ */
+
+    function renderProducts() {
+
+        const grid =
+            document.getElementById(
+                "productsGrid"
+            );
+
+        updateProductCount(
+            visibleProducts.length
+        );
+
+        if (visibleProducts.length === 0) {
+
+            grid.innerHTML = `
+                <div class="empty-state">
+
+                    <h3>
+                        No products found
+                    </h3>
+
+                    <p>
+                        Try another category or search.
+                    </p>
+
+                </div>
+            `;
+
+            return;
+        }
+
+        grid.innerHTML =
+            visibleProducts
+                .map(function(product) {
+
+                    return createProductCard(product);
+
+                })
+                .join("");
+    }
+
+    function createProductCard(product) {
+
+        const images =
+            getProductImages(product);
+
+        const image =
+            normaliseImagePath(images[0]);
+
+        const name =
+            escapeHtml(
+                product.name ||
+                "Unnamed Product"
+            );
+
+        const category =
+            escapeHtml(
+                product.subcategory ||
+                product.category ||
+                "Marketplace"
+            );
+
+        const description =
+            escapeHtml(
+                product.description ||
+                "Local marketplace product"
+            );
+
+        const seller =
+            escapeHtml(
+                product.sellerName ||
+                "Local Seller"
+            );
+
+        const location =
+            escapeHtml(
+                product.location ||
+                product.city ||
+                "Local delivery"
+            );
+
+        const price =
+            formatPrice(
+                product.pricePaise
+            );
+
+        const badge =
+            product.featured
+                ? "FEATURED"
+                : product.deliveryAvailable
+                    ? "DELIVERY"
+                    : "";
+
+        const id =
+            escapeHtml(
+                String(product.id || "")
+            );
+
+        return `
+
+            <article class="product-card">
+
+                <div class="product-image-wrap">
+
+                    ${
+                        badge
+                        ? `
+                            <div class="product-badge">
+                                ${badge}
+                            </div>
+                          `
+                        : ""
+                    }
+
+                    <img
+                        class="product-image"
+                        src="${image}"
+                        alt="${name}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='images/fencing-stone-01-closeup.png';"
+                    >
+
+                </div>
+
+                <div class="product-content">
+
+                    <div class="product-category">
+                        ${category}
+                    </div>
+
+                    <div class="product-name">
+                        ${name}
+                    </div>
+
+                    <div class="product-description">
+                        ${description}
+                    </div>
+
+                    <div class="product-price">
+                        ${price}
+                        <span class="product-unit">
+                            / ${escapeHtml(product.unit || "unit")}
+                        </span>
+                    </div>
+
+                    <div class="product-seller">
+                        Seller: ${seller}
+                    </div>
+
+                    <div class="product-location">
+                        📍 ${location}
+                    </div>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="view-button"
+                            onclick="openProductDetail('${id}')">
+                            View
+                        </button>
+
+                        <button
+                            class="cart-add-button"
+                            onclick="addProductToCartById('${id}')">
+                            Add Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `;
+    }
+
+    /* ============================================================
+       PRODUCT DETAIL
+       ============================================================ */
+
+    function openProductDetail(id) {
+
+        selectedProduct =
+            allProducts.find(function(product) {
+
+                return String(product.id) === String(id);
+
+            });
+
+        if (!selectedProduct) {
+
+            showToast("Product not found.");
+
+            return;
+        }
+
+        const product =
+            selectedProduct;
+
+        document.getElementById(
+            "detailCategory"
+        ).textContent =
+            product.subcategory ||
+            product.category ||
+            "Marketplace";
+
+        document.getElementById(
+            "detailTitle"
+        ).textContent =
+            product.name ||
+            "Product";
+
+        document.getElementById(
+            "detailDescription"
+        ).textContent =
+            product.description ||
+            "No product description available.";
+
+        document.getElementById(
+            "detailPrice"
+        ).textContent =
+            formatPrice(
+                product.pricePaise
+            );
+
+        document.getElementById(
+            "detailSeller"
+        ).textContent =
+            product.sellerName ||
+            "Local Seller";
+
+        document.getElementById(
+            "detailLocation"
+        ).textContent =
+            product.location ||
+            [
+                product.city,
+                product.state
+            ]
+                .filter(Boolean)
+                .join(", ") ||
+            "Local";
+
+        document.getElementById(
+            "detailCategoryValue"
+        ).textContent =
+            product.category ||
+            "-";
+
+        document.getElementById(
+            "detailSubcategory"
+        ).textContent =
+            product.subcategory ||
+            "-";
+
+        document.getElementById(
+            "detailUnit"
+        ).textContent =
+            product.unit ||
+            "unit";
+
+        document.getElementById(
+            "detailMinimum"
+        ).textContent =
+            product.minimumOrder ||
+            1;
+
+        document.getElementById(
+            "detailStock"
+        ).textContent =
+            product.stock != null
+                ? product.stock
+                : "Available";
+
+        document.getElementById(
+            "detailDelivery"
+        ).textContent =
+            product.deliveryAvailable === false
+                ? "Seller pickup / contact seller"
+                : (
+                    product.estimatedDeliveryMinutes
+                        ? product.estimatedDeliveryMinutes +
+                          " minutes estimated"
+                        : "Delivery available"
+                  );
+
+        const minimum =
+            Number(
+                product.minimumOrder || 1
+            );
+
+        const quantityInput =
+            document.getElementById(
+                "detailQuantity"
+            );
+
+        quantityInput.min =
+            minimum;
+
+        quantityInput.value =
+            minimum;
+
+        renderProductGallery(product);
+
+        renderSpecifications(product);
+
+        document.getElementById(
+            "detailOverlay"
+        ).classList.add("show");
+
+        document.body.style.overflow =
+            "hidden";
+    }
+
+    function closeProductDetail() {
+
+        document.getElementById(
+            "detailOverlay"
+        ).classList.remove("show");
+
+        document.body.style.overflow =
+            "";
+    }
+
+    /* ============================================================
+       GALLERY
+       ============================================================ */
+
+    function renderProductGallery(product) {
+
+        const images =
+            getProductImages(product);
+
+        const thumbnailList =
+            document.getElementById(
+                "thumbnailList"
+            );
+
+        thumbnailList.innerHTML =
+            images
+                .map(function(image, index) {
+
+                    const src =
+                        normaliseImagePath(image);
+
+                    return `
+                        <button
+                            class="thumbnail ${index === 0 ? "active" : ""}"
+                            onclick="changeMainImage(this, '${escapeAttribute(src)}')">
+
+                            <img
+                                src="${src}"
+                                alt="Product image ${index + 1}"
+                                onerror="this.onerror=null;this.src='images/fencing-stone-01-closeup.png';"
+                            >
+
+                        </button>
+                    `;
+
+                })
+                .join("");
+
+        const mainImage =
+            document.getElementById(
+                "mainProductImage"
+            );
+
+        mainImage.src =
+            normaliseImagePath(images[0]);
+
+        mainImage.alt =
+            product.name || "Product";
+
+        setImageFallback(mainImage);
+    }
+
+    function changeMainImage(button, image) {
+
+        document
+            .querySelectorAll(".thumbnail")
+            .forEach(function(item) {
+
+                item.classList.remove("active");
+
+            });
+
+        button.classList.add("active");
+
+        const mainImage =
+            document.getElementById(
+                "mainProductImage"
+            );
+
+        mainImage.src =
+            image;
+
+        setImageFallback(mainImage);
+    }
+
+    /* ============================================================
+       SPECIFICATIONS
+       ============================================================ */
+
+    function renderSpecifications(product) {
+
+        const table =
+            document.getElementById(
+                "specificationTable"
+            );
+
+        const specifications =
+            product.specifications || {};
+
+        let rows = "";
+
+        Object.keys(specifications)
+            .forEach(function(key) {
+
+                rows += `
+                    <tr>
+                        <td>${escapeHtml(key)}</td>
+                        <td>${escapeHtml(
+                            specifications[key]
+                        )}</td>
+                    </tr>
+                `;
+
+            });
+
+        /*
+         * Show important known product fields
+         * even if specifications map is empty.
+         */
+
+        if (product.size) {
+
+            rows += `
+                <tr>
+                    <td>Size</td>
+                    <td>${escapeHtml(product.size)}</td>
+                </tr>
+            `;
+
+        }
+
+        if (product.productType) {
+
+            rows += `
+                <tr>
+                    <td>Product Type</td>
+                    <td>${escapeHtml(product.productType)}</td>
+                </tr>
+            `;
+
+        }
+
+        if (product.deliveryArea) {
+
+            rows += `
+                <tr>
+                    <td>Delivery Area</td>
+                    <td>${escapeHtml(product.deliveryArea)}</td>
+                </tr>
+            `;
+
+        }
+
+        if (!rows) {
+
+            rows = `
+                <tr>
+                    <td>Information</td>
+                    <td>Seller specifications available on request.</td>
+                </tr>
+            `;
+
+        }
+
+        table.innerHTML = rows;
+    }
+
+    /* ============================================================
+       CART
+       ============================================================ */
+
+    function getCart() {
+
+        const possibleKeys = [
+            "cart",
+            "cartItems",
+            "hemanthCart"
+        ];
+
+        for (
+            let i = 0;
+            i < possibleKeys.length;
+            i++
+        ) {
+
+            try {
+
+                const raw =
+                    localStorage.getItem(
+                        possibleKeys[i]
+                    );
+
+                if (raw) {
+
+                    const parsed =
+                        JSON.parse(raw);
+
+                    if (Array.isArray(parsed)) {
+                        return parsed;
+                    }
+
+                }
+
+            } catch (error) {
+
+                console.warn(
+                    "Cart read error",
+                    error
+                );
+
+            }
+
+        }
+
+        return [];
+    }
+
+    function saveCart(cart) {
+
+        /*
+         * Main cart key.
+         */
+
+        localStorage.setItem(
+            "cart",
+            JSON.stringify(cart)
+        );
+
+        updateCartCount();
+    }
+
+    function addProductToCartById(id) {
+
+        const product =
+            allProducts.find(function(item) {
+
+                return String(item.id) === String(id);
+
+            });
+
+        if (!product) {
+
+            showToast("Product not found.");
+
+            return;
+        }
+
+        addProductToCart(
+            product,
+            Number(product.minimumOrder || 1)
+        );
+    }
+
+    function addCurrentProductToCart() {
+
+        if (!selectedProduct) {
+            return;
+        }
+
+        const quantity =
+            Number(
+                document.getElementById(
+                    "detailQuantity"
+                ).value || 1
+            );
+
+        addProductToCart(
+            selectedProduct,
+            quantity
+        );
+    }
+
+    function addProductToCart(product, quantity) {
+
+        const cart =
+            getCart();
+
+        const productId =
+            String(product.id || product.name);
+
+        const existing =
+            cart.find(function(item) {
+
+                return String(
+                    item.id ||
+                    item.productId ||
+                    item.name
+                ) === productId;
+
+            });
+
+        if (existing) {
+
+            existing.quantity =
+                Number(existing.quantity || 0) +
+                quantity;
+
+        } else {
+
+            cart.push({
+
+                id: product.id,
+
+                productId: product.id,
+
+                name: product.name,
+
+                pricePaise:
+                    product.pricePaise || 0,
+
+                quantity: quantity,
+
+                unit:
+                    product.unit || "unit",
+
+                image:
+                    getProductImages(product)[0],
+
+                sellerName:
+                    product.sellerName || "",
+
+                category:
+                    product.category || "",
+
+                subcategory:
+                    product.subcategory || ""
+
+            });
+
+        }
+
+        saveCart(cart);
+
+        showToast(
+            product.name +
+            " added to cart."
+        );
+    }
+
+    function buyCurrentProduct() {
+
+        if (!selectedProduct) {
+            return;
+        }
+
+        addCurrentProductToCart();
+
+        setTimeout(function() {
+
+            window.location.href =
+                "cart.html";
+
+        }, 300);
+    }
+
+    function updateCartCount() {
+
+        const cart =
+            getCart();
+
+        let count = 0;
+
+        cart.forEach(function(item) {
+
+            count += Number(
+                item.quantity || 1
+            );
+
+        });
+
+        document.getElementById(
+            "cartCount"
+        ).textContent =
+            count > 99
+                ? "99+"
+                : count;
+    }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+
+    function updateNavigation() {
+
+        document
+            .querySelectorAll(
+                ".category-nav a"
+            )
+            .forEach(function(link) {
+
+                link.classList.remove(
+                    "active"
+                );
+
+            });
+
+        if (!selectedCategory) {
+
+            const first =
+                document.querySelector(
+                    ".category-nav a"
+                );
+
+            if (first) {
+                first.classList.add(
+                    "active"
+                );
+            }
+
+            return;
+        }
+
+        document
+            .querySelectorAll(
+                ".category-nav a"
+            )
+            .forEach(function(link) {
+
+                if (
+                    link.textContent
+                        .toLowerCase()
+                        .includes(
+                            getShortCategoryName(
+                                selectedCategory
+                            ).toLowerCase()
+                        )
+                ) {
+
+                    link.classList.add(
+                        "active"
+                    );
+
+                }
+
+            });
+    }
+
+    function getShortCategoryName(category) {
+
+        if (
+            category ===
+            "Construction & Fencing"
+        ) {
+            return "construction";
+        }
+
+        if (
+            category ===
+            "Agriculture & Farm Produce"
+        ) {
+            return "agriculture";
+        }
+
+        if (
+            category ===
+            "Grocery & Daily Needs"
+        ) {
+            return "grocery";
+        }
+
+        if (
+            category ===
+            "Food & Restaurants"
+        ) {
+            return "food";
+        }
+
+        if (
+            category ===
+            "Furniture & Home"
+        ) {
+            return "furniture";
+        }
+
+        if (
+            category ===
+            "Tools & Machinery"
+        ) {
+            return "tools";
+        }
+
+        if (
+            category ===
+            "Vehicles"
+        ) {
+            return "vehicles";
+        }
+
+        if (
+            category ===
+            "Healthcare"
+        ) {
+            return "healthcare";
+        }
+
+        return category;
+    }
+
+    function updateHeading() {
+
+        const title =
+            document.getElementById(
+                "sectionTitle"
+            );
+
+        if (selectedSubcategory) {
+
+            title.textContent =
+                selectedSubcategory;
+
+        } else if (selectedCategory) {
+
+            title.textContent =
+                selectedCategory;
+
+        } else {
+
+            title.textContent =
+                "All Products";
+
+        }
+    }
+
+    function updateProductCount(count) {
+
+        document.getElementById(
+            "productCount"
+        ).textContent =
+            count +
+            (
+                count === 1
+                    ? " product"
+                    : " products"
+            );
+    }
+
+    /* ============================================================
+       UTILITIES
+       ============================================================ */
+
+    function formatPrice(pricePaise) {
+
+        const paise =
+            Number(pricePaise || 0);
+
+        /*
+         * Backend stores price internally
+         * as paise.
+         */
+
+        const rupees =
+            paise / 100;
+
+        return new Intl.NumberFormat(
+            "en-IN",
+            {
+                style: "currency",
+                currency: "INR",
+                maximumFractionDigits: 2
+            }
+        ).format(rupees);
+    }
+
+    function escapeHtml(value) {
+
+        return String(value ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+    function escapeAttribute(value) {
+
+        return String(value ?? "")
+            .replaceAll("\\", "\\\\")
+            .replaceAll("'", "\\'");
+    }
+
+    function showToast(message) {
+
+        const toast =
+            document.getElementById(
+                "toast"
+            );
+
+        toast.textContent =
+            message;
+
+        toast.classList.add(
+            "show"
+        );
+
+        setTimeout(function() {
+
+            toast.classList.remove(
+                "show"
+            );
+
+        }, 2500);
+    }
+
+    /* ============================================================
+       SEARCH ENTER KEY
+       ============================================================ */
+
+    document
+        .getElementById("searchInput")
+        .addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Enter") {
+
+                    searchProducts();
+
+                }
+
+            }
+        );
+
+    /* ============================================================
+       CLOSE MODAL WHEN CLICKING OUTSIDE
+       ============================================================ */
+
+    document
+        .getElementById("detailOverlay")
+        .addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target ===
+                    this
+                ) {
+
+                    closeProductDetail();
+
+                }
+
+            }
+        );
+
+    /* ============================================================
+       ESC KEY
+       ============================================================ */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                closeProductDetail();
+
+            }
+
+        }
+    );
+
+    /* ============================================================
+       INITIAL LOAD
+       ============================================================ */
+
+    updateCartCount();
+
+    loadProducts();
+
+</script>
+
+</body>
+</html>

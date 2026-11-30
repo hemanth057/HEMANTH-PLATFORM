@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEMANTH CINEMAS | Select Seats</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#090b13;color:#f8fafc}
+header{background:#111421;border-bottom:1px solid #292d40;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:22px;font-weight:800;color:#fff}
+.brand span{color:#a855f7}
+header a{color:#ddd;text-decoration:none}
+main{width:min(1050px,94%);margin:30px auto}
+.panel{background:#151827;border:1px solid #292e43;border-radius:15px;padding:22px;margin-bottom:20px}
+h1{font-size:27px;margin:0 0 10px}
+h2{font-size:20px}
+.muted{color:#a6aec2;line-height:1.6}
+.screen{width:75%;max-width:650px;margin:35px auto 25px;padding:14px;text-align:center;color:#111827;background:linear-gradient(90deg,#c4b5fd,#fff,#c4b5fd);border-radius:50% 50% 10px 10px;box-shadow:0 8px 35px #a855f755;font-weight:bold;letter-spacing:4px}
+.seat-layout{display:flex;flex-direction:column;gap:12px;align-items:center;overflow-x:auto;padding:15px 5px 25px}
+.seat-row{display:flex;align-items:center;gap:7px}
+.row-label{width:22px;color:#a6aec2;text-align:center}
+.seat{width:36px;height:32px;border:1px solid #566078;border-radius:8px 8px 4px 4px;background:#273149;color:white;font-size:11px;cursor:pointer}
+.seat:hover:not(:disabled){border-color:#c084fc;background:#49316a}
+.seat.selected{background:#a855f7;border-color:#c084fc;color:white}
+.seat.booked{background:#5b2632;border-color:#7f3547;color:#fca5a5;cursor:not-allowed}
+.legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;color:#b8bfd0;margin:20px 0}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:15px;height:15px;border-radius:4px;display:inline-block}
+.available{background:#273149}
+.chosen{background:#a855f7}
+.unavailable{background:#5b2632}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.summary-box{background:#0e1220;padding:15px;border-radius:10px}
+.summary-box small{color:#a6aec2}
+.summary-box strong{display:block;margin-top:8px;font-size:18px;overflow-wrap:anywhere}
+.primary{width:100%;padding:16px;border:0;border-radius:9px;background:linear-gradient(90deg,#9333ea,#c026d3);color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:20px}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.message{white-space:pre-wrap;color:#fca5a5;line-height:1.5}
+.notice{background:#29200f;color:#fcd78b;padding:13px;border:1px solid #6b4b1d;border-radius:9px;line-height:1.5}
+footer{text-align:center;color:#788096;padding:30px}
+@media(max-width:650px){
+.seat{width:27px;height:27px;font-size:9px}
+.seat-row{gap:4px}
+.screen{width:95%;font-size:12px}
+.summary-grid{grid-template-columns:1fr}
+header{padding:15px 4%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">HEMANTH <span>CINEMAS</span></div>
+    <a href="/movie-booking.html">← Back to Shows</a>
+</header>
+
+<main>
+
+<section class="panel">
+    <h1>Select Your Seats</h1>
+    <p class="muted">Choose your available seats for the selected movie show.</p>
+    <p id="showDetails" class="muted">Loading show details...</p>
+</section>
+
+<section class="panel">
+    <div class="screen">SCREEN THIS WAY</div>
+    <div id="seatLayout" class="seat-layout">Loading seats...</div>
+
+    <div class="legend">
+        <span><i class="dot available"></i> Available</span>
+        <span><i class="dot chosen"></i> Selected</span>
+        <span><i class="dot unavailable"></i> Booked / Held</span>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Booking Summary</h2>
+
+    <div class="summary-grid">
+        <div class="summary-box">
+            <small>Selected seats</small>
+            <strong id="selectedSeatsText">None</strong>
+        </div>
+
+        <div class="summary-box">
+            <small>Number of tickets</small>
+            <strong id="ticketCountText">0</strong>
+        </div>
+
+        <div class="summary-box">
+            <small>Total amount</small>
+            <strong id="totalPriceText">₹0.00</strong>
+        </div>
+    </div>
+
+    <button id="confirmButton" class="primary" disabled>
+        Reserve Seats & Continue to Payment
+    </button>
+
+    <p id="message" class="message" role="status"></p>
+
+    <p class="notice">
+        Your seats will be held for 10 minutes after successful reservation.
+        Complete the demo payment before the reservation expires.
+        A confirmed ticket is issued only after the server confirms payment.
+    </p>
+</section>
+
+</main>
+
+<footer>© 2026 HEMANTH CINEMAS | HEMANTH Marketplace</footer>
+
+<script>
+"use strict";
+
+/* =====================================
+   CONFIGURATION
+===================================== */
+
+const params = new URLSearchParams(window.location.search);
+const showId = params.get("showId");
+
+const MAX_TICKETS = 10;
+
+let currentShow = null;
+let ticketPricePaise = 0;
+let rows = [];
+let seatsPerRow = 10;
+
+const bookedSeats = new Set();
+const selectedSeats = new Set();
+
+const seatLayout = document.getElementById("seatLayout");
+const showDetails = document.getElementById("showDetails");
+const selectedSeatsText = document.getElementById("selectedSeatsText");
+const ticketCountText = document.getElementById("ticketCountText");
+const totalPriceText = document.getElementById("totalPriceText");
+const confirmButton = document.getElementById("confirmButton");
+const message = document.getElementById("message");
+
+/* =====================================
+   AUTHENTICATION
+===================================== */
+
+function getToken() {
+    return localStorage.getItem("token")
+        || localStorage.getItem("jwtToken")
+        || localStorage.getItem("accessToken")
+        || localStorage.getItem("jwt")
+        || sessionStorage.getItem("token")
+        || sessionStorage.getItem("jwtToken")
+        || sessionStorage.getItem("jwt")
+        || "";
+}
+
+function authHeaders() {
+    const token = getToken();
+
+    const headers = {
+        "Content-Type": "application/json"
+    };
+
+    if (token) {
+        headers.Authorization = "Bearer " + token;
+    }
+
+    return headers;
+}
+
+/* =====================================
+   UTILITIES
+===================================== */
+
+function money(paise) {
+    return (Number(paise || 0) / 100).toLocaleString("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: 2
+    });
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[character];
+    });
+}
+
+async function readResponse(response) {
+    const text = await response.text();
+
+    if (!text) return {};
+
+    try {
+        return JSON.parse(text);
+    } catch {
+        return { message: text };
+    }
+}
+
+/* =====================================
+   LOAD SHOW
+===================================== */
+
+async function loadShow() {
+
+    if (!showId) {
+        showDetails.textContent = "Show ID is missing.";
+        seatLayout.textContent = "Please return and select a movie show.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/api/movie-shows");
+        const data = await readResponse(response);
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load movie shows.");
+        }
+
+        const shows = Array.isArray(data) ? data : [];
+
+        currentShow = shows.find(function(show) {
+            return String(show.id || show._id) === String(showId);
+        });
+
+        if (!currentShow) {
+            throw new Error("Selected movie show was not found.");
+        }
+
+        ticketPricePaise = Number(currentShow.ticketPricePaise || 0);
+
+        seatsPerRow = Math.max(
+            1,
+            Math.min(20, Number(currentShow.seatsPerRow || 10))
+        );
+
+        const rowCount = Math.max(
+            1,
+            Math.min(20, Number(currentShow.seatRows || 10))
+        );
+
+        rows = Array.from(
+            { length: rowCount },
+            (_, index) => String.fromCharCode(65 + index)
+        );
+
+        showDetails.textContent = [
+            currentShow.movieTitle,
+            currentShow.city,
+            currentShow.theatre,
+            currentShow.screen,
+            currentShow.showDate,
+            currentShow.showTime
+        ].filter(Boolean).join(" • ");
+
+        await loadAvailability();
+
+        createSeatLayout();
+        updateSummary();
+
+    } catch (error) {
+
+        console.error(error);
+
+        showDetails.textContent = "Unable to load show details.";
+        seatLayout.textContent = error.message;
+        message.textContent = error.message;
+
+        confirmButton.disabled = true;
+    }
+}
+
+/* =====================================
+   LOAD REAL SEAT AVAILABILITY
+===================================== */
+
+async function loadAvailability() {
+
+    const response = await fetch(
+        "/api/movie-bookings/availability/"
+        + encodeURIComponent(showId)
+    );
+
+    const data = await readResponse(response);
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || "Unable to check seat availability."
+        );
+    }
+
+    bookedSeats.clear();
+
+    const unavailable = Array.isArray(data.unavailableSeats)
+        ? data.unavailableSeats
+        : [];
+
+    unavailable.forEach(function(seat) {
+        bookedSeats.add(String(seat));
+    });
+}
+
+/* =====================================
+   CREATE SEAT LAYOUT
+===================================== */
+
+function createSeatLayout() {
+
+    seatLayout.innerHTML = "";
+
+    rows.forEach(function(row) {
+
+        const rowElement = document.createElement("div");
+        rowElement.className = "seat-row";
+
+        const label = document.createElement("span");
+        label.className = "row-label";
+        label.textContent = row;
+
+        rowElement.appendChild(label);
+
+        for (let number = 1; number <= seatsPerRow; number++) {
+
+            const seatId = row + number;
+            const seat = document.createElement("button");
+
+            seat.type = "button";
+            seat.className = "seat";
+            seat.textContent = number;
+            seat.setAttribute("aria-label", "Seat " + seatId);
+
+            if (bookedSeats.has(seatId)) {
+
+                seat.classList.add("booked");
+                seat.disabled = true;
+                seat.title = "Booked or temporarily reserved";
+
+            } else {
+
+                seat.addEventListener("click", function() {
+                    toggleSeat(seatId, seat);
+                });
+            }
+
+            rowElement.appendChild(seat);
+        }
+
+        seatLayout.appendChild(rowElement);
+    });
+}
+
+/* =====================================
+   SELECT / DESELECT SEATS
+===================================== */
+
+function toggleSeat(seatId, element) {
+
+    message.textContent = "";
+
+    if (selectedSeats.has(seatId)) {
+
+        selectedSeats.delete(seatId);
+        element.classList.remove("selected");
+
+    } else {
+
+        if (selectedSeats.size >= MAX_TICKETS) {
+            message.textContent =
+                "You can select a maximum of " + MAX_TICKETS + " seats.";
+            return;
+        }
+
+        selectedSeats.add(seatId);
+        element.classList.add("selected");
+    }
+
+    updateSummary();
+}
+
+/* =====================================
+   UPDATE PRICE
+===================================== */
+
+function updateSummary() {
+
+    const seats = Array.from(selectedSeats).sort();
+
+    selectedSeatsText.textContent =
+        seats.length ? seats.join(", ") : "None";
+
+    ticketCountText.textContent = seats.length;
+
+    const totalPaise = ticketPricePaise * seats.length;
+
+    totalPriceText.textContent = money(totalPaise);
+
+    confirmButton.disabled =
+        !currentShow || seats.length === 0;
+}
+
+/* =====================================
+   RESERVE SEATS
+===================================== */
+
+async function reserveSeats() {
+
+    message.textContent = "";
+
+    if (!currentShow || !showId) {
+        message.textContent = "Please select a valid movie show.";
+        return;
+    }
+
+    const seats = Array.from(selectedSeats).sort();
+
+    if (seats.length === 0) {
+        message.textContent = "Please select at least one seat.";
+        return;
+    }
+
+    const token = getToken();
+
+    if (!token) {
+        message.textContent =
+            "Please log in before reserving movie seats.";
+        return;
+    }
+
+    confirmButton.disabled = true;
+    confirmButton.textContent = "Checking availability...";
+
+    try {
+
+        // Refresh availability immediately before reservation.
+        await loadAvailability();
+
+        const unavailableSelected = seats.filter(function(seat) {
+            return bookedSeats.has(seat);
+        });
+
+        if (unavailableSelected.length > 0) {
+
+            createSeatLayout();
+
+            unavailableSelected.forEach(function(seat) {
+                selectedSeats.delete(seat);
+            });
+
+            updateSummary();
+
+            throw new Error(
+                "These seats are no longer available: "
+                + unavailableSelected.join(", ")
+                + ". Please select other seats."
+            );
+        }
+
+        confirmButton.textContent = "Reserving seats...";
+
+        const response = await fetch(
+            "/api/movie-bookings/reserve",
+            {
+                method: "POST",
+                headers: authHeaders(),
+                body: JSON.stringify({
+                    showId: showId,
+                    selectedSeats: seats
+                })
+            }
+        );
+
+        const booking = await readResponse(response);
+
+        if (!response.ok) {
+            throw new Error(
+                booking.message
+                || "Seat reservation failed. Please try again."
+            );
+        }
+
+        if (!booking.id) {
+            throw new Error(
+                "The server did not return a booking ID. Please check your booking before trying again."
+            );
+        }
+
+        // Updated flow:
+        // seat selection -> reservation -> demo payment
+        window.location.href =
+            "/movie-demo-payment.html?bookingId="
+            + encodeURIComponent(booking.id);
+
+    } catch (error) {
+
+        console.error("Reservation error:", error);
+
+        message.textContent =
+            error.message || "Unable to reserve selected seats.";
+
+        confirmButton.disabled = selectedSeats.size === 0;
+        confirmButton.textContent =
+            "Reserve Seats & Continue to Payment";
+    }
+}
+
+/* =====================================
+   BUTTON
+===================================== */
+
+confirmButton.addEventListener("click", reserveSeats);
+
+/* =====================================
+   INITIALIZE
+===================================== */
+
+loadShow();
+
+</script>
+
+</body>
+</html>

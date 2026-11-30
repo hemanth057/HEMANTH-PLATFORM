@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Movie Show | Hemanth Cinemas</title>
+
+<style>
+:root {
+    --bg:#090a10;
+    --panel:#151722;
+    --purple:#8b45ed;
+    --text:#f7f7fb;
+    --muted:#a3a7b7;
+    --border:#2b2e3c;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+}
+header{
+    padding:17px 6%;background:#11121b;
+    border-bottom:1px solid var(--border);
+    display:flex;justify-content:space-between;
+    align-items:center;gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:21px;font-weight:900;color:white;text-decoration:none}
+.logo span{color:var(--purple)}
+header a.back{color:#d8d8e1;text-decoration:none;font-size:14px}
+main{width:min(1150px,92%);margin:30px auto 65px}
+.hero{
+    border-radius:17px;padding:27px;
+    background:linear-gradient(120deg,#35165a,#171725 75%);
+    margin-bottom:25px;border:1px solid #49316a;
+}
+.eyebrow{color:#d1a9ff;font-size:11px;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:30px;margin:12px 0}
+.hero p{color:#d0cbd9;line-height:1.6;margin-bottom:0}
+.filters{
+    display:grid;grid-template-columns:1fr 1fr 1fr;
+    gap:15px;padding:20px;background:var(--panel);
+    border:1px solid var(--border);border-radius:13px;
+}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+select,input{
+    width:100%;padding:13px;background:#0c0e16;
+    color:white;border:1px solid #383b4c;border-radius:8px;
+}
+select:focus,input:focus{outline:1px solid var(--purple)}
+.selected-movie{
+    display:flex;align-items:center;gap:18px;
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:13px;padding:16px;margin:22px 0;
+}
+.selected-movie img{
+    width:76px;height:105px;object-fit:cover;
+    border-radius:8px;background:#282238;
+}
+.selected-movie h2{font-size:19px;margin:0 0 8px}
+.selected-movie p{color:var(--muted);font-size:13px;margin:4px 0}
+.section-title{margin:28px 0 15px;font-size:22px}
+.show-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
+}
+.show-card{
+    padding:19px;background:var(--panel);
+    border:1px solid var(--border);border-radius:13px;
+}
+.show-card h3{margin:0 0 8px;font-size:18px}
+.show-card .theatre{color:#d6b8ff;font-size:14px;margin:0 0 12px}
+.details{color:var(--muted);font-size:13px;line-height:1.9}
+.show-times{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.show-button{
+    padding:11px 17px;border:1px solid #8151c5;
+    background:#211832;color:#e6d4ff;border-radius:8px;
+    cursor:pointer;font-weight:bold;
+}
+.show-button:hover{background:var(--purple);color:white}
+.message{
+    padding:15px;background:#171923;border:1px solid var(--border);
+    color:#c8c9d4;border-radius:9px;margin:18px 0;line-height:1.6;
+}
+.error{color:#ff9999;border-color:#773b46}
+.demo-note{
+    padding:13px 15px;background:#241d12;
+    border:1px solid #57411f;color:#ecd6a9;
+    border-radius:9px;font-size:12px;line-height:1.6;margin-top:20px;
+}
+.empty{
+    grid-column:1/-1;text-align:center;padding:45px 15px;
+    border:1px dashed #44475a;border-radius:12px;color:var(--muted);
+}
+footer{
+    text-align:center;padding:25px;color:#777;
+    border-top:1px solid var(--border);font-size:12px;
+}
+@media(max-width:700px){
+    .filters{grid-template-columns:1fr}
+    .show-grid{grid-template-columns:1fr}
+    h1{font-size:25px}
+    .selected-movie{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="back" href="/movie-my-bookings.html">My Bookings</a>
+    <a class="logo" href="/movies.html">HEMANTH <span>CINEMAS</span></a>
+    <a class="back" href="/movies.html">← Back to Movies</a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="eyebrow">Your movie night starts here</div>
+        <h1>Choose your show</h1>
+        <p>Select a city and date to explore the available show listings.
+        Choose a show to continue to seat selection.</p>
+    </section>
+
+    <section class="filters">
+        <div>
+            <label for="movieSelect">Movie</label>
+            <select id="movieSelect">
+                <option value="">All Movies</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="citySelect">Your City</label>
+            <select id="citySelect">
+                <option value="All Cities">All Cities</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Vijayawada">Vijayawada</option>
+                <option value="Visakhapatnam">Visakhapatnam</option>
+                <option value="Vizianagaram">Vizianagaram</option>
+                <option value="Kochi">Kochi</option>
+                <option value="Pune">Pune</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="dateSelect">Show Date</label>
+            <input type="date" id="dateSelect">
+        </div>
+    </section>
+
+    <section id="selectedMovie" class="selected-movie" hidden>
+        <img id="moviePoster" src="" alt="Selected movie poster">
+        <div>
+            <h2 id="movieTitle">Movie</h2>
+            <p id="movieMeta"></p>
+            <p id="movieCity"></p>
+        </div>
+    </section>
+
+    <h2 class="section-title">Available Shows</h2>
+
+    <div id="statusMessage" class="message" role="status">
+        Loading movie catalogue...
+    </div>
+
+    <section id="showContainer" class="show-grid"></section>
+
+    <div class="demo-note">
+        <strong>Inventory notice:</strong> Show listings and seat availability
+        must be backed by your configured cinema inventory. The page does not
+        independently verify live theatre availability.
+    </div>
+
+</main>
+
+<footer>© 2026 Hemanth Cinemas · Hemanth Platform</footer>
+
+<script>
+const MOVIES_API = "/api/movies";
+const SHOWS_API = "/api/movie-shows";
+
+const movieSelect = document.getElementById("movieSelect");
+const citySelect = document.getElementById("citySelect");
+const dateSelect = document.getElementById("dateSelect");
+const statusMessage = document.getElementById("statusMessage");
+const showContainer = document.getElementById("showContainer");
+
+let movies = [];
+
+function localDate() {
+    const now = new Date();
+    return new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+        .toISOString().slice(0, 10);
+}
+
+dateSelect.value = localDate();
+dateSelect.min = localDate();
+
+function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+}
+
+function movieId(movie) {
+    return String(movie.id || movie._id || movie.movieId || "");
+}
+
+function movieTitle(movie) {
+    return movie.title || movie.movieName || movie.name || "Untitled Movie";
+}
+
+function moviePoster(movie) {
+    return movie.posterUrl || movie.posterURL || movie.poster || movie.imageUrl || "";
+}
+
+function showId(show) {
+    return show.id || show._id || show.showId || "";
+}
+
+function message(text, error = false) {
+    statusMessage.textContent = text;
+    statusMessage.className = error ? "message error" : "message";
+}
+
+function updateSelectedMovie() {
+    const id = movieSelect.value;
+    const movie = movies.find(m => movieId(m) === id);
+    const panel = document.getElementById("selectedMovie");
+
+    if (!movie) {
+        panel.hidden = true;
+        return;
+    }
+
+    panel.hidden = false;
+    document.getElementById("movieTitle").textContent = movieTitle(movie);
+    document.getElementById("movieMeta").textContent =
+        (movie.language || movie.originalLanguage || "") + " · " +
+        (Array.isArray(movie.genres) ? movie.genres.join(", ") :
+        (movie.genre || movie.genres || ""));
+
+    document.getElementById("movieCity").textContent =
+        "Selected city: " + citySelect.value;
+
+    const poster = moviePoster(movie);
+    const img = document.getElementById("moviePoster");
+
+    if (poster) {
+        img.src = poster;
+        img.style.display = "block";
+    } else {
+        img.removeAttribute("src");
+        img.style.display = "none";
+    }
+}
+
+async function loadMovies() {
+    try {
+        const response = await fetch(MOVIES_API, {
+            headers: {"Accept":"application/json"}
+        });
+
+        if (!response.ok) {
+            throw new Error("Movie API returned HTTP " + response.status);
+        }
+
+        const data = await response.json();
+        movies = Array.isArray(data) ? data :
+            (data.content || data.movies || data.results || []);
+
+        movieSelect.innerHTML = '<option value="">All Movies</option>';
+
+        movies.forEach(movie => {
+            const option = document.createElement("option");
+            option.value = movieId(movie);
+            option.textContent = movieTitle(movie);
+            movieSelect.appendChild(option);
+        });
+
+        const saved = localStorage.getItem("hem_movie");
+
+        if (saved) {
+            try {
+                const selected = JSON.parse(saved);
+                const savedId = String(selected.id || selected.movieId || "");
+                if (movies.some(m => movieId(m) === savedId)) {
+                    movieSelect.value = savedId;
+                }
+            } catch (e) {
+                console.warn("Saved movie could not be read.");
+            }
+        }
+
+        updateSelectedMovie();
+        await loadShows();
+
+    } catch (error) {
+        console.error(error);
+        message("Could not load movies: " + error.message, true);
+    }
+}
+
+async function loadShows() {
+    showContainer.innerHTML = "";
+    updateSelectedMovie();
+
+    const params = new URLSearchParams();
+
+    if (movieSelect.value) {
+        params.set("movieId", movieSelect.value);
+    }
+
+    if (citySelect.value !== "All Cities") {
+        params.set("city", citySelect.value);
+    }
+
+    if (dateSelect.value) {
+        params.set("date", dateSelect.value);
+    }
+
+    const url = SHOWS_API + (params.toString() ? "?" + params.toString() : "");
+
+    message("Loading show listings...");
+
+    try {
+        const response = await fetch(url, {
+            headers: {"Accept":"application/json"}
+        });
+
+        if (!response.ok) {
+            throw new Error("Movie show API returned HTTP " + response.status);
+        }
+
+        const data = await response.json();
+        const shows = Array.isArray(data) ? data :
+            (data.content || data.shows || data.results || []);
+
+        if (!shows.length) {
+            message("No show listings were returned for these filters.");
+            showContainer.innerHTML =
+                '<div class="empty">No shows found. Try another movie, city or date.</div>';
+            return;
+        }
+
+        message(shows.length + " show listing(s) found.");
+        renderShows(shows);
+
+    } catch (error) {
+        console.error(error);
+        message(error.message + ". Check that the movie-show API is running.", true);
+        showContainer.innerHTML =
+            '<div class="empty">Show listings could not be loaded from the API.</div>';
+    }
+}
+
+function renderShows(shows) {
+    showContainer.innerHTML = "";
+
+    shows.forEach(show => {
+        const id = showId(show);
+        const relatedMovie = movies.find(m =>
+            movieId(m) === String(show.movieId || "")
+        );
+
+        const title = relatedMovie
+            ? movieTitle(relatedMovie)
+            : (show.movieTitle || show.title || "Movie");
+
+        const theatre = show.theatreName || show.theaterName ||
+            show.theatre || "Theatre";
+
+        const city = show.city || citySelect.value;
+        const date = show.showDate || show.date || dateSelect.value;
+        const time = show.showTime || show.time || show.startTime || "Time not listed";
+        const screen = show.screenName || show.screen || "Screen 1";
+        const format = show.format || show.screenFormat || "Standard";
+
+        const card = document.createElement("article");
+        card.className = "show-card";
+
+        card.innerHTML = `
+            <h3>${safe(title)}</h3>
+            <p class="theatre">${safe(theatre)}</p>
+            <div class="details">
+                <div>📍 ${safe(city)}</div>
+                <div>📅 ${safe(date)}</div>
+                <div>🕒 ${safe(time)}</div>
+                <div>🎬 ${safe(screen)} · ${safe(format)}</div>
+            </div>
+            <div class="show-times"></div>
+        `;
+
+        const button = document.createElement("button");
+        button.className = "show-button";
+        button.textContent = "Select Seats";
+        button.type = "button";
+
+        button.addEventListener("click", () => {
+            if (!id) {
+                alert("This show does not have a valid show ID.");
+                return;
+            }
+
+            const savedMovie = relatedMovie || {
+                id: show.movieId || "",
+                title: title,
+                movieName: title
+            };
+
+            localStorage.setItem("hem_movie", JSON.stringify({
+                ...savedMovie,
+                city: city
+            }));
+
+            localStorage.setItem("hem_selected_show", JSON.stringify({
+                showId: id,
+                movieTitle: title,
+                theatre: theatre,
+                city: city,
+                showDate: date,
+                showTime: time,
+                screen: screen,
+                format: format
+            }));
+
+            window.location.href =
+                "/movie-seat-selection.html?showId=" +
+                encodeURIComponent(id);
+        });
+
+        card.querySelector(".show-times").appendChild(button);
+        showContainer.appendChild(card);
+    });
+}
+
+movieSelect.addEventListener("change", loadShows);
+citySelect.addEventListener("change", loadShows);
+dateSelect.addEventListener("change", loadShows);
+
+loadMovies();
+</script>
+
+</body>
+</html>

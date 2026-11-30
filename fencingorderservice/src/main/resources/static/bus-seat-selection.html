@@ -1,0 +1,1358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEMANTH - Select Bus Seats</title>
+
+<style>
+:root {
+    --orange: #ff7a24;
+    --background: #202124;
+    --card: #111111;
+    --text: #f4f7fb;
+    --muted: #9aabc1;
+    --border: #393d44;
+    --green: #32c58a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.topbar {
+    background: #080d16;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    color: white;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.brand span { color: var(--orange); }
+
+.nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    color: #c8d2e1;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.hero {
+    padding: 38px 7%;
+    background: linear-gradient(100deg, #080d16, #192b49);
+}
+
+.hero-content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 25px;
+    background: #3b2a18;
+    color: #ffad66;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    margin: 14px 0 8px;
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+.hero p {
+    color: #bdc9da;
+    margin: 0;
+}
+
+.container {
+    max-width: 1250px;
+    margin: 28px auto 50px;
+    padding: 0 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #303030;
+    border-radius: 13px;
+    padding: 19px;
+}
+
+.card h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+}
+
+.journey-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.route-title {
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.journey-details {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.operator {
+    text-align: right;
+    font-weight: bold;
+}
+
+.operator small {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.booking-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 335px;
+    gap: 18px;
+    align-items: start;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 17px;
+}
+
+.toolbar select,
+.toolbar button {
+    background: #171717;
+    color: white;
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.toolbar select:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.legend {
+    display: flex;
+    gap: 17px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.legend-item {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: #555;
+}
+
+.dot.available { background: #41464e; }
+.dot.selected { background: var(--orange); }
+.dot.held { background: #ffc15a; }
+.dot.booked { background: #555b64; }
+
+.deck-heading {
+    margin: 20px 0 12px;
+    color: #c4d3e7;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.bus-layout {
+    background: #202124;
+    border: 1px solid #40444b;
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.driver {
+    text-align: right;
+    color: #8296b2;
+    font-size: 10px;
+    padding: 0 8px 16px;
+    border-bottom: 1px dashed #41464e;
+    margin-bottom: 17px;
+}
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 30px 1fr;
+    gap: 8px;
+    margin-bottom: 9px;
+}
+
+.seat {
+    min-height: 42px;
+    border: 1px solid #4a505a;
+    border-radius: 8px;
+    background: #121212;
+    color: #d9e4f4;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.seat.available:hover { border-color: var(--orange); }
+
+.seat.selected {
+    background: var(--orange);
+    color: #17120a;
+    border-color: var(--orange);
+}
+
+.seat.held {
+    background: #584525;
+    border-color: #ffc15a;
+    color: #ffe3a9;
+    cursor: not-allowed;
+}
+
+.seat.booked {
+    background: #34383e;
+    border-color: #454a51;
+    color: #89909b;
+    cursor: not-allowed;
+}
+
+.aisle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #68768b;
+}
+
+.status {
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 12px;
+    line-height: 1.6;
+    background: #202630;
+    color: #bdc9da;
+}
+
+.status.error {
+    background: #321e20;
+    color: #ffaaa5;
+}
+
+.status.success {
+    background: #142b22;
+    color: #8be0b5;
+}
+
+.primary-btn,
+.secondary-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 9px;
+    padding: 14px;
+    margin-top: 17px;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: var(--orange);
+    color: white;
+}
+
+.primary-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.secondary-btn {
+    background: #262c36;
+    border: 1px solid #485366;
+    color: white;
+    margin-top: 10px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #393939;
+    font-size: 12px;
+}
+
+.summary-row span { color: var(--muted); }
+.summary-row strong { text-align: right; }
+.total { font-size: 23px; }
+
+.muted-note {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.passenger-card { margin-top: 18px; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.form-field.full { grid-column: 1 / -1; }
+
+.form-field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    background: #171717;
+    color: white;
+    border: 1px solid #464a50;
+}
+
+.confirmation {
+    display: none;
+    background: #13271f;
+    border: 1px solid #276448;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 18px;
+}
+
+.confirmation.visible { display: block; }
+.confirmation h3 { color: #8be0b5; }
+
+.reference {
+    font-size: 21px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    background: #080d16;
+    color: #8d9db3;
+    padding: 24px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.hidden { display: none !important; }
+
+.loading {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .booking-grid { grid-template-columns: 1fr; }
+    .summary-card { grid-row: 1; }
+}
+
+@media(max-width: 560px) {
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .journey-card { grid-template-columns: 1fr; }
+    .operator { text-align: left; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-field.full { grid-column: auto; }
+
+    .seat-grid {
+        grid-template-columns: 1fr 1fr 20px 1fr;
+        gap: 5px;
+    }
+
+    .seat {
+        min-height: 38px;
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="/marketplace.html" class="brand">HEMANTH<span>.</span></a>
+
+    <nav class="nav">
+        <a href="/index.html">Home</a>
+        <a href="/bus-search.html">Bus Tickets</a>
+        <a href="/customer-account.html">My Account</a>
+        <a href="/customer-account.html">My Bookings</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="badge">BUS INVENTORY</span>
+        <h1>Choose your perfect seat</h1>
+        <p>Select available seats and provide passenger information to continue.</p>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="card journey-card">
+        <div>
+            <div class="route-title" id="routeTitle">Loading journey...</div>
+            <div class="journey-details" id="journeyDetails"></div>
+        </div>
+
+        <div class="operator">
+            <span id="operatorName">Selected bus</span>
+            <small id="operatorDetails"></small>
+        </div>
+    </section>
+
+    <section class="booking-grid">
+
+        <div>
+
+            <section class="card">
+                <h2>Select your seats</h2>
+                <p class="subtitle">Choose available seats for your journey.</p>
+
+                <div class="toolbar">
+
+                    <select id="layoutType" disabled>
+                        <option value="">Using selected bus layout</option>
+                    </select>
+
+                    <select id="deck">
+                        <option value="ALL">All decks</option>
+                        <option value="LOWER">Lower deck</option>
+                        <option value="UPPER">Upper deck</option>
+                    </select>
+
+                    <button type="button" id="refreshSeats">Refresh seats</button>
+                </div>
+
+                <div class="legend">
+                    <span class="legend-item"><i class="dot available"></i>Available</span>
+                    <span class="legend-item"><i class="dot selected"></i>Selected</span>
+                    <span class="legend-item"><i class="dot held"></i>Held</span>
+                    <span class="legend-item"><i class="dot booked"></i>Booked</span>
+                </div>
+
+                <div id="seatContainer">
+                    <div class="loading">Loading seats...</div>
+                </div>
+
+                <div id="seatMessage" class="status hidden"></div>
+
+                <button type="button" class="primary-btn" id="continueButton" disabled>
+                    Select your seats
+                </button>
+
+                <button type="button" class="secondary-btn" id="backButton">
+                    Back to bus search
+                </button>
+            </section>
+
+            <section class="card passenger-card hidden" id="passengerSection">
+                <h2>Passenger details</h2>
+
+                <div class="form-grid">
+                    <div class="form-field full">
+                        <label for="customerName">Passenger full name</label>
+                        <input id="customerName" type="text"
+                               maxlength="100" placeholder="Enter passenger name">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="phone">Mobile number</label>
+                        <input id="phone" type="tel"
+                               maxlength="10" placeholder="10-digit mobile number">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="passengerType">Passenger type</label>
+                        <select id="passengerType">
+                            <option value="ADULT">Adult</option>
+                            <option value="CHILD">Child</option>
+                            <option value="SENIOR">Senior citizen</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="muted-note">
+                    The reservation request records the primary passenger details.
+                </p>
+
+                <div id="passengerMessage" class="status hidden"></div>
+
+                <button type="button" class="primary-btn" id="reserveButton">
+                    Reserve selected seats
+                </button>
+            </section>
+
+            <section class="confirmation" id="reservationConfirmation">
+                <h3 id="confirmationHeading">Reservation created</h3>
+
+                <p id="confirmationIntro">
+                    Your reservation request was accepted.
+                </p>
+
+                <div class="reference" id="bookingReference">—</div>
+
+                <p id="reservationSummary"></p>
+
+                <div id="paymentArea">
+                    <p>Continue with demo confirmation.</p>
+
+                    <button type="button" class="primary-btn" id="payButton">
+                        Pay Now (Demo)
+                    </button>
+
+                    <p class="muted-note">
+                        No real payment will be collected.
+                    </p>
+                </div>
+
+                <div id="paymentMessage" class="status hidden"></div>
+
+                <p id="bookingNotice">
+                    DEMO BOOKING — NOT A REAL PAID TICKET.
+                </p>
+            </section>
+
+        </div>
+
+        <aside class="card summary-card">
+            <h2>Booking summary</h2>
+
+            <div class="summary-row">
+                <span>Route</span>
+                <strong id="summaryRoute">—</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Journey date</span>
+                <strong id="summaryDate">—</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Passengers</span>
+                <strong id="passengerCount">—</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Selected seats</span>
+                <strong id="seatCount">0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Seat numbers</span>
+                <strong id="seatNumbers">None</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Fare per seat</span>
+                <strong id="farePerSeat">—</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Total fare</span>
+                <strong class="total" id="totalFare">—</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Trip ID</span>
+                <strong id="tripIdValue">—</strong>
+            </div>
+
+            <p class="muted-note">
+                The booking service calculates and validates the final fare.
+                This amount is only a preview.
+            </p>
+        </aside>
+
+    </section>
+</main>
+
+<footer class="footer">
+    © 2026 HEMANTH Super App · Travel smarter. Travel better.
+</footer>
+
+<script>
+"use strict";
+
+const API = "/api/bus";
+
+const params = new URLSearchParams(window.location.search);
+
+const tripId = (params.get("tripId") || "").trim();
+const from = (params.get("from") || "").trim();
+const to = (params.get("to") || "").trim();
+const journeyDate = (params.get("journeyDate") || "").trim();
+const passengers = Number(params.get("passengers") || 1);
+const farePaise = Number(params.get("farePaise"));
+const operatorName = params.get("operatorName") || "Selected bus";
+const busType = params.get("busType") || "Bus service";
+const departureTime = params.get("departureTime") || "";
+const arrivalTime = params.get("arrivalTime") || "";
+
+const container = document.getElementById("seatContainer");
+const continueButton = document.getElementById("continueButton");
+const reserveButton = document.getElementById("reserveButton");
+const payButton = document.getElementById("payButton");
+
+let seats = [];
+let selected = new Set();
+let reservationCreated = false;
+let paymentInProgress = false;
+let currentBookingId = null;
+let currentBookingReference = null;
+
+function money(paise) {
+    const value = Number(paise);
+
+    if (!Number.isFinite(value) || value < 0) {
+        return "Not supplied";
+    }
+
+    return "₹" + (value / 100).toLocaleString("en-IN");
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+/*
+ * Convert the selected bus type into the exact layout type
+ * supported by BusSeatLayoutService.
+ *
+ * Examples:
+ * AC Sleeper 2+1  -> 2_PLUS_1_SLEEPER
+ * AC Seater 2+2   -> 2_PLUS_2_SEATER
+ */
+function resolveLayoutType(value) {
+    const normalized = String(value || "")
+        .toUpperCase()
+        .replace(/[-_]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const arrangement = normalized.match(/(2)\s*\+\s*(1|2)/);
+
+    if (!arrangement) {
+        throw new Error(
+            "The selected bus type does not specify its seat arrangement. " +
+            "Please update the bus type to include 2+1 or 2+2."
+        );
+    }
+
+    let seatType;
+
+    if (/\b(SLEEPER|SLEEPERS|BERTH|BERTHS)\b/.test(normalized)) {
+        seatType = "SLEEPER";
+    } else if (/\b(SEATER|SEATING)\b/.test(normalized)) {
+        seatType = "SEATER";
+    } else {
+        throw new Error(
+            "Unable to identify whether this bus is a seater or sleeper."
+        );
+    }
+
+    return arrangement[1] +
+        "_PLUS_" +
+        arrangement[2] +
+        "_" +
+        seatType;
+}
+
+function getToken() {
+    const keys = [
+        "JWT_TOKEN",
+        "jwtToken",
+        "accessToken",
+        "access_token",
+        "token",
+        "hemanth_token"
+    ];
+
+    for (const key of keys) {
+        const value =
+            localStorage.getItem(key) ||
+            sessionStorage.getItem(key);
+
+        if (value && value.trim()) {
+            return value.trim().replace(/^Bearer\s+/i, "");
+        }
+    }
+
+    return null;
+}
+
+function authHeaders() {
+    const token = getToken();
+
+    const headers = {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+    };
+
+    if (token) {
+        headers.Authorization = "Bearer " + token;
+    }
+
+    return headers;
+}
+
+function setMessage(id, message, type) {
+    const element = document.getElementById(id);
+    element.textContent = message;
+    element.className = "status " + (type || "");
+}
+
+function clearMessage(id) {
+    const element = document.getElementById(id);
+    element.textContent = "";
+    element.className = "status hidden";
+}
+
+function formatDate(value) {
+    if (!value) return "Not provided";
+
+    const date = new Date(value + "T00:00:00");
+
+    if (Number.isNaN(date.getTime())) return value;
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+function initializeJourney() {
+    if (!tripId || !from || !to || !journeyDate) {
+        document.getElementById("routeTitle").textContent =
+            "Journey details missing";
+
+        container.innerHTML =
+            '<div class="loading">Please select a bus from Bus Search first.</div>';
+
+        return false;
+    }
+
+    if (!Number.isInteger(passengers) || passengers < 1 || passengers > 6) {
+        setMessage(
+            "seatMessage",
+            "Passenger count must be between 1 and 6.",
+            "error"
+        );
+        return false;
+    }
+
+    if (!Number.isFinite(farePaise) || farePaise <= 0) {
+        setMessage(
+            "seatMessage",
+            "Bus fare is missing. Return to Bus Search and select the bus again.",
+            "error"
+        );
+        return false;
+    }
+
+    document.getElementById("routeTitle").textContent = from + " → " + to;
+
+    document.getElementById("journeyDetails").textContent =
+        formatDate(journeyDate) + " · " +
+        departureTime + " – " + arrivalTime +
+        " · " + passengers + " passenger(s)";
+
+    document.getElementById("operatorName").textContent = operatorName;
+    document.getElementById("operatorDetails").textContent = busType;
+
+    document.getElementById("tripIdValue").textContent = tripId;
+    document.getElementById("summaryRoute").textContent = from + " → " + to;
+    document.getElementById("summaryDate").textContent = formatDate(journeyDate);
+    document.getElementById("passengerCount").textContent = passengers;
+    document.getElementById("farePerSeat").textContent = money(farePaise);
+
+    updateSummary();
+    return true;
+}
+
+function updateSummary() {
+    const numbers = [...selected];
+
+    document.getElementById("seatCount").textContent = numbers.length;
+
+    document.getElementById("seatNumbers").textContent =
+        numbers.join(", ") || "None";
+
+    document.getElementById("totalFare").textContent =
+        money(numbers.length * farePaise);
+
+    continueButton.disabled =
+        numbers.length !== passengers || reservationCreated;
+
+    continueButton.textContent =
+        numbers.length === 0
+            ? "Select your seats"
+            : numbers.length === passengers
+                ? "Continue to passenger details"
+                : "Select " + passengers + " seat(s)";
+}
+
+async function readResponse(response) {
+    const responseText = await response.text();
+    let result = {};
+
+    try {
+        result = responseText ? JSON.parse(responseText) : {};
+    } catch (_) {
+        result = { message: responseText };
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            result.message ||
+            result.error ||
+            ("Request failed. HTTP " + response.status)
+        );
+    }
+
+    return result;
+}
+
+async function loadSeats() {
+    const token = getToken();
+
+    if (!token) {
+        container.innerHTML =
+            '<div class="loading">Please sign in to view seat availability.</div>';
+
+        continueButton.disabled = true;
+        return;
+    }
+
+    if (!tripId) return;
+
+    let layoutType;
+
+    try {
+        layoutType = resolveLayoutType(busType);
+    } catch (error) {
+        container.innerHTML =
+            '<div class="loading">' +
+            escapeHtml(error.message) +
+            '</div>';
+
+        setMessage("seatMessage", error.message, "error");
+        continueButton.disabled = true;
+        return;
+    }
+
+    selected.clear();
+    updateSummary();
+
+    container.innerHTML =
+        '<div class="loading">Loading current seat layout...</div>';
+
+    clearMessage("seatMessage");
+
+    /*
+     * Send the actual layout type for this bus.
+     * Do not send layout=ALL.
+     */
+    const url = API + "/trips/" +
+        encodeURIComponent(tripId) +
+        "/seats?layout=" +
+        encodeURIComponent(layoutType);
+
+    try {
+        const response = await fetch(url, {
+            method: "GET",
+            headers: authHeaders(),
+            cache: "no-store"
+        });
+
+        const data = await readResponse(response);
+
+        if (!Array.isArray(data.seats)) {
+            throw new Error(
+                "Unexpected seat layout response from the server."
+            );
+        }
+
+        seats = data.seats;
+        renderSeats();
+
+    } catch (error) {
+        container.innerHTML =
+            '<div class="loading">' +
+            escapeHtml(error.message) +
+            '</div>';
+
+        setMessage("seatMessage", error.message, "error");
+    }
+}
+
+function renderSeats() {
+    container.replaceChildren();
+
+    const selectedDeck = document.getElementById("deck").value;
+
+    const visible = seats.filter(seat =>
+        selectedDeck === "ALL" ||
+        String(seat.deck || "LOWER").toUpperCase() === selectedDeck
+    );
+
+    if (!visible.length) {
+        container.innerHTML =
+            '<div class="loading">No seats returned for this layout.</div>';
+        return;
+    }
+
+    const decks = [...new Set(
+        visible.map(seat =>
+            String(seat.deck || "LOWER").toUpperCase()
+        )
+    )];
+
+    decks.forEach(deckName => {
+        const title = document.createElement("div");
+        title.className = "deck-heading";
+
+        title.textContent =
+            deckName === "UPPER"
+                ? "UPPER DECK"
+                : deckName === "MAIN"
+                    ? "MAIN DECK"
+                    : "LOWER DECK";
+
+        container.appendChild(title);
+
+        const layout = document.createElement("div");
+        layout.className = "bus-layout";
+
+        const driver = document.createElement("div");
+        driver.className = "driver";
+        driver.textContent = "FRONT · DRIVER";
+        layout.appendChild(driver);
+
+        const deckSeats = visible.filter(seat =>
+            String(seat.deck || "LOWER").toUpperCase() === deckName
+        );
+
+        const rowGroups = new Map();
+
+        deckSeats.forEach(seat => {
+            const key = seat.row ?? seat.seatNumber;
+
+            if (!rowGroups.has(key)) {
+                rowGroups.set(key, []);
+            }
+
+            rowGroups.get(key).push(seat);
+        });
+
+        const sortedRows = [...rowGroups.entries()]
+            .sort((a, b) => Number(a[0]) - Number(b[0]));
+
+        sortedRows.forEach(([, rowSeats]) => {
+            const row = document.createElement("div");
+            row.className = "seat-grid";
+
+            const left = rowSeats
+                .filter(seat => Number(seat.column) <= 2)
+                .sort((a, b) => Number(a.column) - Number(b.column));
+
+            const right = rowSeats
+                .filter(seat => Number(seat.column) > 2)
+                .sort((a, b) => Number(a.column) - Number(b.column));
+
+            function addSeat(seat) {
+                const button = document.createElement("button");
+                const number = String(seat.seatNumber);
+                const state = String(
+                    seat.status || "AVAILABLE"
+                ).toUpperCase();
+
+                const isSelected = selected.has(number);
+
+                button.type = "button";
+
+                button.className = "seat " +
+                    (isSelected ? "selected" :
+                    state === "BOOKED" ? "booked" :
+                    state === "HELD" ? "held" : "available");
+
+                button.textContent = number;
+
+                button.disabled =
+                    state === "BOOKED" ||
+                    state === "HELD" ||
+                    reservationCreated;
+
+                button.title = number + " · " + state;
+
+                button.addEventListener("click", () => {
+                    if (selected.has(number)) {
+                        selected.delete(number);
+                    } else {
+                        if (selected.size >= passengers) {
+                            setMessage(
+                                "seatMessage",
+                                "You can select only " +
+                                passengers + " seat(s).",
+                                "error"
+                            );
+                            return;
+                        }
+
+                        selected.add(number);
+                    }
+
+                    clearMessage("seatMessage");
+                    renderSeats();
+                    updateSummary();
+                });
+
+                row.appendChild(button);
+            }
+
+            left.forEach(addSeat);
+
+            const aisle = document.createElement("span");
+            aisle.className = "aisle";
+            aisle.textContent = "·";
+            row.appendChild(aisle);
+
+            right.forEach(addSeat);
+
+            layout.appendChild(row);
+        });
+
+        container.appendChild(layout);
+    });
+
+    updateSummary();
+}
+
+continueButton.addEventListener("click", () => {
+    if (selected.size !== passengers) {
+        setMessage(
+            "seatMessage",
+            "Please select exactly " + passengers + " seat(s).",
+            "error"
+        );
+        return;
+    }
+
+    document.getElementById("passengerSection")
+        .classList.remove("hidden");
+
+    document.getElementById("passengerSection")
+        .scrollIntoView({ behavior: "smooth" });
+});
+
+document.getElementById("backButton").addEventListener("click", () => {
+    const query = new URLSearchParams({
+        from: from,
+        to: to,
+        date: journeyDate,
+        passengers: String(passengers)
+    });
+
+    window.location.href = "/bus-search.html?" + query.toString();
+});
+
+document.getElementById("refreshSeats")
+    .addEventListener("click", loadSeats);
+
+document.getElementById("deck")
+    .addEventListener("change", renderSeats);
+
+document.getElementById("phone").addEventListener("input", event => {
+    event.target.value =
+        event.target.value.replace(/\D/g, "").slice(0, 10);
+});
+
+reserveButton.addEventListener("click", reserveSeats);
+payButton.addEventListener("click", startPayment);
+
+async function reserveSeats() {
+    if (!getToken()) {
+        setMessage(
+            "passengerMessage",
+            "Please sign in again before reserving seats.",
+            "error"
+        );
+        return;
+    }
+
+    const customerName =
+        document.getElementById("customerName").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    if (customerName.length < 2) {
+        setMessage(
+            "passengerMessage",
+            "Enter the passenger's full name.",
+            "error"
+        );
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        setMessage(
+            "passengerMessage",
+            "Enter a valid 10-digit mobile number.",
+            "error"
+        );
+        return;
+    }
+
+    if (selected.size !== passengers) {
+        setMessage(
+            "passengerMessage",
+            "Select exactly " + passengers + " seat(s).",
+            "error"
+        );
+        return;
+    }
+
+    if (reservationCreated) return;
+
+    reserveButton.disabled = true;
+    reserveButton.textContent = "Creating reservation...";
+
+    clearMessage("passengerMessage");
+
+    const requestBody = {
+        tripId: tripId,
+        from: from,
+        to: to,
+        journeyDate: journeyDate,
+        seatNumbers: [...selected],
+        customerName: customerName,
+        phone: phone
+    };
+
+    try {
+        const response = await fetch(API + "/bookings/reserve", {
+            method: "POST",
+            headers: authHeaders(),
+            body: JSON.stringify(requestBody)
+        });
+
+        const result = await readResponse(response);
+
+        if (!result.success ||
+            !result.bookingReference ||
+            !result.bookingId) {
+
+            throw new Error(
+                result.message ||
+                "Reservation response is missing booking details."
+            );
+        }
+
+        currentBookingId = String(result.bookingId);
+        currentBookingReference = String(result.bookingReference);
+        reservationCreated = true;
+
+        renderSeats();
+
+        document.getElementById("reservationConfirmation")
+            .classList.add("visible");
+
+        document.getElementById("bookingReference").textContent =
+            currentBookingReference;
+
+        const expiresAt =
+            result.reservationExpiresAt || result.expiresAt;
+
+        document.getElementById("reservationSummary").textContent =
+            from + " to " + to +
+            " · " + formatDate(journeyDate) +
+            " · Seats: " + [...selected].join(", ") +
+            (expiresAt
+                ? " · Hold expires: " +
+                  new Date(expiresAt).toLocaleString("en-IN")
+                : "");
+
+        reserveButton.textContent = "Reservation created";
+        reserveButton.disabled = true;
+
+        setMessage(
+            "passengerMessage",
+            result.message || "Temporary reservation created.",
+            "success"
+        );
+
+        document.getElementById("reservationConfirmation")
+            .scrollIntoView({ behavior: "smooth" });
+
+    } catch (error) {
+        setMessage(
+            "passengerMessage",
+            error.message,
+            "error"
+        );
+
+        reserveButton.disabled = false;
+        reserveButton.textContent = "Reserve selected seats";
+
+        await loadSeats();
+    }
+}
+
+/*
+ * DEMO PAYMENT
+ *
+ * This calls a public authenticated Order Service endpoint.
+ * That endpoint must be implemented on the backend.
+ *
+ * Never put the internal service key in this HTML.
+ */
+
+ async function startPayment() {
+     if (paymentInProgress) return;
+
+     if (!currentBookingId) {
+         setMessage(
+             "paymentMessage",
+             "Booking ID is missing. Please create the reservation again.",
+             "error"
+         );
+         return;
+     }
+
+     paymentInProgress = true;
+     payButton.disabled = true;
+     payButton.textContent = "Processing demo confirmation...";
+
+     clearMessage("paymentMessage");
+
+     try {
+         const response = await fetch(
+             API + "/bookings/" +
+             encodeURIComponent(currentBookingId) +
+             "/demo-payment-confirmation",
+             {
+                 method: "POST",
+                 headers: authHeaders()
+             }
+         );
+
+         const result = await readResponse(response);
+
+         if (!result.success) {
+             throw new Error(
+                 result.message || "Demo confirmation failed."
+             );
+         }
+
+         document.getElementById("confirmationHeading").textContent =
+             "Demo booking confirmed";
+
+         document.getElementById("confirmationIntro").textContent =
+             "Your demo booking has been confirmed by Order Service.";
+
+         document.getElementById("paymentArea").classList.add("hidden");
+
+         document.getElementById("bookingNotice").textContent =
+             "DEMO BOOKING — NOT A REAL PAID TICKET. No real payment was collected. Supplier confirmation is pending.";
+
+         setMessage(
+             "paymentMessage",
+             result.message,
+             "success"
+         );
+
+         payButton.textContent = "Demo confirmation completed";
+
+     } catch (error) {
+         setMessage(
+             "paymentMessage",
+             error.message,
+             "error"
+         );
+
+         payButton.disabled = false;
+         payButton.textContent = "Pay Now (Demo)";
+
+     } finally {
+         paymentInProgress = false;
+     }
+ }
+
+if (initializeJourney()) {
+    loadSeats();
+}
+</script>
+
+</body>
+</html>

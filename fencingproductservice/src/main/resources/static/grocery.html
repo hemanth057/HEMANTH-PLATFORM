@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073d2a">
+<meta name="description" content="Shop everyday grocery essentials from HEMANTH sellers. Browse fresh produce, pantry staples, dairy, bakery, snacks and household essentials.">
+<title>HEMANTH Grocery | Everyday Essentials & Local Sellers</title>
+
+<style>
+:root{
+  --green:#087a4b;
+  --green-dark:#075b3b;
+  --green-deep:#073d2a;
+  --green-soft:#e9f6ed;
+  --gold:#f2b64c;
+  --ink:#1b3023;
+  --muted:#708076;
+  --line:#dfe9e1;
+  --paper:#f4f7f3;
+  --white:#fff;
+  --shadow:0 16px 42px rgba(20,58,36,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  margin:0;width:100%;min-height:100%;overflow-x:hidden;
+  color:var(--ink);background:var(--paper);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+
+/* Full-width store header */
+.topbar{
+  position:sticky;top:0;z-index:50;width:100%;color:#fff;
+  background:rgba(7,39,27,.97);border-bottom:1px solid rgba(255,255,255,.1);
+  box-shadow:0 10px 28px rgba(7,35,24,.15);backdrop-filter:blur(14px);
+}
+.topbar-inner{
+  width:100%;min-height:78px;padding:12px clamp(16px,3vw,52px);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.logo{display:block;color:#fff;font-size:24px;font-weight:950;letter-spacing:-.9px;white-space:nowrap}
+.logo span{color:#ffc45c}
+.logo small{display:block;margin-top:4px;color:#cbd9d0;font-size:9px;font-weight:700;letter-spacing:1.4px}
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav a{
+  padding:10px 14px;border:1px solid rgba(255,255,255,.1);border-radius:10px;
+  color:#f5faf6;background:rgba(255,255,255,.07);font-size:12px;font-weight:750;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.nav a:hover{background:#0b8853;border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
+
+/* Full-width hero with layered real photographs and CSS depth */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;width:100%;
+  min-height:clamp(500px,47vw,690px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,.98fr);
+  align-items:center;gap:clamp(20px,3vw,52px);
+  padding:clamp(38px,5vw,76px) clamp(18px,3vw,56px);
+  color:#fff;
+  background:
+    radial-gradient(circle at 72% 16%,rgba(255,211,130,.2),transparent 27%),
+    linear-gradient(112deg,#06472f 0%,#08794a 52%,#0a684c 100%);
+}
+.hero::before{
+  content:"";position:absolute;z-index:-1;right:-7%;top:-22%;width:52%;height:145%;
+  border:1px solid rgba(255,255,255,.12);border-radius:48%;transform:rotate(-17deg);
+  box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 68px rgba(255,255,255,.018);
+}
+.hero-copy{position:relative;z-index:2;max-width:760px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:30px;
+  border:1px solid rgba(255,230,183,.25);background:rgba(255,255,255,.09);
+  color:#ffe1ad;font-size:9px;font-weight:900;letter-spacing:1.8px;
+}
+.hero h1{margin:18px 0 15px;max-width:740px;font-size:clamp(40px,4.9vw,74px);line-height:1.02;letter-spacing:-3px;text-wrap:balance}
+.hero h1 span{color:#ffd071}
+.hero-copy p{max-width:650px;margin:0;color:#e2f0e7;font-size:14px;line-height:1.9}
+.hero-button{
+  display:inline-flex;align-items:center;justify-content:center;margin-top:22px;padding:14px 21px;
+  border:1px solid rgba(255,255,255,.7);border-radius:11px;background:linear-gradient(135deg,#fffdf8,#edf5ed);
+  color:#075b3b;font-size:12px;font-weight:900;box-shadow:0 12px 25px rgba(0,0,0,.16);
+  transition:transform .2s,box-shadow .2s;
+}
+.hero-button:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(0,0,0,.22)}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px;color:#d9ede1;font-size:10px;font-weight:700}
+.hero-points span{display:inline-flex;align-items:center;gap:6px}
+.hero-points b{color:#ffdf9b;font-size:13px}
+.hero-visual{position:relative;width:100%;min-height:clamp(350px,34vw,500px);perspective:1450px;transform-style:preserve-3d}
+.visual-glow{position:absolute;z-index:-3;inset:9% 8%;border-radius:50%;background:radial-gradient(circle,rgba(255,203,111,.34),rgba(255,255,255,.05) 46%,transparent 72%);filter:blur(12px)}
+.visual-ring{position:absolute;z-index:-2;border:1px solid rgba(255,255,255,.23);border-radius:50%;pointer-events:none}
+.visual-ring.one{width:96%;height:48%;left:2%;top:27%;transform:rotateX(67deg) rotateZ(-13deg) translateZ(-35px)}
+.visual-ring.two{width:68%;height:72%;left:16%;top:10%;border-color:rgba(255,255,255,.13);transform:rotateY(58deg) rotateX(18deg) rotateZ(13deg)}
+.hero-photo{
+  position:absolute;display:block;overflow:hidden;border:2px solid rgba(255,255,255,.8);border-radius:19px;
+  background:#dce9df;box-shadow:0 28px 55px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.8);
+  transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 44%,rgba(4,29,18,.8));pointer-events:none}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.hero-photo:hover img{transform:scale(1.08)}
+.hero-photo:hover{border-color:#ffe3a8;box-shadow:0 36px 70px rgba(0,0,0,.42),0 0 0 1px rgba(255,227,168,.25)}
+.hero-photo.main{z-index:1;left:17%;top:11%;width:68%;height:75%;transform:rotateY(-12deg) rotateX(4deg) rotateZ(-2deg) translateZ(28px)}
+.hero-photo.fruit{z-index:5;left:0;top:1%;width:43%;height:43%;transform:rotateY(17deg) rotateX(7deg) rotateZ(-7deg) translateZ(90px)}
+.hero-photo.store{z-index:6;right:0;bottom:1%;width:46%;height:45%;transform:rotateY(-17deg) rotateX(7deg) rotateZ(6deg) translateZ(115px)}
+.hero-photo.main:hover{transform:rotateY(-7deg) rotateX(2deg) translateY(-5px) translateZ(45px)}
+.hero-photo.fruit:hover{transform:rotateY(12deg) rotateX(3deg) translateY(-6px) translateZ(110px)}
+.hero-photo.store:hover{transform:rotateY(-12deg) rotateX(3deg) translateY(-6px) translateZ(135px)}
+.photo-caption{position:absolute;z-index:2;left:14px;right:12px;bottom:13px;display:flex;flex-direction:column;gap:4px;text-shadow:0 2px 8px rgba(0,0,0,.48)}
+.photo-caption small{color:#ffe1a8;font-size:8px;font-weight:900;letter-spacing:1.4px}
+.photo-caption strong{color:#fff;font-size:13px;font-weight:850}
+.floating-label{
+  position:absolute;z-index:9;left:34%;bottom:0;display:flex;align-items:center;gap:9px;
+  padding:10px 13px;border:1px solid rgba(255,255,255,.25);border-radius:13px;
+  color:#fff;background:rgba(8,56,36,.88);box-shadow:0 15px 28px rgba(0,0,0,.26);
+  backdrop-filter:blur(12px);transform:translateZ(170px) rotateY(-6deg);
+}
+.floating-label .spark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#ffd17e;color:#26442f;font-weight:900}
+.floating-label small{display:block;color:#ffe0a4;font-size:7px;font-weight:900;letter-spacing:1.2px}
+.floating-label b{display:block;margin-top:3px;font-size:10px}
+
+/* Main full-bleed content */
+.container{width:100%;max-width:none;margin:0 auto;padding:28px clamp(16px,2.8vw,52px) 54px}
+.notice{
+  margin-bottom:17px;padding:15px 18px;border:1px solid #ead9af;border-left:4px solid #d49a39;
+  border-radius:12px;background:linear-gradient(100deg,#fffaf0,#fffdf8);color:#71531e;
+  font-size:11px;line-height:1.7;box-shadow:0 8px 22px rgba(48,57,29,.045)
+}
+.status-message{display:none;margin:12px 0;padding:12px;border-radius:9px;font-size:13px;line-height:1.6}
+.status-message.success{display:block;background:#e7f8ed;color:#176a43;border:1px solid #bfe7cc}
+.status-message.error{display:block;background:#fff0ef;color:#a92e32;border:1px solid #f1c5c3}
+.search-panel{
+  display:grid;grid-template-columns:minmax(230px,2.2fr) repeat(3,minmax(145px,1fr)) auto;
+  gap:11px;margin-top:20px;padding:19px;border:1px solid #dfe9e1;border-radius:17px;
+  background:#fff;box-shadow:0 13px 32px rgba(20,65,39,.07)
+}
+.search-panel input,.search-panel select{
+  width:100%;min-width:0;min-height:47px;padding:12px 13px;border:1px solid #dbe5dc;
+  border-radius:10px;background:#fcfefc;color:#233e2e;font-size:12px
+}
+.search-panel input:focus,.search-panel select:focus{outline:none;border-color:#138552;box-shadow:0 0 0 3px rgba(19,133,82,.1)}
+.primary-button{
+  min-height:45px;padding:12px 18px;border:0;border-radius:10px;
+  background:linear-gradient(135deg,#0b8954,#075f3c);color:#fff;font-weight:850;
+  box-shadow:0 7px 16px rgba(8,112,67,.14);transition:transform .2s,box-shadow .2s
+}
+.primary-button:hover:not(:disabled){background:linear-gradient(135deg,#0c995e,#076d44);transform:translateY(-2px);box-shadow:0 11px 21px rgba(8,112,67,.2)}
+.primary-button:disabled{background:#9ca3af;cursor:not-allowed;box-shadow:none}
+
+/* Photo-led, working everyday department filters */
+.daily-shopping{margin:31px 0 30px}
+.daily-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:15px}
+.daily-kicker{display:block;color:#a87726;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.daily-heading h2{margin:6px 0 5px;color:#1c3928;font-size:clamp(22px,2vw,30px);letter-spacing:-.7px}
+.daily-heading p{margin:0;color:#728176;font-size:11px;line-height:1.6}
+.daily-note{color:#7a8b7f;font-size:10px;text-align:right}
+.daily-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:13px}
+.category-button{
+  position:relative;isolation:isolate;min-width:0;min-height:146px;height:clamp(132px,11vw,178px);
+  padding:0;display:flex;align-items:flex-end;overflow:hidden;border:1px solid #dce7dd;
+  border-radius:15px;text-align:left;color:#fff;background:#254c35;
+  box-shadow:0 8px 20px rgba(23,63,37,.09);transform-style:preserve-3d;
+  transition:transform .25s,border-color .25s,box-shadow .25s
+}
+.category-button img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.category-button::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,rgba(4,25,15,.9),rgba(4,25,15,.04) 82%)}
+.category-copy{display:flex;flex-direction:column;gap:4px;width:100%;padding:12px 11px;transform:translateZ(18px)}
+.category-copy small{color:#ffdda1;font-size:7px;font-weight:900;letter-spacing:1.2px}
+.category-copy strong{font-size:clamp(11px,.95vw,14px);line-height:1.25;font-weight:850}
+.category-copy em{color:#e1ece4;font-size:9px;font-style:normal;line-height:1.3}
+.category-button:hover{transform:translateY(-5px) perspective(900px) rotateX(2deg);border-color:#9fc9a9;box-shadow:0 18px 32px rgba(22,70,38,.17)}
+.category-button:hover img{transform:scale(1.075)}
+.category-button.active{outline:3px solid #148653;outline-offset:2px;border-color:#fff;box-shadow:0 0 0 5px rgba(20,134,83,.12),0 14px 27px rgba(22,70,38,.14)}
+.category-button:focus-visible{outline:3px solid #e6a12f;outline-offset:3px}
+.location-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:19px 0 15px}
+.location-button{padding:10px 16px;border:1px solid #dbe6dc;border-radius:25px;background:#fff;color:#4c6555;font-size:12px;transition:transform .2s,border-color .2s,background .2s}
+.location-button:hover{transform:translateY(-2px);border-color:#138552}
+.location-button.active{border-color:#138552;background:#e8f7ed;color:#08643e;font-weight:800;box-shadow:0 5px 14px rgba(8,116,69,.07)}
+
+/* Everyday shopping guide */
+.shopping-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:28px 0 34px}
+.guide-card{display:flex;align-items:flex-start;gap:13px;padding:17px;border:1px solid #e1e9e2;border-radius:14px;background:#fff;box-shadow:0 7px 19px rgba(24,62,39,.04)}
+.guide-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:#e9f6ed;color:#087a4b;font-size:18px}
+.guide-card strong{display:block;color:#244432;font-size:12px}
+.guide-card p{margin:5px 0 0;color:#718176;font-size:10px;line-height:1.55}
+
+/* Catalogue products continue to use seller records and seller images */
+.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:30px 0 16px}
+.heading h2{margin:0;color:#1c3928;font-size:clamp(23px,2vw,30px);letter-spacing:-.7px}
+.muted{color:#718176;font-size:11px}
+.product-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
+.product-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e0e9e1;border-radius:16px;background:#fff;box-shadow:0 7px 19px rgba(24,62,39,.045);transition:transform .25s,border-color .25s,box-shadow .25s}
+.product-card:hover{transform:translateY(-5px) perspective(1000px) rotateX(1deg);border-color:#bed7c4;box-shadow:0 18px 35px rgba(22,65,39,.13)}
+.product-photo{height:clamp(155px,14vw,220px);display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid #edf2ed;background:linear-gradient(145deg,#eff6ef,#e6f0e7)}
+.product-photo img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .4s ease}
+.product-card:hover .product-photo img{transform:scale(1.05) translateY(-2px)}
+.no-photo{padding:15px;color:#69796e;font-size:11px;line-height:1.5;text-align:center}
+.product-details{display:flex;flex:1;flex-direction:column;padding:14px}
+.product-brand{color:#76877b;font-size:10px;font-weight:750}
+.product-name{margin:8px 0;color:#203a2a;font-size:14px;font-weight:850;line-height:1.45}
+.product-meta{color:#718176;font-size:10px;line-height:1.65}
+.product-price{margin:12px 0 4px;color:#087a4b;font-size:19px;font-weight:950}
+.product-mrp{margin-bottom:5px;color:#8a968c;font-size:10px}
+.product-stock{margin-bottom:12px;color:#687d70;font-size:10px}
+.product-actions{display:flex;gap:8px;margin-top:auto}
+.product-actions .primary-button{flex:1;font-size:11px}
+.wishlist-button{width:42px;min-height:42px;border:1px solid #dce6dd;border-radius:10px;background:#fff;color:#61756a;font-size:18px;transition:background .2s,transform .2s}
+.wishlist-button:hover{background:#fff1f2;transform:translateY(-2px)}
+.empty,.loading{grid-column:1/-1;padding:40px;border:1px dashed #cbd9cc;border-radius:15px;background:#fff;color:#718176;text-align:center;line-height:1.7}
+.empty h3{color:#254533}
+.pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin:28px 0 10px}
+.pagination button{padding:11px 17px;border:1px solid #dce6de;border-radius:10px;background:#fff;color:#345342;cursor:pointer;transition:background .2s,transform .2s}
+.pagination button:hover:not(:disabled){transform:translateY(-2px);background:#eaf7ee}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+footer{width:100%;margin:0;padding:28px clamp(16px,2.8vw,52px);background:#0a2a1e;color:#c8d9cf;text-align:center;font-size:11px;line-height:1.7}
+.footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.footer-links a{color:#e0eee4}
+.footer-links a:hover{color:#ffd071}
+
+@media(min-width:1600px){.product-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1250px){
+  .daily-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .search-panel{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .search-panel input:first-child{grid-column:span 2}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:22px}
+  .hero-visual{grid-column:1;grid-row:auto;width:min(100%,560px);margin:0 auto;min-height:360px}
+  .daily-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .topbar-inner{align-items:flex-start;padding:13px 14px}
+  .logo{font-size:21px}
+  .nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}
+  .nav a{flex:0 0 auto}
+  .hero{min-height:unset;padding:32px 17px}
+  .hero h1{font-size:clamp(36px,9vw,53px);letter-spacing:-2px}
+  .hero-copy p{font-size:12px}
+  .hero-visual{min-height:315px}
+  .container{padding:20px 14px 42px}
+  .search-panel{grid-template-columns:1fr 1fr;padding:14px}
+  .search-panel input:first-child{grid-column:1/-1}
+  .daily-heading{align-items:flex-start;flex-direction:column}
+  .daily-note{text-align:left}
+  .daily-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .category-button{height:130px;min-height:130px}
+  .shopping-guide{grid-template-columns:1fr;gap:9px}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-photo{height:155px}
+  .product-details{padding:10px}
+  .product-name{font-size:12px}
+  .product-price{font-size:17px}
+}
+@media(max-width:420px){
+  .hero-visual{min-height:270px}
+  .hero-photo{border-radius:14px}
+  .photo-caption{left:9px;right:7px;bottom:9px}
+  .photo-caption small{font-size:6px;letter-spacing:.8px}
+  .photo-caption strong{font-size:10px}
+  .floating-label{left:29%;padding:7px 9px;gap:6px}
+  .floating-label .spark{width:24px;height:24px}
+  .floating-label small{font-size:6px}
+  .floating-label b{font-size:8px}
+  .search-panel{grid-template-columns:1fr}
+  .search-panel input:first-child{grid-column:auto}
+  .daily-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .category-button{height:135px}
+  .product-photo{height:135px}
+  .product-actions{gap:5px}
+  .product-actions .primary-button{padding:10px 6px;font-size:10px}
+  .wishlist-button{width:36px;min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="/grocery.html">
+      HEMANTH <span>• GROCERY</span>
+      <small>FRESH PICKS · DAILY ESSENTIALS · LOCAL SELLERS</small>
+    </a>
+    <nav class="nav" aria-label="Grocery navigation">
+      <a href="/marketplace.html">Marketplace</a>
+      <a href="/customer-account.html">My Account</a>
+      <a href="/customer-wishlist.html">Wishlist</a>
+      <a href="/customer-cart.html">Cart</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">HEMANTH LOCAL GROCERY MARKETPLACE</span>
+    <h1>Everyday shopping.<br><span>Made fresher.</span></h1>
+    <p>
+      Shop the essentials your household reaches for every day — fresh vegetables and fruit,
+      milk and dairy, rice, flour, pulses, cooking oil, bakery, snacks and home-care products.
+      Explore genuine seller listings and check the catalogue price and available stock.
+    </p>
+    <a href="#catalogue" class="hero-button">Shop everyday essentials ↓</a>
+    <div class="hero-points" aria-label="Grocery marketplace information">
+      <span><b>✓</b> Live seller catalogue</span>
+      <span><b>✓</b> State and city filters</span>
+      <span><b>✓</b> Cart and wishlist</span>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-label="Real grocery market photography with CSS 3D depth">
+    <div class="visual-glow" aria-hidden="true"></div>
+    <div class="visual-ring one" aria-hidden="true"></div>
+    <div class="visual-ring two" aria-hidden="true"></div>
+
+    <a class="hero-photo main" href="#catalogue" aria-label="Shop grocery essentials">
+      <img src="https://images.unsplash.com/photo-1724908097678-1cb50ee5e352?auto=format&fit=crop&w=1200&q=86"
+           alt="Real market display filled with fresh fruits and vegetables" loading="eager" fetchpriority="high">
+      <span class="photo-caption"><small>THE EVERYDAY MARKET</small><strong>Fresh picks for home</strong></span>
+    </a>
+    <a class="hero-photo fruit" href="#categoryButtons" aria-label="Browse fresh fruits">
+      <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=84"
+           alt="Fresh colourful seasonal fruit" loading="lazy">
+      <span class="photo-caption"><small>SEASONAL PICKS</small><strong>Fruits & produce</strong></span>
+    </a>
+    <a class="hero-photo store" href="#categoryButtons" aria-label="Browse fresh vegetables">
+      <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=84"
+           alt="Fresh vegetables displayed at a grocery market" loading="lazy">
+      <span class="photo-caption"><small>LOCAL FINDS</small><strong>Vegetables & greens</strong></span>
+    </a>
+    <div class="floating-label" aria-hidden="true">
+      <span class="spark">✦</span>
+      <span><small>HEMANTH GROCERY</small><b>Shop by department</b></span>
+    </div>
+  </div>
+</section>
+
+<main class="container" id="catalogue">
+  <div class="notice">
+    Product names, seller details, prices, stock and product photographs below are loaded from the existing HEMANTH grocery catalogue.
+    The department images are illustrative real photographs, not seller inventory. Delivery or pickup availability must be confirmed for each listing.
+  </div>
+
+  <div id="status" class="status-message" role="status" aria-live="polite"></div>
+
+  <section class="search-panel" aria-label="Search and filter grocery products">
+    <input type="search" id="search" placeholder="Search rice, milk, eggs, vegetables, fruit, atta and daily essentials..." aria-label="Search grocery products">
+
+    <select id="state" aria-label="Filter by state">
+      <option value="">All states</option>
+      <option>Andhra Pradesh</option>
+      <option>Karnataka</option>
+      <option>Telangana</option>
+    </select>
+
+    <select id="city" aria-label="Filter by city">
+      <option value="">All cities</option>
+    </select>
+
+    <select id="subcategory" aria-label="Filter by grocery department">
+      <option value="">All categories</option>
+      <option>Rice</option>
+      <option>Flour</option>
+      <option>Dal & Pulses</option>
+      <option>Cooking Oil</option>
+      <option>Spices</option>
+      <option>Vegetables</option>
+      <option>Fruits</option>
+      <option>Dairy</option>
+      <option>Bakery</option>
+      <option>Snacks</option>
+      <option>Beverages</option>
+      <option>Household</option>
+      <option>Personal Care</option>
+    </select>
+
+    <button class="primary-button" id="searchBtn" type="button">Search products</button>
+  </section>
+
+  <section class="daily-shopping" aria-labelledby="dailyShoppingTitle">
+    <div class="daily-heading">
+      <div>
+        <span class="daily-kicker">YOUR EVERYDAY BASKET</span>
+        <h2 id="dailyShoppingTitle">Shop daily essentials</h2>
+        <p>Choose a department to filter the existing HEMANTH grocery catalogue.</p>
+      </div>
+      <span class="daily-note">Fresh picks · Kitchen staples · Home essentials</span>
+    </div>
+
+    <section class="daily-grid" id="categoryButtons" aria-label="Shop grocery departments">
+      <button type="button" class="category-button active" data-category="">
+        <img src="https://images.unsplash.com/photo-1724908097678-1cb50ee5e352?auto=format&fit=crop&w=700&q=82" alt="Fresh grocery market produce" loading="lazy">
+        <span class="category-copy"><small>EXPLORE ALL</small><strong>All groceries</strong><em>Browse the catalogue</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Vegetables">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=82" alt="Fresh vegetables" loading="lazy">
+        <span class="category-copy"><small>FRESH PRODUCE</small><strong>Vegetables</strong><em>Greens and daily veg</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Fruits">
+        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=700&q=82" alt="Fresh seasonal fruits" loading="lazy">
+        <span class="category-copy"><small>SEASONAL PICKS</small><strong>Fruits</strong><em>Fresh fruit selection</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Dairy">
+        <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=82" alt="Milk and dairy products" loading="lazy">
+        <span class="category-copy"><small>DAILY CHOICE</small><strong>Milk & dairy</strong><em>Everyday dairy items</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Rice">
+        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=82" alt="Rice grains" loading="lazy">
+        <span class="category-copy"><small>KITCHEN STAPLES</small><strong>Rice & grains</strong><em>Pantry essentials</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Flour">
+        <img src="https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=700&q=82" alt="Flour and baking ingredients" loading="lazy">
+        <span class="category-copy"><small>BAKING & COOKING</small><strong>Atta & flour</strong><em>Flour and mixes</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Dal & Pulses">
+        <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=700&q=82" alt="Beans and pulses" loading="lazy">
+        <span class="category-copy"><small>PROTEIN PANTRY</small><strong>Dal & pulses</strong><em>Lentils and beans</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Cooking Oil">
+        <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=82" alt="Cooking oil and kitchen ingredients" loading="lazy">
+        <span class="category-copy"><small>COOKING ESSENTIALS</small><strong>Cooking oil</strong><em>Kitchen basics</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Spices">
+        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=700&q=82" alt="Assorted spices" loading="lazy">
+        <span class="category-copy"><small>FLAVOUR YOUR FOOD</small><strong>Spices</strong><em>Masala and seasonings</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Bakery">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=82" alt="Fresh bread and bakery products" loading="lazy">
+        <span class="category-copy"><small>BAKED FRESH</small><strong>Bakery</strong><em>Bread and baked goods</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Snacks">
+        <img src="https://images.unsplash.com/photo-1621939514649-280e2aa2f2ce?auto=format&fit=crop&w=700&q=82" alt="Snack foods" loading="lazy">
+        <span class="category-copy"><small>QUICK BITES</small><strong>Snacks</strong><em>Snacks for every day</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Beverages">
+        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=82" alt="Refreshing drinks and beverages" loading="lazy">
+        <span class="category-copy"><small>REFRESH & RECHARGE</small><strong>Beverages</strong><em>Drinks and refreshments</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Household">
+        <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=700&q=82" alt="Household cleaning products" loading="lazy">
+        <span class="category-copy"><small>HOME CARE</small><strong>Household</strong><em>Cleaning essentials</em></span>
+      </button>
+      <button type="button" class="category-button" data-category="Personal Care">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=82" alt="Personal care products" loading="lazy">
+        <span class="category-copy"><small>PERSONAL ESSENTIALS</small><strong>Personal care</strong><em>Everyday care products</em></span>
+      </button>
+    </section>
+  </section>
+
+  <div class="location-buttons" aria-label="Quick state filters">
+    <button class="location-button active" type="button" data-state="">All locations</button>
+    <button class="location-button" type="button" data-state="Andhra Pradesh">Andhra Pradesh</button>
+    <button class="location-button" type="button" data-state="Karnataka">Karnataka</button>
+    <button class="location-button" type="button" data-state="Telangana">Telangana</button>
+  </div>
+
+  <section class="shopping-guide" aria-label="How grocery shopping works">
+    <article class="guide-card"><span class="guide-icon">⌕</span><span><strong>1. Choose your essentials</strong><p>Search or select a grocery department to narrow the existing seller catalogue.</p></span></article>
+    <article class="guide-card"><span class="guide-icon">⌖</span><span><strong>2. Check seller details</strong><p>Review the listed price, stock and seller location before ordering.</p></span></article>
+    <article class="guide-card"><span class="guide-icon">🛒</span><span><strong>3. Add to cart</strong><p>Add available items and continue through your existing HEMANTH cart and checkout flow.</p></span></article>
+  </section>
+
+  <div class="heading">
+    <div>
+      <h2>Everyday groceries from HEMANTH sellers</h2>
+      <div class="muted">Compare seller-listed products, photos, prices and available stock before you add to cart.</div>
+    </div>
+    <div class="muted" id="count">Loading products...</div>
+  </div>
+
+  <section class="product-grid" id="products" aria-live="polite">
+    <div class="loading">Loading genuine grocery products...</div>
+  </section>
+
+  <div class="pagination" aria-label="Product pages">
+    <button id="prev" type="button">Previous</button>
+    <span id="pageInfo" class="muted">Page 1</span>
+    <button id="next" type="button">Next</button>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="/marketplace.html">Marketplace</a>
+    <a href="/customer-account.html">My Account</a>
+    <a href="/customer-cart.html">Cart & Checkout</a>
+    <a href="/customer-wishlist.html">Wishlist</a>
+  </div>
+  © HEMANTH · Grocery & Daily Needs · Seller-confirmed prices and availability apply.
+  <br>Department photos are representative photography; individual product photos come from seller listings.
+</footer>
+
+<script>
+"use strict";
+
+const CATEGORY = "Grocery & Daily Needs";
+const PAGE_SIZE = 30;
+
+const CITY_MAP = {
+    "Andhra Pradesh": [
+        "Visakhapatnam","Vijayawada","Guntur","Tirupati","Nellore",
+        "Kurnool","Rajahmundry","Kakinada","Anantapur","Kadapa",
+        "Eluru","Ongole","Srikakulam","Vizianagaram","Chittoor",
+        "Machilipatnam","Tenali","Hindupur","Proddatur","Bhimavaram"
+    ],
+    "Karnataka": [
+        "Bengaluru","Mysuru","Mangaluru","Hubballi","Dharwad",
+        "Belagavi","Kalaburagi","Ballari","Davangere","Shivamogga",
+        "Tumakuru","Udupi","Hassan","Chitradurga","Raichur",
+        "Bidar","Kolar","Mandya","Chikkamagaluru","Vijayapura"
+    ],
+    "Telangana": [
+        "Hyderabad","Warangal","Karimnagar","Nizamabad","Khammam",
+        "Ramagundam","Mahbubnagar","Nalgonda","Adilabad","Suryapet",
+        "Siddipet","Miryalaguda","Mancherial","Jagtial","Kothagudem",
+        "Sangareddy","Medak","Vikarabad","Wanaparthy","Bhongir"
+    ]
+};
+
+let allProducts = [];
+let filteredProducts = [];
+let currentPage = 1;
+
+const $ = id => document.getElementById(id);
+
+function getToken() {
+    return (
+        localStorage.getItem("token") ||
+        localStorage.getItem("hemanth_token") ||
+        localStorage.getItem("jwt") ||
+        localStorage.getItem("accessToken") ||
+        sessionStorage.getItem("token") ||
+        sessionStorage.getItem("jwt") ||
+        ""
+    ).trim();
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+function showMessage(message, type) {
+    const box = $("status");
+    box.textContent = message;
+    box.className = "status-message " + type;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function hideMessage() {
+    $("status").className = "status-message";
+    $("status").textContent = "";
+}
+
+function getProductId(product) {
+    return product.id || product._id || "";
+}
+
+function getProductImage(product) {
+    if (Array.isArray(product.images)) {
+        return product.images.find(
+            image => typeof image === "string" && image.trim()
+        ) || "";
+    }
+
+    return product.imageUrl || "";
+}
+
+function getPrice(product) {
+    if (product.price !== undefined && product.price !== null) {
+        return Number(product.price);
+    }
+
+    if (product.pricePaise !== undefined && product.pricePaise !== null) {
+        return Number(product.pricePaise) / 100;
+    }
+
+    return 0;
+}
+
+function formatMoney(value) {
+    if (!Number.isFinite(value) || value <= 0) {
+        return "Price not available";
+    }
+
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 2
+    }).format(value);
+}
+
+function updateCityOptions() {
+    const state = $("state").value;
+
+    const cities = state
+        ? (CITY_MAP[state] || [])
+        : Object.values(CITY_MAP).flat();
+
+    const uniqueCities = [...new Set(cities)];
+
+    $("city").innerHTML =
+        '<option value="">All cities</option>' +
+        uniqueCities.map(city =>
+            `<option value="${escapeHtml(city)}">${escapeHtml(city)}</option>`
+        ).join("");
+}
+
+function applyFilters() {
+    const search = $("search").value.trim().toLowerCase();
+    const state = $("state").value;
+    const city = $("city").value;
+    const category = $("subcategory").value;
+
+    filteredProducts = allProducts.filter(product => {
+
+        const searchableText = [
+            product.name,
+            product.brand,
+            product.subcategory,
+            product.description,
+            product.city,
+            product.state,
+            product.searchKeywords
+        ].join(" ").toLowerCase();
+
+        const matchesSearch =
+            !search || searchableText.includes(search);
+
+        const matchesState =
+            !state || product.state === state;
+
+        const matchesCity =
+            !city || product.city === city;
+
+        const matchesCategory =
+            !category ||
+            String(product.subcategory || "").toLowerCase() ===
+            category.toLowerCase();
+
+        return matchesSearch &&
+               matchesState &&
+               matchesCity &&
+               matchesCategory;
+    });
+
+    currentPage = 1;
+    renderProducts();
+}
+
+function renderProducts() {
+    const start = (currentPage - 1) * PAGE_SIZE;
+
+    const pageProducts = filteredProducts.slice(
+        start,
+        start + PAGE_SIZE
+    );
+
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filteredProducts.length / PAGE_SIZE)
+    );
+
+    $("count").textContent =
+        filteredProducts.length + " product(s) found";
+
+    $("pageInfo").textContent =
+        "Page " + currentPage + " of " + totalPages;
+
+    $("prev").disabled = currentPage <= 1;
+    $("next").disabled = currentPage >= totalPages;
+
+    if (pageProducts.length === 0) {
+        $("products").innerHTML = `
+            <div class="empty">
+                <h3>No matching grocery products</h3>
+                <p>
+                    No matching products were returned from the existing
+                    product catalogue. Add products through your existing
+                    seller/admin product workflow.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    $("products").innerHTML = pageProducts.map(product => {
+
+        const id = getProductId(product);
+        const image = getProductImage(product);
+        const name = product.name || "Unnamed product";
+        const price = getPrice(product);
+        const stock = Number(product.stock || 0);
+        const location = [
+            product.city,
+            product.state
+        ].filter(Boolean).join(", ");
+
+        const size = product.size || product.unit || "Pack";
+        const brand = product.brand || "HEMANTH seller";
+
+        const mrp = Number(product.mrp || product.mrpPrice || 0);
+
+        return `
+            <article class="product-card">
+
+                <div class="product-photo">
+                    ${
+                        image
+                        ? `<img
+                            src="${escapeHtml(image)}"
+                            alt="${escapeHtml(name)}"
+                            loading="lazy"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+                          >
+                          <span class="no-photo" style="display:none">
+                            Product photo unavailable
+                          </span>`
+                        : `<span class="no-photo">
+                            Seller has not uploaded a product photo
+                           </span>`
+                    }
+                </div>
+
+                <div class="product-details">
+
+                    <div class="product-brand">
+                        ${escapeHtml(brand)}
+                    </div>
+
+                    <div class="product-name">
+                        ${escapeHtml(name)}
+                    </div>
+
+                    <div class="product-meta">
+                        ${escapeHtml(product.subcategory || "Grocery")}
+                        · ${escapeHtml(size)}
+                        <br>
+                        ${escapeHtml(location || "Location not specified")}
+                    </div>
+
+                    <div class="product-price">
+                        ${formatMoney(price)}
+                    </div>
+
+                    ${
+                        mrp > price && price > 0
+                        ? `<div class="product-mrp">
+                            MRP: ${formatMoney(mrp)}
+                           </div>`
+                        : ""
+                    }
+
+                    <div class="product-stock">
+                        ${
+                            stock > 0
+                            ? "Seller-reported stock: " + stock
+                            : "Stock not confirmed"
+                        }
+                    </div>
+
+                    <div class="product-actions">
+
+                        <button
+                            class="primary-button add-cart-button"
+                            data-product-id="${escapeHtml(id)}"
+                            ${!id || stock <= 0 ? "disabled" : ""}
+                        >
+                            Add to cart
+                        </button>
+
+                        <button
+                            class="wishlist-button"
+                            data-product-id="${escapeHtml(id)}"
+                            title="Add to wishlist"
+                        >
+                            ♡
+                        </button>
+
+                    </div>
+
+                </div>
+            </article>
+        `;
+    }).join("");
+
+    document.querySelectorAll(".add-cart-button").forEach(button => {
+        button.addEventListener("click", () => {
+            addToCart(button.dataset.productId, button);
+        });
+    });
+
+    document.querySelectorAll(".wishlist-button").forEach(button => {
+        button.addEventListener("click", () => {
+            addToWishlist(button.dataset.productId);
+        });
+    });
+}
+
+async function loadProducts() {
+    $("products").innerHTML =
+        '<div class="loading">Loading genuine catalogue products...</div>';
+
+    try {
+        const response = await fetch(
+            "/api/products/category/" + encodeURIComponent(CATEGORY),
+            {
+                method:"GET",
+                headers:{
+                    "Accept":"application/json"
+                },
+                cache:"no-store"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                "Product API returned HTTP " + response.status
+            );
+        }
+
+        const data = await response.json();
+
+        allProducts = Array.isArray(data) ? data : [];
+
+        applyFilters();
+
+    } catch (error) {
+        console.error("Grocery catalogue error:", error);
+
+        $("count").textContent = "Catalogue unavailable";
+
+        $("products").innerHTML = `
+            <div class="empty">
+                <h3>Unable to load grocery products</h3>
+                <p>${escapeHtml(error.message)}</p>
+                <p>Check Product Service and API Gateway.</p>
+                <button class="primary-button" onclick="loadProducts()">
+                    Try again
+                </button>
+            </div>
+        `;
+    }
+}
+
+/*
+ * CORRECT CART API
+ *
+ * Existing CartController:
+ * POST /api/cart/{productId}
+ *
+ * Request body:
+ * { "quantity": 1 }
+ *
+ * Authentication:
+ * Authorization: Bearer JWT
+ */
+async function addToCart(productId, button) {
+
+    hideMessage();
+
+    const jwt = getToken();
+
+    if (!jwt) {
+        sessionStorage.setItem(
+            "hemanth_return_after_login",
+            "/customer-cart.html"
+        );
+
+        location.href = "/customer-auth.html";
+        return;
+    }
+
+    if (!productId) {
+        showMessage("Product ID is missing.", "error");
+        return;
+    }
+
+    const originalText = button
+        ? button.textContent
+        : "Add to cart";
+
+    if (button) {
+        button.disabled = true;
+        button.textContent = "Adding...";
+    }
+
+    try {
+        const response = await fetch(
+            "/api/cart/" + encodeURIComponent(productId),
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json",
+                    "Accept":"application/json",
+                    "Authorization":"Bearer " + jwt
+                },
+                body:JSON.stringify({
+                    quantity:1
+                })
+            }
+        );
+
+        const responseText = await response.text();
+
+        let result = {};
+
+        try {
+            result = responseText ? JSON.parse(responseText) : {};
+        } catch {
+            result = {message:responseText};
+        }
+
+        if (!response.ok) {
+            if (response.status === 401 || response.status === 403) {
+                throw new Error(
+                    "Your login session is not accepted. Please log in again."
+                );
+            }
+
+            throw new Error(
+                result.message ||
+                result.error ||
+                "Cart request failed: HTTP " + response.status
+            );
+        }
+
+        showMessage(
+            "Product added to your cart successfully.",
+            "success"
+        );
+
+        if (button) {
+            button.textContent = "Added ✓";
+        }
+
+        setTimeout(() => {
+            if (button) {
+                button.textContent = originalText;
+                button.disabled = false;
+            }
+        }, 1200);
+
+    } catch (error) {
+        console.error("Add to cart error:", error);
+
+        showMessage(error.message, "error");
+
+        if (button) {
+            button.textContent = originalText;
+            button.disabled = false;
+        }
+    }
+}
+
+/*
+ * Wishlist API retained from the existing grocery page.
+ */
+async function addToWishlist(productId) {
+
+    hideMessage();
+
+    const jwt = getToken();
+
+    if (!jwt) {
+        location.href = "/customer-auth.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "/api/customers/wishlist/" + encodeURIComponent(productId),
+            {
+                method:"POST",
+                headers:{
+                    "Authorization":"Bearer " + jwt,
+                    "Accept":"application/json"
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                "Wishlist request failed: HTTP " + response.status
+            );
+        }
+
+        showMessage("Product added to your wishlist.", "success");
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+/* Search and filters */
+
+$("searchBtn").addEventListener("click", applyFilters);
+
+$("search").addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        applyFilters();
+    }
+});
+
+$("state").addEventListener("change", () => {
+    updateCityOptions();
+    applyFilters();
+});
+
+$("city").addEventListener("change", applyFilters);
+$("subcategory").addEventListener("change", applyFilters);
+
+document.querySelectorAll(".location-button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        $("state").value = button.dataset.state;
+
+        updateCityOptions();
+
+        document.querySelectorAll(".location-button")
+            .forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+
+        applyFilters();
+    });
+});
+
+document.querySelectorAll(".category-button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        $("subcategory").value = button.dataset.category;
+
+        document.querySelectorAll(".category-button")
+            .forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+
+        applyFilters();
+    });
+});
+
+/* Pagination */
+
+$("prev").addEventListener("click", () => {
+
+    if (currentPage > 1) {
+        currentPage--;
+        renderProducts();
+
+        window.scrollTo({
+            top:$("catalogue").offsetTop,
+            behavior:"smooth"
+        });
+    }
+});
+
+$("next").addEventListener("click", () => {
+
+    const totalPages = Math.ceil(
+        filteredProducts.length / PAGE_SIZE
+    );
+
+    if (currentPage < totalPages) {
+        currentPage++;
+        renderProducts();
+
+        window.scrollTo({
+            top:$("catalogue").offsetTop,
+            behavior:"smooth"
+        });
+    }
+});
+
+/* Initial load */
+
+updateCityOptions();
+loadProducts();
+
+</script>
+</body>
+</html>

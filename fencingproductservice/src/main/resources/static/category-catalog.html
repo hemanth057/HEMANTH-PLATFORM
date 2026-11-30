@@ -1,0 +1,2239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEMANTH Marketplace</title>
+<style>
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172033;
+    background: #f5f7fb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+header {
+    background: #111827;
+    color: #fff;
+    padding: 14px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.logo {
+    font-weight: 800;
+    font-size: 20px;
+}
+.logo span { color: #f59e0b; }
+nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+nav a {
+    padding: 9px 12px;
+    background: #263244;
+    border-radius: 7px;
+    font-size: 13px;
+}
+.hero {
+    padding: 42px 5%;
+    background: linear-gradient(120deg, #12345b, #2563a6);
+    color: #fff;
+}
+.hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(27px, 4vw, 42px);
+}
+.hero p {
+    max-width: 760px;
+    line-height: 1.6;
+    color: #e5eefb;
+}
+main {
+    max-width: 1250px;
+    margin: 26px auto;
+    padding: 0 18px;
+}
+.notice, .filters, .ad-slot {
+    background: #fff;
+    border: 1px solid #e1e6ef;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+.notice {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.ad-slot {
+    border-style: dashed;
+    text-align: center;
+    color: #64748b;
+}
+.ad-slot strong { color: #334155; }
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 10px;
+}
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 6px;
+}
+.field input, .field select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+}
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+.actions button, .product-actions button {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 13px;
+    cursor: pointer;
+    font-weight: 700;
+}
+.primary {
+    background: #145da0;
+    color: #fff;
+}
+.secondary {
+    background: #e7edf5;
+    color: #263244;
+}
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 14px;
+}
+.heading h2 { margin: 0; }
+.count {
+    font-size: 13px;
+    color: #64748b;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 17px;
+}
+.card {
+    background: #fff;
+    border: 1px solid #e1e6ef;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.photo {
+    height: 230px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+.no-photo {
+    color: #94a3b8;
+    font-size: 13px;
+}
+.tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #fff7d6;
+    color: #805b00;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+}
+.brand {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 700;
+}
+.name {
+    font-weight: 700;
+    line-height: 1.35;
+    min-height: 38px;
+}
+.description {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.45;
+    min-height: 34px;
+}
+.price {
+    font-size: 20px;
+    font-weight: 800;
+}
+.mrp {
+    font-size: 12px;
+    color: #64748b;
+}
+.stock {
+    font-size: 12px;
+    color: #167044;
+}
+.meta {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.5;
+}
+.product-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+.product-actions .cart {
+    background: #145da0;
+    color: white;
+}
+.product-actions .wish {
+    background: #f0f3f8;
+    color: #27364a;
+}
+.product-actions .details {
+    grid-column: 1 / -1;
+    background: #e8edf5;
+    color: #27364a;
+}
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+.message {
+    display: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    background: #e6f6ec;
+    color: #17643a;
+}
+.empty {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    color: #64748b;
+}
+footer {
+    text-align: center;
+    padding: 24px;
+    color: #64748b;
+    font-size: 12px;
+}
+@media(max-width:850px) {
+    .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media(max-width:520px) {
+    .filters { grid-template-columns: 1fr; }
+    .photo { height: 205px; }
+}
+
+/* HOME & LIVING PREMIUM STOREFRONT */
+body.home-living-page { background:#f3f6fa; color:#142033; }
+body.home-living-page header { padding:14px clamp(18px,3.5vw,64px); background:#18251f; }
+body.home-living-page .hero {
+    min-height:290px; display:flex; flex-direction:column; justify-content:center;
+    padding:clamp(38px,5vw,76px) clamp(20px,5vw,80px);
+    background:linear-gradient(90deg,rgba(15,30,22,.93),rgba(25,50,35,.65)),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
+    color:#fff;
+}
+body.home-living-page .hero h1 { max-width:850px; font-size:clamp(38px,5.5vw,66px); line-height:1.04; letter-spacing:-1.5px; }
+body.home-living-page .hero p { max-width:700px; font-size:16px; line-height:1.65; color:#e5eee8; }
+body.home-living-page main { max-width:none; width:100%; margin:0; padding:26px clamp(16px,3.5vw,64px) 54px; }
+body.home-living-page .notice, body.home-living-page .ad-slot { display:none !important; }
+body.home-living-page .filters { grid-template-columns:minmax(220px,2fr) repeat(4,minmax(130px,1fr)) auto; align-items:end; border:1px solid #e0e7ef; box-shadow:0 12px 34px rgba(20,35,50,.07); border-radius:18px; padding:18px; background:#fff; }
+body.home-living-page .field label { color:#536273; }
+body.home-living-page .field input, body.home-living-page .field select { min-height:46px; border-color:#d7e0e8; border-radius:10px; }
+body.home-living-page .primary { background:#286044; }
+body.home-living-page .heading { margin:30px 0 18px; }
+body.home-living-page .heading h2 { font-size:clamp(23px,2vw,31px); letter-spacing:-.5px; }
+body.home-living-page .grid { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:20px; }
+body.home-living-page .card { border:1px solid #e3e9ee; border-radius:17px; box-shadow:0 6px 22px rgba(25,40,55,.06); transition:transform .2s ease,box-shadow .2s ease; }
+body.home-living-page .card:hover { transform:translateY(-4px); box-shadow:0 16px 34px rgba(25,40,55,.13); }
+body.home-living-page .photo { height:265px; background:linear-gradient(145deg,#f8fafc,#eaf0f5); overflow:hidden; }
+body.home-living-page .photo img { width:100%; height:100%; object-fit:cover; padding:0; transition:transform .35s ease; }
+body.home-living-page .card:hover .photo img { transform:scale(1.035); }
+body.home-living-page .body { padding:16px; gap:8px; }
+body.home-living-page .brand { color:#286044; font-size:12px; }
+body.home-living-page .name { font-size:15px; min-height:42px; }
+body.home-living-page .price { font-size:21px; color:#101820; }
+body.home-living-page .product-actions .cart { background:#286044; }
+body.home-living-page .product-actions .details { background:#eaf1ec; }
+body.home-living-page footer { background:#18251f; color:#d0ded5; }
+@media(max-width:1050px) { body.home-living-page .filters { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:650px) {
+ body.home-living-page .filters { grid-template-columns:1fr 1fr; }
+ body.home-living-page .filters .field:first-child { grid-column:1/-1; }
+ body.home-living-page .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+ body.home-living-page .photo { height:185px; }
+ body.home-living-page .body { padding:11px; }
+}
+@media(max-width:420px) { body.home-living-page .grid { grid-template-columns:1fr; } }
+
+
+
+/* ==========================================================
+   HEMANTH ELECTRONICS — DEDICATED FULL-WIDTH STOREFRONT
+   Electronics has its own hero, imagery, navigation and departments.
+   ========================================================== */
+body.electronics-page {
+    min-width: 320px;
+    overflow-x: hidden;
+    color: #162b43;
+    background: #f3f8fd;
+}
+body.electronics-page [hidden] { display: none !important; }
+body.electronics-page header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    min-height: 72px;
+    padding: 12px clamp(16px, 3vw, 48px);
+    background: rgba(9, 29, 50, .97);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(12, 40, 66, .14);
+    backdrop-filter: blur(14px);
+}
+body.electronics-page .logo { color: #fff; font-size: 24px; letter-spacing: .2px; }
+body.electronics-page .logo span { color: #78ddf7; }
+body.electronics-page nav { gap: 8px; }
+body.electronics-page nav a {
+    padding: 9px 14px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 22px;
+    background: rgba(255,255,255,.09);
+    color: #eff8ff;
+    font-size: 12px;
+    transition: background .2s ease, transform .2s ease;
+}
+body.electronics-page nav a:hover { background: #147fa7; transform: translateY(-1px); }
+/* In Electronics, keep only the useful page links; remove Fashion, Electronics and Home & Living tabs. */
+body.electronics-page nav a[href*="category=Fashion"],
+body.electronics-page nav a[href="/electronics.html"],
+body.electronics-page nav a[href*="category=Furniture"],
+body.electronics-page nav a[href="/furniture.html"] { display: none !important; }
+body.electronics-page .electronics-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(420px, 1.08fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 70px);
+    width: 100%;
+    min-height: clamp(490px, 62vw, 700px);
+    padding: clamp(42px, 5.5vw, 82px) clamp(18px, 4vw, 68px);
+    overflow: hidden;
+    color: #17334d;
+    background:
+      radial-gradient(circle at 78% 15%, rgba(255,255,255,.95), transparent 23%),
+      radial-gradient(circle at 9% 91%, rgba(156,220,245,.52), transparent 27%),
+      linear-gradient(118deg, #eaf7ff 0%, #f4fbff 42%, #e7efff 72%, #f7f4ff 100%);
+}
+body.electronics-page .electronics-hero::before,
+body.electronics-page .electronics-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(2px);
+}
+body.electronics-page .electronics-hero::before {
+    width: 380px; height: 380px; right: 29%; top: -245px;
+    background: rgba(255,255,255,.8);
+}
+body.electronics-page .electronics-hero::after {
+    width: 260px; height: 260px; right: -110px; bottom: -145px;
+    background: rgba(138,205,241,.25);
+}
+body.electronics-page .electronics-hero-copy { position: relative; z-index: 4; max-width: 760px; }
+body.electronics-page .electronics-kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 15px; color: #087da7; font-size: 11px;
+    font-weight: 900; letter-spacing: 3px; text-transform: uppercase;
+}
+body.electronics-page .electronics-kicker::before { content: ""; width: 30px; height: 2px; background: #14a7c8; }
+body.electronics-page .electronics-hero h1 {
+    max-width: 760px; margin: 0 0 18px; color: #122d48;
+    font-size: clamp(43px, 5.4vw, 78px); line-height: 1.02;
+    letter-spacing: -2.2px; font-weight: 900;
+}
+body.electronics-page .electronics-hero h1 em { color: #058bb3; font-style: normal; }
+body.electronics-page .electronics-hero p {
+    max-width: 610px; margin: 0; color: #536b80;
+    font-size: clamp(14px, 1.25vw, 17px); line-height: 1.8;
+}
+body.electronics-page .electronics-hero-actions { display: flex; gap: 11px; flex-wrap: wrap; margin-top: 24px; }
+body.electronics-page .electronics-cta {
+    display: inline-flex; align-items: center; gap: 13px;
+    padding: 13px 20px; border: 1px solid #087da7; border-radius: 25px;
+    background: linear-gradient(120deg, #087da7, #0b9fc0); color: #fff;
+    font-size: 12px; font-weight: 900; box-shadow: 0 10px 22px rgba(10,125,167,.18);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+body.electronics-page .electronics-cta:hover { transform: translateY(-2px); box-shadow: 0 15px 28px rgba(10,125,167,.24); }
+body.electronics-page .electronics-cta.secondary { background: rgba(255,255,255,.62); color: #17617f; border-color: #b7dce9; box-shadow: none; }
+body.electronics-page .electronics-hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 23px; }
+body.electronics-page .electronics-hero-tags span {
+    padding: 8px 12px; border: 1px solid #d4e8f2; border-radius: 22px;
+    background: rgba(255,255,255,.74); color: #54738a; font-size: 10px;
+}
+body.electronics-page .electronics-scene { position: relative; width: 100%; height: clamp(340px, 38vw, 520px); isolation: isolate; perspective: 1400px; }
+body.electronics-page .electronics-scene-glow {
+    position: absolute; inset: 13% 5% 8% 6%; z-index: -2; border-radius: 36px;
+    background: linear-gradient(135deg, #b8e7f5, #dce8ff 52%, #f5e8ff);
+    box-shadow: 0 26px 60px rgba(48,105,145,.14); transform: rotate(-4deg);
+}
+body.electronics-page .electronics-device {
+    position: absolute; overflow: hidden; border: 6px solid rgba(255,255,255,.96);
+    background: linear-gradient(145deg, #fff, #eaf3fa); box-shadow: 0 24px 55px rgba(28,65,101,.22);
+    transform-style: preserve-3d;
+}
+body.electronics-page .electronics-device img { display: block; width: 100%; height: 100%; object-fit: cover; }
+body.electronics-page .electronics-device-main {
+    inset: 5% 17% 8% 3%; border-radius: 24px;
+    transform: perspective(1150px) rotateY(-8deg) rotateX(2deg) rotateZ(-1deg);
+}
+body.electronics-page .electronics-device-phone {
+    top: 0; right: 2%; width: 26%; height: 43%; border-radius: 20px;
+    transform: perspective(850px) rotateY(-12deg) rotateX(3deg) rotateZ(4deg);
+}
+body.electronics-page .electronics-device-audio {
+    right: 0; bottom: 1%; width: 37%; height: 42%; border-radius: 20px;
+    transform: perspective(900px) rotateY(-11deg) rotateX(4deg) rotateZ(-3deg);
+}
+body.electronics-page .electronics-device-badge {
+    position: absolute; z-index: 5; left: 0; bottom: 4%; padding: 13px 16px;
+    border: 1px solid rgba(255,255,255,.85); border-radius: 14px;
+    background: rgba(255,255,255,.86); color: #24445c;
+    box-shadow: 0 14px 35px rgba(47,90,128,.15); backdrop-filter: blur(12px);
+    transform: perspective(700px) rotateY(8deg) rotateZ(-2deg);
+}
+body.electronics-page .electronics-device-badge strong { display: block; font-size: 14px; }
+body.electronics-page .electronics-device-badge small { display: block; margin-top: 4px; color: #6b8498; font-size: 10px; }
+body.electronics-page .electronics-device.image-failed { background: linear-gradient(135deg, #dff5fb, #e7eaff); }
+body.electronics-page .electronics-device.image-failed::after { content: "✦"; position: absolute; inset: 0; display: grid; place-items: center; color: #3586a8; font-size: 50px; }
+body.electronics-page main { width: 100%; max-width: none; margin: 0; padding: clamp(18px, 2.8vw, 42px) clamp(16px, 3vw, 52px) 54px; }
+body.electronics-page .notice {
+    border: 1px solid #d6e9f4; border-left: 4px solid #1a9fc1; border-radius: 12px;
+    background: linear-gradient(110deg, #fff, #f1faff); color: #5d7488;
+    padding: 15px 18px; box-shadow: 0 8px 24px rgba(27,92,132,.05);
+}
+body.electronics-page .ad-slot { display: none !important; }
+body.electronics-page .electronics-departments { margin: 28px 0 34px; }
+body.electronics-page .electronics-section-head { display: flex; justify-content: space-between; align-items: end; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+body.electronics-page .electronics-section-head h2 { margin: 0; color: #17344d; font-size: clamp(23px, 2.2vw, 32px); letter-spacing: -.6px; }
+body.electronics-page .electronics-section-head p { margin: 7px 0 0; color: #70869a; font-size: 13px; line-height: 1.6; }
+body.electronics-page .electronics-count-pill { padding: 9px 14px; border: 1px solid #d7eaf4; border-radius: 22px; background: #fff; color: #167b9e; font-size: 11px; }
+body.electronics-page .electronics-category-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+body.electronics-page .electronics-category-card {
+    position: relative; display: flex; align-items: flex-end; min-width: 0;
+    min-height: clamp(145px, 14vw, 205px); padding: 14px; overflow: hidden;
+    border: 3px solid #fff; border-radius: 15px; background: linear-gradient(135deg, #d8eff8, #e7eaff);
+    color: #fff; text-align: left; isolation: isolate; cursor: pointer;
+    box-shadow: 0 9px 26px rgba(43,84,116,.12); transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+body.electronics-page .electronics-category-card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+body.electronics-page .electronics-category-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(8,31,53,.78), rgba(8,31,53,.02) 82%); }
+body.electronics-page .electronics-category-card::before { content: attr(data-icon); position: absolute; top: 12px; right: 13px; z-index: 1; display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid #fff9; border-radius: 50%; background: #ffffff28; color: #fff; font-size: 17px; backdrop-filter: blur(8px); }
+body.electronics-page .electronics-category-card span { position: relative; z-index: 1; font-size: clamp(12px, 1.05vw, 15px); font-weight: 900; text-shadow: 0 2px 8px #0009; }
+body.electronics-page .electronics-category-card:hover { transform: translateY(-4px); border-color: #fff; box-shadow: 0 16px 32px rgba(43,84,116,.2); }
+body.electronics-page .electronics-category-card:hover img { transform: scale(1.08); }
+body.electronics-page .electronics-category-card.active { outline: 3px solid #159cc1; outline-offset: 2px; }
+body.electronics-page .electronics-category-card.image-failed { background: linear-gradient(135deg, #a6dff0, #9eacec); }
+body.electronics-page .electronics-perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-top: 17px; }
+body.electronics-page .electronics-perks > div { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 8px; padding: 12px 14px; border: 1px solid #e0ebf3; border-radius: 11px; background: #fff; }
+body.electronics-page .electronics-perks b { grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #e8f7fc; color: #0985aa; font-size: 17px; }
+body.electronics-page .electronics-perks strong { color: #28465d; font-size: 11px; }
+body.electronics-page .electronics-perks small { margin-top: 3px; color: #8093a3; font-size: 9px; }
+body.electronics-page .filters {
+    grid-template-columns: minmax(210px, 2fr) repeat(3, minmax(130px, 1fr));
+    align-items: end; gap: 12px; padding: 19px; border: 1px solid #dce8f1;
+    border-radius: 15px; background: #fff; box-shadow: 0 10px 28px rgba(26,71,104,.06);
+}
+body.electronics-page .filters .field label { color: #536d82; }
+body.electronics-page .filters .field input,
+body.electronics-page .filters .field select { min-height: 44px; border: 1px solid #d3e0e9; border-radius: 9px; background: #fbfdff; color: #17344d; }
+body.electronics-page .filters .field input:focus,
+body.electronics-page .filters .field select:focus { outline: 2px solid #9bd9eb; border-color: #159cc1; }
+body.electronics-page .primary { color: #fff; background: linear-gradient(120deg, #087fa7, #119fbd); }
+body.electronics-page .secondary { color: #294a63; background: #eaf4f9; }
+body.electronics-page .actions { align-items: end; }
+body.electronics-page .heading { margin: 30px 0 16px; }
+body.electronics-page .heading h2 { color: #17344d; font-size: clamp(23px, 2vw, 31px); }
+body.electronics-page .count { color: #72889b; }
+body.electronics-page .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+body.electronics-page .card { min-width: 0; overflow: hidden; border: 1px solid #e0eaf1; border-radius: 15px; background: #fff; box-shadow: 0 6px 20px rgba(23,65,97,.07); transition: transform .22s, box-shadow .22s; }
+body.electronics-page .card:hover { transform: translateY(-4px); box-shadow: 0 15px 32px rgba(23,65,97,.14); }
+body.electronics-page .photo { height: 245px; overflow: hidden; background: linear-gradient(145deg, #fff, #f0f7fb); border-bottom: 1px solid #edf2f6; }
+body.electronics-page .photo img { width: 100%; height: 100%; object-fit: contain; padding: 13px; filter: drop-shadow(0 10px 12px rgba(22,52,79,.12)); }
+body.electronics-page .photo .no-photo { display: flex; align-items: center; justify-content: center; min-height: 100%; padding: 20px; color: #7890a2; text-align: center; }
+body.electronics-page .tag { border-radius: 20px; background: #fff3c9; color: #725800; }
+body.electronics-page .body { padding: 14px; background: #fff; }
+body.electronics-page .brand { color: #1284a8; }
+body.electronics-page .name { color: #163650; font-size: 14px; }
+body.electronics-page .description, body.electronics-page .mrp, body.electronics-page .meta { color: #73899b; }
+body.electronics-page .price { color: #163650; font-size: 21px; font-weight: 900; }
+body.electronics-page .stock { color: #168052; font-weight: 700; }
+body.electronics-page .product-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: auto; padding-top: 10px; }
+body.electronics-page .product-actions button { min-height: 40px; border-radius: 9px; cursor: pointer; }
+body.electronics-page .product-actions .cart { color: #fff; background: linear-gradient(120deg, #087fa7, #119fbd); }
+body.electronics-page .product-actions .wish { color: #31556d; background: #eaf4f9; }
+body.electronics-page .product-actions .details { grid-column: 1/-1; color: #1d6683; background: #e4f3f9; }
+body.electronics-page .empty { color: #5e768a; background: #fff; border: 1px dashed #cbdce8; border-radius: 15px; }
+body.electronics-page footer { margin-top: 0; color: #d9eef8; background: #0a2239; }
+@media(max-width:1300px) { body.electronics-page .electronics-category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } body.electronics-page .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media(max-width:1050px) { body.electronics-page .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } body.electronics-page .electronics-hero { grid-template-columns: minmax(0, .9fr) minmax(350px, 1fr); } }
+@media(max-width:850px) { body.electronics-page .electronics-hero { grid-template-columns: 1fr; } body.electronics-page .electronics-scene { width: min(100%, 820px); height: 390px; margin: 0 auto; } body.electronics-page .electronics-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); } body.electronics-page .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media(max-width:650px) {
+    body.electronics-page header { justify-content: center; padding: 11px 13px; }
+    body.electronics-page .logo { width: 100%; text-align: center; }
+    body.electronics-page nav { justify-content: center; }
+    body.electronics-page nav a { padding: 8px 10px; font-size: 11px; }
+    body.electronics-page .electronics-hero { min-height: 0; grid-template-columns: 1fr; padding: 32px 15px 28px; }
+    body.electronics-page .electronics-hero h1 { font-size: clamp(39px, 10vw, 56px); letter-spacing: -1.4px; }
+    body.electronics-page .electronics-hero p { font-size: 13px; }
+    body.electronics-page .electronics-scene { height: 275px; }
+    body.electronics-page main { padding: 14px 13px 36px; }
+    body.electronics-page .electronics-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    body.electronics-page .electronics-category-card { min-height: 135px; }
+    body.electronics-page .electronics-perks { gap: 8px; }
+    body.electronics-page .electronics-perks > div { padding: 9px; grid-template-columns: 27px 1fr; }
+    body.electronics-page .electronics-perks b { width: 26px; height: 26px; font-size: 14px; }
+    body.electronics-page .filters { grid-template-columns: 1fr 1fr; }
+    body.electronics-page .filters .field:first-child { grid-column: 1/-1; }
+    body.electronics-page .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    body.electronics-page .photo { height: 175px; }
+    body.electronics-page .body { padding: 10px; }
+}
+@media(max-width:390px) { body.electronics-page .filters, body.electronics-page .grid { grid-template-columns: 1fr; } body.electronics-page .photo { height: 225px; } body.electronics-page .electronics-perks { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion:reduce) { body.electronics-page *, body.electronics-page *::before, body.electronics-page *::after { transition: none !important; animation: none !important; } }
+
+/* HEMANTH FASHION — bright, full-width fashion storefront */
+body.fashion-page {
+    min-width: 320px;
+    overflow-x: hidden;
+    background: #f6f9ff;
+    color: #25324a;
+}
+body.fashion-page header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    padding: 13px clamp(16px, 3vw, 52px);
+    background: rgba(255,255,255,.94);
+    color: #25324a;
+    border-bottom: 1px solid #e7edf7;
+    box-shadow: 0 7px 25px rgba(43,67,106,.08);
+    backdrop-filter: blur(14px);
+}
+body.fashion-page .logo { color: #25324a; font-size: 25px; letter-spacing: .3px; }
+body.fashion-page .logo span { color: #5b6ee1; }
+body.fashion-page nav { gap: 8px; }
+body.fashion-page nav a {
+    padding: 10px 14px;
+    background: #f0f4ff;
+    color: #34435f;
+    border: 1px solid #e0e8fb;
+    border-radius: 22px;
+    transition: background .2s, transform .2s, color .2s;
+}
+body.fashion-page nav a:hover { background: #5b6ee1; color: #fff; transform: translateY(-1px); }
+body.fashion-page .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(440px, 1.08fr);
+    align-items: center;
+    gap: clamp(25px, 4vw, 70px);
+    width: 100%;
+    min-height: clamp(430px, 48vw, 620px);
+    padding: clamp(38px, 5vw, 76px) clamp(16px, 3vw, 52px);
+    overflow: hidden;
+    color: #26334d;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(130,190,255,.38), transparent 26%),
+      radial-gradient(circle at 15% 88%, rgba(255,211,171,.42), transparent 27%),
+      linear-gradient(118deg, #eaf4ff 0%, #fff8ef 48%, #f1edff 100%);
+}
+body.fashion-page .hero::before,
+body.fashion-page .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(2px);
+    pointer-events: none;
+}
+body.fashion-page .hero::before {
+    width: 240px; height: 240px; right: 38%; top: -120px;
+    background: rgba(255,255,255,.62);
+}
+body.fashion-page .hero::after {
+    width: 170px; height: 170px; left: 34%; bottom: -95px;
+    background: rgba(152,213,255,.24);
+}
+body.fashion-page .fashion-hero-copy { position: relative; z-index: 2; max-width: 770px; }
+body.fashion-page .fashion-eyebrow { margin-bottom: 13px; color: #5870c4; font-size: 11px; font-weight: 900; letter-spacing: 3px; }
+body.fashion-page .hero h1 {
+    max-width: 750px; margin: 0 0 18px; color: #24314b;
+    font-size: clamp(42px, 5.6vw, 78px); line-height: 1.02; letter-spacing: -1.8px; font-weight: 900;
+}
+body.fashion-page .hero p { max-width: 650px; margin: 0; color: #5f6e87; font-size: 15px; line-height: 1.8; }
+body.fashion-page .fashion-hero-tags { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 23px; }
+body.fashion-page .fashion-hero-tags span {
+    padding: 8px 12px; border: 1px solid #d8e2f5; border-radius: 22px;
+    background: rgba(255,255,255,.72); color: #566783; font-size: 10px;
+    box-shadow: 0 5px 16px rgba(63,87,128,.05);
+}
+body.fashion-page .fashion-hero-visual { position: relative; height: clamp(330px, 36vw, 505px); isolation: isolate; perspective: 1300px; }
+body.fashion-page .fashion-hero-visual::before {
+    content: ""; position: absolute; inset: 8% 8% 5% 5%; z-index: -1;
+    border-radius: 34px; background: linear-gradient(135deg, #b6d9ff, #f8e6d7 52%, #c9c1ff);
+    transform: rotate(-5deg); box-shadow: 0 22px 55px rgba(89,112,160,.18);
+}
+body.fashion-page .fashion-visual-main {
+    position: absolute; inset: 0 17% 0 0; overflow: hidden;
+    border: 7px solid rgba(255,255,255,.92); border-radius: 25px;
+    background: #e9f0fa; box-shadow: 0 25px 65px rgba(69,91,133,.22);
+    transform: perspective(1100px) rotateY(-7deg) rotateX(2deg) rotateZ(-1deg);
+}
+body.fashion-page .fashion-visual-main img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+body.fashion-page .fashion-visual-small {
+    position: absolute; right: 0; width: 34%; height: 43%; overflow: hidden;
+    border: 6px solid rgba(255,255,255,.97); border-radius: 19px;
+    background: #fff; box-shadow: 0 18px 38px rgba(69,91,133,.22);
+    transform: perspective(900px) rotateY(-9deg) rotateX(2deg);
+}
+body.fashion-page .fashion-visual-small img { display: block; width: 100%; height: 100%; object-fit: cover; }
+body.fashion-page .fashion-visual-top { top: 5%; }
+body.fashion-page .fashion-visual-bottom { right: 2%; bottom: 5%; }
+body.fashion-page .fashion-visual-badge {
+    position: absolute; top: 2%; left: -3%; z-index: 4; display: grid; place-content: center;
+    width: 84px; height: 84px; border: 5px solid #fff; border-radius: 50%;
+    background: linear-gradient(145deg, #7bd5c8, #b6d7ff); color: #25425a;
+    text-align: center; font-size: 10px; font-weight: 900; line-height: 1.2;
+    letter-spacing: 1px; box-shadow: 0 9px 24px rgba(64,105,145,.18); transform: rotate(-10deg);
+}
+body.fashion-page main { width: 100%; max-width: none; margin: 0; padding: clamp(18px, 2.8vw, 42px) clamp(16px, 3vw, 52px) 52px; }
+body.fashion-page .notice {
+    margin-bottom: 18px; padding: 15px 18px; border: 1px solid #dce8f8;
+    border-radius: 12px; background: linear-gradient(110deg, #fff, #f4f8ff); color: #62718b;
+}
+body.fashion-page .ad-slot { display: none !important; }
+body.fashion-page .fashion-departments { display: block; margin: 28px 0 34px; }
+body.fashion-page .fashion-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; flex-wrap: wrap; margin-bottom: 16px; }
+body.fashion-page .fashion-section-heading h2 { margin: 0; color: #26334d; font-size: clamp(23px, 2.2vw, 32px); letter-spacing: -.7px; }
+body.fashion-page .fashion-section-heading p { margin: 7px 0 0; color: #71809a; font-size: 13px; line-height: 1.6; }
+body.fashion-page .fashion-department-note { padding: 9px 14px; border: 1px solid #dce7fa; border-radius: 22px; background: #edf4ff; color: #5a6eaa; font-size: 11px; }
+body.fashion-page .fashion-category-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 15px; }
+body.fashion-page .fashion-category-card {
+    position: relative; min-width: 0; min-height: clamp(145px, 14vw, 215px); padding: 0;
+    overflow: hidden; border: 3px solid #fff; border-radius: 15px;
+    background: #eaf1fb; color: #fff; text-align: left; isolation: isolate;
+    box-shadow: 0 8px 24px rgba(55,79,123,.12); cursor: pointer;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+body.fashion-page .fashion-category-card img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+body.fashion-page .fashion-category-card:after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(23,39,62,.72) 0%, rgba(23,39,62,0) 78%); }
+body.fashion-page .fashion-category-card span { position: absolute; left: 15px; bottom: 15px; font-size: clamp(13px, 1.2vw, 17px); font-weight: 800; text-shadow: 0 2px 5px #0009; }
+body.fashion-page .fashion-category-card:hover { transform: translateY(-4px) rotateX(1deg); box-shadow: 0 16px 31px rgba(55,79,123,.19); }
+body.fashion-page .fashion-category-card:hover img { transform: scale(1.08); }
+body.fashion-page .fashion-category-card.active { outline: 3px solid #5b6ee1; outline-offset: 2px; }
+body.fashion-page .fashion-category-card.active:after { background: linear-gradient(0deg, rgba(48,83,151,.8) 0%, rgba(23,39,62,0) 84%); }
+body.fashion-page .fashion-benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+body.fashion-page .fashion-benefits>div { display: flex; align-items: center; gap: 10px; padding: 13px 15px; border: 1px solid #e1e9f6; border-radius: 10px; background: #fff; box-shadow: 0 5px 18px rgba(60,83,126,.05); }
+body.fashion-page .fashion-benefits b { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%; background: #eaf4ff; color: #4d75c9; font-size: 17px; }
+body.fashion-page .fashion-benefits strong { display: block; color: #34425c; font-size: 11px; }
+body.fashion-page .fashion-benefits small { display: block; margin-top: 4px; color: #8290a7; font-size: 10px; }
+body.fashion-page .filters { grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(130px, 1fr)) auto; align-items: end; gap: 13px; margin: 28px 0 22px; padding: clamp(15px, 2vw, 23px); border: 1px solid #e1e9f6; border-radius: 14px; background: #fff; box-shadow: 0 8px 28px rgba(56,76,115,.06); }
+body.fashion-page .field label { color: #6c7b95; font-size: 11px; font-weight: 800; }
+body.fashion-page .field input, body.fashion-page .field select { height: 45px; padding: 10px 12px; border: 1px solid #dce5f2; border-radius: 8px; background: #fff; color: #293650; }
+body.fashion-page .field input:focus, body.fashion-page .field select:focus { outline: 2px solid #b4c9ff; border-color: #7189df; }
+body.fashion-page .primary { background: #5b6ee1; color: #fff; }
+body.fashion-page .secondary { background: #edf2fb; color: #34435f; }
+body.fashion-page .actions button { border-radius: 22px; padding: 11px 17px; }
+body.fashion-page .heading { margin: 31px 0 17px; }
+body.fashion-page .heading h2 { color: #26334d; font-size: clamp(23px, 2vw, 31px); letter-spacing: -.5px; }
+body.fashion-page .count { color: #71809a; }
+body.fashion-page .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 15px; }
+body.fashion-page .card { min-width: 0; border: 1px solid #e4eaf3; border-radius: 12px; background: #fff; box-shadow: 0 3px 14px rgba(49,67,101,.05); transition: transform .24s, box-shadow .24s; }
+body.fashion-page .card:hover { transform: translateY(-5px); box-shadow: 0 15px 34px rgba(49,67,101,.13); }
+body.fashion-page .photo { height: clamp(190px, 18vw, 270px); overflow: hidden; background: linear-gradient(180deg, #fff, #f3f7ff); }
+body.fashion-page .photo img { width: 100%; height: 100%; padding: 11px; object-fit: contain; transition: transform .35s; }
+body.fashion-page .card:hover .photo img { transform: scale(1.035); }
+body.fashion-page .body { gap: 8px; padding: 14px; }
+body.fashion-page .brand { color: #5972c7; font-size: 10px; letter-spacing: .7px; text-transform: uppercase; }
+body.fashion-page .name { min-height: 40px; color: #293650; font-size: 14px; line-height: 1.45; }
+body.fashion-page .description { color: #7a879d; font-size: 11px; }
+body.fashion-page .price { color: #273650; font-size: 21px; }
+body.fashion-page .stock { color: #167044; }
+body.fashion-page .product-actions { gap: 8px; padding-top: 12px; }
+body.fashion-page .product-actions button { border-radius: 20px; padding: 10px 8px; transition: transform .2s, filter .2s; }
+body.fashion-page .product-actions button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(.97); }
+body.fashion-page .product-actions .cart { background: #ffe4a8; color: #51401b; border: 1px solid #f2d28b; }
+body.fashion-page .product-actions .wish { background: #fff; border: 1px solid #dbe3ef; color: #52617b; }
+body.fashion-page .product-actions .details { background: #5b6ee1; color: #fff; }
+body.fashion-page .empty { border: 1px dashed #cbd8ea; border-radius: 12px; background: #fff; color: #62718b; }
+body.fashion-page footer { margin-top: 0; padding: 30px 16px; background: #eaf1fb; color: #65738d; }
+@media(max-width:1450px) { body.fashion-page .fashion-category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } body.fashion-page .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media(max-width:1180px) { body.fashion-page .hero { grid-template-columns: minmax(0, 1fr) minmax(370px, .9fr); } body.fashion-page .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } body.fashion-page .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media(max-width:900px) { body.fashion-page .hero { grid-template-columns: 1fr; } body.fashion-page .fashion-hero-copy { padding: 6px 0; } body.fashion-page .fashion-hero-visual { width: min(100%, 850px); margin: 0 auto; } body.fashion-page .fashion-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media(max-width:650px) {
+    body.fashion-page header { justify-content: center; padding: 12px 14px; }
+    body.fashion-page .logo { text-align: center; width: 100%; }
+    body.fashion-page nav { justify-content: center; }
+    body.fashion-page nav a { padding: 8px 10px; font-size: 11px; }
+    body.fashion-page .hero { min-height: 0; padding: 31px 15px 35px; }
+    body.fashion-page .hero h1 { font-size: clamp(38px, 10vw, 54px); }
+    body.fashion-page .hero p { font-size: 13px; }
+    body.fashion-page .fashion-hero-visual { height: 285px; }
+    body.fashion-page .fashion-visual-main { right: 16%; }
+    body.fashion-page .fashion-visual-small { width: 34%; height: 43%; border-width: 3px; }
+    body.fashion-page .fashion-visual-badge { width: 63px; height: 63px; font-size: 9px; left: -1%; }
+    body.fashion-page main { padding: 12px 13px 36px; }
+    body.fashion-page .fashion-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    body.fashion-page .fashion-category-card { min-height: 145px; }
+    body.fashion-page .fashion-category-card span { left: 12px; bottom: 12px; font-size: 14px; }
+    body.fashion-page .fashion-department-note { width: 100%; }
+    body.fashion-page .fashion-benefits { gap: 8px; }
+    body.fashion-page .fashion-benefits>div { padding: 10px; gap: 7px; }
+    body.fashion-page .fashion-benefits strong { font-size: 10px; }
+    body.fashion-page .fashion-benefits small { font-size: 9px; }
+    body.fashion-page .filters { grid-template-columns: 1fr 1fr; }
+    body.fashion-page .filters .field:first-child { grid-column: 1/-1; }
+    body.fashion-page .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    body.fashion-page .photo { height: 180px; }
+    body.fashion-page .body { padding: 10px; }
+    body.fashion-page .name { font-size: 12px; }
+    body.fashion-page .price { font-size: 18px; }
+}
+@media(max-width:390px) { body.fashion-page .filters, body.fashion-page .grid { grid-template-columns: 1fr; } body.fashion-page .photo { height: 225px; } body.fashion-page .fashion-benefits { grid-template-columns: 1fr; } }
+
+[hidden] { display: none !important; }
+.product-image { display: block; }
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="/marketplace.html">
+        HEMANTH<span>.</span> BUY • SELL • MOVE
+    </a>
+
+    <nav>
+        <a href="/marketplace.html">Marketplace</a>
+        <a href="/grocery.html">Grocery</a>
+        <a href="/category-catalog.html?category=Fashion">Fashion</a>
+        <a href="/electronics.html">Electronics</a>
+        <a href="/category-catalog.html?category=Furniture%20%26%20Home">Home & Living</a>
+        <a href="/customer-account.html">My Account</a>
+        <a href="/customer-cart.html">Cart</a>
+    </nav>
+</header>
+
+<section class="hero" id="fashionHero">
+    <div class="fashion-hero-copy">
+        <div class="fashion-eyebrow">HEMANTH FASHION EXCHANGE</div>
+        <h1 id="pageTitle">Find Your Style. Wear Your Confidence.</h1>
+        <p>
+            Discover clothing, footwear, bags, watches and accessories from HEMANTH sellers.
+            Explore genuine seller listings with product photos, prices, stock and available variations.
+        </p>
+        <div class="fashion-hero-tags">
+            <span>Real seller listings</span>
+            <span>Fresh looks · Everyday essentials</span>
+            <span>Sizes & colours when supplied</span>
+        </div>
+    </div>
+    <div class="fashion-hero-visual" aria-label="Bright fashion collection with real clothing, handbag and footwear photography">
+        <div class="fashion-visual-main">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1300&q=90"
+                 alt="Bright neutral fashion collection arranged for a seasonal style edit" fetchpriority="high" onerror="this.style.display='none'">
+        </div>
+        <div class="fashion-visual-small fashion-visual-top">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=85"
+                 alt="Handbag product photography" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="fashion-visual-small fashion-visual-bottom">
+            <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=85"
+                 alt="Everyday light-coloured sneakers" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="fashion-visual-badge">NEW<br>SEASON<br>FINDS</div>
+    </div>
+</section>
+
+<section class="electronics-hero" id="electronicsHero" hidden aria-label="HEMANTH Electronics storefront">
+    <div class="electronics-hero-copy">
+        <div class="electronics-kicker">HEMANTH ELECTRONICS · NEXT-GEN TECH</div>
+        <h1 id="electronicsPageTitle">Smart technology.<br><em>Better everyday.</em></h1>
+        <p>
+            Discover smartphones, laptops, tablets, headphones, televisions,
+            cameras, gaming, smart devices and home appliances from HEMANTH sellers.
+            Compare real listings, seller photos, prices and available stock.
+        </p>
+        <div class="electronics-hero-actions">
+            <a class="electronics-cta" href="#catalogue">Explore electronics <span>→</span></a>
+            <a class="electronics-cta secondary" href="#electronicsDepartments">Browse departments</a>
+        </div>
+        <div class="electronics-hero-tags">
+            <span>Phones & laptops</span>
+            <span>Audio & entertainment</span>
+            <span>Smart home & gaming</span>
+        </div>
+    </div>
+    <div class="electronics-scene" aria-label="Real electronics product photography collage">
+        <div class="electronics-scene-glow"></div>
+        <div class="electronics-device electronics-device-main">
+            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1300&q=88"
+                 alt="Laptop, headphones and modern electronic devices on a desk" fetchpriority="high">
+        </div>
+        <div class="electronics-device electronics-device-phone">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85"
+                 alt="Modern smartphone product photography" loading="lazy">
+        </div>
+        <div class="electronics-device electronics-device-audio">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85"
+                 alt="Premium audio headphones product photography" loading="lazy">
+        </div>
+        <div class="electronics-device-badge">
+            <strong>Upgrade your everyday</strong>
+            <small>Tech essentials, all in one place</small>
+        </div>
+    </div>
+</section>
+
+<main>
+
+    <div class="notice">
+        Only active product records returned by Product Service
+        are displayed. The main photograph is taken from the
+        seller's uploaded images list. Prices are shown in
+        Indian rupees from the product record. Stock is not
+        invented or estimated.
+    </div>
+
+    <div class="ad-slot">
+        <strong>Sponsored seller promotions</strong>
+        <br>
+        Featured products from the catalogue will appear
+        with a Featured label. No paid advertisement is
+        fabricated here.
+    </div>
+
+    <section class="fashion-departments" id="fashionDepartments">
+        <div class="fashion-section-heading">
+            <div>
+                <div class="fashion-eyebrow">THE HEMANTH FASHION EDIT</div>
+                <h2>Discover your next look</h2>
+                <p>Explore clothing, footwear, bags and accessories from live seller listings.</p>
+            </div>
+            <span class="fashion-department-note">12 style departments · Live catalogue</span>
+        </div>
+        <div class="fashion-category-grid" id="fashionCategoryGrid"></div>
+        <div class="fashion-benefits">
+            <div><b>◈</b><span><strong>Seller-listed products</strong><small>Current marketplace listings</small></span></div>
+            <div><b>◇</b><span><strong>Real product photos</strong><small>Images from seller uploads</small></span></div>
+            <div><b>↗</b><span><strong>Shop by department</strong><small>Quick category filtering</small></span></div>
+            <div><b>◎</b><span><strong>Product variations</strong><small>Size and colour when provided</small></span></div>
+        </div>
+    </section>
+
+    <section class="electronics-departments" id="electronicsDepartments" hidden>
+        <div class="electronics-section-head">
+            <div>
+                <div class="electronics-kicker">THE HEMANTH TECH EDIT</div>
+                <h2>Explore electronics by department</h2>
+                <p>Choose a department to filter matching live seller products.</p>
+            </div>
+            <span class="electronics-count-pill">Everyday technology · Live catalogue</span>
+        </div>
+        <div class="electronics-category-grid" id="electronicsCategoryGrid"></div>
+        <div class="electronics-perks">
+            <div><b>⌕</b><span><strong>Compare product listings</strong><small>Search names, brands and models</small></span></div>
+            <div><b>▣</b><span><strong>Seller product photos</strong><small>Original listing photos when supplied</small></span></div>
+            <div><b>✓</b><span><strong>Stock information</strong><small>Availability from seller records</small></span></div>
+            <div><b>↗</b><span><strong>Useful product details</strong><small>Specifications and seller location</small></span></div>
+        </div>
+    </section>
+
+    <div id="message" class="message" role="status"></div>
+
+    <section class="filters">
+
+        <div class="field">
+            <label for="search">Search fashion products</label>
+            <input
+                id="search"
+                placeholder="Search name, brand, model..."
+            >
+        </div>
+
+        <div class="field">
+            <label for="subcategory">Subcategory</label>
+            <select id="subcategory">
+                <option value="">All subcategories</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="minPrice">Minimum ₹</label>
+            <input
+                id="minPrice"
+                type="number"
+                min="0"
+                placeholder="0"
+            >
+        </div>
+
+        <div class="field">
+            <label for="maxPrice">Maximum ₹</label>
+            <input
+                id="maxPrice"
+                type="number"
+                min="0"
+                placeholder="Any"
+            >
+        </div>
+
+        <div class="field">
+            <label for="sort">Sort products</label>
+            <select id="sort">
+                <option value="recommended">Recommended</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="newest">Newest first</option>
+                <option value="stock">Stock available</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="brand">Brand</label>
+            <select id="brand"><option value="">All brands</option></select>
+        </div>
+
+        <div class="field">
+            <label for="availability">Availability</label>
+            <select id="availability">
+                <option value="all">All products</option>
+                <option value="available">In stock</option>
+                <option value="unavailable">Out of stock / unconfirmed</option>
+            </select>
+        </div>
+
+        <div class="actions">
+            <button class="primary" id="apply">
+                Apply filters
+            </button>
+
+            <button class="secondary" id="clear">
+                Clear
+            </button>
+        </div>
+
+    </section>
+
+    <div class="heading">
+        <h2 id="sectionTitle">Products</h2>
+        <div class="count" id="count">
+            Loading products…
+        </div>
+    </div>
+
+    <section class="grid" id="products">
+        <div class="empty">
+            Loading genuine seller products…
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © HEMANTH Marketplace · Prices and availability
+    are seller supplied and may change.
+</footer>
+
+<script>
+"use strict";
+
+/*
+ * CATEGORY PAGE URLS
+ *
+ * Fashion:
+ * /category-catalog.html?category=Fashion
+ *
+ * Electronics:
+ * /category-catalog.html?category=Electronics
+ *
+ * Home & Living:
+ * /category-catalog.html?category=Furniture%20%26%20Home
+ *
+ * Existing Product fields used:
+ * id, name, description, brand, modelNumber,
+ * category, subcategory, price, mrp, images,
+ * stock, minimumOrder, active, featured,
+ * sellerName, city, state, unit, createdAt.
+ */
+
+const ALLOWED_CATEGORIES = [
+    "Fashion",
+    "Electronics",
+    "Furniture & Home"
+];
+
+const params = new URLSearchParams(
+    window.location.search
+);
+
+const requestedCategory =
+    params.get("category") || "Fashion";
+
+const CATEGORY =
+    ALLOWED_CATEGORIES.includes(requestedCategory)
+        ? requestedCategory
+        : "Fashion";
+
+if (CATEGORY === "Furniture & Home") {
+    document.body.classList.add("home-living-page");
+}
+
+if (CATEGORY === "Fashion") {
+    document.body.classList.add("fashion-page");
+}
+
+let allProducts = [];
+let visibleProducts = [];
+const PRODUCTS_PER_PAGE = 36;
+let renderedProductCount = PRODUCTS_PER_PAGE;
+let activeFashionDepartment = "";
+let activeElectronicsDepartment = "";
+
+const FASHION_DEPARTMENTS = [
+    { name: "All Fashion", value: "", terms: [], image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85", alt: "Curated clothing collection" },
+    { name: "Men's Style", value: "men", terms: ["men", "mens", "menswear", "male"], image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85", alt: "Men's everyday clothing" },
+    { name: "Women's Style", value: "women", terms: ["women", "womens", "woman", "womenswear", "ladies", "female"], image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85", alt: "Women's fashion collection" },
+    { name: "Kids' Fashion", value: "kids", terms: ["kids", "kid", "children", "child", "boys", "boy", "girls", "girl"], image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=85", alt: "Children's fashion" },
+    { name: "Ethnic Wear", value: "ethnic", terms: ["ethnic", "saree", "sari", "kurta", "kurti", "salwar", "lehenga", "traditional"], image: "https://images.unsplash.com/photo-1583391733956-6c78276477e8?auto=format&fit=crop&w=900&q=85", alt: "Indian ethnic fashion" },
+    { name: "Footwear", value: "footwear", terms: ["footwear", "shoe", "shoes", "sneaker", "sneakers", "sandal", "sandals", "boots", "slippers", "heels"], image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85", alt: "Light-coloured casual footwear" },
+    { name: "Bags & Handbags", value: "bags", terms: ["bag", "bags", "handbag", "backpack", "tote", "wallet"], image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85", alt: "Handbags and accessories" },
+    { name: "Watches", value: "watches", terms: ["watch", "watches"], image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85", alt: "Wristwatch product photography" },
+    { name: "Jewelry", value: "jewelry", terms: ["jewelry", "jewellery", "necklace", "earring", "bracelet", "ring"], image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85", alt: "Jewelry product photography" },
+    { name: "Accessories", value: "accessories", terms: ["accessories", "accessory", "belt", "sunglasses", "wallet", "scarf", "cap"], image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85", alt: "Fashion accessories" },
+    { name: "Sportswear", value: "sportswear", terms: ["sportswear", "activewear", "gym", "track", "sports"], image: "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=900&q=85", alt: "Sportswear" },
+    { name: "Western Wear", value: "western", terms: ["western", "dress", "jeans", "shirt", "t-shirt", "trouser", "jacket", "top"], image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85", alt: "Western clothing" }
+];
+
+const ELECTRONICS_DEPARTMENTS = [
+    { name: "All Electronics", value: "", terms: [], icon: "✦", image: "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=85", alt: "Modern electronics devices" },
+    { name: "Smartphones", value: "smartphones", terms: ["smartphone", "smartphones", "mobile phone", "mobile", "phone", "iphone", "android"], icon: "▣", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85", alt: "Smartphone" },
+    { name: "Laptops & Computers", value: "computers", terms: ["laptop", "notebook", "computer", "desktop", "personal computer", "pc"], icon: "⌨", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85", alt: "Laptop computer" },
+    { name: "Tablets", value: "tablets", terms: ["tablet", "tablets", "ipad"], icon: "▤", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=85", alt: "Tablet device" },
+    { name: "TV & Entertainment", value: "televisions", terms: ["television", "smart tv", "led tv", "oled", "tv", "projector"], icon: "▣", image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85", alt: "Television and home entertainment" },
+    { name: "Audio & Headphones", value: "audio", terms: ["audio", "headphone", "headphones", "earphone", "earphones", "earbuds", "speaker", "soundbar"], icon: "♫", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85", alt: "Headphones and audio" },
+    { name: "Cameras & Photography", value: "cameras", terms: ["camera", "cameras", "dslr", "mirrorless", "action camera", "webcam", "camera lens"], icon: "◉", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85", alt: "Digital camera" },
+    { name: "Smartwatches", value: "smartwatches", terms: ["smartwatch", "smart watch", "wearable", "fitness band", "fitness tracker"], icon: "◷", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85", alt: "Smartwatch" },
+    { name: "Gaming", value: "gaming", terms: ["gaming", "game console", "console", "playstation", "xbox", "nintendo", "game controller"], icon: "⌘", image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=900&q=85", alt: "Gaming equipment" },
+    { name: "Home Appliances", value: "appliances", terms: ["appliance", "refrigerator", "fridge", "washing machine", "microwave", "air conditioner", "mixer", "vacuum cleaner", "induction cooktop", "air fryer"], icon: "⌂", image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85", alt: "Home appliances" },
+    { name: "Printers & Scanners", value: "printers", terms: ["printer", "printers", "scanner", "scanners"], icon: "▤", image: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=900&q=85", alt: "Printer" },
+    { name: "Computer Accessories", value: "computer-accessories", terms: ["keyboard", "mouse", "monitor", "usb hub", "docking station", "computer accessory", "computer accessories"], icon: "⌨", image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85", alt: "Computer accessories" },
+    { name: "Mobile Accessories", value: "mobile-accessories", terms: ["charger", "charging cable", "phone case", "screen protector", "power bank", "mobile cover", "mobile accessory", "mobile accessories"], icon: "⌁", image: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=900&q=85", alt: "Mobile accessories" },
+    { name: "Networking", value: "networking", terms: ["network", "networking", "router", "modem", "wifi", "wi fi", "access point"], icon: "⌁", image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85", alt: "Networking equipment" },
+    { name: "Storage & Components", value: "components", terms: ["storage", "ssd", "hard disk", "hdd", "ram", "memory card", "graphics card", "motherboard", "computer component"], icon: "▦", image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=85", alt: "Computer components" }
+];
+
+const $ = function(id) {
+    return document.getElementById(id);
+};
+
+if (CATEGORY === "Electronics") {
+    document.body.classList.add("electronics-page");
+    if ($("fashionHero")) $("fashionHero").hidden = true;
+    if ($("electronicsHero")) $("electronicsHero").hidden = false;
+    if ($("fashionDepartments")) $("fashionDepartments").hidden = true;
+    if ($("electronicsDepartments")) $("electronicsDepartments").hidden = false;
+}
+
+
+
+/* ============================================================
+   SAFE TEXT
+   ============================================================ */
+
+function escapeHtml(value) {
+
+    return String(value == null ? "" : value)
+        .replace(/[&<>"']/g, function(ch) {
+
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[ch];
+
+        });
+}
+
+
+/* ============================================================
+   PRICE
+   ============================================================ */
+
+function money(value) {
+
+    const amount = Number(value);
+
+    if (!Number.isFinite(amount) || amount < 0) {
+        return "Price not provided";
+    }
+
+    return amount.toLocaleString(
+        "en-IN",
+        {
+            style: "currency",
+            currency: "INR",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
+}
+
+
+/* ============================================================
+   PRODUCT HELPERS
+   ============================================================ */
+
+function productId(product) {
+
+    return String(
+        product.id || product._id || ""
+    );
+}
+
+
+function productImages(product) {
+    const candidates = [];
+    const rawImages = Array.isArray(product.images)
+        ? product.images
+        : (product.images ? [product.images] : []);
+
+    rawImages.forEach(function(image) {
+        if (typeof image === "string") candidates.push(image.trim());
+        else if (image && typeof image === "object") {
+            const url = image.url || image.imageUrl || image.src || image.path || image.location;
+            if (url) candidates.push(String(url).trim());
+        }
+    });
+
+    [product.imageUrl, product.image, product.mainImage, product.photoUrl, product.thumbnailUrl]
+        .forEach(function(url) {
+            if (typeof url === "string" && url.trim()) candidates.push(url.trim());
+        });
+
+    return [...new Set(candidates.filter(Boolean))];
+}
+
+
+/* ============================================================
+   CUSTOMER AUTH
+   ============================================================ */
+
+function token() {
+
+    return (
+        localStorage.getItem("token") ||
+        localStorage.getItem("hemanth_token") ||
+        localStorage.getItem("jwt") ||
+        localStorage.getItem("accessToken") ||
+        sessionStorage.getItem("token") ||
+        sessionStorage.getItem("jwt") ||
+        ""
+    );
+}
+
+
+function customerEmail() {
+
+    return (
+        localStorage.getItem("hemanth_email") ||
+        localStorage.getItem("customerEmail") ||
+        localStorage.getItem("email") ||
+        sessionStorage.getItem("customerEmail") ||
+        sessionStorage.getItem("email") ||
+        ""
+    )
+    .trim()
+    .toLowerCase();
+}
+
+
+/* ============================================================
+   MESSAGE
+   ============================================================ */
+
+function showMessage(text, error = false) {
+
+    const el = $("message");
+
+    el.textContent = text;
+
+    el.style.display = text ? "block" : "none";
+
+    el.style.background = error
+        ? "#fee2e2"
+        : "#e6f6ec";
+
+    el.style.color = error
+        ? "#991b1b"
+        : "#17643a";
+}
+
+
+/* ============================================================
+   FASHION DEPARTMENTS
+   ============================================================ */
+
+function populateFashionDepartments() {
+
+    const grid = $("fashionCategoryGrid");
+
+    if (!grid || CATEGORY !== "Fashion") return;
+
+    grid.innerHTML = FASHION_DEPARTMENTS.map(function(department, index) {
+
+        return (
+            '<button type="button" class="fashion-category-card' +
+            (index === 0 ? ' active' : '') +
+            '" data-fashion-department="' +
+            escapeHtml(department.value) +
+            '" aria-label="Shop ' + escapeHtml(department.name) + '">' +
+                '<img src="' + escapeHtml(department.image) + '" alt="' +
+                escapeHtml(department.alt) + '" loading="' +
+                (index === 0 ? 'eager' : 'lazy') +
+                '" onerror="this.style.display=\'none\'">' +
+                '<span>' + escapeHtml(department.name) + '</span>' +
+            '</button>'
+        );
+
+    }).join("");
+}
+
+
+function populateElectronicsDepartments() {
+    const grid = $("electronicsCategoryGrid");
+    if (!grid || CATEGORY !== "Electronics") return;
+
+    grid.innerHTML = ELECTRONICS_DEPARTMENTS.map(function(department, index) {
+        return '<button type="button" class="electronics-category-card' +
+            (index === 0 ? ' active' : '') + '"' +
+            ' data-electronics-department="' + escapeHtml(department.value) + '"' +
+            ' data-icon="' + escapeHtml(department.icon) + '"' +
+            ' aria-label="Shop ' + escapeHtml(department.name) + '">' +
+            '<img src="' + escapeHtml(department.image) + '" alt="' + escapeHtml(department.alt) + '" loading="' +
+            (index < 6 ? 'eager' : 'lazy') + '">' +
+            '<span>' + escapeHtml(department.name) + '</span>' +
+            '</button>';
+    }).join("");
+
+    grid.querySelectorAll("img").forEach(function(img) {
+        img.addEventListener("error", function() {
+            const card = img.closest(".electronics-category-card");
+            img.remove();
+            if (card) card.classList.add("image-failed");
+        }, { once: true });
+    });
+}
+
+/* ============================================================
+   SUBCATEGORIES
+   ============================================================ */
+
+function populateSubcategories() {
+
+    const values = [
+        ...new Set(
+            allProducts
+                .map(p => p.subcategory)
+                .filter(Boolean)
+        )
+    ].sort();
+
+    $("subcategory").innerHTML =
+        '<option value="">All subcategories</option>' +
+
+        values.map(function(value) {
+
+            return (
+                '<option value="' +
+                escapeHtml(value) +
+                '">' +
+                escapeHtml(value) +
+                '</option>'
+            );
+
+        }).join("");
+}
+
+function populateBrandOptions() {
+    const select = $("brand");
+    if (!select) return;
+    const previous = select.value;
+    const brands = [...new Set(allProducts.map(p => p.brand || p.manufacturer).filter(Boolean))]
+        .sort((a, b) => String(a).localeCompare(String(b)));
+    select.innerHTML = '<option value="">All brands</option>' + brands.map(function(brand) {
+        return '<option value="' + escapeHtml(brand) + '">' + escapeHtml(brand) + '</option>';
+    }).join("");
+    if (brands.includes(previous)) select.value = previous;
+}
+
+
+/* ============================================================
+   FASHION DEPARTMENT MATCHING
+   Uses whole words so "Men" matches "Men's Style" but
+   does not accidentally match the word "Women".
+   ============================================================ */
+
+function normaliseFashionText(value) {
+    return String(value == null ? "" : value)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+}
+
+function hasFashionWord(text, term) {
+    const haystack = " " + normaliseFashionText(text) + " ";
+    const needle = " " + normaliseFashionText(term) + " ";
+    return haystack.includes(needle);
+}
+
+function matchesFashionDepartment(product) {
+    if (CATEGORY !== "Fashion" || !activeFashionDepartment) return true;
+
+    const department = FASHION_DEPARTMENTS.find(function(item) {
+        return item.value === activeFashionDepartment;
+    });
+    if (!department) return true;
+
+    const fields = [
+        product.subcategory,
+        product.productType,
+        product.name,
+        product.description,
+        product.brand,
+        product.gender,
+        product.audience,
+        product.targetGender,
+        product.color,
+        product.material,
+        product.searchKeywords
+    ].filter(Boolean).join(" ");
+
+    return department.terms.some(function(term) {
+        return hasFashionWord(fields, term);
+    });
+}
+
+function matchesElectronicsDepartment(product) {
+    if (CATEGORY !== "Electronics" || !activeElectronicsDepartment) return true;
+
+    const department = ELECTRONICS_DEPARTMENTS.find(function(item) {
+        return item.value === activeElectronicsDepartment;
+    });
+    if (!department) return true;
+
+    const fields = [
+        product.subcategory, product.productType, product.name,
+        product.description, product.brand, product.manufacturer,
+        product.modelNumber, product.sku, product.searchKeywords
+    ].filter(Boolean).join(" ");
+
+    return department.terms.some(function(term) {
+        return hasFashionWord(fields, term);
+    });
+}
+
+
+/* ============================================================
+   FILTER PRODUCTS
+   ============================================================ */
+
+function applyFilters() {
+
+    renderedProductCount = PRODUCTS_PER_PAGE;
+    const query =
+        $("search").value.trim().toLowerCase();
+
+    const subcategory =
+        $("subcategory").value;
+
+    const min =
+        $("minPrice").value === ""
+            ? null
+            : Number($("minPrice").value);
+
+    const max =
+        $("maxPrice").value === ""
+            ? null
+            : Number($("maxPrice").value);
+    const selectedBrand = $("brand") ? $("brand").value : "";
+    const availability = $("availability") ? $("availability").value : "all";
+
+
+    visibleProducts = allProducts.filter(function(p) {
+
+        const text = [
+            p.name,
+            p.brand,
+            p.description,
+            p.modelNumber,
+            p.subcategory,
+            p.productType,
+            p.sellerName,
+            p.searchKeywords
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+        const price = Number(p.price || 0);
+
+        const matchesDepartment = matchesFashionDepartment(p) && matchesElectronicsDepartment(p);
+        const stock = Number(p.stock || 0);
+        const productBrand = p.brand || p.manufacturer || "";
+
+        return (
+            p &&
+            p.active !== false &&
+            (!query || text.includes(query)) &&
+            (!subcategory || p.subcategory === subcategory) &&
+            (!selectedBrand || productBrand === selectedBrand) &&
+            (availability === "all" || (availability === "available" && stock > 0) || (availability === "unavailable" && stock <= 0)) &&
+            matchesDepartment &&
+            (min === null || price >= min) &&
+            (max === null || price <= max)
+        );
+
+    });
+
+
+    const sort = $("sort").value;
+
+    if (sort === "low") {
+
+        visibleProducts.sort(
+            (a, b) =>
+                Number(a.price || 0) -
+                Number(b.price || 0)
+        );
+
+    }
+
+    if (sort === "high") {
+
+        visibleProducts.sort(
+            (a, b) =>
+                Number(b.price || 0) -
+                Number(a.price || 0)
+        );
+
+    }
+
+    if (sort === "stock") {
+
+        visibleProducts.sort(
+            (a, b) =>
+                Number(b.stock || 0) -
+                Number(a.stock || 0)
+        );
+
+    }
+
+    if (sort === "newest") {
+
+        visibleProducts.sort(
+            (a, b) =>
+                new Date(b.createdAt || 0) -
+                new Date(a.createdAt || 0)
+        );
+
+    }
+
+    renderProducts();
+}
+
+
+/* ============================================================
+   RENDER PRODUCTS
+   ============================================================ */
+
+function renderProducts() {
+
+    $("count").textContent =
+        visibleProducts.length + " product(s) found";
+
+
+    if (!visibleProducts.length) {
+
+        const hasFilters = Boolean(
+            $("search").value.trim() ||
+            $("subcategory").value ||
+            $("minPrice").value ||
+            $("maxPrice").value ||
+            activeFashionDepartment ||
+            activeElectronicsDepartment ||
+            ($("brand") && $("brand").value) ||
+            ($("availability") && $("availability").value !== "all")
+        );
+        $("products").innerHTML =
+            '<div class="empty">' +
+            (hasFilters
+                ? 'No ' + escapeHtml(CATEGORY) + ' products match this selection. Try another department or clear the filters.'
+                : 'No active ' + escapeHtml(CATEGORY) + ' products were returned by Product Service. Check the catalogue seed and MongoDB records.') +
+            '<br><button class="secondary" id="showAllFashion" type="button" style="margin-top:14px">Show all ' + escapeHtml(CATEGORY) + ' products</button>' +
+            '</div>';
+        const resetButton = $("showAllFashion");
+        if (resetButton) {
+            resetButton.addEventListener("click", function() {
+                $("search").value = "";
+                $("subcategory").value = "";
+                $("minPrice").value = "";
+                $("maxPrice").value = "";
+                activeFashionDepartment = "";
+                activeElectronicsDepartment = "";
+                if ($("brand")) $("brand").value = "";
+                if ($("availability")) $("availability").value = "all";
+                document.querySelectorAll(".fashion-category-card").forEach(function(card) {
+                    card.classList.toggle("active", card.dataset.fashionDepartment === "");
+                });
+                document.querySelectorAll(".electronics-category-card").forEach(function(card) {
+                    card.classList.toggle("active", card.dataset.electronicsDepartment === "");
+                });
+                applyFilters();
+            });
+        }
+        return;
+    }
+
+
+    $("products").innerHTML =
+        visibleProducts.slice(0, renderedProductCount).map(function(p) {
+
+            const id = productId(p);
+
+            const images = productImages(p);
+
+            const stock = Number(p.stock || 0);
+
+            const price = Number(p.price || 0);
+
+            const mrp = Number(p.mrp || 0);
+
+
+            const photo = images.length
+                ? (
+                    '<img class="product-image" loading="lazy" src="' + escapeHtml(images[0]) +
+                    '" data-image-candidates="' + escapeHtml(JSON.stringify(images.slice(1))) +
+                    '" alt="' + escapeHtml(p.name || "Product") + '">' +
+                    '<div class="no-photo" style="display:none">Product image unavailable</div>'
+                )
+                : '<div class="no-photo">Seller has not uploaded a product photo</div>';
+
+
+            const featured =
+                p.featured === true
+                    ? '<span class="tag">FEATURED</span>'
+                    : "";
+
+
+            const safeId = escapeHtml(id);
+
+
+            return (
+
+                '<article class="card">' +
+
+                    '<div class="photo">' +
+                        photo +
+                        featured +
+                    '</div>' +
+
+                    '<div class="body">' +
+
+                        '<div class="brand">' +
+                            escapeHtml(
+                                p.brand ||
+                                p.sellerName ||
+                                "HEMANTH Seller"
+                            ) +
+                        '</div>' +
+
+                        '<div class="name">' +
+                            escapeHtml(
+                                p.name ||
+                                "Unnamed product"
+                            ) +
+                        '</div>' +
+
+                        '<div class="description">' +
+                            escapeHtml(
+                                p.description ||
+                                "Seller description not provided."
+                            ) +
+                        '</div>' +
+
+                        '<div class="price">' +
+                            money(price) +
+                        '</div>' +
+
+                        '<div class="mrp">' +
+                            (
+                                mrp > 0
+                                    ? "MRP: " + money(mrp)
+                                    : "MRP not provided by seller"
+                            ) +
+                        '</div>' +
+
+                        '<div class="stock">' +
+                            (
+                                stock > 0
+                                    ? escapeHtml(stock + " available")
+                                    : "Stock not available / not confirmed"
+                            ) +
+                        '</div>' +
+
+                        '<div class="meta">' +
+
+                            'Seller: ' +
+                            escapeHtml(
+                                p.sellerName ||
+                                "Seller not specified"
+                            ) +
+
+                            '<br>Location: ' +
+
+                            escapeHtml(
+                                [p.city, p.state]
+                                    .filter(Boolean)
+                                    .join(", ") ||
+                                "Not specified"
+                            ) +
+
+                            '<br>Size: ' +
+
+                            escapeHtml(
+                                p.size ||
+                                p.unit ||
+                                "Not specified"
+                            ) +
+
+                            (CATEGORY === "Fashion"
+                                ? '<br>Color: ' + escapeHtml(p.color || "Not specified") +
+                                  '<br>Material: ' + escapeHtml(p.material || "Not specified")
+                                : "") +
+
+                            '<br>Minimum order: ' +
+
+                            escapeHtml(
+                                p.minimumOrder || 1
+                            ) +
+
+                        '</div>' +
+
+                        '<div class="product-actions">' +
+
+                            '<button class="cart" ' +
+
+                                (
+                                    !id || stock <= 0
+                                        ? "disabled"
+                                        : ""
+                                ) +
+
+                                ' onclick="addToCart(\'' +
+                                safeId +
+                                '\',' +
+                                Math.max(
+                                    1,
+                                    Number(p.minimumOrder || 1)
+                                ) +
+                                ')">' +
+
+                                'Add to Cart' +
+
+                            '</button>' +
+
+                            '<button class="wish" ' +
+                                'onclick="addToWishlist(\'' +
+                                safeId +
+                                '\')">' +
+
+                                '♡ Wishlist' +
+
+                            '</button>' +
+
+                            '<button class="details" ' +
+                                'onclick="viewProduct(\'' +
+                                safeId +
+                                '\')">' +
+
+                                'View Product Details' +
+
+                            '</button>' +
+
+                        '</div>' +
+
+                    '</div>' +
+
+                '</article>'
+
+            );
+
+        }).join("");
+
+    document.querySelectorAll(".product-image").forEach(function(img) {
+        let candidates = [];
+        try { candidates = JSON.parse(img.dataset.imageCandidates || "[]"); } catch (_) {}
+        img.addEventListener("error", function() {
+            const next = candidates.shift();
+            if (next) { img.src = next; return; }
+            img.style.display = "none";
+            if (img.nextElementSibling) img.nextElementSibling.style.display = "flex";
+        });
+    });
+
+    if (renderedProductCount < visibleProducts.length) {
+        const more = document.createElement("div");
+        more.className = "empty";
+        more.style.gridColumn = "1 / -1";
+        more.innerHTML = '<button type="button" class="secondary" id="loadMoreProducts">Load more products (' + (visibleProducts.length - renderedProductCount) + ' remaining)</button>';
+        $("products").appendChild(more);
+        $("loadMoreProducts").addEventListener("click", function() {
+            renderedProductCount = Math.min(renderedProductCount + PRODUCTS_PER_PAGE, visibleProducts.length);
+            renderProducts();
+        });
+    }
+}
+
+
+/* ============================================================
+   LOAD LIVE PRODUCT CATALOGUE
+   ============================================================ */
+
+function unwrapProductArray(payload) {
+    if (Array.isArray(payload)) return payload;
+    if (payload && Array.isArray(payload.content)) return payload.content;
+    if (payload && Array.isArray(payload.products)) return payload.products;
+    if (payload && Array.isArray(payload.data)) return payload.data;
+    return [];
+}
+
+async function fetchProductList(url) {
+    const response = await fetch(url, {
+        headers: { "Accept": "application/json" },
+        cache: "no-store"
+    });
+    if (!response.ok) {
+        throw new Error("Product API returned HTTP " + response.status + " for " + url);
+    }
+    return unwrapProductArray(await response.json());
+}
+
+async function loadProducts() {
+
+    if (CATEGORY === "Fashion") {
+        $("pageTitle").textContent = "Find Your Style. Wear Your Confidence.";
+        $("search").placeholder = "Search shirts, shoes, dresses, brands, colours...";
+        const heroDescription = document.querySelector("#fashionHero p");
+        if (heroDescription) heroDescription.textContent =
+            "Discover clothing, footwear, bags, watches and accessories from HEMANTH sellers. Product photos, prices, stock and variations are shown from actual catalogue listings.";
+    } else if (CATEGORY === "Electronics") {
+        $("electronicsPageTitle").innerHTML = 'Smart technology.<br><em>Better everyday.</em>';
+        $("search").placeholder = "Search phones, laptops, headphones, cameras, brands...";
+    } else {
+        $("pageTitle").textContent = CATEGORY;
+        const heroDescription = document.querySelector("#fashionHero p");
+        if (heroDescription && CATEGORY === "Furniture & Home") {
+            heroDescription.textContent =
+                "Discover furniture, home decor, lighting, kitchen essentials and bedroom furnishings from HEMANTH sellers.";
+        }
+    }
+
+    $("sectionTitle").textContent = CATEGORY + " Products";
+    document.title = "HEMANTH — " + CATEGORY;
+    $("products").innerHTML = '<div class="empty">Loading live seller catalogue…</div>';
+
+    try {
+        let categoryRows = [];
+        let categoryError = null;
+
+        try {
+            categoryRows = await fetchProductList(
+                "/api/products/category/" + encodeURIComponent(CATEGORY)
+            );
+        } catch (error) {
+            categoryError = error;
+            console.warn("Category endpoint unavailable; trying active product list.", error);
+        }
+
+        let accepted = categoryRows.filter(function(product) {
+            if (!product || product.active === false) return false;
+            const category = String(product.category == null ? "" : product.category).trim();
+            // The category endpoint already applies the category query. If a response
+            // omits category, trust that endpoint; otherwise require a Fashion match.
+            return !category || normaliseFashionText(category) === normaliseFashionText(CATEGORY);
+        });
+
+        // Some gateway versions return a successful but empty category response.
+        // Fall back to the active-products endpoint and filter by category locally.
+        if (accepted.length === 0) {
+            try {
+                const activeRows = await fetchProductList("/api/products");
+                const fallbackRows = activeRows.filter(function(product) {
+                    return product && product.active !== false &&
+                        normaliseFashionText(product.category) === normaliseFashionText(CATEGORY);
+                });
+                if (fallbackRows.length > 0) {
+                    accepted = fallbackRows;
+                    console.info("Fashion listings loaded from /api/products fallback:", accepted.length);
+                }
+            } catch (fallbackError) {
+                console.warn("Active product fallback was not available.", fallbackError);
+                if (categoryError) throw categoryError;
+            }
+        }
+
+        allProducts = accepted;
+        populateSubcategories();
+        populateBrandOptions();
+        applyFilters();
+
+        if (allProducts.length === 0) {
+            showMessage(
+                "The " + CATEGORY + " catalogue returned no active records. Check Product Service startup logs and MongoDB seeding; this page does not create fake products.",
+                true
+            );
+        } else {
+            showMessage(
+                "Loaded " + allProducts.length.toLocaleString("en-IN") + " active " + CATEGORY + " listing(s) from Product Service.",
+                false
+            );
+        }
+
+    } catch (error) {
+        console.error("Marketplace category load failed:", error);
+        $("count").textContent = "Catalogue unavailable";
+        $("products").innerHTML =
+            '<div class="empty">Could not load ' +
+            escapeHtml(CATEGORY) + '. ' +
+            escapeHtml(error.message) +
+            '. Check that Product Service and the API gateway are running.</div>';
+    }
+}
+
+
+/* ============================================================
+   CART
+   Authenticated customers use POST /api/cart/{productId}.
+   Visitors use the existing local guest cart; checkout later
+   creates a server-validated demo order.
+   ============================================================ */
+
+const GUEST_CART_KEY = "hemanth_guest_cart";
+
+function readGuestCart() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(GUEST_CART_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        console.warn("Unable to read guest cart:", error);
+        return [];
+    }
+}
+
+function writeGuestCart(items) {
+    localStorage.setItem(GUEST_CART_KEY, JSON.stringify(items));
+}
+
+function addGuestCartItem(product, quantity) {
+    const id = productId(product);
+    const stock = Number(product.stock || 0);
+    const qty = Math.max(1, Math.floor(Number(quantity || 1)));
+
+    if (!id) {
+        throw new Error("This product is missing its product ID.");
+    }
+    if (stock <= 0) {
+        throw new Error("This product has no confirmed available stock.");
+    }
+    if (qty > 20) {
+        throw new Error("Maximum 20 units per product can be checked out at once.");
+    }
+
+    const pricePaise = product.pricePaise != null
+        ? Number(product.pricePaise)
+        : Math.round(Number(product.price || 0) * 100);
+
+    const items = readGuestCart();
+    const existing = items.find(item => String(item.productId || item.id || "") === id);
+    const nextQuantity = (existing ? Number(existing.quantity || 0) : 0) + qty;
+
+    if (nextQuantity > stock) {
+        throw new Error("Only " + stock + " unit(s) are currently available.");
+    }
+    if (nextQuantity > 20) {
+        throw new Error("Maximum 20 units per product can be checked out at once.");
+    }
+
+    const itemData = {
+        itemType: "PRODUCT",
+        productId: id,
+        productName: product.name || "Marketplace product",
+        name: product.name || "Marketplace product",
+        brand: product.brand || "",
+        description: product.description || "",
+        category: product.category || CATEGORY,
+        subcategory: product.subcategory || "",
+        sellerName: product.sellerName || "",
+        imageUrl: productImages(product)[0] || "",
+        pricePaise: Number.isFinite(pricePaise) && pricePaise >= 0 ? pricePaise : 0,
+        quantity: nextQuantity,
+        stock: stock,
+        unit: product.unit || ""
+    };
+
+    if (existing) {
+        Object.assign(existing, itemData);
+    } else {
+        items.push(itemData);
+    }
+
+    writeGuestCart(items);
+}
+
+async function addToCart(id, quantity) {
+    const product = allProducts.find(p => productId(p) === String(id));
+    const qty = Math.max(1, Math.floor(Number(quantity || 1)));
+
+    if (!product) {
+        showMessage("This product is no longer available. Refresh the catalogue and try again.", true);
+        return;
+    }
+
+    if (Number(product.stock || 0) <= 0) {
+        showMessage("This product has no confirmed available stock.", true);
+        return;
+    }
+
+    // Guest shopping: no login redirect. Save the product in the shared cart.
+    if (!token()) {
+        try {
+            addGuestCartItem(product, qty);
+            window.location.href = "/customer-cart.html";
+        } catch (error) {
+            showMessage(error.message || "Unable to add this product to your cart.", true);
+        }
+        return;
+    }
+
+    // Authenticated shopping uses the Product Service CartController route.
+    try {
+        const response = await fetch(
+            "/api/cart/" + encodeURIComponent(String(id)),
+            {
+                method: "POST",
+                headers: {
+                    "Accept": "application/json",
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token()
+                },
+                body: JSON.stringify({ quantity: qty })
+            }
+        );
+
+        if (response.status === 401 || response.status === 403) {
+            // Keep shopping available when a saved session has expired.
+            addGuestCartItem(product, qty);
+            window.location.href = "/customer-cart.html";
+            return;
+        }
+
+        if (!response.ok) {
+            const text = await response.text();
+            let message = text || "Unable to add this product to your cart.";
+            try {
+                const payload = JSON.parse(text);
+                message = payload.message || payload.error || message;
+            } catch (_) {}
+            throw new Error(message);
+        }
+
+        window.location.href = "/customer-cart.html";
+    } catch (error) {
+        console.error("Add to cart failed:", error);
+        showMessage(error.message || "Unable to add this product to your cart.", true);
+    }
+}
+
+
+/* ============================================================
+   WISHLIST
+   ============================================================ */
+
+async function addToWishlist(id) {
+
+    if (!token()) {
+
+        window.location.href =
+            "/customer-auth.html";
+
+        return;
+    }
+
+
+    try {
+
+        const response = await fetch(
+
+            "/api/customers/wishlist/" +
+            encodeURIComponent(id),
+
+            {
+                method: "POST",
+
+                headers: {
+                    "Authorization": "Bearer " + token()
+                }
+
+            }
+
+        );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                await response.text() ||
+                "Unable to add to wishlist."
+            );
+
+        }
+
+
+        showMessage(
+            "Product added to your wishlist."
+        );
+
+
+    } catch(error) {
+
+        showMessage(
+            error.message,
+            true
+        );
+
+    }
+}
+
+
+/* ============================================================
+   PRODUCT DETAILS
+   ============================================================ */
+
+function viewProduct(id) {
+
+    if (!id) {
+        return;
+    }
+
+    window.location.href =
+        "/marketplace-product.html?id=" +
+        encodeURIComponent(id);
+
+}
+
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+
+$("apply").addEventListener(
+    "click",
+    applyFilters
+);
+
+
+$("clear").addEventListener(
+    "click",
+    function() {
+
+        $("search").value = "";
+
+        $("subcategory").value = "";
+
+        $("minPrice").value = "";
+
+        $("maxPrice").value = "";
+
+        $("sort").value = "recommended";
+        if ($("brand")) $("brand").value = "";
+        if ($("availability")) $("availability").value = "all";
+
+        activeFashionDepartment = "";
+        activeElectronicsDepartment = "";
+        document.querySelectorAll(".fashion-category-card").forEach(function(card) {
+            card.classList.toggle("active", card.dataset.fashionDepartment === "");
+        });
+        document.querySelectorAll(".electronics-category-card").forEach(function(card) {
+            card.classList.toggle("active", card.dataset.electronicsDepartment === "");
+        });
+
+        applyFilters();
+
+    }
+);
+
+
+$("search").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+            applyFilters();
+        }
+
+    }
+);
+
+
+$("subcategory").addEventListener(
+    "change",
+    function() {
+        activeFashionDepartment = "";
+        activeElectronicsDepartment = "";
+        document.querySelectorAll(".fashion-category-card").forEach(function(card) {
+            card.classList.toggle("active", card.dataset.fashionDepartment === "");
+        });
+        document.querySelectorAll(".electronics-category-card").forEach(function(card) {
+            card.classList.toggle("active", card.dataset.electronicsDepartment === "");
+        });
+        applyFilters();
+    }
+);
+
+const fashionCategoryGrid = $("fashionCategoryGrid");
+if (fashionCategoryGrid) {
+    fashionCategoryGrid.addEventListener("click", function(event) {
+        const card = event.target.closest("[data-fashion-department]");
+        if (!card) return;
+
+        activeFashionDepartment = card.dataset.fashionDepartment || "";
+
+        document.querySelectorAll(".fashion-category-card").forEach(function(item) {
+            item.classList.toggle("active", item === card);
+        });
+
+        $("subcategory").value = "";
+        applyFilters();
+        $("products").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+const electronicsCategoryGrid = $("electronicsCategoryGrid");
+if (electronicsCategoryGrid) {
+    electronicsCategoryGrid.addEventListener("click", function(event) {
+        const card = event.target.closest("[data-electronics-department]");
+        if (!card) return;
+
+        activeElectronicsDepartment = card.dataset.electronicsDepartment || "";
+        document.querySelectorAll(".electronics-category-card").forEach(function(item) {
+            item.classList.toggle("active", item === card);
+        });
+        activeFashionDepartment = "";
+        $("subcategory").value = "";
+        applyFilters();
+        $("products").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+
+$("sort").addEventListener(
+    "change",
+    applyFilters
+);
+
+if ($("brand")) $("brand").addEventListener("change", applyFilters);
+if ($("availability")) $("availability").addEventListener("change", applyFilters);
+
+
+/* ============================================================
+   INITIAL LOAD
+   ============================================================ */
+
+if (CATEGORY === "Fashion") {
+    populateFashionDepartments();
+}
+if (CATEGORY === "Electronics") {
+    populateElectronicsDepartments();
+}
+
+// Make all hero/decorative image failures degrade gracefully instead of showing empty boxes.
+document.querySelectorAll(".electronics-device img").forEach(function(img) {
+    img.addEventListener("error", function() {
+        img.remove();
+        img.closest(".electronics-device")?.classList.add("image-failed");
+    }, { once: true });
+});
+
+loadProducts();
+
+</script>
+
+</body>
+</html>

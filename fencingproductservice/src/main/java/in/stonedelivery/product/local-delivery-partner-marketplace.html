@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local Delivery Partner - Marketplace Deliveries</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#17202a;background:#f4f6f8}
+    body{margin:0}.wrap{max-width:1100px;margin:0 auto;padding:24px}
+    h1{margin:0 0 8px}.muted{color:#5d6d7e}.panel{background:#fff;border:1px solid #dfe6e9;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 2px 8px #00000008}
+    label{display:block;font-weight:600;margin:10px 0 5px}input,select,button{font:inherit;padding:10px;border:1px solid #cbd5dc;border-radius:7px}input,select{width:100%;box-sizing:border-box}
+    button{background:#1769aa;color:#fff;border:0;cursor:pointer;font-weight:600}button.secondary{background:#52616b}button:disabled{opacity:.5;cursor:not-allowed}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>div{flex:1;min-width:220px}
+    .delivery{border:1px solid #dfe6e9;border-radius:10px;padding:16px;margin:12px 0;background:#fff}.delivery h3{margin:0 0 8px}.status{display:inline-block;background:#eaf2f8;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{padding:10px 12px;border-radius:8px;margin:10px 0;display:none}.notice.error{background:#fdecea;color:#922b21}.notice.ok{background:#eafaf1;color:#196f3d}
+    .items{margin:6px 0 0;padding-left:20px}.empty{padding:20px;text-align:center;color:#5d6d7e}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Marketplace Deliveries</h1>
+  <p class="muted">View available marketplace delivery requests, accept one, and update its delivery status. This page does not alter Grocery, Fashion, or Electronics order histories.</p>
+
+  <section class="panel">
+    <h2>Partner details</h2>
+    <div class="grid">
+      <div><label for="apiBase">API base URL</label><input id="apiBase" value="http://localhost:8084" /></div>
+      <div><label for="partnerId">Delivery partner ID</label><input id="partnerId" placeholder="Your registered partner ID" /></div>
+      <div><label for="token">JWT token</label><input id="token" type="password" placeholder="Token (without or with Bearer prefix)" /></div>
+    </div>
+    <div class="actions"><button id="save">Save details</button><button class="secondary" id="refresh">Refresh available deliveries</button></div>
+    <div id="notice" class="notice"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Available requests</h2><div id="available"><div class="empty">Loading…</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>My assigned marketplace deliveries</h2>
+    <p class="muted">Enter the partner ID above and refresh to load assigned records.</p>
+    <button class="secondary" id="loadAssigned">Load assigned deliveries</button>
+    <div id="assigned"><div class="empty">No records loaded.</div></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const STATUS_NEXT = ['PICKED_UP','OUT_FOR_DELIVERY','DELIVERED'];
+  const apiBase = () => $('apiBase').value.trim().replace(/\/$/, '');
+  const partnerId = () => $('partnerId').value.trim();
+  const token = () => $('token').value.trim().replace(/^Bearer\s+/i, '');
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function notify(message, error=false){const el=$('notice');el.textContent=message;el.className='notice '+(error?'error':'ok');el.style.display='block';}
+  function headers(){const h={'Content-Type':'application/json'};if(token())h.Authorization='Bearer '+token();return h;}
+  async function request(path, options={}){
+    const response=await fetch(apiBase()+path,{...options,headers:{...headers(),...(options.headers||{})}});
+    const text=await response.text();let body=null;try{body=text?JSON.parse(text):null}catch{}
+    if(!response.ok)throw new Error(body?.message||body?.error||text||`Request failed (${response.status})`);
+    return body;
+  }
+  function formatDate(value){if(!value)return '—';const d=new Date(value);return Number.isNaN(d.getTime())?esc(value):d.toLocaleString();}
+  function itemList(items){if(!Array.isArray(items)||!items.length)return '<li>Items not provided</li>';return items.map(i=>`<li>${esc(i.name||i.productName||'Item')} × ${esc(i.quantity??1)}</li>`).join('');}
+  function card(order, assigned=false){
+    const id=order.orderId||order.id;
+    const status=String(order.status||'REQUESTED').toUpperCase();
+    const canAccept=!assigned && status==='REQUESTED';
+    const next=STATUS_NEXT[STATUS_NEXT.indexOf(status)+1];
+    const canAdvance=assigned && !!next;
+    return `<article class="delivery">
+      <h3>Order ${esc(id)}</h3><span class="status">${esc(status)}</span>
+      <p><b>Service:</b> ${esc(order.serviceType||'—')} &nbsp; <b>Created:</b> ${formatDate(order.createdAt)}</p>
+      <p><b>Customer:</b> ${esc(order.customerName||'—')} ${order.phone?`· ${esc(order.phone)}`:''}</p>
+      <p><b>Pickup:</b> ${esc(order.pickupAddress||'—')}</p><p><b>Delivery:</b> ${esc(order.deliveryAddress||'—')}</p>
+      <b>Items</b><ul class="items">${itemList(order.items)}</ul>
+      <div class="actions">${canAccept?`<button data-action="accept" data-id="${esc(id)}">Accept delivery</button>`:''}
+      ${canAdvance?`<button data-action="status" data-id="${esc(id)}" data-status="${esc(next)}">Mark ${esc(next.replaceAll('_',' ').toLowerCase())}</button>`:''}</div>
+    </article>`;
+  }
+  async function loadAvailable(){
+    $('available').innerHTML='<div class="empty">Loading…</div>';
+    try{const rows=await request('/api/local-delivery/marketplace-orders/available');const list=Array.isArray(rows)?rows:(rows?.content||[]);$('available').innerHTML=list.length?list.map(o=>card(o,false)).join(''):'<div class="empty">No available marketplace deliveries.</div>';}
+    catch(e){$('available').innerHTML='<div class="empty">Could not load requests.</div>';notify(e.message,true);}
+  }
+  async function loadAssigned(){
+    if(!partnerId()){notify('Enter your delivery partner ID first.',true);return;}
+    $('assigned').innerHTML='<div class="empty">Loading…</div>';
+    try{
+      const rows=await request(`/api/local-delivery/marketplace-orders/partner/${encodeURIComponent(partnerId())}`);
+      const list=Array.isArray(rows)?rows:(rows?.content||[]);
+      $('assigned').innerHTML=list.length?list.map(o=>card(o,true)).join(''):'<div class="empty">No assigned marketplace deliveries.</div>';
+    }catch(e){$('assigned').innerHTML='<div class="empty">Could not load assigned deliveries.</div>';notify(e.message,true);}
+  }
+  async function handleAction(button){
+    const id=button.dataset.id;if(!id)return;
+    if(button.dataset.action==='accept'){
+      if(!partnerId()){notify('Enter your delivery partner ID first.',true);return;}
+      button.disabled=true;
+      try{await request(`/api/local-delivery/marketplace-orders/${encodeURIComponent(id)}/accept`,{method:'PUT',body:JSON.stringify({deliveryPartnerId:partnerId()})});notify('Delivery accepted.');await Promise.all([loadAvailable(),loadAssigned()]);}
+      catch(e){notify(e.message,true);button.disabled=false;}
+    }else if(button.dataset.action==='status'){
+      button.disabled=true;
+      try{await request(`/api/local-delivery/marketplace-orders/${encodeURIComponent(id)}/status`,{method:'PUT',body:JSON.stringify({status:button.dataset.status})});notify('Delivery status updated.');await Promise.all([loadAvailable(),loadAssigned()]);}
+      catch(e){notify(e.message,true);button.disabled=false;}
+    }
+  }
+  $('save').addEventListener('click',()=>{localStorage.setItem('marketplaceDeliveryPartnerId',partnerId());localStorage.setItem('marketplaceDeliveryApiBase',apiBase());notify('Partner details saved in this browser.');});
+  $('refresh').addEventListener('click',loadAvailable);$('loadAssigned').addEventListener('click',loadAssigned);
+  document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)handleAction(b);});
+  $('partnerId').value=localStorage.getItem('marketplaceDeliveryPartnerId')||'';
+  $('apiBase').value=localStorage.getItem('marketplaceDeliveryApiBase')||$('apiBase').value;
+  loadAvailable();
+})();
+</script>
+</body>
+</html>
