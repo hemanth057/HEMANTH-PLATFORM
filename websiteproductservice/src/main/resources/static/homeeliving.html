@@ -496,7 +496,7 @@ function token(){return localStorage.getItem("hemanth_token")||localStorage.getI
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function price(p){if(p.price!=null)return Number(p.price);if(p.pricePaise!=null)return Number(p.pricePaise)/100;return 0}
 function money(v){return Number(v||0).toLocaleString("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2})}
-function image(p){const a=Array.isArray(p.images)?p.images:[];const x=a.find(Boolean);return x?(/^(https?:\/\/|\/)/i.test(x)?x:"/"+x):""}
+function image(p){const a=Array.isArray(p.images)?p.images:[];const x=a.map(item=>typeof item==="string"?item:(item&&typeof item==="object"?(item.url||item.imageUrl||item.src||""):"")).find(value=>typeof value==="string"&&value.trim());const raw=x||p.imageUrl||p.image||"";return raw?(/^(https?:\/\/|\/)/i.test(raw)?raw:"/"+raw):""}
 function notify(s){const e=$("toast");e.textContent=s;e.style.display="block";clearTimeout(notify.t);notify.t=setTimeout(()=>e.style.display="none",2800)}
 function fill(id,key){const vals=[...new Set(allProducts.map(p=>String(p[key]||"").trim()).filter(Boolean))].sort();$(id).innerHTML='<option value="">All '+key+'</option>'+vals.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("")}
 async function loadProducts(){
