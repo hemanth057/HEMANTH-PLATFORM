@@ -1830,23 +1830,16 @@ async function loadProducts() {
             return !category || normaliseFashionText(category) === normaliseFashionText(CATEGORY);
         });
 
-        // Some gateway versions return a successful but empty category response.
-        // Fall back to the active-products endpoint and filter by category locally.
-        if (accepted.length === 0) {
-            try {
-                const activeRows = await fetchProductList("/api/products");
-                const fallbackRows = activeRows.filter(function(product) {
-                    return product && product.active !== false &&
-                        normaliseFashionText(product.category) === normaliseFashionText(CATEGORY);
-                });
-                if (fallbackRows.length > 0) {
-                    accepted = fallbackRows;
-                    console.info("Fashion listings loaded from /api/products fallback:", accepted.length);
-                }
-            } catch (fallbackError) {
-                console.warn("Active product fallback was not available.", fallbackError);
-                if (categoryError) throw categoryError;
-            }
+        // Only use the full active-products endpoint when the category endpoint
+        // fails. A successful empty category response must not trigger a costly
+        // download of the entire catalogue (which can contain thousands of rows).
+        if (categoryError) {
+            const activeRows = await fetchProductList("/api/products");
+            accepted = activeRows.filter(function(product) {
+                return product && product.active !== false &&
+                    normaliseFashionText(product.category) === normaliseFashionText(CATEGORY);
+            });
+            console.info("Category listings loaded from active-products fallback:", accepted.length);
         }
 
         allProducts = accepted;
