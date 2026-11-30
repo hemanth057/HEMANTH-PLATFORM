@@ -61,15 +61,3 @@ services:
         sync: false
       - key: INTERNAL_SERVICE_KEY
         sync: false
-
-  - type: web
-    name: websitenotificationservice
-    runtime: docker
-    rootDir: websitenotificationservice
-    plan: free
-    dockerfilePath: ./Dockerfile
-    envVars:
-      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        value: https://websiteeurekaserver.onrender.com/eureka/
-      - key: KAFKA_BOOTSTRAP_SERVERS
-        sync: false
