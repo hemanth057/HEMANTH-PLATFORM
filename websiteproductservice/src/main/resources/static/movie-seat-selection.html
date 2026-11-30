@@ -227,10 +227,10 @@ async function loadShow() {
             throw new Error(data.message || "Unable to load movie shows.");
         }
 
-        const shows = Array.isArray(data) ? data : [];
+        const shows = Array.isArray(data) ? data : (data.content || data.shows || data.results || []);
 
         currentShow = shows.find(function(show) {
-            return String(show.id || show._id) === String(showId);
+            return String(show.id || show._id || show.showId) === String(showId);
         });
 
         if (!currentShow) {
