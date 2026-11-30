@@ -818,7 +818,7 @@ function applyFilters(){
   const stock=stockOf(p);
 
   return (!q||searchText.includes(q)) &&
-   (!sub||String(p.subcategory||p.productType||"").toLowerCase()===sub.toLowerCase()) &&
+   (!sub||[p.subcategory,p.productType,p.productCategory,p.categoryName].some(value=>String(value||"").trim().toLowerCase()===sub.trim().toLowerCase())) &&
    (!brand||(p.brand||p.manufacturer)===brand) &&
    (!selectedState||p.state===selectedState) &&
    (!city||p.city===city) &&
