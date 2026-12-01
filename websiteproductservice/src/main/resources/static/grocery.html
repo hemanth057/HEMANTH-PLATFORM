@@ -861,20 +861,38 @@ async function loadProducts() {
             }
         };
 
-        // Use the paginated catalogue endpoint. Legacy endpoints return unbounded
-        // product lists and can exhaust the free service heap.
-        const response = await fetchCatalogue(
-            "/api/products/catalog?category=" + encodeURIComponent(CATEGORY) +
-            "&page=0&size=50"
-        );
+        // Fetch in bounded pages so every grocery listing is available without
+        // issuing an unbounded MongoDB query (which previously caused 502s).
+        const pageSize = 100;
+        let page = 0;
+        let totalPages = 1;
+        allProducts = [];
 
-        if (!response.ok) {
-            throw new Error("Product catalogue returned HTTP " + response.status);
-        }
+        do {
+            const response = await fetchCatalogue(
+                "/api/products/catalog?category=" + encodeURIComponent(CATEGORY) +
+                "&page=" + page + "&size=" + pageSize
+            );
 
-        const data = await response.json();
-        allProducts = Array.isArray(data) ? data :
-            (data && Array.isArray(data.content) ? data.content : []);
+            if (!response.ok) {
+                throw new Error("Product catalogue returned HTTP " + response.status);
+            }
+
+            const data = await response.json();
+            const pageItems = Array.isArray(data) ? data :
+                (data && Array.isArray(data.content) ? data.content : []);
+
+            allProducts.push(...pageItems);
+            totalPages = data && Number.isFinite(Number(data.totalPages))
+                ? Math.max(1, Number(data.totalPages))
+                : (pageItems.length < pageSize ? page + 1 : page + 2);
+            page++;
+
+            $("products").innerHTML =
+                '<div class="loading">Loading grocery listings… ' +
+                allProducts.length + ' loaded</div>';
+        } while (page < totalPages);
+
         applyFilters();
 
     } catch (error) {
