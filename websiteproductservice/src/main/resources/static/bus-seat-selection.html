@@ -755,6 +755,12 @@ button {
 
         <p id="reservationSummary"></p>
 
+        <button class="primary-btn" id="demoPaymentButton" type="button" disabled>
+            Confirm Demo Payment
+        </button>
+        <p class="muted-note">Demo only. No real money is charged, and the bus operator does not confirm this ticket.</p>
+        <div id="demoPaymentMessage" class="status-message hidden"></div>
+
         <p>
             <strong>Important:</strong> This is a pending-payment development
             reservation, not an operator-issued or confirmed bus ticket.
@@ -770,7 +776,7 @@ button {
 <script>
 "use strict";
 
-const API = "/api/bus";
+const API = "https://websiteapigateway.onrender.com/api/bus";
 
 const params = new URLSearchParams(window.location.search);
 
@@ -794,6 +800,7 @@ const reserveButton = document.getElementById("reserveButton");
 let seats = [];
 let selected = new Set();
 let reservationCreated = false;
+let currentBookingId = "";
 
 const money = paise => {
     const value = Number(paise);
@@ -1409,6 +1416,9 @@ async function reserveSeats() {
         }
 
         reservationCreated = true;
+        currentBookingId = String(result.bookingId || "");
+        const demoPaymentButton = document.getElementById("demoPaymentButton");
+        demoPaymentButton.disabled = !currentBookingId;
 
         renderSeats();
 
@@ -1457,6 +1467,53 @@ async function reserveSeats() {
 
         await loadSeats();
 
+    }
+}
+
+document.getElementById("demoPaymentButton")
+    .addEventListener("click", confirmDemoPayment);
+
+async function confirmDemoPayment() {
+    const token = getToken();
+    const button = document.getElementById("demoPaymentButton");
+
+    if (!token || !currentBookingId) {
+        setMessage("demoPaymentMessage", "Reservation or login session is missing. Please sign in and reserve seats again.", "error");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Confirming demo payment...";
+    clearMessage("demoPaymentMessage");
+
+    try {
+        const response = await fetch(
+            API + "/bookings/" + encodeURIComponent(currentBookingId) + "/demo-payment-confirmation",
+            {
+                method: "POST",
+                headers: {
+                    "Accept": "application/json",
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Demo payment confirmation failed (HTTP " + response.status + ").");
+        }
+
+        button.textContent = "Demo payment confirmed";
+        setMessage(
+            "demoPaymentMessage",
+            "Booking reference: " + (data.bookingReference || "—") +
+            ". Status: " + (data.bookingStatus || "CONFIRMED") +
+            ". " + (data.message || "Demo only; no real payment was collected."),
+            "success"
+        );
+    } catch (error) {
+        button.disabled = false;
+        button.textContent = "Retry Demo Payment";
+        setMessage("demoPaymentMessage", error.message, "error");
     }
 }
 
