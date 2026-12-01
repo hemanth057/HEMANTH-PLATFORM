@@ -17,6 +17,7 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -47,12 +48,20 @@ public class MarketplaceGuestCheckoutController {
      */
     @PostMapping("/demo/complete")
     public ResponseEntity<?> completeDemoCheckout(
-            @RequestBody GuestCheckoutRequest request) {
+            @RequestBody GuestCheckoutRequest request,
+            Authentication authentication) {
 
         if (request == null) {
             return error(
                     HttpStatus.BAD_REQUEST,
                     "Checkout information is required.");
+        }
+
+        String authenticatedEmail = null;
+        if (authentication != null && authentication.isAuthenticated()
+                && authentication.getName() != null
+                && !authentication.getName().isBlank()) {
+            authenticatedEmail = authentication.getName().trim().toLowerCase();
         }
 
         if (blank(request.getCustomerName())
@@ -65,7 +74,9 @@ public class MarketplaceGuestCheckoutController {
 
         String customerName = request.getCustomerName().trim();
         String customerEmail =
-                request.getCustomerEmail().trim().toLowerCase();
+                authenticatedEmail != null
+                        ? authenticatedEmail
+                        : request.getCustomerEmail().trim().toLowerCase();
 
         if (!customerEmail.matches(
                 "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
