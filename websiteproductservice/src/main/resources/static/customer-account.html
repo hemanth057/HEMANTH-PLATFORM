@@ -2485,7 +2485,6 @@
         const container = document.getElementById("ordersContainer");
         container.innerHTML = '<div class="loading">Loading your orders and bookings...</div>';
         try {
-            await resolveCustomerEmail();
             const results = await Promise.all([
                 fetchJson("Marketplace", ORDER_API + "/api/marketplace/orders/my"),
                 fetchJson("Grocery", PRODUCT_API + "/api/grocery/orders"),
