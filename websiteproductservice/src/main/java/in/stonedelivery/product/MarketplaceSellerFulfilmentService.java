@@ -56,11 +56,16 @@ public class MarketplaceSellerFulfilmentService {
                 continue;
             }
 
-            String sellerId = product.getSellerId();
-            if (!StringUtils.hasText(sellerId)) {
-                // Keep the order out of the agent queue; it needs seller linkage first.
-                sellerId = "UNASSIGNED";
-            }
+            String productSellerId = product.getSellerId();
+            Seller seller = StringUtils.hasText(productSellerId)
+                    ? sellerRepository.findById(productSellerId).orElse(null)
+                    : null;
+
+            // Older/admin-managed listings may not have a seller account.
+            // Keep those items in the legacy pickup path rather than blocking checkout.
+            String sellerId = seller != null && seller.isActive()
+                    ? seller.getId()
+                    : "UNASSIGNED";
 
             MarketplaceDeliveryOrder.SellerPickup pickup = groups.get(sellerId);
             if (pickup == null) {
@@ -69,15 +74,11 @@ public class MarketplaceSellerFulfilmentService {
                 pickup.setSellerName(StringUtils.hasText(product.getSellerName())
                         ? product.getSellerName() : "HEMANTH seller");
 
-                Seller seller = "UNASSIGNED".equals(sellerId)
-                        ? null
-                        : sellerRepository.findById(sellerId).orElse(null);
-
-                if (seller != null) {
-                    if (StringUtils.hasText(seller.getName())) {
-                        pickup.setSellerName(seller.getName());
-                    } else if (StringUtils.hasText(seller.getBusinessName())) {
+                if (seller != null && seller.isActive()) {
+                    if (StringUtils.hasText(seller.getBusinessName())) {
                         pickup.setSellerName(seller.getBusinessName());
+                    } else if (StringUtils.hasText(seller.getName())) {
+                        pickup.setSellerName(seller.getName());
                     }
                     pickup.setSellerPhone(seller.getMobile());
                     pickup.setPickupAddress(firstText(
@@ -85,13 +86,14 @@ public class MarketplaceSellerFulfilmentService {
                             joinAddress(seller.getCity(), seller.getState()),
                             product.getLocation(),
                             joinAddress(product.getCity(), product.getState())));
+                    pickup.setStatus("AWAITING_SELLER");
                 } else {
                     pickup.setPickupAddress(firstText(
                             product.getLocation(),
                             joinAddress(product.getCity(), product.getState()),
-                            "Seller pickup address pending"));
+                            "Marketplace pickup location"));
+                    pickup.setStatus("READY_FOR_PICKUP");
                 }
-                pickup.setStatus("AWAITING_SELLER");
                 pickup.setUpdatedAt(Instant.now());
                 groups.put(sellerId, pickup);
             }
@@ -102,12 +104,12 @@ public class MarketplaceSellerFulfilmentService {
 
         delivery.setSellerPickups(new ArrayList<>(groups.values()));
 
-        // Legacy/non-seller-linked local courier requests keep their existing flow.
-        if (groups.isEmpty()) {
-            delivery.setStatus("REQUESTED");
-        } else {
-            delivery.setStatus("AWAITING_SELLER");
-        }
+        boolean hasRegisteredSeller = groups.keySet().stream()
+                .anyMatch(id -> !"UNASSIGNED".equals(id));
+
+        // If no seller account is linked, preserve the existing courier pickup flow.
+        // For mixed orders, registered sellers must be ready; legacy items are already staged.
+        delivery.setStatus(hasRegisteredSeller ? "AWAITING_SELLER" : "REQUESTED");
         delivery.setUpdatedAt(Instant.now());
     }
 
