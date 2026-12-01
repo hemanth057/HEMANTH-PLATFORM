@@ -159,6 +159,16 @@ public class SecurityConfig {
                     "/api/marketplace/guest-checkout/demo/complete"
                 ).permitAll()
 
+                // Agriculture demo catalogue bookings
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/agriculture/**"
+                ).permitAll()
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/agriculture/bookings"
+                ).permitAll()
+
                 // Admin-only marketplace catalogue imports
                 .requestMatchers(
                     "/api/admin/catalog/**"
