@@ -1985,6 +1985,7 @@
 
 
     const PRODUCT_API = window.location.origin;
+    const ORDER_API = window.HEMANTH_ORDER_API || window.location.origin;
 
 
 
@@ -2486,7 +2487,7 @@
         try {
             await resolveCustomerEmail();
             const results = await Promise.all([
-                fetchJson("Marketplace", PRODUCT_API + "/api/marketplace/orders/my"),
+                fetchJson("Marketplace", ORDER_API + "/api/marketplace/orders/my"),
                 fetchJson("Grocery", PRODUCT_API + "/api/grocery/orders"),
                 fetchJson("Movie tickets", PRODUCT_API + "/api/movie-bookings/my"),
                 fetchJson("Local delivery", PRODUCT_API + "/api/local-delivery/marketplace-orders/customer/my"),
