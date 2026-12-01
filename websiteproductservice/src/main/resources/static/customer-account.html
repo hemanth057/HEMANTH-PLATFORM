@@ -2196,6 +2196,7 @@
 
             const displayName =
                 (profile.fullName || "").trim() || "Your name";
+            window.HEMANTH_CUSTOMER_DISPLAY_NAME = displayName;
 
             const displayEmail =
                 profile.email ||
@@ -2538,6 +2539,13 @@
                 }));
             });
 
+            // Newest bookings and orders always appear first, independent of service source.
+            cards.sort((a, b) => {
+                const timeA = Number(a.sortTimestamp) || 0;
+                const timeB = Number(b.sortTimestamp) || 0;
+                return timeB - timeA;
+            });
+
             if (!cards.length) {
                 const unavailable = results.filter(result => result.unavailable).map(result => result.label);
                 container.innerHTML = '<div class="empty"><h3>📦 No orders or bookings yet</h3><p style="margin-top:8px;">Marketplace purchases, grocery orders, movie tickets and service bookings will appear here.</p>' +
@@ -2545,7 +2553,7 @@
                     '</div>';
                 return;
             }
-            container.innerHTML = cards.join("") +
+            container.innerHTML = cards.map(card => card.html).join("") +
                 '<p class="section-subtitle" style="margin-top:16px;">Combined history from HEMANTH shopping and booking services.</p>';
         } catch (error) {
             console.error("Unable to load combined order history", error);
@@ -2580,7 +2588,11 @@
 
     function renderOrderCard(service, item) {
         item = item && typeof item === "object" ? item : {};
-        const id = item.orderNumber || item.bookingNumber || item.orderId || item.id || "—";
+        const customerName = String(
+            item.customerName || item.fullName || item.name ||
+            window.HEMANTH_CUSTOMER_DISPLAY_NAME || "Customer"
+        ).trim();
+        const id = item.orderNumber || item.bookingNumber || item.orderId || item.bookingId || item.reference || item.id || "—";
         const status = item.orderStatus || item.bookingStatus || item.status || item.paymentStatus || "RECORDED";
         const amount = item.totalPaise != null ? (Number(item.totalPaise) / 100).toFixed(2)
             : item.totalAmountPaise != null ? (Number(item.totalAmountPaise) / 100).toFixed(2)
@@ -2588,7 +2600,12 @@
             : item.deliveryChargePaise != null ? (Number(item.deliveryChargePaise) / 100).toFixed(2)
             : item.totalAmount != null ? item.totalAmount
             : item.total != null ? item.total : item.amount != null ? item.amount : null;
-        const created = item.createdAt || item.bookingTime || item.updatedAt || "";
+        const created = item.createdAt || item.bookingTime || item.orderedAt || item.bookedAt ||
+            item.createdDate || item.orderDate || item.bookingDate || item.updatedAt || item.date || "";
+        const sortTimestamp = (() => {
+            const parsed = new Date(created).getTime();
+            return Number.isFinite(parsed) ? parsed : 0;
+        })();
         const details = [
             item.movieTitle, item.cropName,
             item.flightName, item.restaurantName,
@@ -2604,12 +2621,14 @@
             item.quantityKg != null ? "Quantity: " + item.quantityKg + " kg" : "",
             item.distanceKm != null ? "Distance: " + item.distanceKm + " km" : ""
         ].filter(Boolean).join(" · ");
-        return '<article class="order-card">' +
+        const cardHtml = '<article class="order-card" data-created-at="' + sortTimestamp + '">' +
             '<div class="order-top"><strong>' + escapeHtml(service + " · " + id) + '</strong><span class="status">' + escapeHtml(status) + '</span></div>' +
+            '<p style="margin:-2px 0 8px;color:#344a61;font-size:12px;font-weight:700;">Customer: ' + escapeHtml(customerName) + '</p>' +
             (details ? '<p style="color:#5c7085;font-size:13px;line-height:1.7;">' + escapeHtml(details) + '</p>' : '') +
             (amount != null ? '<p style="margin-top:7px;">Amount: ₹' + escapeHtml(String(amount)) + '</p>' : '') +
             (created ? '<p style="margin-top:5px;color:#718298;font-size:12px;">' + escapeHtml(formatDate(created)) + '</p>' : '') +
             '</article>';
+        return { html: cardHtml, sortTimestamp };
     }
 
 
