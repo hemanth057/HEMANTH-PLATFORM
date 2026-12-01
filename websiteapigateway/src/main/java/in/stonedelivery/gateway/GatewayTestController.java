@@ -48,17 +48,6 @@ public class GatewayTestController {
 
 
                 // =====================================================
-                // AUTHENTICATION SERVICE
-                // =====================================================
-
-                .route("authentication-service", route -> route
-                        .path(
-                                "/api/auth",
-                                "/api/auth/**")
-                        .uri("http://localhost:8083"))
-
-
-                // =====================================================
                 // ORDER SERVICE
                 // =====================================================
 
