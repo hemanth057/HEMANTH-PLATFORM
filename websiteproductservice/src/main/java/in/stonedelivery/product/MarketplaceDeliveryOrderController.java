@@ -23,12 +23,17 @@ public class MarketplaceDeliveryOrderController {
 
     @PostMapping
     public ResponseEntity<?> create(
-            @RequestBody MarketplaceDeliveryOrder order) {
+            @RequestBody MarketplaceDeliveryOrder order,
+            Authentication authentication) {
+
+        if (!isCustomer(authentication)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Please log in before creating a delivery order."));
+        }
 
         if (order == null
                 || blank(order.getOrderId())
                 || blank(order.getServiceType())
-                || blank(order.getCustomerId())
                 || blank(order.getDeliveryAddress())) {
 
             return ResponseEntity.badRequest().body(
@@ -37,6 +42,7 @@ public class MarketplaceDeliveryOrderController {
         }
 
         order.setOrderId(order.getOrderId().trim());
+        order.setCustomerId(authentication.getName().trim().toLowerCase(Locale.ROOT));
         order.setServiceType(
                 order.getServiceType().trim().toUpperCase(Locale.ROOT));
 
