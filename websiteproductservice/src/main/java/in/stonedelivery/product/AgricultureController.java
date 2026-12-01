@@ -25,10 +25,6 @@ public class AgricultureController {
         return Map.of("service", "agriculture", "status", "ok");
     }
 
-    @GetMapping("/bookings")
-    public List<AgricultureBooking> bookings() {
-        return bookings.findAllByOrderByCreatedAtDesc();
-    }
 
     @GetMapping("/my-bookings")
     public List<AgricultureBooking> myBookings(Authentication authentication) {
@@ -46,6 +42,10 @@ public class AgricultureController {
     @PostMapping("/bookings")
     @ResponseStatus(HttpStatus.CREATED)
     public AgricultureBooking create(@RequestBody BookingRequest request, Authentication authentication) {
+        if (customerEmail(authentication) == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+                    "Please log in before placing an agriculture booking.");
+        }
         if (request == null || blank(request.cropId()) || blank(request.cropName())
                 || request.quantityKg() == null || request.quantityKg() < 1
                 || request.pricePaisePerKg() == null || request.pricePaisePerKg() < 1
