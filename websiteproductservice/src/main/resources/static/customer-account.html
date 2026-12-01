@@ -2532,7 +2532,14 @@
         }
     }
 
+    function formatDate(value) {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return String(value);
+        return date.toLocaleString();
+    }
+
     function renderOrderCard(service, item) {
+        item = item && typeof item === "object" ? item : {};
         const id = item.orderNumber || item.bookingNumber || item.orderId || item.id || "—";
         const status = item.orderStatus || item.bookingStatus || item.status || item.paymentStatus || "RECORDED";
         const amount = item.totalPaise != null ? (Number(item.totalPaise) / 100).toFixed(2)
@@ -2549,7 +2556,7 @@
             item.deliveryAddress ? "Delivery: " + item.deliveryAddress : "",
             item.theatre,
             Array.isArray(item.selectedSeats) && item.selectedSeats.length ? "Seats: " + item.selectedSeats.join(", ") : "",
-            Array.isArray(item.items) && item.items.length ? "Items: " + item.items.map(x => (x.productName || x.name || "Item") + " × " + (x.quantity || 1)).join(", ") : "",
+            Array.isArray(item.items) && item.items.length ? "Items: " + item.items.map(x => (x && (x.productName || x.name) || "Item") + " × " + (x && x.quantity || 1)).join(", ") : "",
             item.vehicleType, item.goodsType,
             item.quantityKg != null ? "Quantity: " + item.quantityKg + " kg" : "",
             item.distanceKm != null ? "Distance: " + item.distanceKm + " km" : ""
