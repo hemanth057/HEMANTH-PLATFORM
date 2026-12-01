@@ -4,6 +4,8 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.Locale;
+import org.springframework.security.core.Authentication;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -28,9 +30,22 @@ public class AgricultureController {
         return bookings.findAllByOrderByCreatedAtDesc();
     }
 
+    @GetMapping("/my-bookings")
+    public List<AgricultureBooking> myBookings(Authentication authentication) {
+        String email = customerEmail(authentication);
+        if (email == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+                    "Please log in to view your agriculture bookings.");
+        }
+        return bookings.findAllByOrderByCreatedAtDesc().stream()
+                .filter(booking -> booking.getCustomerEmail() != null
+                        && email.equalsIgnoreCase(booking.getCustomerEmail().trim()))
+                .toList();
+    }
+
     @PostMapping("/bookings")
     @ResponseStatus(HttpStatus.CREATED)
-    public AgricultureBooking create(@RequestBody BookingRequest request) {
+    public AgricultureBooking create(@RequestBody BookingRequest request, Authentication authentication) {
         if (request == null || blank(request.cropId()) || blank(request.cropName())
                 || request.quantityKg() == null || request.quantityKg() < 1
                 || request.pricePaisePerKg() == null || request.pricePaisePerKg() < 1
@@ -56,10 +71,17 @@ public class AgricultureController {
         booking.setTotalPaise(total);
         booking.setCustomerName(request.customerName().trim());
         booking.setContact(request.contact().trim());
+        booking.setCustomerEmail(customerEmail(authentication));
         booking.setDeliveryLocation(request.deliveryLocation().trim());
         booking.setPaymentStatus("DEMO_CONFIRMED");
         booking.setCreatedAt(Instant.now());
         return bookings.save(booking);
+    }
+
+    private String customerEmail(Authentication authentication) {
+        if (authentication == null || authentication.getName() == null
+                || authentication.getName().isBlank()) return null;
+        return authentication.getName().trim().toLowerCase(Locale.ROOT);
     }
 
     private boolean blank(String value) { return value == null || value.trim().isEmpty(); }
