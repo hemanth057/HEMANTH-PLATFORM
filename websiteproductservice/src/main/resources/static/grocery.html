@@ -846,21 +846,33 @@ async function loadProducts() {
         '<div class="loading">Loading genuine catalogue products...</div>';
 
     try {
-        const requestOptions = {
-            method:"GET",
-            headers:{ "Accept":"application/json" },
-            cache:"no-store"
+        const fetchCatalogue = async url => {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 12000);
+            try {
+                return await fetch(url, {
+                    method:"GET",
+                    headers:{ "Accept":"application/json" },
+                    cache:"no-store",
+                    signal:controller.signal
+                });
+            } finally {
+                clearTimeout(timeout);
+            }
         };
 
-        let response = await fetch(
-            "/api/products/category/" + encodeURIComponent(CATEGORY),
-            requestOptions
-        );
+        let response;
+        try {
+            response = await fetchCatalogue(
+                "/api/products/category/" + encodeURIComponent(CATEGORY)
+            );
+        } catch (categoryError) {
+            console.warn("Grocery category request failed; trying full catalogue.", categoryError);
+        }
 
-        // If the category endpoint is denied/unavailable, use the public
-        // all-products catalogue and filter locally rather than failing the page.
-        if (!response.ok) {
-            response = await fetch("/api/products", requestOptions);
+        // A slow/denied category endpoint must not block the full catalogue fallback.
+        if (!response || !response.ok) {
+            response = await fetchCatalogue("/api/products");
         }
 
         if (!response.ok) {
@@ -875,6 +887,7 @@ async function loadProducts() {
         console.error("Grocery catalogue error:", error);
 
         $("count").textContent = "Catalogue unavailable";
+        $("products").setAttribute("aria-live", "polite");
 
         $("products").innerHTML = `
             <div class="empty">
