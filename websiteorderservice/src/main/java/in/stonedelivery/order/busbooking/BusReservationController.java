@@ -14,6 +14,7 @@ import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -84,6 +85,17 @@ public class BusReservationController {
                     .body(Map.of("success", false,
                             "message", "Unable to create reservation."));
         }
+    }
+
+    @GetMapping("/my")
+    public ResponseEntity<?> getMyBookings(Authentication authentication) {
+        if (!isAuthenticated(authentication)) {
+            return error(HttpStatus.UNAUTHORIZED,
+                    "Please sign in to view your bus bookings.");
+        }
+        return ResponseEntity.ok(
+                bookingRepository.findByCustomerEmailOrderByCreatedAtDesc(
+                        authentication.getName().trim()));
     }
 
     /*
