@@ -1489,14 +1489,11 @@
             </button>
 
             <button class="menu-button"
-                    onclick="showSection('wishlist', this)">
+                    onclick="openWishlist()">
                 ❤️ Wishlist
             </button>
 
-            <button class="menu-button"
-                    onclick="showSection('wishlist', this)">
-                ❤️ Saved Products
-            </button>
+
 
             <a class="menu-button agent-link" href="/local-delivery-partner-marketplace.html">
                 🛵 Local Delivery Agent
@@ -1989,7 +1986,7 @@
 
     const PRODUCT_API = window.location.origin;
 
-    const ORDER_API = "http://localhost:8082";
+    const ORDER_API = window.HEMANTH_ORDER_API || "http://localhost:8085";
 
 
     /*
@@ -2490,12 +2487,12 @@
         try {
             const customerEmail = await resolveCustomerEmail();
             const results = await Promise.all([
-                fetchJson("Marketplace", PRODUCT_API + "/api/marketplace/orders/my"),
+                fetchJson("Marketplace", ORDER_API + "/api/marketplace/orders/customer-history"),
                 fetchJson("Grocery", PRODUCT_API + "/api/grocery/orders"),
                 fetchJson("Movie tickets", PRODUCT_API + "/api/movie-bookings/my"),
-                fetchJson("Local delivery", PRODUCT_API + "/api/local-delivery/marketplace-orders/customer/" + encodeURIComponent(customerEmail)),
-                fetchJson("Goods transport", PRODUCT_API + "/api/goods-transport/bookings/customer/" + encodeURIComponent(customerEmail)),
-                fetchJson("Delivery bookings", PRODUCT_API + "/api/delivery/bookings/customer/" + encodeURIComponent(customerEmail)),
+                fetchJson("Local delivery", PRODUCT_API + "/api/local-delivery/marketplace-orders/customer/my"),
+                fetchJson("Goods transport", PRODUCT_API + "/api/goods-transport/bookings/my"),
+                fetchJson("Delivery bookings", PRODUCT_API + "/api/delivery/bookings/customer/my"),
                 fetchJson("Agriculture", PRODUCT_API + "/api/agriculture/my-bookings")
             ]);
             const cards = [];
@@ -2574,6 +2571,10 @@
     async function loadWishlist() {
         const container = document.getElementById("wishlistContainer");
         container.innerHTML = '<div class="loading">Opening your saved products...</div>';
+        window.location.href = "/customer-wishlist.html";
+    }
+
+    function openWishlist() {
         window.location.href = "/customer-wishlist.html";
     }
 
