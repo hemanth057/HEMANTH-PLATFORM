@@ -16,7 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/bus")
-@CrossOrigin(origins = "http://localhost:8081")
+@CrossOrigin(origins = {"http://localhost:8081", "https://websiteproductservice.onrender.com"})
 public class BusSearchController {
 
     private final BusInventoryProvider busInventoryProvider;
