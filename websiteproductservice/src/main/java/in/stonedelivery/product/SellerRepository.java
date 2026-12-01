@@ -23,7 +23,7 @@ public interface SellerRepository
 
     Seller findByEmail(String email);
 
-    Seller findByBusinessNameIgnoreCase(String businessName);
+    Seller findFirstByBusinessNameIgnoreCase(String businessName);
 
     Seller findFirstByNameIgnoreCase(String name);
 }
