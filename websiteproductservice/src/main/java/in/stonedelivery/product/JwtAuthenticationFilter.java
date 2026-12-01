@@ -51,11 +51,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         /*
-         * Public delivery dashboard partner-order list.
+         * Public delivery dashboard reads. These endpoints are explicitly
+         * permitAll in SecurityConfig and must not reject stale browser JWTs.
          */
         if ("GET".equalsIgnoreCase(method)
-                && path.matches(
-                        "/api/local-delivery/marketplace-orders/partner/[^/]+")) {
+                && ("/api/local-delivery/marketplace-orders/available".equals(path)
+                    || path.matches(
+                            "/api/local-delivery/marketplace-orders/partner/[^/]+"))) {
             return true;
         }
 
