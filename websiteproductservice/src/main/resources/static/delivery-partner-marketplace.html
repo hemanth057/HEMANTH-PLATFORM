@@ -65,7 +65,7 @@
   function card(order, assigned=false){
     const id=order.orderId||order.id;
     const status=String(order.status||'REQUESTED').toUpperCase();
-    const canAccept=!assigned && status==='REQUESTED';
+    const canAccept=!assigned && (status==='REQUESTED' || status==='READY_FOR_PICKUP');
     const next=STATUS_NEXT[STATUS_NEXT.indexOf(status)+1];
     const canAdvance=assigned && !!next;
     const pickups = Array.isArray(order.sellerPickups) ? order.sellerPickups : [];
