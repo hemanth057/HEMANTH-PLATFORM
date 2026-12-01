@@ -72,6 +72,7 @@ public class SecurityConfig {
                     "/local-delivery-partner-marketplace.html",
                     "/delivery-partner-marketplace.html",
                     "/seller-local-delivery-orders.html",
+                    "/seller-products.html",
                     "/goods-transport.html",
                     "/category-catalog.html",
                     "/movies.html",
