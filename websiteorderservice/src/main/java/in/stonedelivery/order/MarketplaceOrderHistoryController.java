@@ -91,6 +91,22 @@ public class MarketplaceOrderHistoryController {
         return ResponseEntity.ok(order);
     }
 
+    /**
+     * Returns this customer's orders created by the authenticated marketplace
+     * checkout (the cart/checkout flow uses the same customer email identity).
+     */
+    @GetMapping("/customer-history")
+    public ResponseEntity<?> getMyMarketplaceHistory(
+            Authentication authentication) {
+        if (!isAuthenticated(authentication)) {
+            return error(HttpStatus.UNAUTHORIZED,
+                    "Please log in to view your marketplace orders.");
+        }
+        String customerEmail = authentication.getName().trim();
+        return ResponseEntity.ok(
+                repository.findByCustomerEmailOrderByCreatedAtDesc(customerEmail));
+    }
+
     private boolean isAuthenticated(
             Authentication authentication) {
 
