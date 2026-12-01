@@ -38,7 +38,7 @@ public class MarketplaceDeliveryOrderController {
 
             return ResponseEntity.badRequest().body(
                     Map.of("message",
-                            "orderId, serviceType, customerId and deliveryAddress are required"));
+                            "orderId, serviceType and deliveryAddress are required"));
         }
 
         order.setOrderId(order.getOrderId().trim());
