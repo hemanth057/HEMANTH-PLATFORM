@@ -7,6 +7,7 @@ import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -157,9 +158,16 @@ public class GoodsTransportController {
 
     @PostMapping("/bookings")
     public ResponseEntity<?> createBooking(
-            @RequestBody GoodsTransportBooking booking) {
+            @RequestBody GoodsTransportBooking booking,
+            Authentication authentication) {
 
-        if (isBlank(booking.getCustomerId())
+        if (!isAuthenticatedCustomer(authentication)) {
+            return new ResponseEntity<>(
+                    Map.of("message", "Please log in before booking goods transport."),
+                    HttpStatus.UNAUTHORIZED);
+        }
+
+        if (booking == null
                 || isBlank(booking.getPickupLocation())
                 || isBlank(booking.getDropLocation())
                 || isBlank(booking.getGoodsType())
@@ -181,6 +189,8 @@ public class GoodsTransportController {
                     "Weight cannot be negative",
                     HttpStatus.BAD_REQUEST);
         }
+
+        booking.setCustomerId(authentication.getName().trim().toLowerCase());
 
         long totalFarePaise =
                 calculateFare(
@@ -232,16 +242,22 @@ public class GoodsTransportController {
                                 HttpStatus.NOT_FOUND));
     }
 
-    @GetMapping("/bookings/customer/{customerId}")
-    public ResponseEntity<List<GoodsTransportBooking>>
-            getCustomerBookings(
-                    @PathVariable String customerId) {
+    @GetMapping("/bookings/my")
+    public ResponseEntity<?> getMyBookings(Authentication authentication) {
+        if (!isAuthenticatedCustomer(authentication)) {
+            return new ResponseEntity<>(
+                    Map.of("message", "Please log in to view your goods transport bookings."),
+                    HttpStatus.UNAUTHORIZED);
+        }
+        return ResponseEntity.ok(
+                repository.findByCustomerIdOrderByCreatedAtDesc(
+                        authentication.getName().trim().toLowerCase()));
+    }
 
-        return new ResponseEntity<>(
-                repository
-                        .findByCustomerIdOrderByCreatedAtDesc(
-                                customerId),
-                HttpStatus.OK);
+    private boolean isAuthenticatedCustomer(Authentication authentication) {
+        return authentication != null && authentication.isAuthenticated()
+                && authentication.getName() != null
+                && !authentication.getName().trim().isEmpty();
     }
 
     @GetMapping("/bookings/status/{status}")
