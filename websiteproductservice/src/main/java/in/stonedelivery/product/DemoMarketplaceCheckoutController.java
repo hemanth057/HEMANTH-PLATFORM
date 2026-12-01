@@ -25,14 +25,17 @@ public class DemoMarketplaceCheckoutController {
     private final CartRepository cartRepository;
     private final ProductRepository productRepository;
     private final MarketplaceDeliveryOrderRepository deliveryOrderRepository;
+    private final MarketplaceSellerFulfilmentService sellerFulfilmentService;
 
     public DemoMarketplaceCheckoutController(
             CartRepository cartRepository,
             ProductRepository productRepository,
-            MarketplaceDeliveryOrderRepository deliveryOrderRepository) {
+            MarketplaceDeliveryOrderRepository deliveryOrderRepository,
+            MarketplaceSellerFulfilmentService sellerFulfilmentService) {
         this.cartRepository = cartRepository;
         this.productRepository = productRepository;
         this.deliveryOrderRepository = deliveryOrderRepository;
+        this.sellerFulfilmentService = sellerFulfilmentService;
     }
 
     @GetMapping("/categories")
@@ -101,6 +104,7 @@ public class DemoMarketplaceCheckoutController {
         }
 
         List<MarketplaceDeliveryOrder.Item> deliveryItems = new ArrayList<>();
+        List<String> deliveryProductIds = new ArrayList<>();
         List<Cart.CartItem> remainingItems = new ArrayList<>();
         int itemCount = 0;
         long amountPaise = 0;
@@ -123,6 +127,7 @@ public class DemoMarketplaceCheckoutController {
             }
             if (selectedType.equals(categoryType)) {
                 deliveryItems.add(new MarketplaceDeliveryOrder.Item(product.getName(), cartItem.getQuantity()));
+                deliveryProductIds.add(product.getId());
                 itemCount += cartItem.getQuantity();
                 amountPaise += product.getPricePaise() * cartItem.getQuantity();
             } else {
@@ -147,7 +152,7 @@ public class DemoMarketplaceCheckoutController {
         delivery.setPickupAddress(serviceType + " Marketplace");
         delivery.setDeliveryAddress(request.getAddress().trim());
         delivery.setItems(deliveryItems);
-        delivery.setStatus("REQUESTED");
+        sellerFulfilmentService.attachSellerPickups(delivery, deliveryProductIds);
         delivery.setCreatedAt(now);
         delivery.setUpdatedAt(now);
 
