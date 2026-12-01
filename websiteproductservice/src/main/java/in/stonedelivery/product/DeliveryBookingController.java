@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,13 +29,16 @@ public class DeliveryBookingController {
 
     @PostMapping
     public ResponseEntity<DeliveryBooking> createBooking(
-            @RequestBody DeliveryBooking booking) {
+            @RequestBody DeliveryBooking booking,
+            Authentication authentication) {
+
+        if (!isAuthenticatedCustomer(authentication)) {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        }
 
         if (booking == null
                 || booking.getOrderId() == null
                 || booking.getOrderId().trim().isEmpty()
-                || booking.getCustomerId() == null
-                || booking.getCustomerId().trim().isEmpty()
                 || booking.getPickupAddress() == null
                 || booking.getDeliveryAddress() == null
                 || booking.getDistanceKm() < 0
@@ -57,7 +61,7 @@ public class DeliveryBookingController {
         booking.setOrderId(
                 booking.getOrderId().trim());
         booking.setCustomerId(
-                booking.getCustomerId().trim());
+                authentication.getName().trim().toLowerCase());
 
         booking.setStatus("REQUESTED");
 
@@ -93,17 +97,19 @@ public class DeliveryBookingController {
                 HttpStatus.OK);
     }
 
-    @GetMapping("/customer/{customerId}")
-    public ResponseEntity<List<DeliveryBooking>> getCustomerBookings(
-            @PathVariable String customerId) {
+    @GetMapping("/customer/my")
+    public ResponseEntity<?> getMyCustomerBookings(Authentication authentication) {
+        if (!isAuthenticatedCustomer(authentication)) {
+            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+        }
+        return ResponseEntity.ok(bookingRepository.findByCustomerId(
+                authentication.getName().trim().toLowerCase()));
+    }
 
-        List<DeliveryBooking> bookings =
-                bookingRepository
-                        .findByCustomerId(customerId);
-
-        return new ResponseEntity<>(
-                bookings,
-                HttpStatus.OK);
+    private boolean isAuthenticatedCustomer(Authentication authentication) {
+        return authentication != null && authentication.isAuthenticated()
+                && authentication.getName() != null
+                && !authentication.getName().trim().isEmpty();
     }
 
     @GetMapping("/status/{status}")
