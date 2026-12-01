@@ -7,6 +7,7 @@ import java.util.Set;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -66,8 +67,22 @@ public class MarketplaceDeliveryOrderController {
     }
 
     @GetMapping("/customer/{customerId}")
-    public Object customerHistory(@PathVariable String customerId) {
-        return repository.findByCustomerIdOrderByCreatedAtDesc(customerId);
+    public ResponseEntity<?> customerHistory(
+            @PathVariable String customerId,
+            Authentication authentication) {
+        if (!isCustomer(authentication)
+                || !authentication.getName().trim().equalsIgnoreCase(customerId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(Map.of("message", "You can view only your own delivery history."));
+        }
+        return ResponseEntity.ok(
+                repository.findByCustomerIdOrderByCreatedAtDesc(customerId));
+    }
+
+    private boolean isCustomer(Authentication authentication) {
+        return authentication != null && authentication.isAuthenticated()
+                && authentication.getName() != null
+                && !authentication.getName().isBlank();
     }
 
     @GetMapping("/{orderId}")
