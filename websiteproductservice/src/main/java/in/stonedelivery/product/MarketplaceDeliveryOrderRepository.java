@@ -16,6 +16,9 @@ public interface MarketplaceDeliveryOrderRepository
     List<MarketplaceDeliveryOrder> findByStatusOrderByCreatedAtAsc(
             String status);
 
+    List<MarketplaceDeliveryOrder> findByStatusInOrderByCreatedAtAsc(
+            List<String> statuses);
+
     List<MarketplaceDeliveryOrder> findByDeliveryPartnerIdOrderByCreatedAtDesc(
             String deliveryPartnerId);
 }
