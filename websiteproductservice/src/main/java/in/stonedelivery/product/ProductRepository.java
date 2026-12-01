@@ -10,6 +10,8 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 public interface ProductRepository
         extends MongoRepository<Product, String> {
 
+    java.util.Optional<Product> findBySku(String sku);
+
     // EXISTING CATALOG METHODS
 
     List<Product> findByActiveTrue();

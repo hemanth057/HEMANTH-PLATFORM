@@ -42,13 +42,11 @@ public class AgricultureProductDataInitializer implements CommandLineRunner {
     );
 
     @Override public void run(String... args) {
-        Set<String> skus = new HashSet<>();
-        products.findAll().forEach(p -> { if (p.getSku() != null) skus.add(p.getSku()); });
         LocalDateTime now = LocalDateTime.now();
         for (int i = 0; i < LOTS.size(); i++) {
             Lot lot = LOTS.get(i);
             String sku = "HEM-AGRI-DEMO-" + String.format("%03d", i + 1);
-            if (skus.contains(sku)) continue;
+            if (products.findBySku(sku).isPresent()) continue;
             Product p = new Product();
             p.setName(lot.name()); p.setDescription(lot.description()); p.setSku(sku);
             p.setCategory(CATEGORY); p.setSubcategory(lot.subcategory()); p.setProductType("AGRICULTURE");
@@ -58,7 +56,7 @@ public class AgricultureProductDataInitializer implements CommandLineRunner {
             p.setSellerId("HEMANTH-AGRI-DEMO"); p.setSellerName(lot.seller()); p.setSellerType("DEMO");
             p.setCity(lot.city()); p.setState("Andhra Pradesh"); p.setLocation(lot.city() + ", Andhra Pradesh");
             p.setSearchKeywords(List.of(lot.name(), lot.subcategory(), "farmer", "farm produce", lot.city()));
-            p.setCreatedAt(now); p.setUpdatedAt(now); products.save(p); skus.add(sku);
+            p.setCreatedAt(now); p.setUpdatedAt(now); products.save(p);
         }
         System.out.println("Agriculture demo catalogue initialized (indicative sample lots only).");
     }
