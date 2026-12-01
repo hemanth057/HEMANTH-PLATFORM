@@ -671,6 +671,7 @@ function applyFilters() {
             String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
         const productCategories = [
+            product.category,
             product.subcategory,
             product.productType,
             product.productCategory,
@@ -845,27 +846,29 @@ async function loadProducts() {
         '<div class="loading">Loading genuine catalogue products...</div>';
 
     try {
-        const response = await fetch(
+        const requestOptions = {
+            method:"GET",
+            headers:{ "Accept":"application/json" },
+            cache:"no-store"
+        };
+
+        let response = await fetch(
             "/api/products/category/" + encodeURIComponent(CATEGORY),
-            {
-                method:"GET",
-                headers:{
-                    "Accept":"application/json"
-                },
-                cache:"no-store"
-            }
+            requestOptions
         );
 
+        // If the category endpoint is denied/unavailable, use the public
+        // all-products catalogue and filter locally rather than failing the page.
         if (!response.ok) {
-            throw new Error(
-                "Product API returned HTTP " + response.status
-            );
+            response = await fetch("/api/products", requestOptions);
+        }
+
+        if (!response.ok) {
+            throw new Error("Product API returned HTTP " + response.status);
         }
 
         const data = await response.json();
-
         allProducts = Array.isArray(data) ? data : [];
-
         applyFilters();
 
     } catch (error) {
