@@ -2498,6 +2498,46 @@
             ]);
             const cards = [];
             results.forEach(result => (result.items || []).forEach(item => cards.push(renderOrderCard(result.label, item))));
+
+            // These three demo flows currently save records in this browser only.
+            // Include those local records in My Orders without changing their booking flows.
+            const readLocalHistory = key => {
+                try {
+                    const value = JSON.parse(localStorage.getItem(key) || "[]");
+                    return Array.isArray(value) ? value : [];
+                } catch (error) {
+                    console.warn("Could not read local booking history", key, error);
+                    return [];
+                }
+            };
+            readLocalHistory("hemanth_flight_demo_bookings_v4").forEach(item => {
+                const flight = item.flight || {};
+                cards.push(renderOrderCard("Flight (demo)", {
+                    id: item.id, status: item.status, createdAt: item.date,
+                    totalAmount: item.fare && item.fare.total,
+                    flightName: (flight.airline || "Flight") + (flight.number ? " " + flight.number : ""),
+                    route: [flight.from, flight.to].filter(Boolean).join(" → "),
+                    travelDate: flight.date,
+                    selectedSeats: item.seats
+                }));
+            });
+            readLocalHistory("hemanth_demo_train_bookings").forEach(item => {
+                const train = item.train || {};
+                cards.push(renderOrderCard("Train (demo)", {
+                    id: item.reference, status: "DEMO CONFIRMED", createdAt: item.date,
+                    totalAmount: item.fare, flightName: (train.name || "Train") + (train.number ? " " + train.number : ""),
+                    route: [train.from, train.to].filter(Boolean).join(" → "),
+                    travelDate: item.date, selectedSeats: item.seats
+                }));
+            });
+            readLocalHistory("hemanthRestaurantOrderHistory").forEach(item => {
+                cards.push(renderOrderCard("Restaurant (demo)", {
+                    id: item.id, status: item.orderStatus, createdAt: item.date,
+                    totalAmount: item.total, restaurantName: item.restaurant,
+                    deliveryAddress: item.address, items: item.items
+                }));
+            });
+
             if (!cards.length) {
                 const unavailable = results.filter(result => result.unavailable).map(result => result.label);
                 container.innerHTML = '<div class="empty"><h3>📦 No orders or bookings yet</h3><p style="margin-top:8px;">Marketplace purchases, grocery orders, movie tickets and service bookings will appear here.</p>' +
@@ -2551,6 +2591,9 @@
         const created = item.createdAt || item.bookingTime || item.updatedAt || "";
         const details = [
             item.movieTitle, item.cropName,
+            item.flightName, item.restaurantName,
+            item.route ? "Route: " + item.route : "",
+            item.travelDate ? "Travel date: " + item.travelDate : "",
             item.pickupLocation ? "From: " + item.pickupLocation : "",
             item.dropLocation ? "To: " + item.dropLocation : "",
             item.deliveryAddress ? "Delivery: " + item.deliveryAddress : "",
