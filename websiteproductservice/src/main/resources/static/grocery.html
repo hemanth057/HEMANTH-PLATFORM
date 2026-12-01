@@ -861,26 +861,20 @@ async function loadProducts() {
             }
         };
 
-        let response;
-        try {
-            response = await fetchCatalogue(
-                "/api/products/category/" + encodeURIComponent(CATEGORY)
-            );
-        } catch (categoryError) {
-            console.warn("Grocery category request failed; trying full catalogue.", categoryError);
-        }
-
-        // A slow/denied category endpoint must not block the full catalogue fallback.
-        if (!response || !response.ok) {
-            response = await fetchCatalogue("/api/products");
-        }
+        // Use the paginated catalogue endpoint. Legacy endpoints return unbounded
+        // product lists and can exhaust the free service heap.
+        const response = await fetchCatalogue(
+            "/api/products/catalog?category=" + encodeURIComponent(CATEGORY) +
+            "&page=0&size=50"
+        );
 
         if (!response.ok) {
-            throw new Error("Product API returned HTTP " + response.status);
+            throw new Error("Product catalogue returned HTTP " + response.status);
         }
 
         const data = await response.json();
-        allProducts = Array.isArray(data) ? data : [];
+        allProducts = Array.isArray(data) ? data :
+            (data && Array.isArray(data.content) ? data.content : []);
         applyFilters();
 
     } catch (error) {
