@@ -1526,6 +1526,9 @@
             seller =
                 await response.json();
 
+            // Support SellerMeController's sellerId response field.
+            seller.id = seller.id || seller.sellerId;
+
             document.getElementById(
                 "sellerLoading"
             ).style.display = "none";
