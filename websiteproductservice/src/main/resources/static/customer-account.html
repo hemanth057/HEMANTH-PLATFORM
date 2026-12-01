@@ -2546,6 +2546,9 @@
                 return timeB - timeA;
             });
 
+            // Sort the combined history newest-first across every service.
+            cards.sort((a, b) => (Number(b.sortTimestamp) || 0) - (Number(a.sortTimestamp) || 0));
+
             if (!cards.length) {
                 const unavailable = results.filter(result => result.unavailable).map(result => result.label);
                 container.innerHTML = '<div class="empty"><h3>📦 No orders or bookings yet</h3><p style="margin-top:8px;">Marketplace purchases, grocery orders, movie tickets and service bookings will appear here.</p>' +
@@ -2630,7 +2633,6 @@
             '</article>';
         return { html: cardHtml, sortTimestamp };
     }
-
 
     /*
      * ------------------------------------------------------------
