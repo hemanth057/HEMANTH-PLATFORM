@@ -111,7 +111,8 @@
   $('refresh').addEventListener('click',loadAvailable);$('loadAssigned').addEventListener('click',loadAssigned);
   document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)handleAction(b);});
   $('partnerId').value=localStorage.getItem('marketplaceDeliveryPartnerId')||'';
-  $('apiBase').value=localStorage.getItem('marketplaceDeliveryApiBase')||$('apiBase').value;
+  const savedApiBase=localStorage.getItem('marketplaceDeliveryApiBase')||'';
+  $('apiBase').value=/localhost|127\\.0\\.0\\.1/i.test(savedApiBase)?'':(savedApiBase||$('apiBase').value);
   loadAvailable();
 })();
 </script>
