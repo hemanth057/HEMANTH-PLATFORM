@@ -1077,7 +1077,11 @@
      * ============================================================
      */
 
-    const AUTH_SERVICE = "https://websiteapigateway.onrender.com";
+    // Local development uses the local Auth Service; the deployed site keeps the existing gateway.
+    const IS_LOCAL_HOST = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    const AUTH_SERVICE = IS_LOCAL_HOST
+      ? "http://localhost:8083"
+      : "https://websiteapigateway.onrender.com";
     const AUTH_API = AUTH_SERVICE + "/api/auth";
 
 
