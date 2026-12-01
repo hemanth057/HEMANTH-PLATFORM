@@ -10,11 +10,14 @@
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
     <style>
+        * { box-sizing: border-box; }
+
         body {
             font-family: Arial, sans-serif;
             background: #111;
             color: white;
             padding: 30px;
+            margin: 0;
         }
 
         h1 {
@@ -22,6 +25,7 @@
         }
 
         .box {
+            width: 100%;
             max-width: 500px;
             background: #1d1d1d;
             padding: 25px;
@@ -71,6 +75,13 @@
 
         .error {
             color: #ff5252;
+        }
+
+        @media (max-width: 520px) {
+            body { padding: 16px; }
+            .box { padding: 18px; }
+            h1 { font-size: clamp(24px, 7vw, 32px); }
+            button { width: 100%; }
         }
     </style>
 </head>
