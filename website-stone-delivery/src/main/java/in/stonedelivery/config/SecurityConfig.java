@@ -24,7 +24,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
-                    "/", "/index.html", "/admin.html",
+                    "/", "/index.html", "/login.html", "/admin.html",
                     "/favicon.ico", "/css/**", "/js/**",
                     "/api/products", "/api/quotations"
                 ).permitAll()
