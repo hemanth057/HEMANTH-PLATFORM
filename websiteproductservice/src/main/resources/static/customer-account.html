@@ -2484,10 +2484,9 @@
         const container = document.getElementById("ordersContainer");
         container.innerHTML = '<div class="loading">Loading your orders and bookings...</div>';
         try {
-            const customerEmail = await resolveCustomerEmail();
+            await resolveCustomerEmail();
             const results = await Promise.all([
                 fetchJson("Marketplace", PRODUCT_API + "/api/marketplace/orders/my"),
-                fetchJson("Marketplace legacy", PRODUCT_API + "/api/marketplace/orders/customer-history"),
                 fetchJson("Grocery", PRODUCT_API + "/api/grocery/orders"),
                 fetchJson("Movie tickets", PRODUCT_API + "/api/movie-bookings/my"),
                 fetchJson("Local delivery", PRODUCT_API + "/api/local-delivery/marketplace-orders/customer/my"),
