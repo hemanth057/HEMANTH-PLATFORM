@@ -1986,7 +1986,6 @@
 
     const PRODUCT_API = window.location.origin;
 
-    const ORDER_API = window.location.origin;
 
 
     /*
@@ -2487,13 +2486,14 @@
         try {
             const customerEmail = await resolveCustomerEmail();
             const results = await Promise.all([
-                fetchJson("Marketplace", ORDER_API + "/api/marketplace/orders/customer-history"),
+                fetchJson("Marketplace", PRODUCT_API + "/api/marketplace/orders/my"),
                 fetchJson("Grocery", PRODUCT_API + "/api/grocery/orders"),
                 fetchJson("Movie tickets", PRODUCT_API + "/api/movie-bookings/my"),
                 fetchJson("Local delivery", PRODUCT_API + "/api/local-delivery/marketplace-orders/customer/my"),
                 fetchJson("Goods transport", PRODUCT_API + "/api/goods-transport/bookings/my"),
                 fetchJson("Delivery bookings", PRODUCT_API + "/api/delivery/bookings/customer/my"),
                 fetchJson("Bus bookings", PRODUCT_API + "/api/bus/bookings/my"),
+                fetchJson("Stone orders", PRODUCT_API + "/api/orders/my"),
                 fetchJson("Agriculture", PRODUCT_API + "/api/agriculture/my-bookings")
             ]);
             const cards = [];
