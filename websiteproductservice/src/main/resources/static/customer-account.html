@@ -124,6 +124,15 @@
             background: #f3f4f6;
         }
 
+        .menu-button.agent-link {
+            display: block;
+            color: #0d4c79;
+            text-decoration: none;
+            background: #f1f7fb;
+            margin-top: 12px;
+        }
+        .menu-button.agent-link:hover { background: #e4f0f8; }
+
         .content {
             background: white;
             border-radius: 16px;
@@ -1484,6 +1493,15 @@
                 ❤️ Wishlist
             </button>
 
+            <button class="menu-button"
+                    onclick="showSection('wishlist', this)">
+                ❤️ Saved Products
+            </button>
+
+            <a class="menu-button agent-link" href="/local-delivery-partner-marketplace.html">
+                🛵 Local Delivery Agent
+            </a>
+
         </aside>
 
 
@@ -2467,126 +2485,96 @@
      */
 
     async function loadOrders() {
+        const container = document.getElementById("ordersContainer");
+        const token = getToken();
+        const headers = authHeaders();
+        const customerId = await resolveCustomerId();
+        const jobs = [
+            fetchJson("Marketplace", PRODUCT_API + "/api/marketplace/orders/my", headers),
+            fetchJson("Grocery", PRODUCT_API + "/api/grocery/orders", headers),
+            fetchJson("Movie", PRODUCT_API + "/api/movie-bookings/my", headers),
+            customerId ? fetchJson("Local delivery", PRODUCT_API + "/api/local-delivery/marketplace-orders/customer/" + encodeURIComponent(customerId), headers) : Promise.resolve({label:"Local delivery",items:[],unavailable:true}),
+            customerId ? fetchJson("Goods transport", PRODUCT_API + "/api/goods-transport/bookings/customer/" + encodeURIComponent(customerId), headers) : Promise.resolve({label:"Goods transport",items:[],unavailable:true}),
+            fetchJson("Delivery bookings", PRODUCT_API + "/api/delivery/bookings/customer/" + encodeURIComponent(customerId || ""), headers),
+            fetchJson("Agriculture", PRODUCT_API + "/api/agriculture/bookings", headers).then(result => ({
+                ...result,
+                items: result.items.filter(item => {
+                    const email = (item.customerEmail || item.email || "").toLowerCase();
+                    return !email || email === (window.hemanthCustomerEmail || "").toLowerCase();
+                })
+            }))
+        ];
 
-        const container =
-            document.getElementById(
-                "ordersContainer"
-            );
-
-        try {
-
-            const response =
-                await fetch(
-                    ORDER_API +
-                    "/api/orders/my",
-                    {
-                        headers: authHeaders()
-                    }
-                );
-
-
-            if (!response.ok) {
-
-                throw new Error(
-                    "Unable to load orders."
-                );
-            }
-
-
-            const orders =
-                await response.json();
-
-
-            if (!orders ||
-                orders.length === 0) {
-
-                container.innerHTML = `
-                    <div class="empty">
-
-                        <h3>
-                            📦 No orders yet
-                        </h3>
-
-                        <p style="margin-top:8px;">
-                            Your HEMANTH orders will appear here.
-                        </p>
-
-                    </div>
-                `;
-
-                return;
-            }
-
-
-            container.innerHTML =
-                orders.map(order => {
-
-                    const orderId =
-                        order.id ||
-                        order.orderId ||
-                        "Order";
-
-
-                    const status =
-                        order.status ||
-                        "PROCESSING";
-
-
-                    return `
-                        <div class="order-card">
-
-                            <div class="order-top">
-
-                                <strong>
-                                    Order #${escapeHtml(
-                                        String(orderId)
-                                    )}
-                                </strong>
-
-                                <span class="status">
-                                    ${escapeHtml(
-                                        String(status)
-                                    )}
-                                </span>
-
-                            </div>
-
-                            <p>
-                                Amount:
-                                ₹${escapeHtml(
-                                    String(
-                                        order.totalAmount ||
-                                        order.total ||
-                                        order.amount ||
-                                        "0"
-                                    )
-                                )}
-                            </p>
-
-                        </div>
-                    `;
-
-                }).join("");
-
-
-        } catch (error) {
-
-            console.error(error);
-
-            container.innerHTML = `
-                <div class="empty">
-
-                    <h3>
-                        Orders could not be loaded
-                    </h3>
-
-                    <p style="margin-top:8px;">
-                        Your existing order system is still available.
-                    </p>
-
-                </div>
-            `;
+        container.innerHTML = '<div class="loading">Loading orders and bookings from all HEMANTH services...</div>';
+        const results = await Promise.all(jobs);
+        const cards = [];
+        results.forEach(result => {
+            (Array.isArray(result.items) ? result.items : []).forEach(item => {
+                cards.push(renderOrderCard(result.label, item));
+            });
+        });
+        if (!cards.length) {
+            const unavailable = results.filter(result => result.unavailable || result.error);
+            container.innerHTML = '<div class="empty"><h3>📦 No orders or bookings found</h3><p style="margin-top:8px;">Your shopping orders, grocery purchases, movie tickets and service bookings will appear here.</p>' +
+                (unavailable.length ? '<p style="margin-top:8px;">Some services could not be reached: ' + escapeHtml(unavailable.map(x => x.label).join(", ")) + '.</p>' : '') +
+                '</div>';
+            return;
         }
+        container.innerHTML = cards.join("") +
+            '<p class="section-subtitle" style="margin-top:16px;">This view combines available records from the separate HEMANTH service modules. A service is listed only when its endpoint returns a record.</p>';
+    }
+
+    async function resolveCustomerId() {
+        const response = await fetch(PRODUCT_API + "/api/customers/me", { headers: authHeaders() });
+        if (!response.ok) return getToken() ? (localStorage.getItem("hemanth_email") || sessionStorage.getItem("hemanth_email") || "") : "";
+        const customer = await response.json();
+        window.hemanthCustomerEmail = customer.email || "";
+        return customer.email || "";
+    }
+
+    async function fetchJson(label, url, headers) {
+        try {
+            const response = await fetch(url, { headers });
+            if (!response.ok) return { label, items: [], unavailable: true, status: response.status };
+            const data = await response.json();
+            return { label, items: Array.isArray(data) ? data : (data ? [data] : []) };
+        } catch (error) {
+            console.warn("Could not load " + label + " history", error);
+            return { label, items: [], unavailable: true, error: error.message };
+        }
+    }
+
+    function renderOrderCard(service, item) {
+        const id = item.orderNumber || item.bookingNumber || item.orderId || item.id || item.bookingReference || "—";
+        const status = item.orderStatus || item.bookingStatus || item.status || item.paymentStatus || "RECORDED";
+        const amount = item.totalPaise != null ? (Number(item.totalPaise) / 100).toFixed(2)
+            : item.totalAmountPaise != null ? (Number(item.totalAmountPaise) / 100).toFixed(2)
+            : item.estimatedFarePaise != null ? (Number(item.estimatedFarePaise) / 100).toFixed(2)
+            : item.deliveryChargePaise != null ? (Number(item.deliveryChargePaise) / 100).toFixed(2)
+            : item.totalAmount != null ? item.totalAmount
+            : item.total != null ? item.total
+            : item.amount != null ? item.amount : null;
+        const created = item.createdAt || item.bookingTime || item.updatedAt || "";
+        const details = [
+            item.movieTitle,
+            item.cropName,
+            item.pickupLocation ? "From: " + item.pickupLocation : "",
+            item.dropLocation ? "To: " + item.dropLocation : "",
+            item.deliveryAddress ? "Delivery: " + item.deliveryAddress : "",
+            item.theatre,
+            Array.isArray(item.selectedSeats) && item.selectedSeats.length ? "Seats: " + item.selectedSeats.join(", ") : "",
+            Array.isArray(item.items) && item.items.length ? "Items: " + item.items.map(x => (x.productName || x.name || x.cropName || "Item") + " × " + (x.quantity || 1)).join(", ") : "",
+            item.vehicleType,
+            item.goodsType,
+            item.quantityKg != null ? "Quantity: " + item.quantityKg + " kg" : "",
+            item.distanceKm != null ? "Distance: " + item.distanceKm + " km" : ""
+        ].filter(Boolean).join(" · ");
+        return '<article class="order-card">' +
+            '<div class="order-top"><strong>' + escapeHtml(service + " · " + id) + '</strong><span class="status">' + escapeHtml(status) + '</span></div>' +
+            (details ? '<p style="color:#5c7085;font-size:13px;line-height:1.7;">' + escapeHtml(details) + '</p>' : '') +
+            (amount != null ? '<p style="margin-top:7px;">Amount: ₹' + escapeHtml(String(amount)) + '</p>' : '') +
+            (created ? '<p style="margin-top:5px;color:#718298;font-size:12px;">' + escapeHtml(formatDate(created)) + '</p>' : '') +
+            '</article>';
     }
 
 
@@ -2597,105 +2585,9 @@
      */
 
     async function loadWishlist() {
-
-        const container =
-            document.getElementById(
-                "wishlistContainer"
-            );
-
-        try {
-
-            const response =
-                await fetch(
-                    PRODUCT_API +
-                    "/api/customers/wishlist",
-                    {
-                        headers: authHeaders()
-                    }
-                );
-
-
-            if (!response.ok) {
-
-                throw new Error(
-                    "Unable to load wishlist."
-                );
-            }
-
-
-            const wishlist =
-                await response.json();
-
-
-            if (!wishlist ||
-                wishlist.length === 0) {
-
-                container.innerHTML = `
-                    <div class="empty">
-
-                        <h3>
-                            ❤️ Wishlist is empty
-                        </h3>
-
-                        <p style="margin-top:8px;">
-                            Save products you want to buy later.
-                        </p>
-
-                    </div>
-                `;
-
-                return;
-            }
-
-
-            container.innerHTML =
-                wishlist.map(item => {
-
-                    return `
-                        <div class="wishlist-card">
-
-                            <strong>
-                                ${escapeHtml(
-                                    item.productName ||
-                                    item.name ||
-                                    "Saved Product"
-                                )}
-                            </strong>
-
-                            <p style="margin-top:8px;">
-                                Product ID:
-                                ${escapeHtml(
-                                    String(
-                                        item.productId ||
-                                        ""
-                                    )
-                                )}
-                            </p>
-
-                        </div>
-                    `;
-
-                }).join("");
-
-
-        } catch (error) {
-
-            console.error(error);
-
-            container.innerHTML = `
-                <div class="empty">
-
-                    <h3>
-                        ❤️ Wishlist
-                    </h3>
-
-                    <p style="margin-top:8px;">
-                        Your wishlist section is ready.
-                    </p>
-
-                </div>
-            `;
-        }
+        const container = document.getElementById("wishlistContainer");
+        container.innerHTML = '<div class="loading">Opening your saved products...</div>';
+        window.location.href = "/customer-wishlist.html";
     }
 
 
@@ -2930,8 +2822,6 @@
             await loadAddresses();
 
             await loadOrders();
-
-            await loadWishlist();
 
         }
     );
