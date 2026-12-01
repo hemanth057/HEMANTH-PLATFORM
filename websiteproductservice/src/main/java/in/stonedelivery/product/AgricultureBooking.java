@@ -15,6 +15,7 @@ public class AgricultureBooking {
     private Long totalPaise;
     private String customerName;
     private String contact;
+    private String customerEmail;
     private String deliveryLocation;
     private String paymentStatus;
     private Instant createdAt;
@@ -28,6 +29,7 @@ public class AgricultureBooking {
     public Long getTotalPaise(){return totalPaise;} public void setTotalPaise(Long v){totalPaise=v;}
     public String getCustomerName(){return customerName;} public void setCustomerName(String v){customerName=v;}
     public String getContact(){return contact;} public void setContact(String v){contact=v;}
+    public String getCustomerEmail(){return customerEmail;} public void setCustomerEmail(String v){customerEmail=v;}
     public String getDeliveryLocation(){return deliveryLocation;} public void setDeliveryLocation(String v){deliveryLocation=v;}
     public String getPaymentStatus(){return paymentStatus;} public void setPaymentStatus(String v){paymentStatus=v;}
     public Instant getCreatedAt(){return createdAt;} public void setCreatedAt(Instant v){createdAt=v;}
