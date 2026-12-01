@@ -69,7 +69,7 @@
     const next=STATUS_NEXT[STATUS_NEXT.indexOf(status)+1];
     const canAdvance=assigned && !!next;
     const pickups = Array.isArray(order.sellerPickups) ? order.sellerPickups : [];
-    const pickupHtml = pickups.length ? '<div><b>Seller pickup stops</b>' + pickups.map(p => '<p>🏪 ' + esc(p.sellerName || 'Seller') + ' · ' + esc(p.pickupAddress || 'Pickup address pending') + (p.sellerPhone ? ' · ' + esc(p.sellerPhone) : '') + '</p><ul class="items">' + itemList(p.items) + '</ul></div>').join('') + '</div>' : '';
+    const pickupHtml = pickups.length ? '<div><b>Seller pickup stops</b>' + pickups.map(p => '<p>🏪 ' + esc(p.sellerName || 'Seller') + ' · ' + esc(p.pickupAddress || 'Pickup address pending') + (p.sellerPhone ? ' · ' + esc(p.sellerPhone) : '') + '</p><ul class="items">' + itemList(p.items) + '</ul>').join('') + '</div>' : '';
     return `<article class="delivery">
       <h3>Order ${esc(id)}</h3><span class="status">${esc(status)}</span>
       <p><b>Service:</b> ${esc(order.serviceType||'—')} &nbsp; <b>Created:</b> ${formatDate(order.createdAt)}</p>
@@ -99,11 +99,11 @@
     if(button.dataset.action==='accept'){
       if(!partnerId()){notify('Enter your delivery partner ID first.',true);return;}
       button.disabled=true;
-      try{await request(`/api/local-delivery/marketplace-orders/${encodeURIComponent(id)}/accept`,{method:'PUT',body:JSON.stringify({deliveryPartnerId:partnerId()})});notify('Delivery accepted.');await loadAvailable();}
+      try{await request(`/api/local-delivery/marketplace-orders/${encodeURIComponent(id)}/accept`,{method:'PUT',body:JSON.stringify({deliveryPartnerId:partnerId()})});notify('Delivery accepted.');await Promise.all([loadAvailable(),loadAssigned()]);}
       catch(e){notify(e.message,true);button.disabled=false;}
     }else if(button.dataset.action==='status'){
       button.disabled=true;
-      try{await request(`/api/local-delivery/marketplace-orders/${encodeURIComponent(id)}/status`,{method:'PUT',body:JSON.stringify({status:button.dataset.status,deliveryPartnerId:partnerId()})});notify('Delivery status updated.');await loadAvailable();}
+      try{await request(`/api/local-delivery/marketplace-orders/${encodeURIComponent(id)}/status`,{method:'PUT',body:JSON.stringify({status:button.dataset.status,deliveryPartnerId:partnerId()})});notify('Delivery status updated.');await Promise.all([loadAvailable(),loadAssigned()]);}
       catch(e){notify(e.message,true);button.disabled=false;}
     }
   }
