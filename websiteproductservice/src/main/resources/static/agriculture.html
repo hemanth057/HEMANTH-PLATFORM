@@ -347,6 +347,8 @@
         <a href="/customer-account.html">My Account</a>
         <a href="/customer-cart.html">Cart</a>
         <a href="/customer-wishlist.html">Wishlist</a>
+        <a href="/agriculture-orders.html">My Orders</a>
+        <a href="/seller-products.html">Sell Farm Produce</a>
     </nav>
 
 </header>
@@ -356,8 +358,7 @@
     <h1>🌾 Agriculture & Farm Produce</h1>
 
     <p>
-        Buy fresh farm produce, seeds, grains, agricultural supplies
-        and other farming products from sellers on the HEMANTH marketplace.
+        Buy farmer-listed paddy, groundnuts, vegetables and other farm produce in bulk. Demo prices are indicative; final rates depend on the farmer and market.
     </p>
 
 </section>
@@ -365,8 +366,9 @@
 <main class="container">
 
     <h2 class="section-title">
-        Agriculture Categories
+        Farmer Produce & Agriculture Categories
     </h2>
+    <p style="margin:-8px 0 18px;color:#657365;font-size:14px">Demo catalogue listings use indicative prices. Farmers can list their own harvest through “Sell Farm Produce”.</p>
 
     <div class="subcategory-grid">
 
@@ -449,7 +451,15 @@
 
             <option value="Seeds">Seeds</option>
             <option value="Grains">Grains</option>
+            <option value="Paddy">Paddy</option>
+            <option value="Oilseeds">Oilseeds</option>
+            <option value="Groundnuts">Groundnuts</option>
+            <option value="Cotton">Cotton</option>
             <option value="Vegetables">Vegetables</option>
+            <option value="Brinjal">Brinjal</option>
+            <option value="Onion">Onion</option>
+            <option value="Potato">Potato</option>
+            <option value="Tomato">Tomato</option>
             <option value="Fruits">Fruits</option>
             <option value="Pulses">Pulses</option>
             <option value="Fertilizers">Fertilizers</option>
@@ -689,11 +699,9 @@
                         !search ||
                         text.includes(search);
 
-                    const matchesSubcategory =
-                        !subcategory ||
-                        String(
-                            product.subcategory || ""
-                        ).toLowerCase() === subcategory;
+                    const categoryValues = [product.subcategory, product.productType, product.productCategory, product.categoryName]
+                        .filter(Boolean).map(value => String(value).trim().toLowerCase());
+                    const matchesSubcategory = !subcategory || categoryValues.includes(subcategory);
 
                     const price =
                         Number(

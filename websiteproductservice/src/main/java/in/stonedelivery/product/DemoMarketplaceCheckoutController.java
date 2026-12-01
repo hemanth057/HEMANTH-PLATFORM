@@ -96,7 +96,7 @@ public class DemoMarketplaceCheckoutController {
             return error(HttpStatus.BAD_REQUEST, "Select one service category to check out.");
         }
         String selectedType = request.getServiceType().trim().toUpperCase(Locale.ROOT);
-        if (!List.of("GROCERY", "FASHION", "ELECTRONICS", "HOME_LIVING").contains(selectedType)) {
+        if (!List.of("GROCERY", "FASHION", "ELECTRONICS", "HOME_LIVING", "AGRICULTURE").contains(selectedType)) {
             return error(HttpStatus.BAD_REQUEST, "Invalid service category.");
         }
 
@@ -190,6 +190,7 @@ public class DemoMarketplaceCheckoutController {
         if (category == null) return null;
         String c = category.toLowerCase(Locale.ROOT);
         if (c.contains("grocery") || c.contains("daily need")) return "GROCERY";
+        if (c.contains("agriculture") || c.contains("farm produce") || c.contains("farmer")) return "AGRICULTURE";
         if (c.contains("fashion") || c.contains("clothing") || c.contains("apparel")) return "FASHION";
         if (c.contains("electronic")) return "ELECTRONICS";
         if (c.contains("home") || c.contains("living") || c.contains("furniture")) return "HOME_LIVING";
@@ -202,6 +203,7 @@ public class DemoMarketplaceCheckoutController {
             case "FASHION": return "Fashion";
             case "ELECTRONICS": return "Electronics";
             case "HOME_LIVING": return "Home Living";
+            case "AGRICULTURE": return "Agriculture & Farm Produce";
             default: return type;
         }
     }
