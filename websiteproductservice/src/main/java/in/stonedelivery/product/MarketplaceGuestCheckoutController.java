@@ -29,13 +29,16 @@ public class MarketplaceGuestCheckoutController {
 
     private final ProductRepository productRepository;
     private final MongoTemplate mongoTemplate;
+    private final MarketplaceSellerFulfilmentService sellerFulfilmentService;
 
     public MarketplaceGuestCheckoutController(
             ProductRepository productRepository,
-            MongoTemplate mongoTemplate) {
+            MongoTemplate mongoTemplate,
+            MarketplaceSellerFulfilmentService sellerFulfilmentService) {
 
         this.productRepository = productRepository;
         this.mongoTemplate = mongoTemplate;
+        this.sellerFulfilmentService = sellerFulfilmentService;
     }
 
     /*
@@ -368,7 +371,15 @@ public class MarketplaceGuestCheckoutController {
         delivery.setPickupAddress("Marketplace seller pickup location");
         delivery.setDeliveryAddress(order.getAddress());
         delivery.setItems(deliveryItems);
-        delivery.setStatus("REQUESTED");
+        List<String> productIds = new ArrayList<>();
+        if (order.getItems() != null) {
+            for (MarketplaceGuestOrder.Item item : order.getItems()) {
+                if (item != null && !blank(item.getProductId())) {
+                    productIds.add(item.getProductId());
+                }
+            }
+        }
+        sellerFulfilmentService.attachSellerPickups(delivery, productIds);
         delivery.setCreatedAt(order.getCreatedAt() == null ? Instant.now() : order.getCreatedAt());
         delivery.setUpdatedAt(Instant.now());
 
