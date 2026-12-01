@@ -76,7 +76,7 @@ public class MarketplaceDeliveryOrderController {
                     : order.getPickupAddress().split(",", 2)[0].trim();
             Seller restaurantSeller = blank(merchantName)
                     ? null
-                    : sellerRepository.findByBusinessNameIgnoreCase(merchantName);
+                    : sellerRepository.findFirstByBusinessNameIgnoreCase(merchantName);
             if (restaurantSeller == null && !blank(merchantName)) {
                 restaurantSeller = sellerRepository.findFirstByNameIgnoreCase(merchantName);
             }
