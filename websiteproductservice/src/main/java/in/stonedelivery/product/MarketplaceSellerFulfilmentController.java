@@ -78,8 +78,9 @@ public class MarketplaceSellerFulfilmentController {
         }
 
         String nextStatus = body == null ? null : body.get("status");
-        if (!List.of("ACCEPTED_BY_SELLER", "PREPARING", "READY_FOR_PICKUP")
-                .contains(nextStatus)) {
+        if (!StringUtils.hasText(nextStatus)
+                || !List.of("ACCEPTED_BY_SELLER", "PREPARING", "READY_FOR_PICKUP")
+                        .contains(nextStatus)) {
             return ResponseEntity.badRequest()
                     .body(Map.of("message", "Unsupported seller order status."));
         }
