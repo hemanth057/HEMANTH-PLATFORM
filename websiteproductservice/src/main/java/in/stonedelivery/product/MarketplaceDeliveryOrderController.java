@@ -66,17 +66,14 @@ public class MarketplaceDeliveryOrderController {
                 partnerId);
     }
 
-    @GetMapping("/customer/{customerId}")
-    public ResponseEntity<?> customerHistory(
-            @PathVariable String customerId,
-            Authentication authentication) {
-        if (!isCustomer(authentication)
-                || !authentication.getName().trim().equalsIgnoreCase(customerId)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN)
-                    .body(Map.of("message", "You can view only your own delivery history."));
+    @GetMapping("/customer/my")
+    public ResponseEntity<?> myCustomerHistory(Authentication authentication) {
+        if (!isCustomer(authentication)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Please log in to view your delivery history."));
         }
-        return ResponseEntity.ok(
-                repository.findByCustomerIdOrderByCreatedAtDesc(customerId));
+        return ResponseEntity.ok(repository.findByCustomerIdOrderByCreatedAtDesc(
+                authentication.getName().trim()));
     }
 
     private boolean isCustomer(Authentication authentication) {
