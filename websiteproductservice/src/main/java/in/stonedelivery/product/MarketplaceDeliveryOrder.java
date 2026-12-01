@@ -28,6 +28,9 @@ public class MarketplaceDeliveryOrder {
 
     private String status = "REQUESTED";
 
+    // Per-seller preparation checkpoints for marketplace orders.
+    private List<SellerPickup> sellerPickups = new ArrayList<>();
+
     private String deliveryPartnerId;
     private String deliveryPartnerName;
 
@@ -53,6 +56,42 @@ public class MarketplaceDeliveryOrder {
     private Instant updatedAt;
 
     public MarketplaceDeliveryOrder() {
+    }
+
+    public List<SellerPickup> getSellerPickups() {
+        return sellerPickups;
+    }
+
+    public void setSellerPickups(List<SellerPickup> sellerPickups) {
+        this.sellerPickups = sellerPickups == null ? new ArrayList<>() : sellerPickups;
+    }
+
+    public static class SellerPickup {
+        private String sellerId;
+        private String sellerName;
+        private String sellerPhone;
+        private String pickupAddress;
+        private String status = "AWAITING_SELLER";
+        private List<Item> items = new ArrayList<>();
+        private Instant updatedAt;
+
+        public SellerPickup() {
+        }
+
+        public String getSellerId() { return sellerId; }
+        public void setSellerId(String sellerId) { this.sellerId = sellerId; }
+        public String getSellerName() { return sellerName; }
+        public void setSellerName(String sellerName) { this.sellerName = sellerName; }
+        public String getSellerPhone() { return sellerPhone; }
+        public void setSellerPhone(String sellerPhone) { this.sellerPhone = sellerPhone; }
+        public String getPickupAddress() { return pickupAddress; }
+        public void setPickupAddress(String pickupAddress) { this.pickupAddress = pickupAddress; }
+        public String getStatus() { return status; }
+        public void setStatus(String status) { this.status = status; }
+        public List<Item> getItems() { return items; }
+        public void setItems(List<Item> items) { this.items = items == null ? new ArrayList<>() : items; }
+        public Instant getUpdatedAt() { return updatedAt; }
+        public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
     }
 
     public static class Item {
