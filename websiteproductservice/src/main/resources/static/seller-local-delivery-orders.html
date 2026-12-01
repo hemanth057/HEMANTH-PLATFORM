@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEMANTH Seller Orders</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#172033;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}.top{background:#10233d;color:#fff;padding:16px 22px}
+.top-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+a{color:inherit}.wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+.hero,.panel,.order{background:#fff;border:1px solid #e1e7ef;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #1720330a}
+.hero{background:linear-gradient(125deg,#122b49,#245078);color:#fff}.hero h1{margin:0 0 8px}.muted{color:#748196;font-size:13px;line-height:1.5}.hero .muted{color:#d6e3f2}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{border:0;border-radius:8px;padding:11px 15px;background:#1769aa;color:#fff;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#e9eef5;color:#1d344e}
+.order{padding:18px}.order-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.order h3{margin:0 0 8px;font-size:17px}.pill{padding:6px 10px;border-radius:20px;background:#fff3d5;color:#805400;font-size:11px;font-weight:800}
+.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.detail{padding:12px;background:#f7f9fc;border-radius:9px;overflow-wrap:anywhere}.detail b{display:block;font-size:11px;color:#65758b;margin-bottom:5px}
+.items{margin:8px 0 0;padding-left:20px;line-height:1.7}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.notice{display:none;padding:12px;border-radius:9px;margin:12px 0}.notice.error{display:block;background:#fff0ef;color:#9b2820}.notice.ok{display:block;background:#e9f8ef;color:#17633d}
+.empty{padding:28px;text-align:center;color:#748196;background:#f8fafc;border-radius:10px}
+@media(max-width:560px){.hero,.panel{padding:16px}.wrap{margin:16px auto}.order{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><strong>HEMANTH · SELLER CENTRE</strong><nav><a href="/seller-products.html">Products</a> &nbsp; · &nbsp; <a href="/marketplace.html">Marketplace</a></nav></div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Seller orders & fulfilment</h1>
+    <p class="muted">Confirm each order, prepare the items, then mark them ready for pickup. Delivery agents will only see marketplace orders after every seller in that customer order is ready.</p>
+  </section>
+  <section class="panel">
+    <div class="toolbar"><div style="flex:1"><h2 style="margin:0 0 5px">Orders assigned to your store</h2><div id="sellerIdentity" class="muted">Checking seller account…</div></div><button id="refresh">Refresh orders</button></div>
+    <div id="notice" class="notice"></div>
+  </section>
+  <section id="orders"><div class="empty">Loading your orders…</div></section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const token = () => (localStorage.getItem('accessToken') || localStorage.getItem('jwtToken') || localStorage.getItem('authToken') || sessionStorage.getItem('accessToken') || sessionStorage.getItem('jwtToken') || sessionStorage.getItem('authToken') || '').replace(/^Bearer\s+/i,'');
+  const headers = () => { const h={'Accept':'application/json','Content-Type':'application/json'}; if(token()) h.Authorization='Bearer '+token(); return h; };
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function notify(message,error=false){const el=$('notice');el.textContent=message;el.className='notice '+(error?'error':'ok');}
+  async function api(path,options={}){
+    const r=await fetch(path,{...options,headers:{...headers(),...(options.headers||{})}});
+    const text=await r.text();let data={};try{data=text?JSON.parse(text):{}}catch{data={message:text};}
+    if(!r.ok)throw new Error(data.message||data.error||('Request failed ('+r.status+')'));
+    return data;
+  }
+  function nextAction(status){
+    if(status==='AWAITING_SELLER')return ['ACCEPTED_BY_SELLER','Accept order'];
+    if(status==='ACCEPTED_BY_SELLER')return ['PREPARING','Start preparing'];
+    if(status==='PREPARING')return ['READY_FOR_PICKUP','Ready for pickup'];
+    return null;
+  }
+  function card(o){
+    const status=String(o.sellerStatus||'AWAITING_SELLER').toUpperCase();
+    const action=nextAction(status);
+    const items=Array.isArray(o.items)?o.items:[];
+    return '<article class="order"><div class="order-head"><div><h3>Order '+esc(o.orderId)+' · '+esc(o.serviceType||'Marketplace')+'</h3><span class="pill">'+esc(status.replaceAll('_',' '))+'</span></div><span class="muted">'+esc(o.createdAt?new Date(o.createdAt).toLocaleString():'')+'</span></div>'+
+      '<div class="details"><div class="detail"><b>CUSTOMER</b>'+esc(o.customerName||'—')+'<br>'+esc(o.customerPhone||'')+'</div>'+
+      '<div class="detail"><b>CUSTOMER DELIVERY ADDRESS</b>'+esc(o.deliveryAddress||'Address unavailable')+'</div>'+
+      '<div class="detail"><b>YOUR PICKUP ADDRESS</b>'+esc(o.pickupAddress||'Add your store address in Seller Account')+'<br>'+esc(o.sellerPhone||'')+'</div></div>'+
+      '<div style="margin-top:12px"><b>Your items in this order</b><ul class="items">'+(items.length?items.map(i=>'<li>'+esc(i.name)+' × '+esc(i.quantity)+'</li>').join(''):'<li>Item details unavailable</li>')+'</ul></div>'+
+      '<div class="actions">'+(action?'<button data-order="'+esc(o.orderId)+'" data-status="'+action[0]+'">'+action[1]+'</button>':'<span class="muted">Your items are ready. The delivery request is released when all sellers are ready.</span>')+'</div></article>';
+  }
+  async function load(){
+    $('orders').innerHTML='<div class="empty">Loading your seller orders…</div>';
+    try{
+      const [profile,orders]=await Promise.all([
+        api('/api/sellers/me'),
+        api('/api/local-delivery/seller-orders/my')
+      ]);
+      $('sellerIdentity').textContent='Signed in as '+(profile.name||profile.email||'seller')+' · '+(profile.email||'');
+      $('orders').innerHTML=Array.isArray(orders)&&orders.length?orders.map(card).join(''):'<div class="empty">No marketplace orders are waiting for your store yet.</div>';
+    }catch(e){
+      $('sellerIdentity').textContent='Seller account could not be verified.';
+      $('orders').innerHTML='<div class="empty">'+esc(e.message)+'</div>';
+      notify(e.message,true);
+    }
+  }
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-order]');
+    if(!b)return;
+    b.disabled=true;
+    try{
+      const result=await api('/api/local-delivery/seller-orders/'+encodeURIComponent(b.dataset.order)+'/status',{
+        method:'PUT',body:JSON.stringify({status:b.dataset.status})
+      });
+      notify(result.message||'Seller order updated.');
+      await load();
+    }catch(err){notify(err.message,true);b.disabled=false;}
+  });
+  $('refresh').addEventListener('click',load);
+  load();
+})();
+</script>
+</body>
+</html>
