@@ -41,7 +41,7 @@ button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#e9eef5;col
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const token = () => (localStorage.getItem('accessToken') || localStorage.getItem('jwtToken') || localStorage.getItem('authToken') || sessionStorage.getItem('accessToken') || sessionStorage.getItem('jwtToken') || sessionStorage.getItem('authToken') || '').replace(/^Bearer\s+/i,'');
+  const token = () => (localStorage.getItem('token') || localStorage.getItem('jwt') || localStorage.getItem('accessToken') || localStorage.getItem('jwtToken') || localStorage.getItem('authToken') || sessionStorage.getItem('token') || sessionStorage.getItem('jwt') || sessionStorage.getItem('accessToken') || sessionStorage.getItem('jwtToken') || sessionStorage.getItem('authToken') || '').replace(/^Bearer\s+/i,'');
   const headers = () => { const h={'Accept':'application/json','Content-Type':'application/json'}; if(token()) h.Authorization='Bearer '+token(); return h; };
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function notify(message,error=false){const el=$('notice');el.textContent=message;el.className='notice '+(error?'error':'ok');}
