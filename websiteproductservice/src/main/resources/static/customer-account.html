@@ -2486,55 +2486,45 @@
 
     async function loadOrders() {
         const container = document.getElementById("ordersContainer");
-        const token = getToken();
-        const headers = authHeaders();
-        const customerId = await resolveCustomerId();
-        const jobs = [
-            fetchJson("Marketplace", PRODUCT_API + "/api/marketplace/orders/my", headers),
-            fetchJson("Grocery", PRODUCT_API + "/api/grocery/orders", headers),
-            fetchJson("Movie", PRODUCT_API + "/api/movie-bookings/my", headers),
-            customerId ? fetchJson("Local delivery", PRODUCT_API + "/api/local-delivery/marketplace-orders/customer/" + encodeURIComponent(customerId), headers) : Promise.resolve({label:"Local delivery",items:[],unavailable:true}),
-            customerId ? fetchJson("Goods transport", PRODUCT_API + "/api/goods-transport/bookings/customer/" + encodeURIComponent(customerId), headers) : Promise.resolve({label:"Goods transport",items:[],unavailable:true}),
-            fetchJson("Delivery bookings", PRODUCT_API + "/api/delivery/bookings/customer/" + encodeURIComponent(customerId || ""), headers),
-            fetchJson("Agriculture", PRODUCT_API + "/api/agriculture/bookings", headers).then(result => ({
-                ...result,
-                items: result.items.filter(item => {
-                    const email = (item.customerEmail || item.email || "").toLowerCase();
-                    return !email || email === (window.hemanthCustomerEmail || "").toLowerCase();
-                })
-            }))
-        ];
-
-        container.innerHTML = '<div class="loading">Loading orders and bookings from all HEMANTH services...</div>';
-        const results = await Promise.all(jobs);
-        const cards = [];
-        results.forEach(result => {
-            (Array.isArray(result.items) ? result.items : []).forEach(item => {
-                cards.push(renderOrderCard(result.label, item));
-            });
-        });
-        if (!cards.length) {
-            const unavailable = results.filter(result => result.unavailable || result.error);
-            container.innerHTML = '<div class="empty"><h3>📦 No orders or bookings found</h3><p style="margin-top:8px;">Your shopping orders, grocery purchases, movie tickets and service bookings will appear here.</p>' +
-                (unavailable.length ? '<p style="margin-top:8px;">Some services could not be reached: ' + escapeHtml(unavailable.map(x => x.label).join(", ")) + '.</p>' : '') +
-                '</div>';
-            return;
-        }
-        container.innerHTML = cards.join("") +
-            '<p class="section-subtitle" style="margin-top:16px;">This view combines available records from the separate HEMANTH service modules. A service is listed only when its endpoint returns a record.</p>';
-    }
-
-    async function resolveCustomerId() {
-        const response = await fetch(PRODUCT_API + "/api/customers/me", { headers: authHeaders() });
-        if (!response.ok) return getToken() ? (localStorage.getItem("hemanth_email") || sessionStorage.getItem("hemanth_email") || "") : "";
-        const customer = await response.json();
-        window.hemanthCustomerEmail = customer.email || "";
-        return customer.email || "";
-    }
-
-    async function fetchJson(label, url, headers) {
+        container.innerHTML = '<div class="loading">Loading your orders and bookings...</div>';
         try {
-            const response = await fetch(url, { headers });
+            const customerEmail = await resolveCustomerEmail();
+            const results = await Promise.all([
+                fetchJson("Marketplace", PRODUCT_API + "/api/marketplace/orders/my"),
+                fetchJson("Grocery", PRODUCT_API + "/api/grocery/orders"),
+                fetchJson("Movie tickets", PRODUCT_API + "/api/movie-bookings/my"),
+                fetchJson("Local delivery", PRODUCT_API + "/api/local-delivery/marketplace-orders/customer/" + encodeURIComponent(customerEmail)),
+                fetchJson("Goods transport", PRODUCT_API + "/api/goods-transport/bookings/customer/" + encodeURIComponent(customerEmail)),
+                fetchJson("Delivery bookings", PRODUCT_API + "/api/delivery/bookings/customer/" + encodeURIComponent(customerEmail)),
+                fetchJson("Agriculture", PRODUCT_API + "/api/agriculture/my-bookings")
+            ]);
+            const cards = [];
+            results.forEach(result => (result.items || []).forEach(item => cards.push(renderOrderCard(result.label, item))));
+            if (!cards.length) {
+                const unavailable = results.filter(result => result.unavailable).map(result => result.label);
+                container.innerHTML = '<div class="empty"><h3>📦 No orders or bookings yet</h3><p style="margin-top:8px;">Marketplace purchases, grocery orders, movie tickets and service bookings will appear here.</p>' +
+                    (unavailable.length ? '<p style="margin-top:8px;">Temporarily unavailable: ' + escapeHtml(unavailable.join(", ")) + '.</p>' : '') +
+                    '</div>';
+                return;
+            }
+            container.innerHTML = cards.join("") +
+                '<p class="section-subtitle" style="margin-top:16px;">Combined history from HEMANTH shopping and booking services.</p>';
+        } catch (error) {
+            console.error("Unable to load combined order history", error);
+            container.innerHTML = '<div class="empty">Unable to load your order history right now. Please refresh and try again.</div>';
+        }
+    }
+
+    async function resolveCustomerEmail() {
+        const response = await fetch(PRODUCT_API + "/api/customers/me", { headers: authHeaders() });
+        if (!response.ok) throw new Error("Unable to verify your customer account.");
+        const customer = await response.json();
+        return String(customer.email || "").trim().toLowerCase();
+    }
+
+    async function fetchJson(label, url) {
+        try {
+            const response = await fetch(url, { headers: authHeaders() });
             if (!response.ok) return { label, items: [], unavailable: true, status: response.status };
             const data = await response.json();
             return { label, items: Array.isArray(data) ? data : (data ? [data] : []) };
@@ -2545,27 +2535,24 @@
     }
 
     function renderOrderCard(service, item) {
-        const id = item.orderNumber || item.bookingNumber || item.orderId || item.id || item.bookingReference || "—";
+        const id = item.orderNumber || item.bookingNumber || item.orderId || item.id || "—";
         const status = item.orderStatus || item.bookingStatus || item.status || item.paymentStatus || "RECORDED";
         const amount = item.totalPaise != null ? (Number(item.totalPaise) / 100).toFixed(2)
             : item.totalAmountPaise != null ? (Number(item.totalAmountPaise) / 100).toFixed(2)
             : item.estimatedFarePaise != null ? (Number(item.estimatedFarePaise) / 100).toFixed(2)
             : item.deliveryChargePaise != null ? (Number(item.deliveryChargePaise) / 100).toFixed(2)
             : item.totalAmount != null ? item.totalAmount
-            : item.total != null ? item.total
-            : item.amount != null ? item.amount : null;
+            : item.total != null ? item.total : item.amount != null ? item.amount : null;
         const created = item.createdAt || item.bookingTime || item.updatedAt || "";
         const details = [
-            item.movieTitle,
-            item.cropName,
+            item.movieTitle, item.cropName,
             item.pickupLocation ? "From: " + item.pickupLocation : "",
             item.dropLocation ? "To: " + item.dropLocation : "",
             item.deliveryAddress ? "Delivery: " + item.deliveryAddress : "",
             item.theatre,
             Array.isArray(item.selectedSeats) && item.selectedSeats.length ? "Seats: " + item.selectedSeats.join(", ") : "",
-            Array.isArray(item.items) && item.items.length ? "Items: " + item.items.map(x => (x.productName || x.name || x.cropName || "Item") + " × " + (x.quantity || 1)).join(", ") : "",
-            item.vehicleType,
-            item.goodsType,
+            Array.isArray(item.items) && item.items.length ? "Items: " + item.items.map(x => (x.productName || x.name || "Item") + " × " + (x.quantity || 1)).join(", ") : "",
+            item.vehicleType, item.goodsType,
             item.quantityKg != null ? "Quantity: " + item.quantityKg + " kg" : "",
             item.distanceKm != null ? "Distance: " + item.distanceKm + " km" : ""
         ].filter(Boolean).join(" · ");
