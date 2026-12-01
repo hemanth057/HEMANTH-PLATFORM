@@ -50,7 +50,7 @@
   const STATUS_NEXT = ['PICKED_UP','OUT_FOR_DELIVERY','DELIVERED'];
   const apiBase = () => $('apiBase').value.trim().replace(/\/$/, '') || window.location.origin;
   const partnerId = () => $('partnerId').value.trim();
-  const token = () => ($('token').value.trim() || localStorage.getItem('accessToken') || localStorage.getItem('jwtToken') || localStorage.getItem('authToken') || sessionStorage.getItem('accessToken') || sessionStorage.getItem('jwtToken') || sessionStorage.getItem('authToken') || '').replace(/^Bearer\s+/i, '');
+  const token = () => ($('token').value.trim() || localStorage.getItem('token') || localStorage.getItem('jwt') || localStorage.getItem('accessToken') || localStorage.getItem('jwtToken') || localStorage.getItem('authToken') || sessionStorage.getItem('token') || sessionStorage.getItem('jwt') || sessionStorage.getItem('accessToken') || sessionStorage.getItem('jwtToken') || sessionStorage.getItem('authToken') || '').replace(/^Bearer\s+/i, '');
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   function notify(message, error=false){const el=$('notice');el.textContent=message;el.className='notice '+(error?'error':'ok');el.style.display='block';}
   function headers(){const h={'Content-Type':'application/json'};if(token())h.Authorization='Bearer '+token();return h;}
