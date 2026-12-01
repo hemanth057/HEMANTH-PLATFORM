@@ -1,6 +1,8 @@
 package in.stonedelivery.product;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -21,12 +23,15 @@ public class MarketplaceDeliveryOrderController {
 
     private final MarketplaceDeliveryOrderRepository repository;
     private final MongoTemplate mongoTemplate;
+    private final SellerRepository sellerRepository;
 
     public MarketplaceDeliveryOrderController(
             MarketplaceDeliveryOrderRepository repository,
-            MongoTemplate mongoTemplate) {
+            MongoTemplate mongoTemplate,
+            SellerRepository sellerRepository) {
         this.repository = repository;
         this.mongoTemplate = mongoTemplate;
+        this.sellerRepository = sellerRepository;
     }
 
     @PostMapping
@@ -62,6 +67,40 @@ public class MarketplaceDeliveryOrderController {
 
         order.setId(null);
         order.setStatus("REQUESTED");
+
+        // Restaurant demo orders are linked to a seller account when the
+        // restaurant name matches a registered HEMANTH seller/business.
+        if ("RESTAURANT".equals(order.getServiceType())) {
+            String merchantName = order.getPickupAddress() == null
+                    ? ""
+                    : order.getPickupAddress().split(",", 2)[0].trim();
+            Seller restaurantSeller = blank(merchantName)
+                    ? null
+                    : sellerRepository.findByBusinessNameIgnoreCase(merchantName);
+            if (restaurantSeller == null && !blank(merchantName)) {
+                restaurantSeller = sellerRepository.findFirstByNameIgnoreCase(merchantName);
+            }
+            if (restaurantSeller != null && restaurantSeller.isActive()) {
+                MarketplaceDeliveryOrder.SellerPickup pickup =
+                        new MarketplaceDeliveryOrder.SellerPickup();
+                pickup.setSellerId(restaurantSeller.getId());
+                pickup.setSellerName(blank(restaurantSeller.getBusinessName())
+                        ? restaurantSeller.getName()
+                        : restaurantSeller.getBusinessName());
+                pickup.setSellerPhone(restaurantSeller.getMobile());
+                pickup.setPickupAddress(blank(restaurantSeller.getAddress())
+                        ? order.getPickupAddress()
+                        : restaurantSeller.getAddress());
+                pickup.setStatus("AWAITING_SELLER");
+                pickup.setItems(order.getItems() == null
+                        ? new ArrayList<>()
+                        : new ArrayList<>(order.getItems()));
+                pickup.setUpdatedAt(Instant.now());
+                order.setSellerPickups(List.of(pickup));
+                order.setStatus("AWAITING_SELLER");
+            }
+        }
+
         order.setCreatedAt(Instant.now());
         order.setUpdatedAt(Instant.now());
 
