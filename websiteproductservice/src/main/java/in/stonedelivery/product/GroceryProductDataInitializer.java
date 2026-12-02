@@ -861,7 +861,7 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
             for (int i = 0; i < perCityLimit; i++) {
 
                 Item item = ITEMS.get(i);
-                String sku = citySkus.get(i);
+                String sku = retainedSkus.get(i);
 
                 if (existingSkus.contains(sku)) {
                     continue;
@@ -931,7 +931,7 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
 
         System.out.println(
             "Configured catalogue size: "
-            + (CITIES.size() * ITEMS.size())
+            + (CITIES.size() * perCityLimit)
         );
     }
 }
