@@ -149,85 +149,92 @@ public class CartController {
         }
 
         String marker = "GUEST_CART_MERGE:" + request.getMergeRequestId().trim();
-        Cart cart = getOrCreateCart(customerEmail);
-        if (cart.getAppliedCartMerges() != null
-                && cart.getAppliedCartMerges().contains(marker)) {
-            return ResponseEntity.ok(cart);
-        }
-
-        Map<String, Integer> guestQuantities = new java.util.LinkedHashMap<>();
-        for (MergeCartItem requested : request.getItems()) {
-            if (requested == null || requested.getProductId() == null
-                    || requested.getProductId().trim().isEmpty()
-                    || requested.getQuantity() <= 0 || requested.getQuantity() > 20) {
-                return ResponseEntity.badRequest().body(
-                        Map.of("message", "Each guest item needs a product ID and quantity from 1 to 20."));
-            }
-            String id = requested.getProductId().trim();
-            guestQuantities.merge(id, requested.getQuantity(), Integer::sum);
-            if (guestQuantities.get(id) > 20) {
-                return ResponseEntity.badRequest().body(
-                        Map.of("message", "Guest quantity for a product cannot exceed 20."));
-            }
-        }
-
-        Map<String, Product> products = new java.util.LinkedHashMap<>();
-        Map<String, Integer> mergedQuantities = new java.util.LinkedHashMap<>();
-        for (Map.Entry<String, Integer> entry : guestQuantities.entrySet()) {
-            Product product = productRepository.findById(entry.getKey()).orElse(null);
-            if (product == null || !product.isActive()) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-                        Map.of("message", "A product in your guest cart is unavailable."));
+        // Serialize concurrent merge attempts per authenticated cart.
+        synchronized (("cart-merge:" + customerEmail).intern()) {
+            Cart cart = getOrCreateCart(customerEmail);
+            if (cart.getAppliedCartMerges() != null
+                    && cart.getAppliedCartMerges().contains(marker)) {
+                return ResponseEntity.ok(cart);
             }
 
-            Cart.CartItem existing = null;
-            for (Cart.CartItem item : cart.getItems()) {
-                if ("PRODUCT".equalsIgnoreCase(item.getItemType())
-                        && entry.getKey().equals(item.getProductId())) {
-                    existing = item;
-                    break;
+            Map<String, Integer> guestQuantities = new java.util.LinkedHashMap<>();
+            for (MergeCartItem requested : request.getItems()) {
+                if (requested == null || requested.getProductId() == null
+                        || requested.getProductId().trim().isEmpty()
+                        || requested.getQuantity() <= 0 || requested.getQuantity() > 20) {
+                    return ResponseEntity.badRequest().body(
+                            Map.of("message", "Each guest item needs a product ID and quantity from 1 to 20."));
+                }
+                String id = requested.getProductId().trim();
+                guestQuantities.merge(id, requested.getQuantity(), Integer::sum);
+                if (guestQuantities.get(id) > 20) {
+                    return ResponseEntity.badRequest().body(
+                            Map.of("message", "Guest quantity for a product cannot exceed 20."));
                 }
             }
-            int quantity = entry.getValue() + (existing == null ? 0 : existing.getQuantity());
-            if (quantity <= 0 || quantity > product.getStock()) {
-                return ResponseEntity.status(HttpStatus.CONFLICT).body(
-                        Map.of("message", "Merged quantity exceeds available stock for " + product.getName() + ".",
-                                "availableStock", product.getStock(),
-                                "requestedQuantity", quantity));
-            }
-            products.put(entry.getKey(), product);
-            mergedQuantities.put(entry.getKey(), quantity);
-        }
 
-        for (Map.Entry<String, Integer> entry : mergedQuantities.entrySet()) {
-            Product product = products.get(entry.getKey());
-            Cart.CartItem target = null;
-            for (Cart.CartItem item : cart.getItems()) {
-                if ("PRODUCT".equalsIgnoreCase(item.getItemType())
-                        && entry.getKey().equals(item.getProductId())) {
-                    target = item;
-                    break;
+            Map<String, Product> products = new java.util.LinkedHashMap<>();
+            Map<String, Integer> mergedQuantities = new java.util.LinkedHashMap<>();
+            for (Map.Entry<String, Integer> entry : guestQuantities.entrySet()) {
+                Product product = productRepository.findById(entry.getKey()).orElse(null);
+                if (product == null || !product.isActive()) {
+                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
+                            Map.of("message", "A product in your guest cart is unavailable."));
                 }
-            }
-            if (target == null) {
-                target = new Cart.CartItem();
-                target.setItemType("PRODUCT");
-                target.setProductId(product.getId());
-                cart.getItems().add(target);
-            }
-            target.setProductName(product.getName());
-            target.setPricePaise(product.getPricePaise());
-            target.setQuantity(entry.getValue());
-            target.setImageUrl(product.getImages() != null && !product.getImages().isEmpty()
-                    ? product.getImages().get(0) : null);
-        }
 
-        if (cart.getAppliedCartMerges() == null) {
-            cart.setAppliedCartMerges(new ArrayList<>());
+                Cart.CartItem existing = null;
+                for (Cart.CartItem item : cart.getItems()) {
+                    if ("PRODUCT".equalsIgnoreCase(item.getItemType())
+                            && entry.getKey().equals(item.getProductId())) {
+                        existing = item;
+                        break;
+                    }
+                }
+                int quantity = entry.getValue() + (existing == null ? 0 : existing.getQuantity());
+                if (quantity <= 0 || quantity > product.getStock()) {
+                    return ResponseEntity.status(HttpStatus.CONFLICT).body(
+                            Map.of("message", "Merged quantity exceeds available stock for " + product.getName() + ".",
+                                    "availableStock", product.getStock(),
+                                    "requestedQuantity", quantity));
+                }
+                products.put(entry.getKey(), product);
+                mergedQuantities.put(entry.getKey(), quantity);
+            }
+
+            // Build and persist a complete replacement only after every product validates.
+            java.util.List<Cart.CartItem> mergedItems = new ArrayList<>(
+                    cart.getItems() == null ? java.util.List.of() : cart.getItems());
+            for (Map.Entry<String, Integer> entry : mergedQuantities.entrySet()) {
+                Product product = products.get(entry.getKey());
+                Cart.CartItem target = null;
+                for (Cart.CartItem item : mergedItems) {
+                    if ("PRODUCT".equalsIgnoreCase(item.getItemType())
+                            && entry.getKey().equals(item.getProductId())) {
+                        target = item;
+                        break;
+                    }
+                }
+                if (target == null) {
+                    target = new Cart.CartItem();
+                    target.setItemType("PRODUCT");
+                    target.setProductId(product.getId());
+                    mergedItems.add(target);
+                }
+                target.setProductName(product.getName());
+                target.setPricePaise(product.getPricePaise());
+                target.setQuantity(entry.getValue());
+                target.setImageUrl(product.getImages() != null && !product.getImages().isEmpty()
+                        ? product.getImages().get(0) : null);
+            }
+
+            cart.setItems(mergedItems);
+            if (cart.getAppliedCartMerges() == null) {
+                cart.setAppliedCartMerges(new ArrayList<>());
+            }
+            cart.getAppliedCartMerges().add(marker);
+            calculateTotal(cart);
+            return ResponseEntity.ok(cartRepository.save(cart));
         }
-        cart.getAppliedCartMerges().add(marker);
-        calculateTotal(cart);
-        return ResponseEntity.ok(cartRepository.save(cart));
     }
 
     public static class MergeCartRequest {
