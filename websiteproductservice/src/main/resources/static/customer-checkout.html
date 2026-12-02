@@ -1264,42 +1264,29 @@ function selectCheckoutService(serviceType) {
 
 async function loadCheckout() {
 
-    const guestBuyNow = readGuestArray(GUEST_BUY_NOW_KEY);
-
-    const guestCart = readGuestArray(GUEST_CART_KEY);
-
-
-
-    const guestSource =
-
-        localStorage.getItem(GUEST_CHECKOUT_SOURCE_KEY);
-
-
-
-    const guestCheckoutRequested =
-
-        isBuyNowCheckout()
-
-        || guestBuyNow.length > 0
-
-        || guestCart.length > 0
-
-        || guestSource === "BUY_NOW";
-
-
-
-    if (guestCheckoutRequested) {
-
-        loadGuestCheckout();
-
+    // Guest checkout remains available for visitors without a login.
+    // A signed-in customer first merges the local cart, then checks out
+    // through the existing authenticated, category-aware cart flow.
+    if (getToken()) {
+        localStorage.removeItem(GUEST_CHECKOUT_SOURCE_KEY);
+        await loadGroceryCheckout();
         return;
-
     }
 
+    const guestBuyNow = readGuestArray(GUEST_BUY_NOW_KEY);
+    const guestCart = readGuestArray(GUEST_CART_KEY);
+    const guestSource = localStorage.getItem(GUEST_CHECKOUT_SOURCE_KEY);
+    const guestCheckoutRequested = isBuyNowCheckout()
+        || guestBuyNow.length > 0
+        || guestCart.length > 0
+        || guestSource === "BUY_NOW";
 
+    if (guestCheckoutRequested) {
+        loadGuestCheckout();
+        return;
+    }
 
     await loadGroceryCheckout();
-
 }
 
 
