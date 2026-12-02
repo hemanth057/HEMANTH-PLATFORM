@@ -19,6 +19,14 @@ public class Cart {
 
     private long totalPaise;
 
+    // Tracks idempotent guest-cart merge requests.
+    private List<String> appliedCartMerges = new ArrayList<>();
+
+    public List<String> getAppliedCartMerges() { return appliedCartMerges; }
+    public void setAppliedCartMerges(List<String> appliedCartMerges) {
+        this.appliedCartMerges = appliedCartMerges;
+    }
+
     public Cart() {
     }
 

@@ -1262,44 +1262,111 @@ function selectCheckoutService(serviceType) {
 
 /* Choose the correct checkout flow */
 
+async function mergeGuestCartForAuthenticatedCheckout() {
+    const guestItems = readGuestArray(GUEST_CART_KEY);
+    if (!guestItems.length) return true;
+
+    const loading = document.getElementById("loading");
+    loading.textContent = "Merging your saved cart before checkout...";
+
+    try {
+        const mergeKey = "hemanth_guest_cart_merge_request_id";
+        let mergeRequestId = localStorage.getItem(mergeKey);
+        if (!mergeRequestId) {
+            mergeRequestId = window.crypto && typeof window.crypto.randomUUID === "function"
+                ? window.crypto.randomUUID()
+                : "merge-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+            localStorage.setItem(mergeKey, mergeRequestId);
+        }
+
+        // Capture the authenticated baseline so confirmation checks the exact
+        // additive merge, not merely whether the guest quantity is present.
+        const baselineResponse = await fetch(CART_API, {
+            method: "GET",
+            headers: authHeaders()
+        });
+        const baselineCart = await readServerResponse(baselineResponse);
+        const baselineItems = Array.isArray(baselineCart.items)
+            ? baselineCart.items
+            : Array.isArray(baselineCart.cartItems) ? baselineCart.cartItems : [];
+        const expected = new Map();
+        baselineItems.forEach(item => {
+            const id = String(getProductId(item));
+            if (id) expected.set(id, (expected.get(id) || 0) + getQuantity(item));
+        });
+        guestItems.forEach(item => {
+            const id = String(getProductId(item));
+            if (!id) throw new Error("A guest cart item is missing its product ID.");
+            expected.set(id, (expected.get(id) || 0) + getQuantity(item));
+        });
+
+        const mergeResponse = await fetch(CART_API + "/merge", {
+            method: "POST",
+            headers: authHeaders(true),
+            body: JSON.stringify({
+                mergeRequestId,
+                items: guestItems.map(item => ({
+                    productId: String(getProductId(item)),
+                    quantity: getQuantity(item)
+                }))
+            })
+        });
+        await readServerResponse(mergeResponse);
+
+        // Confirm persisted quantities before deleting the local guest copy.
+        const cartResponse = await fetch(CART_API, {
+            method: "GET",
+            headers: authHeaders()
+        });
+        const savedCart = await readServerResponse(cartResponse);
+        const savedItems = Array.isArray(savedCart.items)
+            ? savedCart.items
+            : Array.isArray(savedCart.cartItems) ? savedCart.cartItems : [];
+
+        const confirmed = [...expected.entries()].every(([id, quantity]) => {
+            const saved = savedItems.find(item => String(getProductId(item)) === id);
+            return saved && getQuantity(saved) === quantity;
+        });
+        if (!confirmed) {
+            throw new Error("The saved cart did not confirm the guest items. Your local guest cart was kept.");
+        }
+
+        localStorage.removeItem(GUEST_CART_KEY);
+        localStorage.removeItem(mergeKey);
+        return true;
+    } catch (error) {
+        loading.textContent = "Could not merge your saved guest cart. Your guest items are still saved. " + (error.message || "");
+        return false;
+    }
+}
+
 async function loadCheckout() {
 
-    const guestBuyNow = readGuestArray(GUEST_BUY_NOW_KEY);
-
-    const guestCart = readGuestArray(GUEST_CART_KEY);
-
-
-
-    const guestSource =
-
-        localStorage.getItem(GUEST_CHECKOUT_SOURCE_KEY);
-
-
-
-    const guestCheckoutRequested =
-
-        isBuyNowCheckout()
-
-        || guestBuyNow.length > 0
-
-        || guestCart.length > 0
-
-        || guestSource === "BUY_NOW";
-
-
-
-    if (guestCheckoutRequested) {
-
-        loadGuestCheckout();
-
+    // Guest checkout remains available for visitors without a login.
+    // A signed-in customer first merges the local cart, then checks out
+    // through the existing authenticated, category-aware cart flow.
+    if (getToken()) {
+        localStorage.removeItem(GUEST_CHECKOUT_SOURCE_KEY);
+        const merged = await mergeGuestCartForAuthenticatedCheckout();
+        if (!merged) return;
+        await loadGroceryCheckout();
         return;
-
     }
 
+    const guestBuyNow = readGuestArray(GUEST_BUY_NOW_KEY);
+    const guestCart = readGuestArray(GUEST_CART_KEY);
+    const guestSource = localStorage.getItem(GUEST_CHECKOUT_SOURCE_KEY);
+    const guestCheckoutRequested = isBuyNowCheckout()
+        || guestBuyNow.length > 0
+        || guestCart.length > 0
+        || guestSource === "BUY_NOW";
 
+    if (guestCheckoutRequested) {
+        loadGuestCheckout();
+        return;
+    }
 
     await loadGroceryCheckout();
-
 }
 
 
