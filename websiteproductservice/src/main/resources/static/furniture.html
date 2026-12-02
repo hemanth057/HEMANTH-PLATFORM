@@ -789,20 +789,35 @@ function productId(product){
 function productImageCandidates(product){
  const candidates=[];
  const add=value=>{
-  if(typeof value==="string"&&value.trim())candidates.push(value.trim());
- };
- const images=Array.isArray(product.images)?product.images:[];
- images.forEach(image=>{
-  if(typeof image==="string")add(image);
-  else if(image&&typeof image==="object"){
-   add(image.url||image.imageUrl||image.src||image.path||image.imagePath);
+  if(typeof value==="string"&&value.trim()){
+   const url=value.trim();
+   if(url.startsWith("//"))candidates.push(window.location.protocol+url);
+   else if(url.startsWith("/"))candidates.push(new URL(url,window.location.origin).href);
+   else candidates.push(url);
   }
- });
+ };
+ const addCollection=collection=>{
+  const values=Array.isArray(collection)?collection:(collection?[collection]:[]);
+  values.forEach(image=>{
+   if(typeof image==="string")add(image);
+   else if(image&&typeof image==="object"){
+    add(image.url||image.imageUrl||image.src||image.path||image.imagePath||image.downloadUrl||image.secureUrl);
+   }
+  });
+ };
+ addCollection(product.images);
+ addCollection(product.imageUrls);
+ addCollection(product.gallery);
+ addCollection(product.galleryImages);
+ addCollection(product.gallery360Images);
  add(product.imageUrl);
+ add(product.primaryImageUrl);
  add(product.thumbnailUrl);
  add(product.thumbnail);
  add(product.photoUrl);
  add(product.image);
+ add(product.picture);
+ add(product.photo);
  return [...new Set(candidates)];
 }
 
