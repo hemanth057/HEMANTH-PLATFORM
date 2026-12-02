@@ -1243,8 +1243,53 @@ body:JSON.stringify({quantity:1})
 }
 );
 
-if(response.status===401){
-throw new Error("Your login session has expired. Please sign in again.");
+if(response.status===401 || response.status===403){
+const cart=readGuestCart();
+const idString=String(id);
+const existingGuestItem=cart.find(item=>
+String(item.productId||item.productID||item.id||"")===idString
+);
+const image=productImage(product);
+const price=priceOf(product);
+const nextQuantity=(existingGuestItem?Number(existingGuestItem.quantity||existingGuestItem.qty||1):0)+1;
+if(nextQuantity>stock){
+throw new Error("Requested quantity exceeds available stock.");
+}
+if(existingGuestItem){
+Object.assign(existingGuestItem,{
+productId:idString,
+id:idString,
+productName:product.name||"Fashion product",
+name:product.name||"Fashion product",
+priceRupees:price,
+price:price,
+image:image,
+imageUrl:image,
+quantity:nextQuantity,
+stock:stock,
+sellerName:product.sellerName||"Marketplace seller"
+});
+}else{
+cart.push({
+itemType:"PRODUCT",
+productId:idString,
+id:idString,
+productName:product.name||"Fashion product",
+name:product.name||"Fashion product",
+priceRupees:price,
+price:price,
+image:image,
+imageUrl:image,
+quantity:1,
+stock:stock,
+sellerName:product.sellerName||"Marketplace seller"
+});
+}
+saveGuestCart(cart);
+showMessage("Your session expired. The item is saved in your cart.");
+if(button)button.textContent="Added";
+setTimeout(()=>{location.href="/customer-cart.html";},500);
+return;
 }
 
 if(!response.ok){
