@@ -445,6 +445,10 @@
                 Product Photos
             </a>
 
+            <a href="/seller-local-delivery-orders.html">
+                Customer Orders & Deliveries
+            </a>
+
         </div>
 
     </div>
@@ -1416,6 +1420,7 @@
     function getToken() {
 
         const keys = [
+            "hemanth_token",
             "token",
             "jwt",
             "accessToken",
@@ -1521,6 +1526,9 @@
 
             seller =
                 await response.json();
+
+            // Support SellerMeController's sellerId response field.
+            seller.id = seller.id || seller.sellerId;
 
             document.getElementById(
                 "sellerLoading"

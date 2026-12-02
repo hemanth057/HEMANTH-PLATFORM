@@ -1,6 +1,8 @@
 package in.stonedelivery.product;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -8,6 +10,11 @@ import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.FindAndModifyOptions;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -15,10 +22,16 @@ import org.springframework.web.bind.annotation.*;
 public class MarketplaceDeliveryOrderController {
 
     private final MarketplaceDeliveryOrderRepository repository;
+    private final MongoTemplate mongoTemplate;
+    private final SellerRepository sellerRepository;
 
     public MarketplaceDeliveryOrderController(
-            MarketplaceDeliveryOrderRepository repository) {
+            MarketplaceDeliveryOrderRepository repository,
+            MongoTemplate mongoTemplate,
+            SellerRepository sellerRepository) {
         this.repository = repository;
+        this.mongoTemplate = mongoTemplate;
+        this.sellerRepository = sellerRepository;
     }
 
     @PostMapping
@@ -54,6 +67,40 @@ public class MarketplaceDeliveryOrderController {
 
         order.setId(null);
         order.setStatus("REQUESTED");
+
+        // Restaurant demo orders are linked to a seller account when the
+        // restaurant name matches a registered HEMANTH seller/business.
+        if ("RESTAURANT".equals(order.getServiceType())) {
+            String merchantName = order.getPickupAddress() == null
+                    ? ""
+                    : order.getPickupAddress().split(",", 2)[0].trim();
+            Seller restaurantSeller = blank(merchantName)
+                    ? null
+                    : sellerRepository.findFirstByBusinessNameIgnoreCase(merchantName);
+            if (restaurantSeller == null && !blank(merchantName)) {
+                restaurantSeller = sellerRepository.findFirstByNameIgnoreCase(merchantName);
+            }
+            if (restaurantSeller != null && restaurantSeller.isActive()) {
+                MarketplaceDeliveryOrder.SellerPickup pickup =
+                        new MarketplaceDeliveryOrder.SellerPickup();
+                pickup.setSellerId(restaurantSeller.getId());
+                pickup.setSellerName(blank(restaurantSeller.getBusinessName())
+                        ? restaurantSeller.getName()
+                        : restaurantSeller.getBusinessName());
+                pickup.setSellerPhone(restaurantSeller.getMobile());
+                pickup.setPickupAddress(blank(restaurantSeller.getAddress())
+                        ? order.getPickupAddress()
+                        : restaurantSeller.getAddress());
+                pickup.setStatus("AWAITING_SELLER");
+                pickup.setItems(order.getItems() == null
+                        ? new ArrayList<>()
+                        : new ArrayList<>(order.getItems()));
+                pickup.setUpdatedAt(Instant.now());
+                order.setSellerPickups(List.of(pickup));
+                order.setStatus("AWAITING_SELLER");
+            }
+        }
+
         order.setCreatedAt(Instant.now());
         order.setUpdatedAt(Instant.now());
 
@@ -63,7 +110,8 @@ public class MarketplaceDeliveryOrderController {
 
     @GetMapping("/available")
     public Object available() {
-        return repository.findByStatusOrderByCreatedAtAsc("REQUESTED");
+        return repository.findByStatusInOrderByCreatedAtAsc(
+                java.util.List.of("REQUESTED", "READY_FOR_PICKUP"));
     }
 
     @GetMapping("/partner/{partnerId}")
@@ -101,18 +149,38 @@ public class MarketplaceDeliveryOrderController {
             @RequestBody Map<String, String> body) {
 
         String partnerId = body == null ? null : body.get("deliveryPartnerId");
-        ResponseEntity<?> response = update(orderId, "ACCEPTED", partnerId);
-        if (response.getStatusCode().is2xxSuccessful()) {
-            MarketplaceDeliveryOrder order = repository.findByOrderId(orderId).orElse(null);
-            if (order != null && body != null) {
-                try { if (body.get("distanceKm") != null) order.setDistanceKm(Double.valueOf(body.get("distanceKm"))); } catch (NumberFormatException ignored) { }
-                try { if (body.get("deliveryCharge") != null) order.setDeliveryCharge(Double.valueOf(body.get("deliveryCharge"))); } catch (NumberFormatException ignored) { }
-                order.setUpdatedAt(Instant.now());
-                repository.save(order);
-                return ResponseEntity.ok(order);
-            }
+        if (blank(partnerId)) {
+            return ResponseEntity.badRequest().body(
+                    Map.of("message", "deliveryPartnerId is required"));
         }
-        return response;
+
+        Query claimQuery = Query.query(
+                Criteria.where("orderId").is(orderId)
+                        .and("status").in("REQUESTED", "READY_FOR_PICKUP"));
+        Update claimUpdate = new Update()
+                .set("status", "ACCEPTED")
+                .set("deliveryPartnerId", partnerId.trim())
+                .set("updatedAt", Instant.now());
+
+        MarketplaceDeliveryOrder claimed = mongoTemplate.findAndModify(
+                claimQuery, claimUpdate,
+                FindAndModifyOptions.options().returnNew(true),
+                MarketplaceDeliveryOrder.class);
+
+        if (claimed == null) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(
+                    Map.of("message",
+                            "This delivery is no longer available. Refresh the list."));
+        }
+
+        try {
+            if (body.get("distanceKm") != null) claimed.setDistanceKm(Double.valueOf(body.get("distanceKm")));
+            if (body.get("deliveryCharge") != null) claimed.setDeliveryCharge(Double.valueOf(body.get("deliveryCharge")));
+        } catch (NumberFormatException ignored) {
+            // Ignore malformed optional quote fields; the delivery claim remains valid.
+        }
+        claimed.setUpdatedAt(Instant.now());
+        return ResponseEntity.ok(repository.save(claimed));
     }
 
     @PutMapping("/{orderId}/status")
@@ -121,6 +189,7 @@ public class MarketplaceDeliveryOrderController {
             @RequestBody Map<String, String> body) {
 
         String status = body == null ? null : body.get("status");
+        String partnerId = body == null ? null : body.get("deliveryPartnerId");
 
         if (status == null
                 || !Set.of(
@@ -130,12 +199,11 @@ public class MarketplaceDeliveryOrderController {
                         "NOT_DELIVERED",
                         "CANCELLED")
                 .contains(status.toUpperCase(Locale.ROOT))) {
-
             return ResponseEntity.badRequest().body(
                     Map.of("message", "Unsupported delivery status"));
         }
 
-        return update(orderId, status.toUpperCase(Locale.ROOT), null);
+        return update(orderId, status.toUpperCase(Locale.ROOT), partnerId);
     }
 
     private ResponseEntity<?> update(
@@ -150,22 +218,44 @@ public class MarketplaceDeliveryOrderController {
             return ResponseEntity.notFound().build();
         }
 
-        if ("ACCEPTED".equals(status)) {
-            if (!"REQUESTED".equals(order.getStatus())
-                    || blank(partnerId)) {
+        String current = order.getStatus();
+        boolean validTransition =
+                ("ACCEPTED".equals(current) && "PICKED_UP".equals(status))
+                || ("PICKED_UP".equals(current) && "OUT_FOR_DELIVERY".equals(status))
+                || ("OUT_FOR_DELIVERY".equals(current)
+                        && ("DELIVERED".equals(status) || "NOT_DELIVERED".equals(status)))
+                || (Set.of("ACCEPTED", "PICKED_UP", "OUT_FOR_DELIVERY")
+                        .contains(current) && "CANCELLED".equals(status));
 
-                return ResponseEntity.badRequest().body(
-                        Map.of("message",
-                                "Only requested orders can be accepted; deliveryPartnerId is required"));
-            }
-
-            order.setDeliveryPartnerId(partnerId.trim());
+        if (!validTransition || blank(order.getDeliveryPartnerId())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(
+                    Map.of("message", "Invalid delivery status transition."));
         }
 
-        order.setStatus(status);
-        order.setUpdatedAt(Instant.now());
+        if (!blank(partnerId)
+                && !order.getDeliveryPartnerId().equals(partnerId.trim())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(
+                    Map.of("message", "This delivery belongs to another partner."));
+        }
 
-        return ResponseEntity.ok(repository.save(order));
+        Query query = Query.query(
+                Criteria.where("orderId").is(orderId)
+                        .and("status").is(current)
+                        .and("deliveryPartnerId").is(order.getDeliveryPartnerId()));
+        Update change = new Update()
+                .set("status", status)
+                .set("updatedAt", Instant.now());
+
+        MarketplaceDeliveryOrder updated = mongoTemplate.findAndModify(
+                query, change,
+                FindAndModifyOptions.options().returnNew(true),
+                MarketplaceDeliveryOrder.class);
+
+        if (updated == null) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(
+                    Map.of("message", "The delivery changed. Refresh and try again."));
+        }
+        return ResponseEntity.ok(updated);
     }
 
     private boolean blank(String value) {

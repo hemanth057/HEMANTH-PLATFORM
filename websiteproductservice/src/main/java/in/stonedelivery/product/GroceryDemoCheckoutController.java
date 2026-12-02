@@ -28,6 +28,7 @@ public class GroceryDemoCheckoutController {
     private final CustomerAddressRepository addressRepository;
     private final GroceryOrderRepository orderRepository;
     private final MarketplaceDeliveryOrderRepository deliveryOrderRepository;
+    private final MarketplaceSellerFulfilmentService sellerFulfilmentService;
     private final MongoTemplate mongoTemplate;
 
     public GroceryDemoCheckoutController(
@@ -36,6 +37,7 @@ public class GroceryDemoCheckoutController {
             CustomerAddressRepository addressRepository,
             GroceryOrderRepository orderRepository,
             MarketplaceDeliveryOrderRepository deliveryOrderRepository,
+            MarketplaceSellerFulfilmentService sellerFulfilmentService,
             MongoTemplate mongoTemplate) {
 
         this.cartRepository = cartRepository;
@@ -43,6 +45,7 @@ public class GroceryDemoCheckoutController {
         this.addressRepository = addressRepository;
         this.orderRepository = orderRepository;
         this.deliveryOrderRepository = deliveryOrderRepository;
+        this.sellerFulfilmentService = sellerFulfilmentService;
         this.mongoTemplate = mongoTemplate;
     }
 
@@ -342,6 +345,16 @@ public class GroceryDemoCheckoutController {
         }
 
         delivery.setItems(deliveryItems);
+
+        List<String> productIds = new ArrayList<>();
+        if (groceryOrder.getItems() != null) {
+            for (GroceryOrder.Item item : groceryOrder.getItems()) {
+                if (item != null && !isBlank(item.getProductId())) {
+                    productIds.add(item.getProductId());
+                }
+            }
+        }
+        sellerFulfilmentService.attachSellerPickups(delivery, productIds);
         deliveryOrderRepository.save(delivery);
     }
 

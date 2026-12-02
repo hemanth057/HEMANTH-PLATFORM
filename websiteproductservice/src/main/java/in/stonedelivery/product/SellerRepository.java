@@ -22,4 +22,8 @@ public interface SellerRepository
     boolean existsByEmail(String email);
 
     Seller findByEmail(String email);
+
+    Seller findFirstByBusinessNameIgnoreCase(String businessName);
+
+    Seller findFirstByNameIgnoreCase(String name);
 }
