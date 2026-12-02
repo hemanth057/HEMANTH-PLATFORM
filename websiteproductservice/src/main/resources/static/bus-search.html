@@ -1291,7 +1291,7 @@ async function searchBuses(event) {
     try {
 
         const controller = new AbortController();
-        const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+        const timeoutId = window.setTimeout(() => controller.abort(), 120000);
         let response;
         try {
             response = await fetch(
@@ -1372,11 +1372,19 @@ async function searchBuses(event) {
 
         console.error("Bus search request failed:", error);
 
-        showMessage(
-            "Unable to connect to bus search",
-            "Check API Gateway on 8082 and Order Service on 8085.",
-            true
-        );
+        if (error && error.name === "AbortError") {
+            showMessage(
+                "Bus search timed out",
+                "The bus service is taking too long to wake up. Please wait a minute and try again.",
+                true
+            );
+        } else {
+            showMessage(
+                "Unable to connect to bus search",
+                "The bus service could not be reached. Please try again shortly.",
+                true
+            );
+        }
 
     } finally {
 
