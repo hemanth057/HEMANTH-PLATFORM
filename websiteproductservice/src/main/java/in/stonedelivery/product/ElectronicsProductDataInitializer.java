@@ -280,9 +280,21 @@ public class ElectronicsProductDataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
 
-        Set<String> existingSkus = new HashSet<>();
+        // Check only this initializer's known demo SKUs. Loading every
+        // product in the database at startup can exhaust the service heap.
+        List<String> configuredSkus = new ArrayList<>();
 
-        productRepository.findAll().forEach(product -> {
+        for (City city : CITIES) {
+            for (int i = 0; i < ITEMS.size(); i++) {
+                configuredSkus.add("HEM-ELEC-"
+                        + city.code()
+                        + "-"
+                        + String.format("%03d", i + 1));
+            }
+        }
+
+        Set<String> existingSkus = new HashSet<>();
+        productRepository.findBySkuIn(configuredSkus).forEach(product -> {
             if (product.getSku() != null) {
                 existingSkus.add(product.getSku());
             }
