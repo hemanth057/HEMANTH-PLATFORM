@@ -86,6 +86,8 @@ public class AuthController {
         AuthUser user = repository.findByEmail(email)
                 .orElse(null);
 
+        // Keep password verification for every existing account. The
+        // indexed email lookup avoids scanning the complete user collection.
         if (user == null
                 || !passwordEncoder.matches(
                         request.getPassword(),
