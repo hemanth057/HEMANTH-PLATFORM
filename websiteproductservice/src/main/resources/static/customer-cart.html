@@ -381,6 +381,9 @@ async function loadCart() {
                     })
                 });
 
+                // Re-read the saved cart from the server after the merge response.
+                // This read is the confirmation used before removing the guest copy.
+                data = await apiRequest(CART_API);
                 const mergedItems = normaliseCart(data);
                 const expected = new Map();
                 authenticatedItems.forEach(item => {
@@ -397,10 +400,9 @@ async function loadCart() {
                     return item && getQuantity(item) === quantity;
                 });
                 if (!confirmed) {
-                    throw new Error("The server did not confirm every guest cart quantity. Your guest cart was kept.");
+                    throw new Error("The saved server cart did not confirm every merged quantity. Your guest cart was kept.");
                 }
 
-                // Remove local guest data only after server merge response confirms all expected quantities.
                 saveGuestCart([]);
                 localStorage.removeItem("hemanth_guest_cart_merge_request_id");
                 authenticatedItems = mergedItems;
