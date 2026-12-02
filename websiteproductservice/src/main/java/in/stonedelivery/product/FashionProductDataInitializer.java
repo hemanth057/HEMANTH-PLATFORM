@@ -307,7 +307,9 @@ public class FashionProductDataInitializer implements CommandLineRunner {
 
         Set<String> existingSkus = new HashSet<>();
 
-        productRepository.findAll().forEach(product -> {
+        // Query only Fashion catalogue records; loading every product at
+        // startup can exhaust the small Render instance heap.
+        productRepository.findBySkuStartingWith("HEM-FASH-").forEach(product -> {
             if (product.getSku() != null) {
                 existingSkus.add(product.getSku());
             }
