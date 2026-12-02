@@ -945,6 +945,12 @@ function makeSeatUrl(bus) {
         return null;
     }
 
+    if (!getToken()) {
+        alert("Please sign in before selecting seats and booking a bus.");
+        window.location.href = "/customer-auth.html";
+        return null;
+    }
+
     const parameters = new URLSearchParams({
 
         tripId: String(bus.providerTripId),
@@ -1240,19 +1246,8 @@ async function searchBuses(event) {
 
     const token = getToken();
 
-    if (!token) {
-
-        showMessage(
-            "Please log in to search buses",
-            "Your HEMANTH account login is required to access bus inventory.",
-            true
-        );
-
-        addLoginLink();
-
-        return;
-    }
-
+    // Bus search is a public inventory lookup in Order Service.
+    // Require login only when continuing to seat selection/booking.
     currentSearch = {
         from,
         to,
@@ -1295,19 +1290,23 @@ async function searchBuses(event) {
 
     try {
 
-        const response = await fetch(
-            BUS_API + "?" + parameters.toString(),
-            {
-                method: "GET",
-                headers: {
-                    "Accept": "application/json"
-                },
-                // Bus search is public in Order Service; omit Authorization
-                // to avoid forcing a cross-origin preflight.
-                mode: "cors",
-                credentials: "omit"
-            }
-        );
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+        let response;
+        try {
+            response = await fetch(
+                BUS_API + "?" + parameters.toString(),
+                {
+                    method: "GET",
+                    headers: { "Accept": "application/json" },
+                    mode: "cors",
+                    credentials: "omit",
+                    signal: controller.signal
+                }
+            );
+        } finally {
+            window.clearTimeout(timeoutId);
+        }
 
         if (response.status === 401 || response.status === 403) {
 
