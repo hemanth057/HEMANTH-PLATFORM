@@ -97,7 +97,19 @@
     if(button.dataset.action==='accept'){
       if(!partnerId()){notify('Enter your delivery partner ID first.',true);return;}
       button.disabled=true;
-      try{await request(`/api/local-delivery/marketplace-orders/${encodeURIComponent(id)}/accept`,{method:'PUT',body:JSON.stringify({deliveryPartnerId:partnerId()})});notify('Delivery accepted.');await loadAvailable();}
+      const submittedPartnerId=partnerId();
+      try{
+        const accepted=await request(`/api/local-delivery/marketplace-orders/${encodeURIComponent(id)}/accept`,{method:'PUT',body:JSON.stringify({deliveryPartnerId:submittedPartnerId})});
+        // Keep the partner ID returned by the acceptance response in the form;
+        // fall back to the ID submitted to the endpoint if the response omits it.
+        const acceptedPartnerId=accepted?.deliveryPartnerId||accepted?.partnerId||accepted?.assignedPartnerId||submittedPartnerId;
+        if(acceptedPartnerId){
+          $('partnerId').value=String(acceptedPartnerId);
+          localStorage.setItem('marketplaceDeliveryPartnerId',String(acceptedPartnerId));
+        }
+        notify('Delivery accepted. Partner ID filled in.');
+        await loadAvailable();
+      }
       catch(e){notify(e.message,true);button.disabled=false;}
     }else if(button.dataset.action==='status'){
       button.disabled=true;
