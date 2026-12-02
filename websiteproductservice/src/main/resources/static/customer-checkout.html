@@ -1279,6 +1279,27 @@ async function mergeGuestCartForAuthenticatedCheckout() {
             localStorage.setItem(mergeKey, mergeRequestId);
         }
 
+        // Capture the authenticated baseline so confirmation checks the exact
+        // additive merge, not merely whether the guest quantity is present.
+        const baselineResponse = await fetch(CART_API, {
+            method: "GET",
+            headers: authHeaders()
+        });
+        const baselineCart = await readServerResponse(baselineResponse);
+        const baselineItems = Array.isArray(baselineCart.items)
+            ? baselineCart.items
+            : Array.isArray(baselineCart.cartItems) ? baselineCart.cartItems : [];
+        const expected = new Map();
+        baselineItems.forEach(item => {
+            const id = String(getProductId(item));
+            if (id) expected.set(id, (expected.get(id) || 0) + getQuantity(item));
+        });
+        guestItems.forEach(item => {
+            const id = String(getProductId(item));
+            if (!id) throw new Error("A guest cart item is missing its product ID.");
+            expected.set(id, (expected.get(id) || 0) + getQuantity(item));
+        });
+
         const mergeResponse = await fetch(CART_API + "/merge", {
             method: "POST",
             headers: authHeaders(true),
@@ -1301,15 +1322,10 @@ async function mergeGuestCartForAuthenticatedCheckout() {
         const savedItems = Array.isArray(savedCart.items)
             ? savedCart.items
             : Array.isArray(savedCart.cartItems) ? savedCart.cartItems : [];
-        const expected = new Map();
-        guestItems.forEach(item => {
-            const id = String(getProductId(item));
-            if (id) expected.set(id, (expected.get(id) || 0) + getQuantity(item));
-        });
 
         const confirmed = [...expected.entries()].every(([id, quantity]) => {
             const saved = savedItems.find(item => String(getProductId(item)) === id);
-            return saved && getQuantity(saved) >= quantity;
+            return saved && getQuantity(saved) === quantity;
         });
         if (!confirmed) {
             throw new Error("The saved cart did not confirm the guest items. Your local guest cart was kept.");
