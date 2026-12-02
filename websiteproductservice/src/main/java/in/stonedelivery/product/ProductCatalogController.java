@@ -28,6 +28,39 @@ public class ProductCatalogController {
         this.mongoTemplate = mongoTemplate;
     }
 
+    @GetMapping("/category-page")
+    public Map<String, Object> getCategoryPage(
+            @RequestParam String category,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "24") int size) {
+        if (category == null || category.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Category is required.");
+        }
+        if (page < 0 || page > 10000 || size < 1 || size > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid pagination parameters.");
+        }
+
+        Criteria criteria = new Criteria().andOperator(
+                Criteria.where("active").is(true),
+                Criteria.where("category").regex("^" + escapeRegex(category.trim()) + "$", "i"));
+        long total = mongoTemplate.count(new Query(criteria), Product.class);
+        Query query = new Query(criteria)
+                .with(Sort.by(Sort.Order.desc("featured"), Sort.Order.desc("createdAt")))
+                .skip((long) page * size)
+                .limit(size);
+        List<Product> products = mongoTemplate.find(query, Product.class);
+        long pages = total == 0 ? 0 : (long) Math.ceil((double) total / size);
+
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("content", products);
+        response.put("page", page);
+        response.put("size", size);
+        response.put("totalElements", total);
+        response.put("totalPages", pages);
+        response.put("hasNext", page + 1 < pages);
+        return response;
+    }
+
     @GetMapping
     public Map<String, Object> getCatalogue(
             @RequestParam String category,
