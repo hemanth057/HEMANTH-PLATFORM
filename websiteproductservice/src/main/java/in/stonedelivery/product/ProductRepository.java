@@ -12,6 +12,8 @@ public interface ProductRepository
 
     java.util.Optional<Product> findBySku(String sku);
 
+    List<Product> findBySkuStartingWith(String skuPrefix);
+
     List<Product> findBySkuIn(List<String> skus);
 
     // EXISTING CATALOG METHODS
