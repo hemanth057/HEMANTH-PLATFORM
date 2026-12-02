@@ -2007,6 +2007,7 @@ async function addToCart(id, quantity) {
             throw new Error(message);
         }
 
+        showMessage("Product added to your cart. Opening your cart…", false);
         window.location.href = "/customer-cart.html";
     } catch (error) {
         console.error("Add to cart failed:", error);
