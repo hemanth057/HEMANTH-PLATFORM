@@ -2615,7 +2615,28 @@
             item.quantityKg != null ? "Quantity: " + item.quantityKg + " kg" : "",
             item.distanceKm != null ? "Distance: " + item.distanceKm + " km" : ""
         ].filter(Boolean).join(" · ");
+        // Shopping order services can include saved product image URLs. Keep thumbnails
+        // out of unrelated booking cards.
+        const isShoppingOrder = ["Marketplace", "Grocery", "Local delivery"].includes(service);
+        const shoppingItems = Array.isArray(item.items) ? item.items : [];
+        const imageFor = product => product && (
+            product.imageUrl || product.imageURL || product.image || product.productImage ||
+            product.productImageUrl || product.thumbnail || product.thumbnailUrl ||
+            (Array.isArray(product.images) ? product.images[0] : "")
+        );
+        const thumbnails = isShoppingOrder
+            ? (shoppingItems.length ? shoppingItems : [item])
+                .map(product => ({ name: product.productName || product.name || product.title || "Product", image: imageFor(product) }))
+                .filter(product => product.image)
+                .slice(0, 4)
+            : [];
+        const thumbnailHtml = thumbnails.length
+            ? '<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">' +
+                thumbnails.map(product => '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.name) + '" title="' + escapeHtml(product.name) + '" style="width:78px;height:78px;object-fit:contain;background:#fff;border:1px solid #e0e8ef;border-radius:10px;padding:5px;">').join("") +
+              '</div>'
+            : '';
         const cardHtml = '<article class="order-card" data-created-at="' + sortTimestamp + '">' +
+            thumbnailHtml +
             '<div class="order-top"><strong>' + escapeHtml(service + " · " + id) + '</strong><span class="status">' + escapeHtml(status) + '</span></div>' +
             '<p style="margin:-2px 0 8px;color:#344a61;font-size:12px;font-weight:700;">Customer: ' + escapeHtml(customerName) + '</p>' +
             (details ? '<p style="color:#5c7085;font-size:13px;line-height:1.7;">' + escapeHtml(details) + '</p>' : '') +
