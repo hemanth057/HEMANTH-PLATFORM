@@ -715,7 +715,7 @@ function renderProducts() {
         "Page " + currentPage + " of " + totalPages;
 
     $("prev").disabled = currentPage <= 1;
-    $("next").disabled = currentPage >= totalPages;
+    $("next").disabled = currentPage >= totalPages && !catalogueHasMore;
 
     if (pageProducts.length === 0) {
         $("products").innerHTML = `
