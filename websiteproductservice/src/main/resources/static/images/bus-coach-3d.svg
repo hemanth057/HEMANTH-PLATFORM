@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-labelledby="title desc">
+<title id="title">3D illustration of a modern coach bus</title><desc id="desc">A polished blue and orange modern passenger coach shown in three-quarter view.</desc>
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#f8fbff"/><stop offset=".55" stop-color="#d8e4f1"/><stop offset="1" stop-color="#9fb5cc"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#254b7a"/><stop offset="1" stop-color="#102844"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9e7ff"/><stop offset=".55" stop-color="#467da8"/><stop offset="1" stop-color="#17344f"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffad53"/><stop offset="1" stop-color="#ed641e"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-30%" width="150%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<ellipse cx="335" cy="250" rx="235" ry="24" fill="#172b43" opacity=".18" filter="url(#shadow)"/>
+<path d="M95 98 Q95 72 125 65 L438 49 Q462 48 478 65 L574 151 Q590 166 590 188 L590 220 Q590 236 572 241 L168 267 Q141 270 128 250 L97 204 Q90 192 90 176Z" fill="url(#side)" stroke="#183451" stroke-width="3"/>
+<path d="M112 91 Q112 78 132 74 L432 59 Q451 58 464 72 L520 126 L115 157Z" fill="url(#body)"/>
+<path d="M132 84 L225 79 L225 137 L126 145Z" fill="url(#glass)" stroke="#dceaf5" stroke-width="4"/>
+<path d="M235 78 L326 73 L326 131 L235 136Z" fill="url(#glass)" stroke="#dceaf5" stroke-width="4"/>
+<path d="M336 72 L427 67 Q440 67 451 80 L496 124 L336 130Z" fill="url(#glass)" stroke="#dceaf5" stroke-width="4"/>
+<path d="M114 162 L519 132 L565 174 L565 207 L151 239 L114 190Z" fill="url(#body)"/>
+<path d="M114 162 L519 132 L532 145 L123 178Z" fill="url(#orange)"/>
+<path d="M131 184 L532 154 L552 176 L552 198 L151 227 L131 203Z" fill="url(#side)"/>
+<path d="M151 193 L218 188 L218 218 L151 223Z" fill="url(#glass)" stroke="#9db7cd" stroke-width="3"/>
+<path d="M229 187 L296 182 L296 212 L229 217Z" fill="url(#glass)" stroke="#9db7cd" stroke-width="3"/>
+<path d="M307 181 L374 176 L374 207 L307 212Z" fill="url(#glass)" stroke="#9db7cd" stroke-width="3"/>
+<path d="M385 175 L452 170 L452 201 L385 206Z" fill="url(#glass)" stroke="#9db7cd" stroke-width="3"/>
+<path d="M463 169 L530 164 L544 181 L544 195 L463 200Z" fill="url(#glass)" stroke="#9db7cd" stroke-width="3"/>
+<path d="M99 157 L115 155 L131 177 L131 220 L116 217 L98 191Z" fill="#f8fbff"/>
+<path d="M98 157 L113 155 L126 173 L111 176Z" fill="#ffb44e"/>
+<path d="M548 148 L575 170 L579 193 L557 197 L540 177Z" fill="#f6f9fc"/>
+<path d="M558 163 L575 176 L576 184 L559 186Z" fill="#ff9d3d"/>
+<path d="M120 222 L565 194 L565 213 L165 246 Q139 248 128 234Z" fill="#0c1c2e"/>
+<path d="M167 246 L565 213" stroke="#ff8a2a" stroke-width="5"/>
+<ellipse cx="204" cy="244" rx="45" ry="48" fill="#111c29"/>
+<ellipse cx="204" cy="244" rx="29" ry="31" fill="#6d7d8d"/>
+<ellipse cx="204" cy="244" rx="18" ry="20" fill="#d6e0e8"/>
+<ellipse cx="204" cy="244" rx="7" ry="8" fill="#647789"/>
+<ellipse cx="490" cy="222" rx="38" ry="41" fill="#111c29"/>
+<ellipse cx="490" cy="222" rx="24" ry="26" fill="#6d7d8d"/>
+<ellipse cx="490" cy="222" rx="14" ry="15" fill="#d6e0e8"/>
+<ellipse cx="490" cy="222" rx="6" ry="6" fill="#647789"/>
+<path d="M139 234 L164 252 Q176 263 196 264 L466 244 Q481 242 488 231" fill="none" stroke="#c5d5e4" stroke-width="3" opacity=".6"/>
+<path d="M111 151 L114 190 L130 214" fill="none" stroke="#fff" stroke-width="3" opacity=".65"/>
+</svg>
