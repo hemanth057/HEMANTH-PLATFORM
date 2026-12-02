@@ -60,6 +60,7 @@ public class SecurityConfig {
                     "/delivery-agent-location.html",
                     "/delivery-admin.html",
                     "/marketplace.html",
+                    "/marketplace.html/**",
                     "/restaurants.html",
                     "/marketplace-product.html",
                     "/grocery.html",
