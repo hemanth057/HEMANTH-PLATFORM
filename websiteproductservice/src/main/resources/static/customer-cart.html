@@ -405,6 +405,7 @@ async function loadCart() {
 
                 saveGuestCart([]);
                 localStorage.removeItem("hemanth_guest_cart_merge_request_id");
+                localStorage.removeItem("hemanth_guest_checkout_request_id");
                 authenticatedItems = mergedItems;
             } catch (mergeError) {
                 cartMode = "AUTHENTICATED";
