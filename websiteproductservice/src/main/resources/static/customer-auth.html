@@ -1523,7 +1523,7 @@
       const loginController = new AbortController();
       const loginTimeout = window.setTimeout(
         function () { loginController.abort(); },
-        150000
+        45000
       );
 
       try {
@@ -1688,7 +1688,7 @@
       } catch (error) {
 
         const loginErrorMessage = error.name === "AbortError"
-          ? "Login service is taking too long to respond. Please try again; the service may be waking up."
+          ? "The login service did not respond within 45 seconds. Please retry once; if this keeps happening, the service needs attention."
           : (error.message || "Unable to connect to the login service. Please try again.");
 
         showMessage(
