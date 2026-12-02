@@ -28,6 +28,7 @@
     <h2>Partner details</h2>
     <div class="grid">
       <div><label for="partnerId">Delivery partner ID</label><input id="partnerId" placeholder="Your registered partner ID" /></div>
+      <div><label for="localDeliveryId">Accepted order / local delivery reference</label><input id="localDeliveryId" placeholder="Filled automatically after accepting a delivery" readonly /></div>
     </div>
     <div class="actions"><button id="save">Save details</button><button class="secondary" id="refresh">Refresh available deliveries</button></div>
     <div id="notice" class="notice"></div>
@@ -100,13 +101,12 @@
       const submittedPartnerId=partnerId();
       try{
         const accepted=await request(`/api/local-delivery/marketplace-orders/${encodeURIComponent(id)}/accept`,{method:'PUT',body:JSON.stringify({deliveryPartnerId:submittedPartnerId})});
-        // Keep the partner ID returned by the acceptance response in the form;
-        // fall back to the ID submitted to the endpoint if the response omits it.
-        // The requested local delivery ID is the accepted booking/order ID.
-        const localDeliveryId=String(id);
-        $('partnerId').value=localDeliveryId;
-        localStorage.setItem('marketplaceDeliveryPartnerId',localDeliveryId);
-        notify('Delivery accepted. Local delivery ID filled with booking ID.');
+        // Keep courier identity in Delivery partner ID. Show the accepted
+        // booking/order reference separately as the local-delivery reference.
+        const acceptedOrderReference=String(accepted?.orderId||accepted?.orderReference||id);
+        $('localDeliveryId').value=acceptedOrderReference;
+        localStorage.setItem('marketplaceAcceptedOrderReference',acceptedOrderReference);
+        notify('Delivery accepted. Order reference filled automatically.');
         await loadAvailable();
       }
       catch(e){notify(e.message,true);button.disabled=false;}
@@ -117,6 +117,7 @@
     }
   }
   $('save').addEventListener('click',()=>{localStorage.setItem('marketplaceDeliveryPartnerId',partnerId());notify('Delivery partner ID saved in this browser.');});
+  $('localDeliveryId').value=localStorage.getItem('marketplaceAcceptedOrderReference')||'';
   $('refresh').addEventListener('click',loadAvailable);$('loadAssigned').addEventListener('click',loadAssigned);
   document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)handleAction(b);});
   $('partnerId').value=localStorage.getItem('marketplaceDeliveryPartnerId')||'';
