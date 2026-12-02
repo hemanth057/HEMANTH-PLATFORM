@@ -146,6 +146,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     .replaceFirst("(?i)^ROLE_", "")
                     .toUpperCase(Locale.ROOT);
 
+            /*
+             * The auth service issues CUSTOMER tokens for normal movie buyers.
+             * Also accept verified legacy/customer aliases used by the older
+             * customer login pages, while keeping all other roles protected.
+             */
+            if ("USER".equals(role) || "BUYER".equals(role)) {
+                role = "CUSTOMER";
+            }
+
             if (!"CUSTOMER".equals(role) && !"ADMIN".equals(role)) {
                 response.sendError(
                         HttpServletResponse.SC_FORBIDDEN,
