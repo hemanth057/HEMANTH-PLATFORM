@@ -708,6 +708,9 @@ async function addToCart() {
     if (addButton) addButton.disabled = true;
     try {
         await resolveCustomerEmail();
+
+        // Do not create a new local guest entry after a signed-in add.
+        // Save only this new quantity locally if merging previous guest items fails.
         const response = await fetch("/api/cart/" + encodeURIComponent(id), {
             method: "POST",
             headers: authHeaders(true),
