@@ -334,6 +334,18 @@ function saveGuestCart(items) {
     );
 }
 
+function getGuestMergeRequestId() {
+    const key = "hemanth_guest_cart_merge_request_id";
+    let id = localStorage.getItem(key);
+    if (!id) {
+        id = window.crypto && typeof window.crypto.randomUUID === "function"
+            ? window.crypto.randomUUID()
+            : "merge-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+        localStorage.setItem(key, id);
+    }
+    return id;
+}
+
 /* ----------------------------------
    LOAD CART
 ---------------------------------- */
@@ -342,40 +354,82 @@ async function loadCart() {
     hideError();
     document.getElementById("loading").style.display = "block";
 
-    // A guest cart created from the marketplace takes priority so an
-    // expired/stale login token cannot hide products just added by a visitor.
-    const guestItems = loadGuestCart();
-    if (guestItems.length > 0) {
-        cartMode = "GUEST";
-        cartItems = guestItems;
-        document.getElementById("loading").style.display = "none";
-        renderCart();
-        return;
-    }
-
     if (!getToken()) {
         cartMode = "GUEST";
-        cartItems = [];
+        cartItems = loadGuestCart();
         document.getElementById("loading").style.display = "none";
         renderCart();
         return;
     }
 
     try {
-        const data = await apiRequest(CART_API);
+        let data = await apiRequest(CART_API);
+        let authenticatedItems = normaliseCart(data);
+        const guestItems = loadGuestCart();
+
+        if (guestItems.length > 0) {
+            try {
+                const mergeRequestId = getGuestMergeRequestId();
+                data = await apiRequest(CART_API + "/merge", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        mergeRequestId,
+                        items: guestItems.map(item => ({
+                            productId: String(getProductId(item)),
+                            quantity: getQuantity(item)
+                        }))
+                    })
+                });
+
+                const mergedItems = normaliseCart(data);
+                const expected = new Map();
+                authenticatedItems.forEach(item => {
+                    const id = String(getProductId(item));
+                    if (id) expected.set(id, (expected.get(id) || 0) + getQuantity(item));
+                });
+                guestItems.forEach(item => {
+                    const id = String(getProductId(item));
+                    if (id) expected.set(id, (expected.get(id) || 0) + getQuantity(item));
+                });
+
+                const confirmed = [...expected.entries()].every(([id, quantity]) => {
+                    const item = mergedItems.find(x => String(getProductId(x)) === id);
+                    return item && getQuantity(item) === quantity;
+                });
+                if (!confirmed) {
+                    throw new Error("The server did not confirm every guest cart quantity. Your guest cart was kept.");
+                }
+
+                // Remove local guest data only after server merge response confirms all expected quantities.
+                saveGuestCart([]);
+                localStorage.removeItem("hemanth_guest_cart_merge_request_id");
+                authenticatedItems = mergedItems;
+            } catch (mergeError) {
+                cartMode = "AUTHENTICATED";
+                cartItems = authenticatedItems.concat(
+                    guestItems.filter(guest => !authenticatedItems.some(server =>
+                        String(getProductId(server)) === String(getProductId(guest))
+                    ))
+                );
+                document.getElementById("loading").style.display = "none";
+                renderCart();
+                showError("Your signed-in cart loaded, but the guest items could not be merged yet. Guest items remain saved. " + (mergeError.message || ""));
+                return;
+            }
+        }
+
         cartMode = "AUTHENTICATED";
-        cartItems = normaliseCart(data);
+        cartItems = authenticatedItems;
         document.getElementById("loading").style.display = "none";
         renderCart();
     } catch (error) {
-        // If the saved session has expired, show any guest cart instead
-        // of sending the visitor back to the login page.
         const fallbackGuestItems = loadGuestCart();
         document.getElementById("loading").style.display = "none";
         if (fallbackGuestItems.length > 0) {
             cartMode = "GUEST";
             cartItems = fallbackGuestItems;
             renderCart();
+            showError("Please sign in to merge your saved guest cart. Your items are safe on this device.");
             return;
         }
         showError(error.message || "Unable to load your cart.");
