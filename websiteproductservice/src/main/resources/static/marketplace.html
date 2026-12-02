@@ -1494,18 +1494,25 @@ function productCard(product) {
   return card;
 }
 
-// Render products in small batches so a large seller catalogue cannot freeze
-// the browser and block marketplace service navigation.
+// Render marketplace products in server-backed pages.
 const MARKETPLACE_PAGE_SIZE = 24;
-let marketplaceVisibleCount = MARKETPLACE_PAGE_SIZE;
 let currentMarketplaceProducts = [];
+let marketplacePage = 0;
+let marketplaceHasMore = false;
+let marketplaceLoadingMore = false;
+let marketplaceQueryParams = new URLSearchParams();
 
-function renderProducts(products) {
-  currentMarketplaceProducts = Array.isArray(products) ? products : [];
-  productsElement.replaceChildren();
+function renderProducts(products, append = false) {
+  const safeProducts = Array.isArray(products) ? products : [];
+  if (!append) {
+    currentMarketplaceProducts = safeProducts;
+    productsElement.replaceChildren();
+  } else {
+    currentMarketplaceProducts.push(...safeProducts);
+  }
 
   document.getElementById("productCount").textContent =
-    `${currentMarketplaceProducts.length} ${currentMarketplaceProducts.length === 1 ? "listing" : "listings"}`;
+    `${currentMarketplaceProducts.length}${marketplaceHasMore ? "+" : ""} listings loaded`;
 
   if (!currentMarketplaceProducts.length) {
     productsElement.innerHTML = `
@@ -1518,32 +1525,29 @@ function renderProducts(products) {
     return;
   }
 
-  const visibleProducts =
-    currentMarketplaceProducts.slice(0, marketplaceVisibleCount);
-
   const fragment = document.createDocumentFragment();
-  visibleProducts.forEach(product => {
+  safeProducts.forEach(product => {
     if (product && typeof product === "object") {
       fragment.appendChild(productCard(product));
     }
   });
+
+  const existingButton = productsElement.querySelector("[data-load-more]");
+  if (existingButton) existingButton.remove();
   productsElement.appendChild(fragment);
 
-  if (currentMarketplaceProducts.length > visibleProducts.length) {
-    const remaining = currentMarketplaceProducts.length - visibleProducts.length;
+  if (marketplaceHasMore) {
     const loadMore = document.createElement("button");
     loadMore.type = "button";
+    loadMore.dataset.loadMore = "true";
     loadMore.className = "apply";
-    loadMore.textContent = `Load more products (${remaining} remaining)`;
+    loadMore.textContent = marketplaceLoadingMore
+      ? "Loading more products…"
+      : "Load more products";
+    loadMore.disabled = marketplaceLoadingMore;
     loadMore.style.cssText =
       "display:block;margin:22px auto 4px;padding:12px 20px;border:0;border-radius:9px;font-weight:850;";
-    loadMore.addEventListener("click", () => {
-      marketplaceVisibleCount = Math.min(
-        marketplaceVisibleCount + MARKETPLACE_PAGE_SIZE,
-        currentMarketplaceProducts.length
-      );
-      renderProducts(currentMarketplaceProducts);
-    });
+    loadMore.addEventListener("click", loadMoreProducts);
     productsElement.appendChild(loadMore);
   }
 }
@@ -1551,73 +1555,104 @@ function renderProducts(products) {
 let marketplaceSearchController = null;
 let marketplaceSearchSequence = 0;
 
+async function fetchMarketplacePage(page, append = false) {
+  if (marketplaceSearchController) marketplaceSearchController.abort();
+  marketplaceSearchController = new AbortController();
+  const thisSearch = marketplaceSearchSequence;
+
+  const params = new URLSearchParams(marketplaceQueryParams);
+  params.set("page", String(page));
+  params.set("size", String(MARKETPLACE_PAGE_SIZE));
+
+  const response = await fetch(
+    `${API_BASE}/api/marketplace/search?${params.toString()}`,
+    {
+      method:"GET",
+      headers:{"Accept":"application/json"},
+      cache:"no-store",
+      signal:marketplaceSearchController.signal
+    }
+  );
+
+  if (thisSearch !== marketplaceSearchSequence) return;
+  if (!response.ok) {
+    throw new Error(`Catalogue request failed (${response.status}).`);
+  }
+
+  const data = await response.json();
+  if (!Array.isArray(data)) {
+    throw new Error("The catalogue returned an unexpected response.");
+  }
+
+  marketplacePage = page;
+  marketplaceHasMore = data.length === MARKETPLACE_PAGE_SIZE;
+  renderProducts(data, append);
+}
+
+async function loadMoreProducts() {
+  if (marketplaceLoadingMore || !marketplaceHasMore) return;
+  marketplaceLoadingMore = true;
+  const button = productsElement.querySelector("[data-load-more]");
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Loading more products…";
+  }
+
+  try {
+    await fetchMarketplacePage(marketplacePage + 1, true);
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      console.error("HEMANTH marketplace pagination error:", error);
+      showToast(error.message || "Unable to load more products.");
+    }
+  } finally {
+    marketplaceLoadingMore = false;
+    const nextButton = productsElement.querySelector("[data-load-more]");
+    if (nextButton) {
+      nextButton.disabled = false;
+      nextButton.textContent = "Load more products";
+    }
+  }
+}
+
 async function searchProducts(event) {
   if (event) event.preventDefault();
 
-  // A new search cancels the previous request and starts the first page.
-  marketplaceVisibleCount = MARKETPLACE_PAGE_SIZE;
-  if (marketplaceSearchController) {
-    marketplaceSearchController.abort();
-  }
-  marketplaceSearchController = new AbortController();
-  const thisSearch = ++marketplaceSearchSequence;
-
-  const params = new URLSearchParams();
+  marketplaceQueryParams = new URLSearchParams();
   const fields = ["keyword","category","subcategory","city","delivery","sort"];
-
   fields.forEach(id => {
     const value = document.getElementById(id).value.trim();
     if (value && !(id === "sort" && value === "recommended")) {
-      params.set(id, value);
+      marketplaceQueryParams.set(id, value);
     }
   });
+
+  marketplacePage = 0;
+  marketplaceHasMore = false;
+  marketplaceLoadingMore = false;
+  const thisSearch = ++marketplaceSearchSequence;
+  if (marketplaceSearchController) marketplaceSearchController.abort();
 
   productsElement.innerHTML = `
     <div class="state">
       <strong>Loading listings</strong>
       Fetching current products from HEMANTH catalogue…
     </div>`;
-
   document.getElementById("productCount").textContent = "Loading…";
 
   try {
-    const response = await fetch(
-      `${API_BASE}/api/marketplace/search?${params.toString()}`,
-      {
-        method:"GET",
-        headers:{"Accept":"application/json"},
-        cache:"no-store",
-        signal:marketplaceSearchController.signal
-      }
-    );
-
-    if (thisSearch !== marketplaceSearchSequence) return;
-
-    if (!response.ok) {
-      throw new Error(`Catalogue request failed (${response.status}).`);
-    }
-
-    const data = await response.json();
-
-    if (!Array.isArray(data)) {
-      throw new Error("The catalogue returned an unexpected response.");
-    }
-
-    renderProducts(data);
-
+    await fetchMarketplacePage(0, false);
   } catch (error) {
     if (error.name === "AbortError") return;
     if (thisSearch !== marketplaceSearchSequence) return;
 
     console.error("HEMANTH marketplace catalogue error:", error);
-
     productsElement.innerHTML = `
       <div class="state">
         <strong>Marketplace could not load</strong>
         ${escapeHtml(error.message)}
         <br>Check that the Product Service is running and that this page is opened from its marketplace URL.
       </div>`;
-
     document.getElementById("productCount").textContent = "Unavailable";
   }
 }
