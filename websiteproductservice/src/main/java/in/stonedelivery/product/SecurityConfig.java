@@ -70,6 +70,7 @@ public class SecurityConfig {
                     "/homeeliving.html",
                     "/agriculture.html",
                     "/local-delivery.html",
+                    "/delivery-partner-marketplace.html",
                     "/local-delivery-partner-marketplace.html",
                     "/goods-transport.html",
                     "/category-catalog.html",
