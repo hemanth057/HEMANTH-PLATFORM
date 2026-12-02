@@ -527,6 +527,9 @@ const CITY_MAP = {
 let allProducts = [];
 let filteredProducts = [];
 let currentPage = 1;
+let catalogueApiPage = 0;
+let catalogueHasMore = true;
+let catalogueLoading = false;
 
 const $ = id => document.getElementById(id);
 
@@ -841,76 +844,76 @@ function renderProducts() {
     });
 }
 
-async function loadProducts() {
-    $("products").innerHTML =
-        '<div class="loading">Loading genuine catalogue products...</div>';
+async function loadProducts(reset = true) {
+    if (catalogueLoading) return;
+    catalogueLoading = true;
+
+    if (reset) {
+        allProducts = [];
+        catalogueApiPage = 0;
+        catalogueHasMore = true;
+        currentPage = 1;
+        $("products").innerHTML = '<div class="loading">Loading first grocery batch...</div>';
+    } else {
+        $("next").disabled = true;
+        $("products").setAttribute("aria-busy", "true");
+    }
 
     try {
-        const fetchCatalogue = async url => {
-            const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 12000);
-            try {
-                return await fetch(url, {
-                    method:"GET",
-                    headers:{ "Accept":"application/json" },
-                    cache:"no-store",
-                    signal:controller.signal
-                });
-            } finally {
-                clearTimeout(timeout);
-            }
-        };
-
-        // Fetch in bounded pages so every grocery listing is available without
-        // issuing an unbounded MongoDB query (which previously caused 502s).
-        const pageSize = 100;
-        let page = 0;
-        let totalPages = 1;
-        allProducts = [];
-
-        do {
-            const response = await fetchCatalogue(
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 12000);
+        let response;
+        try {
+            response = await fetch(
                 "/api/products/catalog?category=" + encodeURIComponent(CATEGORY) +
-                "&page=" + page + "&size=" + pageSize
+                "&page=" + catalogueApiPage + "&size=" + PAGE_SIZE,
+                {
+                    method: "GET",
+                    headers: { "Accept": "application/json" },
+                    cache: "no-store",
+                    signal: controller.signal
+                }
             );
+        } finally {
+            clearTimeout(timeout);
+        }
 
-            if (!response.ok) {
-                throw new Error("Product catalogue returned HTTP " + response.status);
-            }
+        if (!response.ok) {
+            throw new Error("Product catalogue returned HTTP " + response.status);
+        }
 
-            const data = await response.json();
-            const pageItems = Array.isArray(data) ? data :
-                (data && Array.isArray(data.content) ? data.content : []);
+        const data = await response.json();
+        const pageItems = Array.isArray(data) ? data :
+            (data && Array.isArray(data.content) ? data.content : []);
+        allProducts.push(...pageItems);
 
-            allProducts.push(...pageItems);
-            totalPages = data && Number.isFinite(Number(data.totalPages))
-                ? Math.max(1, Number(data.totalPages))
-                : (pageItems.length < pageSize ? page + 1 : page + 2);
-            page++;
-
-            $("products").innerHTML =
-                '<div class="loading">Loading grocery listings… ' +
-                allProducts.length + ' loaded</div>';
-        } while (page < totalPages);
+        const totalPages = data && Number.isFinite(Number(data.totalPages))
+            ? Number(data.totalPages)
+            : null;
+        catalogueHasMore = totalPages !== null
+            ? catalogueApiPage + 1 < totalPages
+            : pageItems.length >= PAGE_SIZE;
+        catalogueApiPage++;
 
         applyFilters();
-
+        $("products").removeAttribute("aria-busy");
     } catch (error) {
         console.error("Grocery catalogue error:", error);
-
         $("count").textContent = "Catalogue unavailable";
         $("products").setAttribute("aria-live", "polite");
-
+        $("products").removeAttribute("aria-busy");
         $("products").innerHTML = `
             <div class="empty">
                 <h3>Unable to load grocery products</h3>
                 <p>${escapeHtml(error.message)}</p>
                 <p>Check Product Service and API Gateway.</p>
-                <button class="primary-button" onclick="loadProducts()">
-                    Try again
-                </button>
+                <button class="primary-button" onclick="loadProducts()">Try again</button>
             </div>
         `;
+    } finally {
+        catalogueLoading = false;
+        $("next").disabled = !catalogueHasMore &&
+            currentPage >= Math.ceil(filteredProducts.length / PAGE_SIZE);
     }
 }
 
@@ -1128,21 +1131,25 @@ $("prev").addEventListener("click", () => {
     }
 });
 
-$("next").addEventListener("click", () => {
-
-    const totalPages = Math.ceil(
-        filteredProducts.length / PAGE_SIZE
-    );
+$("next").addEventListener("click", async () => {
+    const totalPages = Math.ceil(filteredProducts.length / PAGE_SIZE);
 
     if (currentPage < totalPages) {
         currentPage++;
         renderProducts();
-
-        window.scrollTo({
-            top:$("catalogue").offsetTop,
-            behavior:"smooth"
-        });
+    } else if (catalogueHasMore && !catalogueLoading) {
+        const previousCount = filteredProducts.length;
+        await loadProducts(false);
+        if (filteredProducts.length > previousCount) {
+            currentPage = Math.floor(previousCount / PAGE_SIZE) + 1;
+            renderProducts();
+        }
     }
+
+    window.scrollTo({
+        top: $("catalogue").offsetTop,
+        behavior: "smooth"
+    });
 });
 
 /* Initial load */
