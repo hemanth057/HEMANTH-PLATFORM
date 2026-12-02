@@ -67,6 +67,8 @@ a:hover{color:#c45500;text-decoration:underline}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-cart{background:var(--yellow)}
 .btn-cart:hover{background:#f7ca00}
+.btn-buy{background:var(--yellow2)}
+.btn-buy:hover{background:#f59a00}
 .btn-wish{background:#fff;border:1px solid #888}
 .safe{font-size:12px;color:#565959;line-height:1.6;margin-top:12px}
 .section{margin-top:20px}
@@ -424,6 +426,14 @@ function displayProduct(data) {
                         Add to Cart
                     </button>
 
+                    <button id="buyNowButton"
+                        class="btn btn-buy"
+                        type="button"
+                        ${available ? "" : "disabled"}
+                        onclick="buyNow()">
+                        Buy Now
+                    </button>
+
 <button id="wishlistButton"
                         class="btn btn-wish"
                         type="button"
@@ -732,6 +742,43 @@ async function addToCart() {
         if (addButton) addButton.disabled = Number(currentProduct.stock || 0) <= 0;
     }
 }
+/* Buy Now sends only the selected product and quantity to checkout. */
+function buyNow() {
+    if (!currentProduct) return;
+
+    const id = String(currentProduct.id || getProductId());
+    const quantity = Number(document.getElementById("quantity")?.value || 1);
+    const stock = Number(currentProduct.stock ?? 0);
+
+    if (!id) {
+        showStatus("Product ID is missing.", "err");
+        return;
+    }
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > stock) {
+        showStatus("Please select a quantity within available stock.", "err");
+        return;
+    }
+
+    const image = productImages[0] || "";
+    const item = {
+        productId: id,
+        id: id,
+        productName: currentProduct.name || "Marketplace Product",
+        name: currentProduct.name || "Marketplace Product",
+        priceRupees: getPriceRupees(currentProduct),
+        price: getPriceRupees(currentProduct),
+        image: image,
+        imageUrl: image,
+        quantity: quantity,
+        sellerName: currentProduct.sellerName || "HEMANTH Seller",
+        category: currentProduct.category || "Marketplace"
+    };
+
+    localStorage.setItem("hemanth_guest_checkout", JSON.stringify([item]));
+    localStorage.setItem("hemanth_checkout_source", "BUY_NOW");
+    window.location.href = "/customer-checkout.html?source=buy-now";
+}
+
 async function addToWishlist() {
     if (!currentProduct) return;
 
