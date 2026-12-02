@@ -139,9 +139,10 @@ public class HomeLivingProductDataInitializer implements CommandLineRunner {
         // updates their category and image fields instead of skipping them.
         Map<String, Product> existingBySku = new HashMap<>();
 
-        for (Product product : productRepository.findAll()) {
-            if (product.getSku() != null &&
-                product.getSku().startsWith("HEM-HOME-")) {
+        // Load only this initializer's records. findAll() materializes the
+        // entire product collection and can exhaust the small Render heap.
+        for (Product product : productRepository.findBySkuStartingWith("HEM-HOME-")) {
+            if (product.getSku() != null) {
                 existingBySku.put(product.getSku(), product);
             }
         }
