@@ -279,6 +279,44 @@ footer{width:100%;margin:0;padding:28px clamp(16px,2.8vw,52px);background:#0a2a1
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Grocery visual refinement: preserve all existing catalogue and commerce behavior */
+:root{
+  --green:#08794b;--green-dark:#075b3b;--green-deep:#062f22;
+  --green-soft:#e8f5ec;--gold:#e9b64f;--ink:#183326;--paper:#f7f8f4;
+}
+.topbar{background:rgba(5,37,25,.98)}
+.hero{background:radial-gradient(ellipse at 78% 24%,rgba(240,190,91,.22),transparent 34%),linear-gradient(112deg,#052f21 0%,#08794b 56%,#0b6948 100%)}
+.hero h1{letter-spacing:-2.5px}
+.notice{border-left-color:#0b8551;background:linear-gradient(100deg,#f0f8f1,#fffdf8)}
+.search-panel{position:relative;border-color:#d7e5d9;box-shadow:0 15px 38px rgba(17,59,34,.09)}
+.search-panel input,.search-panel select{background:#f8fbf8}
+.daily-shopping{margin-top:36px}
+.daily-grid{gap:14px}
+.category-button{border-radius:17px;box-shadow:0 9px 22px rgba(14,52,30,.12)}
+.category-button::after{background:linear-gradient(0deg,rgba(3,24,14,.92) 0%,rgba(3,24,14,.16) 75%)}
+.category-copy{padding:14px}
+.category-copy small{font-size:8px}
+.category-copy strong{font-size:clamp(12px,1vw,15px)}
+.product-grid{gap:18px}
+.product-card{border-color:#dce7dd;border-radius:17px;box-shadow:0 8px 24px rgba(19,56,34,.065)}
+.product-photo{height:clamp(175px,16vw,245px);background:linear-gradient(145deg,#f7faf6,#edf4ed)}
+.product-photo img{object-fit:contain;padding:12px}
+.product-details{padding:15px}
+.product-brand{letter-spacing:.45px;text-transform:uppercase;font-size:9px}
+.product-name{font-size:14px;line-height:1.4}
+.product-price{font-size:21px;letter-spacing:-.4px}
+.product-stock{padding:6px 8px;border-radius:7px;background:#f3f8f3}
+.product-actions .primary-button{border-radius:9px}
+.wishlist-button{border-radius:10px}
+.pagination button{border-radius:11px}
+@media(max-width:650px){
+ .product-grid{gap:11px}
+ .product-photo{height:165px}
+ .product-details{padding:11px}
+ .product-price{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.product-card,.category-button{transform:none!important}}
 </style>
 </head>
 <body>
