@@ -14,20 +14,20 @@
     .delivery{border:1px solid #dfe6e9;border-radius:10px;padding:16px;margin:12px 0;background:#fff}.delivery h3{margin:0 0 8px}.status{display:inline-block;background:#eaf2f8;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
     .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{padding:10px 12px;border-radius:8px;margin:10px 0;display:none}.notice.error{background:#fdecea;color:#922b21}.notice.ok{background:#eafaf1;color:#196f3d}
     .items{margin:6px 0 0;padding-left:20px}.empty{padding:20px;text-align:center;color:#5d6d7e}
+    .topnav{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:14px}.topnav a{display:inline-block;padding:9px 12px;border-radius:7px;background:#1769aa;color:#fff;text-decoration:none;font-weight:600}.topnav a.secondary{background:#52616b}
     @media(max-width:520px){.wrap{padding:14px}.panel{padding:14px}.delivery{padding:12px}}
   </style>
 </head>
 <body>
 <main class="wrap">
+  <nav class="topnav" aria-label="Main navigation"><a href="/marketplace.html">Marketplace</a><a class="secondary" href="/customer-account.html">My Profile / My Account</a></nav>
   <h1>Marketplace Deliveries</h1>
   <p class="muted">View available marketplace delivery requests, accept one, and update its delivery status. This page does not alter Grocery, Fashion, or Electronics order histories.</p>
 
   <section class="panel">
     <h2>Partner details</h2>
     <div class="grid">
-      <div><label for="apiBase">API base URL</label><input id="apiBase" value="http://localhost:8084" /></div>
       <div><label for="partnerId">Delivery partner ID</label><input id="partnerId" placeholder="Your registered partner ID" /></div>
-      <div><label for="token">JWT token</label><input id="token" type="password" placeholder="Token (without or with Bearer prefix)" /></div>
     </div>
     <div class="actions"><button id="save">Save details</button><button class="secondary" id="refresh">Refresh available deliveries</button></div>
     <div id="notice" class="notice"></div>
@@ -48,9 +48,9 @@
 (() => {
   const $ = id => document.getElementById(id);
   const STATUS_NEXT = ['PICKED_UP','OUT_FOR_DELIVERY','DELIVERED'];
-  const apiBase = () => $('apiBase').value.trim().replace(/\/$/, '');
+  const apiBase = () => window.location.origin;
   const partnerId = () => $('partnerId').value.trim();
-  const token = () => $('token').value.trim().replace(/^Bearer\s+/i, '');
+  const token = () => (localStorage.getItem('token') || localStorage.getItem('jwt') || localStorage.getItem('accessToken') || localStorage.getItem('jwtToken') || localStorage.getItem('authToken') || sessionStorage.getItem('token') || sessionStorage.getItem('jwt') || sessionStorage.getItem('accessToken') || sessionStorage.getItem('jwtToken') || sessionStorage.getItem('authToken') || '').replace(/^Bearer\s+/i, '');
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   function notify(message, error=false){const el=$('notice');el.textContent=message;el.className='notice '+(error?'error':'ok');el.style.display='block';}
   function headers(){const h={'Content-Type':'application/json'};if(token())h.Authorization='Bearer '+token();return h;}
@@ -105,11 +105,10 @@
       catch(e){notify(e.message,true);button.disabled=false;}
     }
   }
-  $('save').addEventListener('click',()=>{localStorage.setItem('marketplaceDeliveryPartnerId',partnerId());localStorage.setItem('marketplaceDeliveryApiBase',apiBase());notify('Partner details saved in this browser.');});
+  $('save').addEventListener('click',()=>{localStorage.setItem('marketplaceDeliveryPartnerId',partnerId());notify('Delivery partner ID saved in this browser.');});
   $('refresh').addEventListener('click',loadAvailable);$('loadAssigned').addEventListener('click',loadAssigned);
   document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)handleAction(b);});
   $('partnerId').value=localStorage.getItem('marketplaceDeliveryPartnerId')||'';
-  $('apiBase').value=localStorage.getItem('marketplaceDeliveryApiBase')||$('apiBase').value;
   loadAvailable();
 })();
 </script>
