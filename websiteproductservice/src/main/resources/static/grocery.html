@@ -967,97 +967,119 @@ async function loadProducts(reset = true) {
  * Authentication:
  * Authorization: Bearer JWT
  */
-async function addToCart(productId, button) {
+const GUEST_CART_KEY = "hemanth_guest_cart";
 
-    hideMessage();
-
-    const jwt = getToken();
-
-    if (!jwt) {
-        sessionStorage.setItem(
-            "hemanth_return_after_login",
-            "/customer-cart.html"
-        );
-
-        location.href = "/customer-auth.html";
-        return;
+function readGroceryGuestCart() {
+    try {
+        const items = JSON.parse(localStorage.getItem(GUEST_CART_KEY) || "[]");
+        return Array.isArray(items) ? items : [];
+    } catch (error) {
+        console.warn("Unable to read guest cart:", error);
+        return [];
     }
+}
+
+function addGroceryGuestCartItem(product) {
+    const id = String(getProductId(product) || "");
+    const stock = Number(product.stock || 0);
+    if (!id) throw new Error("Product ID is missing.");
+    if (stock <= 0) throw new Error("This product has no confirmed available stock.");
+
+    const items = readGroceryGuestCart();
+    const existing = items.find(item => String(item.productId || item.id || "") === id);
+    const nextQuantity = (existing ? Number(existing.quantity || 0) : 0) + 1;
+    if (nextQuantity > stock) throw new Error("Requested quantity exceeds available stock.");
+    if (nextQuantity > 20) throw new Error("Maximum 20 units per product can be added at once.");
+
+    const image = getProductImage(product);
+    const price = getPrice(product);
+    const itemData = {
+        itemType: "PRODUCT",
+        productId: id,
+        id: id,
+        productName: product.name || "Grocery product",
+        name: product.name || "Grocery product",
+        brand: product.brand || "",
+        description: product.description || "",
+        category: product.category || "Grocery",
+        subcategory: product.subcategory || "",
+        sellerName: product.sellerName || "",
+        imageUrl: image,
+        image: image,
+        price: price,
+        priceRupees: price,
+        pricePaise: product.pricePaise != null ? Number(product.pricePaise) : Math.round(price * 100),
+        quantity: nextQuantity,
+        stock: stock,
+        unit: product.unit || product.size || "Pack"
+    };
+    if (existing) Object.assign(existing, itemData);
+    else items.push(itemData);
+    localStorage.setItem(GUEST_CART_KEY, JSON.stringify(items));
+}
+
+async function addToCart(productId, button) {
+    hideMessage();
 
     if (!productId) {
         showMessage("Product ID is missing.", "error");
         return;
     }
+    const product = allProducts.find(item => String(getProductId(item)) === String(productId));
+    if (!product) {
+        showMessage("This grocery product is no longer available. Refresh and try again.", "error");
+        return;
+    }
+    if (Number(product.stock || 0) <= 0) {
+        showMessage("This product has no confirmed available stock.", "error");
+        return;
+    }
 
-    const originalText = button
-        ? button.textContent
-        : "Add to cart";
-
+    const originalText = button ? button.textContent : "Add to cart";
     if (button) {
         button.disabled = true;
         button.textContent = "Adding...";
     }
 
     try {
-        const response = await fetch(
-            "/api/cart/" + encodeURIComponent(productId),
-            {
-                method:"POST",
-                headers:{
-                    "Content-Type":"application/json",
-                    "Accept":"application/json",
-                    "Authorization":"Bearer " + jwt
-                },
-                body:JSON.stringify({
-                    quantity:1
-                })
-            }
-        );
+        const jwt = getToken();
+        if (!jwt) {
+            addGroceryGuestCartItem(product);
+            showMessage("Grocery product added to your cart. Opening your cart…", "success");
+            setTimeout(() => { location.href = "/customer-cart.html"; }, 450);
+            return;
+        }
 
+        const response = await fetch("/api/cart/" + encodeURIComponent(productId), {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "Authorization": "Bearer " + jwt
+            },
+            body: JSON.stringify({ quantity: 1 })
+        });
         const responseText = await response.text();
-
         let result = {};
+        try { result = responseText ? JSON.parse(responseText) : {}; }
+        catch { result = { message: responseText }; }
 
-        try {
-            result = responseText ? JSON.parse(responseText) : {};
-        } catch {
-            result = {message:responseText};
+        if (!response.ok && (response.status === 401 || response.status === 403)) {
+            addGroceryGuestCartItem(product);
+            showMessage("Your session expired. The item is saved in your guest cart.", "success");
+            setTimeout(() => { location.href = "/customer-cart.html"; }, 450);
+            return;
         }
-
         if (!response.ok) {
-            if (response.status === 401 || response.status === 403) {
-                throw new Error(
-                    "Your login session is not accepted. Please log in again."
-                );
-            }
-
-            throw new Error(
-                result.message ||
-                result.error ||
-                "Cart request failed: HTTP " + response.status
-            );
+            throw new Error(result.message || result.error || "Cart request failed: HTTP " + response.status);
         }
 
-        showMessage(
-            "Product added to your cart successfully.",
-            "success"
-        );
-
-        if (button) {
-            button.textContent = "Added ✓";
-        }
-
-        setTimeout(() => {
-            if (button) {
-                button.textContent = originalText;
-                button.disabled = false;
-            }
-        }, 1200);
-
+        showMessage("Product added to your cart successfully.", "success");
+        if (button) button.textContent = "Added ✓";
+        setTimeout(() => { location.href = "/customer-cart.html"; }, 450);
     } catch (error) {
-        console.error("Add to cart error:", error);
-
-        showMessage(error.message, "error");
-
+        console.error("Grocery add to cart error:", error);
+        showMessage(error.message || "Unable to add this grocery product to your cart.", "error");
         if (button) {
             button.textContent = originalText;
             button.disabled = false;

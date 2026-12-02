@@ -67,8 +67,6 @@ a:hover{color:#c45500;text-decoration:underline}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-cart{background:var(--yellow)}
 .btn-cart:hover{background:#f7ca00}
-.btn-buy{background:var(--yellow2)}
-.btn-buy:hover{background:#fa8900}
 .btn-wish{background:#fff;border:1px solid #888}
 .safe{font-size:12px;color:#565959;line-height:1.6;margin-top:12px}
 .section{margin-top:20px}
@@ -164,7 +162,6 @@ a:hover{color:#c45500;text-decoration:underline}
 "use strict";
 
 const GUEST_CART_KEY = "hemanth_guest_cart";
-const GUEST_BUY_NOW_KEY = "hemanth_guest_checkout";
 
 let currentProduct = null;
 let productImages = [];
@@ -423,19 +420,11 @@ function displayProduct(data) {
                         class="btn btn-cart"
                         type="button"
                         ${available ? "" : "disabled"}
-                        onclick="addToCart(false)">
+                        onclick="addToCart()">
                         Add to Cart
                     </button>
 
-                    <button id="buyNowButton"
-                        class="btn btn-buy"
-                        type="button"
-                        ${available ? "" : "disabled"}
-                        onclick="addToCart(true)">
-                        Buy Now
-                    </button>
-
-                    <button id="wishlistButton"
+<button id="wishlistButton"
                         class="btn btn-wish"
                         type="button"
                         onclick="addToWishlist()">
@@ -683,133 +672,66 @@ function addFashionGuestCart(product, quantity) {
 /*
  * Shared purchase handler for Fashion, Electronics and Home & Living.
  * Guest Add to Cart -> shared customer cart.
- * Guest Buy Now -> existing guest checkout page.
  * Logged-in customers continue using the existing backend cart API.
  */
-async function addToCart(buyNow) {
+async function addToCart() {
     if (cartBusy || !currentProduct) return;
 
     const id = currentProduct.id || getProductId();
-    const quantity = Number(
-        document.getElementById("quantity")?.value || 1
-    );
+    const quantity = Number(document.getElementById("quantity")?.value || 1);
     const stock = Number(currentProduct.stock ?? 0);
-
     if (!id) {
         showStatus("Product ID is missing.", "err");
         return;
     }
-
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > stock) {
         showStatus("Please select a quantity within available stock.", "err");
         return;
     }
 
     const category = currentProduct.category || "Marketplace";
-    const image = productImages[0] || "";
+    const addButton = document.getElementById("addCartButton");
 
-    const item = {
-        productId: String(id),
-        id: String(id),
-        productName: currentProduct.name || "Marketplace Product",
-        name: currentProduct.name || "Marketplace Product",
-        priceRupees: getPriceRupees(currentProduct),
-        price: getPriceRupees(currentProduct),
-        image: image,
-        imageUrl: image,
-        quantity: quantity,
-        sellerName: currentProduct.sellerName || "HEMANTH Seller",
-        category: category
-    };
-
-    // Guest customer flow.
     if (!getToken()) {
         try {
-            if (buyNow) {
-                // Store only the selected product for direct checkout.
-                localStorage.setItem(
-                    GUEST_BUY_NOW_KEY,
-                    JSON.stringify([item])
-                );
-                localStorage.setItem("hemanth_checkout_source", "BUY_NOW");
-
-                showStatus("Opening checkout…");
-                setTimeout(() => {
-                    window.location.href = "/customer-checkout.html?buyNow=true";
-                }, 400);
-            } else {
-                addFashionGuestCart(currentProduct, quantity);
-                showStatus(category + " product added to your cart!");
-
-                setTimeout(() => {
-                    window.location.href = "/customer-cart.html";
-                }, 400);
-            }
+            addFashionGuestCart(currentProduct, quantity);
+            showStatus(category + " product added to your cart. Opening your cart…");
+            setTimeout(() => { window.location.href = "/customer-cart.html"; }, 400);
         } catch (error) {
             console.error("Guest cart error:", error);
-            showStatus(
-                error.message || "Unable to save your cart. Please try again.",
-                "err"
-            );
+            showStatus(error.message || "Unable to save your cart. Please try again.", "err");
         }
         return;
     }
 
-    // Authenticated customer flow: retain the existing backend endpoint.
     cartBusy = true;
-
-    const addButton = document.getElementById("addCartButton");
-    const buyButton = document.getElementById("buyNowButton");
-
     if (addButton) addButton.disabled = true;
-    if (buyButton) buyButton.disabled = true;
-
     try {
         await resolveCustomerEmail();
-
-        const response = await fetch(
-            "/api/cart/" + encodeURIComponent(id),
-            {
-                method: "POST",
-                headers: authHeaders(true),
-                body: JSON.stringify({ quantity: quantity })
-            }
-        );
-
+        const response = await fetch("/api/cart/" + encodeURIComponent(id), {
+            method: "POST",
+            headers: authHeaders(true),
+            body: JSON.stringify({ quantity })
+        });
         const data = await response.json().catch(() => ({}));
-
-        if (!response.ok) {
-            throw new Error(
-                data.message || "Unable to add this product to your cart."
-            );
+        if (response.status === 401 || response.status === 403) {
+            addFashionGuestCart(currentProduct, quantity);
+            showStatus("Your session expired. The item is saved in your guest cart.");
+            setTimeout(() => { window.location.href = "/customer-cart.html"; }, 400);
+            return;
         }
+        if (!response.ok) throw new Error(data.message || "Unable to add this product to your cart.");
 
-        showStatus(
-            buyNow
-                ? "Added to cart. Taking you to your cart…"
-                : category + " product added to your cart."
-        );
-
-        if (buyNow) {
-            setTimeout(() => {
-                window.location.href = "/customer-cart.html";
-            }, 500);
-        }
+        showStatus(category + " product added to your cart. Opening your cart…");
+        setTimeout(() => { window.location.href = "/customer-cart.html"; }, 500);
     } catch (error) {
         console.error("Cart request failed:", error);
         showStatus(error.message || "Cart request failed.", "err");
     } finally {
         cartBusy = false;
-
-        if (addButton) {
-            addButton.disabled = Number(currentProduct.stock || 0) <= 0;
-        }
-        if (buyButton) {
-            buyButton.disabled = Number(currentProduct.stock || 0) <= 0;
-        }
+        if (addButton) addButton.disabled = Number(currentProduct.stock || 0) <= 0;
     }
 }
-
 async function addToWishlist() {
     if (!currentProduct) return;
 
