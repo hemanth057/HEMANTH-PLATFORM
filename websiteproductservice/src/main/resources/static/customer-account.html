@@ -1917,25 +1917,16 @@
                     Continue shopping with HEMANTH.
                 </p>
 
-                <div class="empty">
-
-                    <h3>
-                        🛒 Open your saved cart
-                    </h3>
-
-                    <p style="margin-top:10px;">
-                        View your cart items and continue to checkout.
-                    </p>
-
-                    <button
-                        class="primary-btn"
-                        onclick="window.location.href='/customer-cart.html'">
-
-                        View My Cart
-
-                    </button>
-
+                <div id="accountCartContainer">
+                    <div class="loading">Loading your cart...</div>
                 </div>
+
+                <button
+                    class="primary-btn"
+                    style="margin-top:16px;"
+                    onclick="window.location.href='/customer-cart.html'">
+                    Open Cart
+                </button>
 
             </section>
 
@@ -2636,6 +2627,60 @@
 
     /*
      * ------------------------------------------------------------
+     * LOAD SHOPPING CART IN ACCOUNT
+     * ------------------------------------------------------------
+     */
+
+    async function loadAccountCart() {
+        const container = document.getElementById("accountCartContainer");
+        if (!container) return;
+
+        container.innerHTML = '<div class="loading">Loading your cart...</div>';
+
+        try {
+            const response = await fetch(PRODUCT_API + "/api/cart", {
+                headers: authHeaders()
+            });
+
+            if (!response.ok) {
+                throw new Error("Could not load cart items.");
+            }
+
+            const data = await response.json();
+            const items = Array.isArray(data) ? data
+                : Array.isArray(data.items) ? data.items
+                : Array.isArray(data.cartItems) ? data.cartItems
+                : [];
+
+            if (!items.length) {
+                container.innerHTML = '<div class="empty"><h3>🛒 Your cart is empty</h3><p style="margin-top:10px;">Products you add from Grocery, Fashion, and Electronics will appear here.</p></div>';
+                return;
+            }
+
+            container.innerHTML = items.map(item => {
+                const name = item.productName || item.name || "Marketplace product";
+                const id = item.productId || item.productID || item.product_id || item.id || "";
+                const quantity = Number(item.quantity || item.qty || 1);
+                const price = item.priceRupees != null ? Number(item.priceRupees)
+                    : item.pricePaise != null ? Number(item.pricePaise) / 100
+                    : Number(item.price || 0);
+                const image = item.imageUrl || item.image || (Array.isArray(item.images) ? item.images[0] : "");
+                return '<article class="empty" style="display:flex;gap:16px;align-items:center;margin-bottom:12px;text-align:left;">' +
+                    (image ? '<img src="' + escapeHtml(image) + '" alt="' + escapeHtml(name) + '" style="width:76px;height:76px;object-fit:contain;border-radius:10px;">' : '') +
+                    '<div style="flex:1;"><h3>' + escapeHtml(name) + '</h3>' +
+                    '<p style="margin-top:6px;">Qty: ' + escapeHtml(String(quantity)) + '</p>' +
+                    '<p style="margin-top:6px;">₹' + escapeHtml(price.toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2})) + '</p>' +
+                    '</div></article>';
+            }).join("");
+        } catch (error) {
+            console.error("Account cart load failed:", error);
+            container.innerHTML = '<div class="empty"><p>Cart items could not be loaded right now.</p><button class="primary-btn" onclick="loadAccountCart()">Retry</button></div>';
+        }
+    }
+
+
+    /*
+     * ------------------------------------------------------------
      * LOAD WISHLIST
      * ------------------------------------------------------------
      */
@@ -2719,6 +2764,10 @@
 
         if (sectionId === "wishlist") {
             loadWishlist();
+        }
+
+        if (sectionId === "cart") {
+            loadAccountCart();
         }
     }
 
@@ -2882,6 +2931,8 @@
             await loadAddresses();
 
             await loadOrders();
+
+            await loadAccountCart();
 
         }
     );
