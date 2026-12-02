@@ -818,26 +818,30 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
 
         System.out.println("Starting HEMANTH grocery catalogue...");
 
-        Set<String> existingSkus = new HashSet<>();
-
-        productRepository.findAll().forEach(product -> {
-            if (product.getSku() != null) {
-                existingSkus.add(product.getSku());
-            }
-        });
-
-        List<Product> newProducts = new ArrayList<>();
+        int totalNewProducts = 0;
         LocalDateTime now = LocalDateTime.now();
 
+        // Process one city at a time so startup never loads the full product
+        // collection or holds the entire generated catalogue in memory.
         for (City city : CITIES) {
+            List<String> citySkus = new ArrayList<>(ITEMS.size());
+            for (int i = 0; i < ITEMS.size(); i++) {
+                citySkus.add("HEM-GROC-" + city.code() + "-"
+                        + String.format("%03d", i + 1));
+            }
+
+            Set<String> existingSkus = new HashSet<>();
+            productRepository.findBySkuIn(citySkus).forEach(product -> {
+                if (product.getSku() != null) {
+                    existingSkus.add(product.getSku());
+                }
+            });
+
+            List<Product> cityProducts = new ArrayList<>();
             for (int i = 0; i < ITEMS.size(); i++) {
 
                 Item item = ITEMS.get(i);
-
-                String sku = "HEM-GROC-"
-                        + city.code()
-                        + "-"
-                        + String.format("%03d", i + 1);
+                String sku = citySkus.get(i);
 
                 if (existingSkus.contains(sku)) {
                     continue;
@@ -891,18 +895,18 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
                 product.setCreatedAt(now);
                 product.setUpdatedAt(now);
 
-                newProducts.add(product);
-                existingSkus.add(sku);
+                cityProducts.add(product);
             }
-        }
 
-        if (!newProducts.isEmpty()) {
-            productRepository.saveAll(newProducts);
+            if (!cityProducts.isEmpty()) {
+                productRepository.saveAll(cityProducts);
+                totalNewProducts += cityProducts.size();
+            }
         }
 
         System.out.println(
             "HEMANTH grocery catalogue complete. "
-            + "New sample listings added: " + newProducts.size()
+            + "New sample listings added: " + totalNewProducts
         );
 
         System.out.println(
