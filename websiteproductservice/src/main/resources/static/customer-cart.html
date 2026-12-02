@@ -408,11 +408,21 @@ async function loadCart() {
                 authenticatedItems = mergedItems;
             } catch (mergeError) {
                 cartMode = "AUTHENTICATED";
-                cartItems = authenticatedItems.concat(
-                    guestItems.filter(guest => !authenticatedItems.some(server =>
-                        String(getProductId(server)) === String(getProductId(guest))
-                    ))
-                );
+                // Display both sets without duplicating product IDs. This is a
+                // temporary read-only fallback; guest storage remains untouched.
+                const visibleItems = authenticatedItems.slice();
+                guestItems.forEach(guest => {
+                    const id = String(getProductId(guest));
+                    const existing = visibleItems.find(server =>
+                        String(getProductId(server)) === id
+                    );
+                    if (existing) {
+                        existing.quantity = getQuantity(existing) + getQuantity(guest);
+                    } else {
+                        visibleItems.push(guest);
+                    }
+                });
+                cartItems = visibleItems;
                 document.getElementById("loading").style.display = "none";
                 renderCart();
                 showError("Your signed-in cart loaded, but the guest items could not be merged yet. Guest items remain saved. " + (mergeError.message || ""));
