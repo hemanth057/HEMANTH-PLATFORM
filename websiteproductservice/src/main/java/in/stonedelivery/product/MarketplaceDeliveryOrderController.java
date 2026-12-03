@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,14 +27,13 @@ public class MarketplaceDeliveryOrderController {
             @RequestBody MarketplaceDeliveryOrder order,
             Authentication authentication) {
 
-        if (!isCustomer(authentication)) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("message", "Please log in before creating a delivery order."));
-        }
-
+        // Restaurant marketplace checkout is a guest-capable demo checkout.
+        // A stale browser JWT must not block a public checkout submission.
         if (order == null
                 || blank(order.getOrderId())
                 || blank(order.getServiceType())
+                || blank(order.getCustomerName())
+                || blank(order.getPhone())
                 || blank(order.getDeliveryAddress())) {
 
             return ResponseEntity.badRequest().body(
@@ -42,7 +42,16 @@ public class MarketplaceDeliveryOrderController {
         }
 
         order.setOrderId(order.getOrderId().trim());
-        order.setCustomerId(authentication.getName().trim().toLowerCase(Locale.ROOT));
+        String authenticatedCustomer = isCustomer(authentication)
+                ? authentication.getName().trim().toLowerCase(Locale.ROOT)
+                : null;
+        // Never trust a customer ID supplied by the browser for guest orders.
+        order.setCustomerId(authenticatedCustomer != null
+                ? authenticatedCustomer
+                : "guest-" + UUID.randomUUID());
+        order.setCustomerName(order.getCustomerName().trim());
+        order.setPhone(order.getPhone().trim());
+        order.setDeliveryAddress(order.getDeliveryAddress().trim());
         order.setServiceType(
                 order.getServiceType().trim().toUpperCase(Locale.ROOT));
 
