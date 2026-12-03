@@ -60,12 +60,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         /*
-         * Restaurant checkout creates a delivery request as a public endpoint.
+         * Authenticated restaurant checkout must pass through JWT validation.
+         * Do not bypass the bearer-token filter for delivery-order creation.
          */
-        if ("POST".equalsIgnoreCase(method)
-                && "/api/local-delivery/marketplace-orders".equals(path)) {
-            return true;
-        }
 
         /*
          * Public demo marketplace delivery dashboard actions.
