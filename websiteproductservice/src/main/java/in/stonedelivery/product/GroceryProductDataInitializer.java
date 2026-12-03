@@ -3,7 +3,8 @@ package in.stonedelivery.product;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.List;
 import java.util.Set;
 
@@ -302,7 +303,7 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
         item("Plain Khari", "Bakery", "500 g", 110,
             "photo-1509440159596-0249088772ff"),
         item("Corn Flakes", "Breakfast & Cereals", "1 kg", 85,
-            "photo- cereal"),
+            "photo-1574323347407-f5e1ad6d020b"),
         item("Oats", "Breakfast & Cereals", "1 kg", 95,
             "photo- cereal"),
         item("Muesli", "Breakfast & Cereals", "1 kg", 125,
@@ -1252,10 +1253,10 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
                 productRepository.saveAll(extraProducts);
             }
 
-            Set<String> existingSkus = new HashSet<>();
+            Map<String, Product> existingBySku = new HashMap<>();
             productRepository.findBySkuIn(retainedSkus).forEach(product -> {
                 if (product.getSku() != null) {
-                    existingSkus.add(product.getSku());
+                    existingBySku.put(product.getSku(), product);
                 }
             });
 
@@ -1265,11 +1266,11 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
                 Item item = ITEMS.get(i);
                 String sku = retainedSkus.get(i);
 
-                if (existingSkus.contains(sku)) {
-                    continue;
+                Product product = existingBySku.get(sku);
+                if (product == null) {
+                    product = new Product();
+                    product.setCreatedAt(now);
                 }
-
-                Product product = new Product();
 
                 product.setName(item.name());
                 product.setDescription(item.description());
