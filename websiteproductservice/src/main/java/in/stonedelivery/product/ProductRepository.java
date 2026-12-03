@@ -66,6 +66,11 @@ public interface ProductRepository
             String name,
             Pageable pageable);
 
+    Page<Product> findByActiveTrueAndCategoryIgnoreCaseAndSubcategoryIgnoreCase(
+            String category,
+            String subcategory,
+            Pageable pageable);
+
     // PRICE FILTER
 
     Page<Product> findByActiveTrueAndPriceBetween(
