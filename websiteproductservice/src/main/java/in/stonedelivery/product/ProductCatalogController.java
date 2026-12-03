@@ -162,35 +162,26 @@ public class ProductCatalogController {
         List<Product> products = mongoTemplate.find(
                 dataQuery, Product.class);
 
-        // Keep each response bounded; facets are calculated separately from page data.
+        // Fetch only distinct facet values instead of deserializing thousands
+        // of complete Product documents on every catalogue page request.
         Query facetQuery = new Query();
         facetQuery.addCriteria(
                 Criteria.where("active").is(true)
                         .and("category").is(category)
                         .and("sellerId").exists(true).ne(null).ne(""));
 
-        Criteria sellerFacetCriteria = Criteria.where("active").is(true)
-                .and("category").is(category)
-                .and("sellerId").exists(true).ne(null).ne("");
-
-        Query brandFacetQuery = new Query(sellerFacetCriteria);
-        brandFacetQuery.fields().include("brand").exclude("_id");
-        brandFacetQuery.limit(5000);
-        List<String> brands = mongoTemplate.find(brandFacetQuery, Product.class)
+        List<String> brands = mongoTemplate.findDistinct(
+                        facetQuery, "brand", Product.class, String.class)
                 .stream()
-                .map(Product::getBrand)
                 .filter(value -> value != null && !value.isBlank())
                 .distinct()
                 .sorted(String.CASE_INSENSITIVE_ORDER)
                 .limit(100)
                 .toList();
 
-        Query subcategoryFacetQuery = new Query(sellerFacetCriteria);
-        subcategoryFacetQuery.fields().include("subcategory").exclude("_id");
-        subcategoryFacetQuery.limit(5000);
-        List<String> subcategories = mongoTemplate.find(subcategoryFacetQuery, Product.class)
+        List<String> subcategories = mongoTemplate.findDistinct(
+                        facetQuery, "subcategory", Product.class, String.class)
                 .stream()
-                .map(Product::getSubcategory)
                 .filter(value -> value != null && !value.isBlank())
                 .distinct()
                 .sorted(String.CASE_INSENSITIVE_ORDER)
