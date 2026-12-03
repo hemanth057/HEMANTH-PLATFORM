@@ -1528,27 +1528,57 @@
 
       try {
 
-        const response =
-          await fetch(
-            AUTH_API + "/login",
-            {
-              method: "POST",
+        let response = null;
+        let responseText = "";
+        let lastLoginError = null;
 
-              headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-              },
+        // Retry only temporary connection/gateway failures. Invalid
+        // credentials are never retried.
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          try {
+            response = await fetch(
+              AUTH_API + "/login",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "Accept": "application/json"
+                },
+                cache: "no-store",
+                body: JSON.stringify({
+                  email: email,
+                  password: password
+                }),
+                signal: loginController.signal
+              }
+            );
 
-              body: JSON.stringify({
-                email: email,
-                password: password
-              }),
-              signal: loginController.signal
+            responseText = await response.text();
+
+            if (response.ok ||
+                ![502, 503, 504, 429].includes(response.status) ||
+                attempt === 3) {
+              break;
             }
+          } catch (requestError) {
+            lastLoginError = requestError;
+            if (attempt === 3) throw requestError;
+          }
+
+          showMessage(
+            "loginMessage",
+            "Login service is starting. Retrying automatically (" +
+            (attempt + 1) + " of 3)...",
+            false
           );
+          await new Promise(resolve =>
+            window.setTimeout(resolve, 2500 * attempt)
+          );
+        }
 
-
-        const responseText = await response.text();
+        if (!response) {
+          throw lastLoginError || new Error("Login service did not respond.");
+        }
 
         let data = {};
 
