@@ -936,21 +936,12 @@ function addLoginLink() {
 
 function makeSeatUrl(bus) {
 
-    if (!currentSearch) return null;
-
-    if (!bus.providerTripId) {
-
-        alert("This bus result has no provider trip ID.");
-
+    if (!currentSearch || !bus.providerTripId) {
         return null;
     }
 
-    if (!getToken()) {
-        alert("Please sign in before selecting seats and booking a bus.");
-        window.location.href = "/customer-auth.html";
-        return null;
-    }
-
+    // URL creation must be side-effect free. Do not redirect to login
+    // while rendering search results; authenticate only after a click.
     const parameters = new URLSearchParams({
 
         tripId: String(bus.providerTripId),
@@ -1128,10 +1119,23 @@ function renderBus(bus) {
     article.querySelector(".select-btn")
         .addEventListener("click", () => {
 
+            if (!getToken()) {
+                sessionStorage.setItem("hemanth_return_after_login",
+                    window.location.pathname + window.location.search);
+                window.location.href = "/customer-auth.html";
+                return;
+            }
+
             const nextUrl = makeSeatUrl(bus);
 
             if (nextUrl) {
-                window.location.href = nextUrl;
+                window.location.assign(nextUrl);
+            } else {
+                showMessage(
+                    "This bus cannot be opened",
+                    "The selected result does not contain a valid trip ID. Please search again.",
+                    true
+                );
             }
         });
 
@@ -1295,22 +1299,62 @@ async function searchBuses(event) {
 
     try {
 
-        const controller = new AbortController();
-        const timeoutId = window.setTimeout(() => controller.abort(), 120000);
-        let response;
-        try {
-            response = await fetch(
-                BUS_API + "?" + parameters.toString(),
-                {
-                    method: "GET",
-                    headers: { "Accept": "application/json" },
-                    mode: "cors",
-                    credentials: "omit",
-                    signal: controller.signal
-                }
+        // Render free services may need time to wake after inactivity.
+        // Keep the timeout active through body parsing and retry transient
+        // network / gateway failures instead of failing on the first attempt.
+        let response = null;
+        let payload = null;
+        let lastError = null;
+        const maxAttempts = 3;
+
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+            const controller = new AbortController();
+            const timeoutId = window.setTimeout(
+                () => controller.abort(),
+                90000
             );
-        } finally {
-            window.clearTimeout(timeoutId);
+
+            try {
+                response = await fetch(
+                    BUS_API + "?" + parameters.toString(),
+                    {
+                        method: "GET",
+                        headers: { "Accept": "application/json" },
+                        mode: "cors",
+                        credentials: "omit",
+                        cache: "no-store",
+                        signal: controller.signal
+                    }
+                );
+
+                if (response.ok) {
+                    payload = await response.json();
+                    break;
+                }
+
+                if (![502, 503, 504, 429].includes(response.status) ||
+                    attempt === maxAttempts) {
+                    break;
+                }
+
+                lastError = new Error("HTTP " + response.status);
+            } catch (requestError) {
+                lastError = requestError;
+                if (attempt === maxAttempts) throw requestError;
+            } finally {
+                window.clearTimeout(timeoutId);
+            }
+
+            showMessage(
+                "Waking up bus service",
+                "The service is starting. Retrying automatically (" +
+                (attempt + 1) + " of " + maxAttempts + ")..."
+            );
+            await new Promise(resolve => window.setTimeout(resolve, 2500 * attempt));
+        }
+
+        if (!response) {
+            throw lastError || new Error("No response from bus service");
         }
 
         if (response.status === 401 || response.status === 403) {
@@ -1337,16 +1381,14 @@ async function searchBuses(event) {
             );
 
             showMessage(
-                "Bus search service error",
-                "HTTP " + response.status +
-                ". Check API Gateway routing and Order Service logs.",
+                "Bus search is temporarily unavailable",
+                "The service did not respond successfully (HTTP " + response.status +
+                "). Please wait a moment and press Search Buses again.",
                 true
             );
 
             return;
         }
-
-        const payload = await response.json();
 
         if (!Array.isArray(payload)) {
 
