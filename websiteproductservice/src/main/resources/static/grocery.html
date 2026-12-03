@@ -902,8 +902,14 @@ async function loadProducts(reset = true) {
         const timeout = setTimeout(() => controller.abort(), 12000);
         let response;
         try {
+            const params = new URLSearchParams({
+                category: CATEGORY,
+                page: String(catalogueApiPage),
+                size: String(PAGE_SIZE),
+                sort: "recommended"
+            });
             response = await fetch(
-                "https://websiteapigateway.onrender.com/api/products/category/" + encodeURIComponent(CATEGORY),
+                "https://websiteapigateway.onrender.com/api/products/catalog?" + params.toString(),
                 {
                     method: "GET",
                     headers: { "Accept": "application/json" },
@@ -920,14 +926,22 @@ async function loadProducts(reset = true) {
         }
 
         const data = await response.json();
-        const pageItems = Array.isArray(data) ? data :
-            (data && Array.isArray(data.content) ? data.content : []);
-        allProducts = pageItems;
+        if (!data || !Array.isArray(data.content)) {
+            throw new Error("The product catalogue returned an invalid page.");
+        }
 
-        // Product Service exposes the category endpoint as a complete list;
-        // pagination is handled safely in the browser below.
-        catalogueHasMore = false;
-        catalogueApiPage = 1;
+        const pageItems = data.content;
+        if (reset) {
+            allProducts = pageItems;
+        } else {
+            const seen = new Set(allProducts.map(product => String(getProductId(product))));
+            allProducts = allProducts.concat(
+                pageItems.filter(product => !seen.has(String(getProductId(product))))
+            );
+        }
+
+        catalogueHasMore = Boolean(data.hasNext);
+        catalogueApiPage += 1;
 
         applyFilters();
         $("products").removeAttribute("aria-busy");
