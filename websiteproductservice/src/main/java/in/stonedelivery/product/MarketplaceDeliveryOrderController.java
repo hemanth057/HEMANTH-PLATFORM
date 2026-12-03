@@ -61,15 +61,27 @@ public class MarketplaceDeliveryOrderController {
                 .body(repository.save(order));
     }
 
+    // Public marketplace orders are intentionally not exposed to anonymous users.
+    // The assigned delivery partner must have a valid CUSTOMER/ADMIN token.
     @GetMapping("/available")
-    public Object available() {
-        return repository.findByStatusOrderByCreatedAtAsc("REQUESTED");
+    public ResponseEntity<?> available(Authentication authentication) {
+        if (!isCustomer(authentication)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Please log in to view available delivery orders."));
+        }
+        return ResponseEntity.ok(repository.findByStatusOrderByCreatedAtAsc("REQUESTED"));
     }
 
     @GetMapping("/partner/{partnerId}")
-    public Object partnerOrders(@PathVariable String partnerId) {
-        return repository.findByDeliveryPartnerIdOrderByCreatedAtDesc(
-                partnerId);
+    public ResponseEntity<?> partnerOrders(
+            @PathVariable String partnerId,
+            Authentication authentication) {
+        if (!isCustomer(authentication)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Please log in to view partner delivery orders."));
+        }
+        return ResponseEntity.ok(repository.findByDeliveryPartnerIdOrderByCreatedAtDesc(
+                partnerId));
     }
 
     @GetMapping("/customer/my")
