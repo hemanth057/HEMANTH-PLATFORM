@@ -52,19 +52,47 @@ public class ProductController {
     // CATEGORY BROWSING
 
     @GetMapping("/category/{category}")
-    public List<Product> getProductsByCategory(
-            @PathVariable String category) {
+    public org.springframework.data.domain.Page<Product> getProductsByCategory(
+            @PathVariable String category,
+            @org.springframework.web.bind.annotation.RequestParam(defaultValue = "0") int page,
+            @org.springframework.web.bind.annotation.RequestParam(defaultValue = "30") int size) {
 
-        return repository.findByCategoryAndActiveTrue(category);
+        if (page < 0 || page > 10000 || size < 1 || size > 50) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Page must be 0-10000 and size must be 1-50.");
+        }
+
+        org.springframework.data.domain.Pageable pageable =
+                org.springframework.data.domain.PageRequest.of(
+                        page, size,
+                        org.springframework.data.domain.Sort.by(
+                                org.springframework.data.domain.Sort.Direction.DESC,
+                                "featured"));
+
+        return repository.findByActiveTrueAndCategoryIgnoreCase(category, pageable);
     }
 
     @GetMapping("/category/{category}/{subcategory}")
-    public List<Product> getProductsByCategoryAndSubcategory(
+    public org.springframework.data.domain.Page<Product> getProductsByCategoryAndSubcategory(
             @PathVariable String category,
-            @PathVariable String subcategory) {
+            @PathVariable String subcategory,
+            @org.springframework.web.bind.annotation.RequestParam(defaultValue = "0") int page,
+            @org.springframework.web.bind.annotation.RequestParam(defaultValue = "30") int size) {
 
-        return repository.findByCategoryAndSubcategoryAndActiveTrue(
-                category, subcategory);
+        if (page < 0 || page > 10000 || size < 1 || size > 50) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Page must be 0-10000 and size must be 1-50.");
+        }
+
+        org.springframework.data.domain.Pageable pageable =
+                org.springframework.data.domain.PageRequest.of(
+                        page, size,
+                        org.springframework.data.domain.Sort.by(
+                                org.springframework.data.domain.Sort.Direction.DESC,
+                                "featured"));
+
+        return repository.findByActiveTrueAndCategoryIgnoreCaseAndSubcategoryIgnoreCase(
+                category, subcategory, pageable);
     }
 
     // PRODUCT TYPE
