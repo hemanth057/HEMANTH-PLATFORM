@@ -57,7 +57,10 @@ public class ProductController {
 
         // Keep the legacy list route for existing storefronts.
         // New catalogue pages use /api/products/catalog with bounded paging.
-        return repository.findByCategoryAndActiveTrue(category);
+        return repository.findByCategoryAndActiveTrue(category)
+                .stream()
+                .limit(5000)
+                .toList();
     }
 
     @GetMapping("/category/{category}/{subcategory}")
