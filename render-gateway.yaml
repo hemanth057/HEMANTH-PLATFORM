@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: websiteapigateway
+    runtime: docker
+    rootDir: websiteapigateway
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /actuator/health
