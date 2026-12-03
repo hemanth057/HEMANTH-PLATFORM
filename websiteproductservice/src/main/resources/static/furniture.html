@@ -1465,8 +1465,14 @@ async function loadProducts(){
   '<div class="loading">Loading real Home & Living seller products...</div>';
 
  try{
+  const params=new URLSearchParams({
+   category:CATEGORY,
+   page:"0",
+   size:String(PAGE_SIZE),
+   sort:"recommended"
+  });
   const response=await fetch(
-   "/api/products/category/"+encodeURIComponent(CATEGORY),
+   "/api/products/catalog?"+params.toString(),
    {
     method:"GET",
     headers:{"Accept":"application/json"},
@@ -1481,12 +1487,11 @@ async function loadProducts(){
   }
 
   const data=await response.json();
-
-  if(!Array.isArray(data)){
-   throw new Error("Unexpected product API response.");
+  if(!data||!Array.isArray(data.content)){
+   throw new Error("Unexpected product catalogue response.");
   }
 
-  state.products=data.filter(product=>
+  state.products=data.content.filter(product=>
    product&&
    product.active!==false&&
    productId(product)&&
@@ -1497,9 +1502,9 @@ async function loadProducts(){
   applyFilters();
   const demoCount=state.products.filter(p=>String(p.sellerType||"").toUpperCase()==="DEMO").length;
   const liveCount=state.products.length-demoCount;
-  const statusParts=[state.products.length.toLocaleString("en-IN")+" active Home & Living listing(s)"];
-  if(liveCount>0)statusParts.push(liveCount.toLocaleString("en-IN")+" seller listing(s)");
-  if(demoCount>0)statusParts.push(demoCount.toLocaleString("en-IN")+" demo catalogue listing(s)");
+  const statusParts=[Number(data.totalElements||0).toLocaleString("en-IN")+" active Home & Living listing(s)"];
+  if(liveCount>0)statusParts.push(liveCount.toLocaleString("en-IN")+" seller listing(s) in this page");
+  if(demoCount>0)statusParts.push(demoCount.toLocaleString("en-IN")+" demo catalogue listing(s) in this page");
   showMessage(statusParts.join(" · "));
 
  }catch(error){
