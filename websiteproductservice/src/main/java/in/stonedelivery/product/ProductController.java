@@ -52,7 +52,7 @@ public class ProductController {
     // CATEGORY BROWSING
 
     @GetMapping("/category/{category}")
-    public org.springframework.data.domain.Page<Product> getProductsByCategory(
+    public ResponseEntity<?> getProductsByCategory(
             @PathVariable String category,
             @org.springframework.web.bind.annotation.RequestParam(defaultValue = "0") int page,
             @org.springframework.web.bind.annotation.RequestParam(defaultValue = "30") int size) {
@@ -69,7 +69,18 @@ public class ProductController {
                                 org.springframework.data.domain.Sort.Direction.DESC,
                                 "featured"));
 
-        return repository.findByActiveTrueAndCategoryIgnoreCase(category, pageable);
+        org.springframework.data.domain.Page<Product> result =
+                repository.findByActiveTrueAndCategoryIgnoreCase(category, pageable);
+
+        // Maintain compatibility with clients that expected a bare list.
+        if (page == 0 && !org.springframework.util.StringUtils.hasText(
+                org.springframework.web.context.request.RequestContextHolder
+                        .getRequestAttributes() instanceof org.springframework.web.context.request.ServletRequestAttributes attrs
+                        ? attrs.getRequest().getParameter("size") : null)) {
+            return ResponseEntity.ok(result.getContent());
+        }
+
+        return ResponseEntity.ok(result);
     }
 
     @GetMapping("/category/{category}/{subcategory}")
