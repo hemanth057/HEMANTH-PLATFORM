@@ -1268,6 +1268,7 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
             });
 
             List<Product> cityProducts = new ArrayList<>();
+            Map<String, Integer> featuredByDepartment = new HashMap<>();
             for (int i = 0; i < perCityLimit; i++) {
 
                 Item item = ITEMS.get(i);
@@ -1299,7 +1300,11 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
                 product.setStock(20);
                 product.setMinimumOrder(1);
                 product.setActive(true);
-                product.setFeatured(i < 6);
+                int departmentFeaturedCount = featuredByDepartment.getOrDefault(
+                        item.subcategory(), 0);
+                product.setFeatured(departmentFeaturedCount < 2);
+                featuredByDepartment.put(
+                        item.subcategory(), departmentFeaturedCount + 1);
                 product.setDeliveryAvailable(true);
 
                 product.setImages(List.of(item.image()));
