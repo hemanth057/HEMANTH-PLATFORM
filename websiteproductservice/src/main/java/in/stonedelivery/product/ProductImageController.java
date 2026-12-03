@@ -28,20 +28,57 @@ public class ProductImageController {
     private final SellerRepository sellerRepository;
     private final ProductRepository productRepository;
 
-    private final Path uploadDirectory =
-            Paths.get("uploads", "products");
+    private final Path uploadDirectory;
 
     public ProductImageController(
             SellerRepository sellerRepository,
-            ProductRepository productRepository) {
+            ProductRepository productRepository,
+            @org.springframework.beans.factory.annotation.Value(
+                    "${app.product-assets.storage-dir:/var/data/product-assets}") String storageDirectory) {
 
         this.sellerRepository = sellerRepository;
         this.productRepository = productRepository;
+        this.uploadDirectory = Paths.get(storageDirectory)
+                .toAbsolutePath()
+                .normalize();
     }
 
     // =========================================================
     // GET PRODUCT IMAGES
     // =========================================================
+
+    @GetMapping("/files/{fileName:.+}")
+    public ResponseEntity<org.springframework.core.io.Resource> readImage(
+            @PathVariable String sellerId,
+            @PathVariable String productId,
+            @PathVariable String fileName) {
+        if (!sellerRepository.existsById(sellerId)) {
+            return ResponseEntity.notFound().build();
+        }
+        Product product = productRepository.findById(productId).orElse(null);
+        if (product == null || !sellerId.equals(product.getSellerId())) {
+            return ResponseEntity.notFound().build();
+        }
+        Path productDirectory = uploadDirectory.resolve(productId).normalize();
+        Path imagePath = productDirectory.resolve(fileName).normalize();
+        if (!imagePath.startsWith(productDirectory) || !Files.isRegularFile(imagePath)) {
+            return ResponseEntity.notFound().build();
+        }
+        org.springframework.core.io.Resource resource =
+                new org.springframework.core.io.FileSystemResource(imagePath);
+        MediaType mediaType = MediaType.APPLICATION_OCTET_STREAM;
+        try {
+            String contentType = Files.probeContentType(imagePath);
+            if (contentType != null && contentType.startsWith("image/")) {
+                mediaType = MediaType.parseMediaType(contentType);
+            }
+        } catch (IOException ignored) {
+            // Fall back to application/octet-stream if the image type cannot be detected.
+        }
+        return ResponseEntity.ok()
+                .contentType(mediaType)
+                .body(resource);
+    }
 
     @GetMapping
     public ResponseEntity<List<String>> getImages(
@@ -180,9 +217,11 @@ public class ProductImageController {
                         StandardCopyOption.REPLACE_EXISTING);
 
                 String imageUrl =
-                        "/uploads/products/"
+                        "/api/sellers/"
+                        + sellerId
+                        + "/products/"
                         + productId
-                        + "/"
+                        + "/images/files/"
                         + fileName;
 
                 images.add(imageUrl);
