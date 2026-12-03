@@ -903,7 +903,7 @@ async function loadProducts(reset = true) {
         let response;
         try {
             response = await fetch(
-                "/api/products/catalog?category=" + encodeURIComponent(CATEGORY) +
+                "https://websiteapigateway.onrender.com/api/products/catalog?category=" + encodeURIComponent(CATEGORY) +
                 "&page=" + catalogueApiPage + "&size=" + PAGE_SIZE,
                 {
                     method: "GET",
