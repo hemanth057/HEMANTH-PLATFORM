@@ -169,24 +169,26 @@ public class ProductCatalogController {
                         .and("category").is(category)
                         .and("sellerId").exists(true).ne(null).ne(""));
 
-        List<String> brands = mongoTemplate.query(Product.class)
-                .distinct("brand")
-                .matching(facetQuery)
-                .as(String.class)
-                .all()
+        Query brandFacetQuery = new Query(facetQuery.getQueryObject());
+        brandFacetQuery.fields().include("brand").exclude("_id");
+        brandFacetQuery.limit(5000);
+        List<String> brands = mongoTemplate.find(brandFacetQuery, Product.class)
                 .stream()
+                .map(Product::getBrand)
                 .filter(value -> value != null && !value.isBlank())
+                .distinct()
                 .sorted(String.CASE_INSENSITIVE_ORDER)
                 .limit(100)
                 .toList();
 
-        List<String> subcategories = mongoTemplate.query(Product.class)
-                .distinct("subcategory")
-                .matching(facetQuery)
-                .as(String.class)
-                .all()
+        Query subcategoryFacetQuery = new Query(facetQuery.getQueryObject());
+        subcategoryFacetQuery.fields().include("subcategory").exclude("_id");
+        subcategoryFacetQuery.limit(5000);
+        List<String> subcategories = mongoTemplate.find(subcategoryFacetQuery, Product.class)
                 .stream()
+                .map(Product::getSubcategory)
                 .filter(value -> value != null && !value.isBlank())
+                .distinct()
                 .sorted(String.CASE_INSENSITIVE_ORDER)
                 .limit(100)
                 .toList();
