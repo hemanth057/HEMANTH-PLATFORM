@@ -56,6 +56,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
          */
 
         /*
+         * Guest-capable restaurant checkout: ignore stale browser JWTs on this
+         * public POST endpoint. The controller validates order/customer fields.
+         */
+        if ("POST".equalsIgnoreCase(method)
+                && "/api/local-delivery/marketplace-orders".equals(path)) {
+            return true;
+        }
+
+        /*
          * Public demo marketplace delivery dashboard actions.
          */
         if ("PUT".equalsIgnoreCase(method)
