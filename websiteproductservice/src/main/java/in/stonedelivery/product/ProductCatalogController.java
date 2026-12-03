@@ -53,10 +53,11 @@ public class ProductCatalogController {
                     HttpStatus.BAD_REQUEST, "Invalid page number.");
         }
 
-        if (size < 1 || size > 100) {
+        // Cap the response size to protect the small production instances.
+        if (size < 1 || size > 50) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Page size must be between 1 and 100.");
+                    "Page size must be between 1 and 50.");
         }
 
         if (minPrice != null && minPrice < 0) {
