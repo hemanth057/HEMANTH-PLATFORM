@@ -113,6 +113,14 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
+    // Lightweight readiness probe. Does not query MongoDB or perform writes.
+    @GetMapping("/healthz")
+    public ResponseEntity<Map<String, String>> healthz() {
+        Map<String, String> response = new LinkedHashMap<>();
+        response.put("status", "UP");
+        return ResponseEntity.ok(response);
+    }
+
     // PROTECTED ENDPOINT - REQUIRES A VALID JWT
     @GetMapping("/me")
     public ResponseEntity<Map<String, String>> me(
