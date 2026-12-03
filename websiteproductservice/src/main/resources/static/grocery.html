@@ -909,7 +909,7 @@ async function loadProducts(reset = true) {
                 sort: "recommended"
             });
             response = await fetch(
-                "https://websiteapigateway.onrender.com/api/products/catalog?" + params.toString(),
+                "/api/products/catalog?" + params.toString(),
                 {
                     method: "GET",
                     headers: { "Accept": "application/json" },
