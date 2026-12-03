@@ -412,11 +412,20 @@ footer{width:100%;margin:0;padding:28px clamp(16px,2.8vw,52px);background:#0a2a1
       <option>Vegetables</option>
       <option>Fruits</option>
       <option>Dairy</option>
+      <option>Eggs</option>
       <option>Bakery</option>
+      <option>Breakfast & Cereals</option>
       <option>Snacks</option>
       <option>Beverages</option>
+      <option>Tea & Coffee</option>
       <option>Household</option>
+      <option>Kitchen Essentials</option>
+      <option>Laundry</option>
+      <option>Dishwashing</option>
+      <option>Household Cleaning</option>
       <option>Personal Care</option>
+      <option>Oral Care</option>
+      <option>Essentials</option>
     </select>
 
     <button class="primary-button" id="searchBtn" type="button">Search products</button>
@@ -719,9 +728,17 @@ function applyFilters() {
             product.categoryName
         ].map(normalizeCategory).filter(Boolean);
 
+        const householdDepartments = new Set([
+            "laundry",
+            "dishwashing",
+            "household cleaning",
+            "kitchen essentials"
+        ]);
         const matchesCategory =
             !category ||
-            productCategories.includes(normalizeCategory(category));
+            (normalizeCategory(category) === "household"
+                ? productCategories.some(value => householdDepartments.has(value))
+                : productCategories.includes(normalizeCategory(category)));
 
         return matchesSearch &&
                matchesState &&
@@ -908,6 +925,14 @@ async function loadProducts(reset = true) {
                 size: String(PAGE_SIZE),
                 sort: "recommended"
             });
+            const searchTerm = $("search").value.trim();
+            const selectedState = $("state").value;
+            const selectedCity = $("city").value;
+            const selectedDepartment = $("subcategory").value;
+            if (searchTerm) params.set("search", searchTerm);
+            if (selectedState) params.set("state", selectedState);
+            if (selectedCity) params.set("city", selectedCity);
+            if (selectedDepartment) params.set("subcategory", selectedDepartment);
             response = await fetch(
                 "https://websiteapigateway.onrender.com/api/products/catalog?" + params.toString(),
                 {
@@ -1138,21 +1163,21 @@ async function addToWishlist(productId) {
 
 /* Search and filters */
 
-$("searchBtn").addEventListener("click", applyFilters);
+$("searchBtn").addEventListener("click", () => loadProducts(true));
 
 $("search").addEventListener("keydown", event => {
     if (event.key === "Enter") {
-        applyFilters();
+        loadProducts(true);
     }
 });
 
 $("state").addEventListener("change", () => {
     updateCityOptions();
-    applyFilters();
+    loadProducts(true);
 });
 
-$("city").addEventListener("change", applyFilters);
-$("subcategory").addEventListener("change", applyFilters);
+$("city").addEventListener("change", () => loadProducts(true));
+$("subcategory").addEventListener("change", () => loadProducts(true));
 
 document.querySelectorAll(".location-button").forEach(button => {
 
@@ -1167,7 +1192,7 @@ document.querySelectorAll(".location-button").forEach(button => {
 
         button.classList.add("active");
 
-        applyFilters();
+        loadProducts(true);
     });
 });
 
