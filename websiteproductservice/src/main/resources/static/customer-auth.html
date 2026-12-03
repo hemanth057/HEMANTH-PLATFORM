@@ -1294,15 +1294,16 @@
       }
 
       try {
-
         return JSON.parse(responseText);
-
       } catch (error) {
-
+        // Never print proxy/server HTML into the login form.
         return {
-          message: responseText
+          message: response.status === 502
+            ? "The sign-in server is temporarily unavailable (502). Please wait a moment and retry."
+            : response.status === 503
+              ? "The sign-in server is starting (503). Please wait a moment and retry."
+              : "The sign-in server returned an unreadable response. Please retry."
         };
-
       }
 
     }
@@ -1614,13 +1615,13 @@
             }
           } catch (requestError) {
             lastLoginError = requestError;
-            if (attempt === 3) throw requestError;
+            if (attempt === 4) throw requestError;
           }
 
           showMessage(
             "loginMessage",
             "Login service is starting. Retrying automatically (" +
-            (attempt + 1) + " of 3)...",
+            (attempt + 1) + " of 4)...",
             false
           );
           await new Promise(resolve =>
@@ -1649,11 +1650,13 @@
 
         if (!response.ok) {
 
+          const temporaryFailure = [500, 502, 503, 504, 429].includes(response.status);
           throw new Error(
             data.error ||
             data.message ||
-            responseText ||
-            "Invalid email or password."
+            (temporaryFailure
+              ? "The sign-in server is temporarily unavailable (" + response.status + "). Please wait a moment and retry."
+              : "Invalid email or password.")
           );
 
         }
