@@ -3215,10 +3215,21 @@ async function placeDemoOrder() {
         items: cart.map(item => ({ name: item.name || item.itemName || item.title || "Food item", quantity: Number(item.quantity || 1) }))
     };
     try {
-        const token = localStorage.getItem("accessToken") || localStorage.getItem("jwtToken") || localStorage.getItem("authToken") || sessionStorage.getItem("accessToken") || sessionStorage.getItem("jwtToken") || sessionStorage.getItem("authToken");
-        const headers = { "Content-Type": "application/json" };
-        if (token) headers.Authorization = "Bearer " + token;
-        const response = await fetch("/api/local-delivery/marketplace-orders", { method: "POST", headers, body: JSON.stringify(deliveryPayload) });
+        // Customer login stores the JWT under these original HEMANTH keys.
+        // Read those first, then retain compatibility with older token names.
+        const tokenKeys = ["hemanth_token", "token", "jwt", "accessToken", "jwtToken", "authToken"];
+        let token = "";
+        for (const key of tokenKeys) {
+            token = localStorage.getItem(key) || sessionStorage.getItem(key) || "";
+            if (token) break;
+        }
+        if (!token) {
+            alert("Please log in to place a restaurant order. Your cart is still available; log in and try checkout again.");
+            window.location.href = "/customer-auth.html";
+            return;
+        }
+        const headers = { "Content-Type": "application/json", "Authorization": "Bearer " + token };
+        const response = await fetch("https://websiteapigateway.onrender.com/api/local-delivery/marketplace-orders", { method: "POST", headers, body: JSON.stringify(deliveryPayload) });
         if (!response.ok && response.status !== 409) {
             const detail = await response.text();
             throw new Error("Delivery API returned " + response.status + (detail ? ": " + detail : ""));
