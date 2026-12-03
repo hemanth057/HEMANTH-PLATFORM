@@ -3230,12 +3230,18 @@ async function placeDemoOrder() {
         }
         const headers = { "Content-Type": "application/json", "Authorization": "Bearer " + token };
         const response = await fetch("https://websiteapigateway.onrender.com/api/local-delivery/marketplace-orders", { method: "POST", headers, body: JSON.stringify(deliveryPayload) });
+        if (response.status === 401 || response.status === 403) {
+            alert("Your login has expired or your account cannot place delivery orders. Please sign in again; your restaurant cart has been kept.");
+            window.location.href = "/customer-auth.html";
+            return;
+        }
         if (!response.ok && response.status !== 409) {
             const detail = await response.text();
             throw new Error("Delivery API returned " + response.status + (detail ? ": " + detail : ""));
         }
     } catch (error) {
-        alert("Restaurant order was not submitted to Local Delivery. Please check the backend/API and try again. " + error.message);
+        console.error("Restaurant delivery submission failed:", error);
+        alert("The restaurant delivery service is temporarily unavailable. Your cart has been kept; please retry shortly. " + error.message);
         return;
     }
 
