@@ -918,45 +918,18 @@ function setSelect(id,values,label){
  if(unique.includes(previous))select.value=previous;
 }
 
-function populateFacets(){
- setSelect(
-  "subcategory",
-  state.products.map(p=>p.subcategory||p.productType||""),
-  "categories"
- );
-
- setSelect(
-  "brand",
-  state.products.map(p=>p.brand||p.manufacturer||""),
-  "brands"
- );
-
- setSelect(
-  "material",
-  state.products.map(p=>p.material||""),
-  "materials"
- );
-
- setSelect(
-  "state",
-  state.products.map(p=>p.state||""),
-  "states"
- );
-
+function populateFacets(data={}){
+ const previous={subcategory:$("subcategory").value,brand:$("brand").value,material:$("material").value,state:$("state").value};
+ const subcategories=Array.isArray(data.subcategories)&&data.subcategories.length?data.subcategories:state.products.map(p=>p.subcategory||p.productType||"");
+ const brands=Array.isArray(data.brands)&&data.brands.length?data.brands:state.products.map(p=>p.brand||p.manufacturer||"");
+ setSelect("subcategory",subcategories,"categories");
+ setSelect("brand",brands,"brands");
+ setSelect("material",state.products.map(p=>p.material||""),"materials");
+ setSelect("state",state.products.map(p=>p.state||""),"states");
+ Object.entries(previous).forEach(([id,value])=>{if(value&&[...$(id).options].some(o=>o.value===value))$(id).value=value;});
+ state.brands=brands;
  updateCities();
-
- const brands=[...new Set(
-  state.products.map(p=>p.brand||p.manufacturer).filter(Boolean)
- )].sort();
-
- $("brandStrip").innerHTML=brands.slice(0,35).map(brand=>`
-  <button
-   class="brand-chip"
-   type="button"
-   data-brand="${esc(brand)}">
-   ${esc(brand)}
-  </button>
- `).join("");
+ $("brandStrip").innerHTML=[...new Set(brands)].slice(0,35).map(brand=>`<button class="brand-chip" type="button" data-brand="${esc(brand)}">${esc(brand)}</button>`).join("");
 }
 
 function updateCities(){
@@ -994,86 +967,11 @@ function roomMatches(product,room){
 }
 
 function applyFilters(){
- const keyword=$("keyword").value.trim().toLowerCase();
- const subcategory=$("subcategory").value;
- const brand=$("brand").value;
- const material=$("material").value;
- const room=$("room").value;
- const selectedState=$("state").value;
- const city=$("city").value;
- const availability=$("availability").value;
- const sort=$("sort").value;
-
- const min=$("minPrice").value===""
-  ?null:Number($("minPrice").value);
-
- const max=$("maxPrice").value===""
-  ?null:Number($("maxPrice").value);
-
- if(min!==null&&min<0||max!==null&&max<0){
-  showMessage("Price cannot be negative.","error");
-  return;
- }
-
- if(min!==null&&max!==null&&min>max){
-  showMessage("Minimum price cannot exceed maximum price.","error");
-  return;
- }
-
- state.filtered=state.products.filter(p=>{
-  const searchable=[
-   p.name,p.description,p.brand,p.manufacturer,
-   p.subcategory,p.productType,p.modelNumber,p.sku,
-   p.material,p.color,p.dimensions,p.weight,
-   p.city,p.state,p.sellerName,
-   ...(Array.isArray(p.searchKeywords)?p.searchKeywords:[])
-  ].join(" ").toLowerCase();
-
-  const price=priceOf(p);
-  const stock=stockOf(p);
-
-  return (
-   (!keyword||searchable.includes(keyword))&&
-   (!subcategory||
-    String(p.subcategory||p.productType||"").toLowerCase()===
-    subcategory.toLowerCase())&&
-   (!brand||(p.brand||p.manufacturer)===brand)&&
-   (!material||p.material===material)&&
-   roomMatches(p,room)&&
-   (!selectedState||p.state===selectedState)&&
-   (!city||p.city===city)&&
-   (min===null||price>=min)&&
-   (max===null||price<=max)&&
-   (
-    availability==="all"||
-    (availability==="available"&&stock>0)||
-    (availability==="unavailable"&&stock<=0)
-   )
-  );
- });
-
- if(sort==="price-low"){
-  state.filtered.sort((a,b)=>priceOf(a)-priceOf(b));
- }else if(sort==="price-high"){
-  state.filtered.sort((a,b)=>priceOf(b)-priceOf(a));
- }else if(sort==="name"){
-  state.filtered.sort((a,b)=>
-   String(a.name||"").localeCompare(String(b.name||""))
-  );
- }else if(sort==="newest"){
-  state.filtered.sort((a,b)=>
-   new Date(b.createdAt||0)-new Date(a.createdAt||0)
-  );
- }else if(sort==="stock"){
-  state.filtered.sort((a,b)=>stockOf(b)-stockOf(a));
- }else{
-  state.filtered.sort((a,b)=>
-   Number(Boolean(b.featured))-Number(Boolean(a.featured))
-  );
- }
-
- state.page=1;
- renderProducts();
+ const min=$("minPrice").value===""?null:Number($("minPrice").value);
+ const max=$("maxPrice").value===""?null:Number($("maxPrice").value);
+ if((min!==null&&min<0)||(max!==null&&max<0)){showMessage("Price cannot be negative.","error");return;}
+ if(min!==null&&max!==null&&min>max){showMessage("Minimum price cannot exceed maximum price.","error");return;}
+ loadProducts(0);
 }
 
 function productCard(product){
@@ -1217,62 +1115,22 @@ function productCard(product){
 }
 
 function renderProducts(){
- const totalPages=Math.max(
-  1,
-  Math.ceil(state.filtered.length/PAGE_SIZE)
- );
-
- state.page=Math.min(state.page,totalPages);
-
- const start=(state.page-1)*PAGE_SIZE;
- const visible=state.filtered.slice(start,start+PAGE_SIZE);
-
- $("count").textContent=
-  state.filtered.length.toLocaleString("en-IN")+
-  " matching seller product(s)";
-
- $("pageInfo").textContent=
-  `Page ${state.page} of ${totalPages}`;
-
+ const totalPages=Math.max(1,state.totalPages||1);
+ $("count").textContent=state.totalElements.toLocaleString("en-IN")+" matching seller product(s)";
+ $("pageInfo").textContent=`Page ${state.page} of ${totalPages}`;
  $("prev").disabled=state.page<=1;
  $("next").disabled=state.page>=totalPages;
-
- const numbers=$("pageNumbers");
- numbers.innerHTML="";
-
- const first=Math.max(1,state.page-2);
- const last=Math.min(totalPages,state.page+2);
-
- for(let page=first;page<=last;page++){
-  const button=document.createElement("button");
-
-  button.type="button";
-  button.className="page-number"+
-   (page===state.page?" active":"");
-  button.textContent=page;
-
-  button.addEventListener("click",()=>{
-   state.page=page;
-   renderProducts();
-   $("productsSection").scrollIntoView({behavior:"smooth"});
-  });
-
+ const numbers=$("pageNumbers");numbers.innerHTML="";
+ for(let page=Math.max(1,state.page-2);page<=Math.min(totalPages,state.page+2);page++){
+  const button=document.createElement("button");button.type="button";
+  button.className="page-number"+(page===state.page?" active":"");button.textContent=page;
+  button.addEventListener("click",()=>{loadProducts(page-1);$("productsSection").scrollIntoView({behavior:"smooth"});});
   numbers.appendChild(button);
  }
-
- if(!visible.length){
-  $("products").innerHTML=`
-   <div class="empty">
-    <h3>No Home & Living products found</h3>
-    <p>
-     No matching active seller listings are available.
-     Try changing the filters or check your seller catalogue.
-    </p>
-   </div>`;
-  return;
+ if(!state.filtered.length){
+  $("products").innerHTML='<div class="empty"><h3>No Home & Living products found</h3><p>No matching active seller listings are available. Try changing the filters or check your seller catalogue.</p></div>';return;
  }
-
- $("products").innerHTML=visible.map(productCard).join("");
+ $("products").innerHTML=state.filtered.map(productCard).join("");
 }
 
 async function addToCart(id,button){
@@ -1440,83 +1298,37 @@ $("state").addEventListener("change",()=>{
 });
 
 $("prev").addEventListener("click",()=>{
- if(state.page>1){
-  state.page--;
-  renderProducts();
-  $("productsSection").scrollIntoView({behavior:"smooth"});
- }
+ if(state.page>1){loadProducts(state.page-2);$("productsSection").scrollIntoView({behavior:"smooth"});}
 });
-
 $("next").addEventListener("click",()=>{
- const total=Math.max(
-  1,
-  Math.ceil(state.filtered.length/PAGE_SIZE)
- );
-
- if(state.page<total){
-  state.page++;
-  renderProducts();
-  $("productsSection").scrollIntoView({behavior:"smooth"});
- }
+ if(state.page<state.totalPages){loadProducts(state.page);$("productsSection").scrollIntoView({behavior:"smooth"});}
 });
 
-async function loadProducts(){
- $("products").innerHTML=
-  '<div class="loading">Loading real Home & Living seller products...</div>';
-
+async function loadProducts(page=0){
+ $("products").innerHTML='<div class="loading">Loading Home & Living seller products...</div>';
+ $("products").setAttribute("aria-busy","true");
  try{
-  const response=await fetch(
-   "/api/products/category/"+encodeURIComponent(CATEGORY),
-   {
-    method:"GET",
-    headers:{"Accept":"application/json"},
-    cache:"no-store"
-   }
-  );
-
-  if(!response.ok){
-   throw new Error(
-    "Product API returned HTTP "+response.status
-   );
-  }
-
+  const params=new URLSearchParams({category:CATEGORY,page:String(Math.max(0,page)),size:String(PAGE_SIZE),sort:$("sort").value||"recommended",availability:$("availability").value||"all"});
+  const optional={search:$("keyword").value.trim(),subcategory:$("subcategory").value,brand:$("brand").value,material:$("material").value,room:$("room").value,city:$("city").value,state:$("state").value,minPrice:$("minPrice").value,maxPrice:$("maxPrice").value};
+  Object.entries(optional).forEach(([key,value])=>{if(value!==""&&value!==null&&value!==undefined)params.set(key,String(value));});
+  const response=await fetch("/api/products/catalog?"+params.toString(),{method:"GET",headers:{"Accept":"application/json"},cache:"no-store"});
+  if(!response.ok)throw new Error("Product catalogue returned HTTP "+response.status);
   const data=await response.json();
-  if(!Array.isArray(data)){
-   throw new Error("Unexpected product catalogue response.");
-  }
-
-  state.products=data.filter(product=>
-   product&&
-   product.active!==false&&
-   productId(product)&&
-   product.sellerId
-  );
-
-  populateFacets();
-  applyFilters();
+  if(!data||!Array.isArray(data.content))throw new Error("Unexpected product catalogue response.");
+  state.products=data.content.filter(p=>p&&p.active!==false&&productId(p)&&p.sellerId);
+  state.filtered=state.products;
+  state.page=Number(data.page||0)+1;
+  state.totalPages=Number(data.totalPages||0);
+  state.totalElements=Number(data.totalElements||0);
+  populateFacets(data);renderProducts();
   const demoCount=state.products.filter(p=>String(p.sellerType||"").toUpperCase()==="DEMO").length;
-  const liveCount=state.products.length-demoCount;
-  const statusParts=[state.products.length.toLocaleString("en-IN")+" active Home & Living listing(s)"];
-  if(liveCount>0)statusParts.push(liveCount.toLocaleString("en-IN")+" seller listing(s)");
-  if(demoCount>0)statusParts.push(demoCount.toLocaleString("en-IN")+" demo catalogue listing(s)");
-  showMessage(statusParts.join(" · "));
-
+  showMessage(state.totalElements.toLocaleString("en-IN")+" matching Home & Living listings · "+demoCount+" demo listings on this page");
  }catch(error){
   console.error("Home & Living catalogue error:",error);
-
   $("count").textContent="Catalogue unavailable";
-
-  $("products").innerHTML=`
-   <div class="empty">
-    <h3>Unable to load Home & Living products</h3>
-    <p>${esc(error.message)}</p>
-    <button class="btn btn-primary" id="retry" type="button">
-     Try Again
-    </button>
-   </div>`;
-
-  $("retry")?.addEventListener("click",loadProducts);
- }
+  $("products").innerHTML=`<div class="empty"><h3>Unable to load Home & Living products</h3><p>${esc(error.message)}</p><button class="btn btn-primary" id="retry" type="button">Try Again</button></div>`;
+  $("retry")?.addEventListener("click",()=>loadProducts(0));
+ }finally{$("products").removeAttribute("aria-busy");}
 }
 
 populateCategories();
