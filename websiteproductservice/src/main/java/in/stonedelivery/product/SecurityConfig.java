@@ -315,6 +315,13 @@ public class SecurityConfig {
                     "/api/goods-transport/**"
                 ).authenticated()
 
+                // Product listing images are public read-only assets.
+                // Upload and delete operations remain protected by seller authentication.
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/sellers/*/products/*/images/files/**"
+                ).permitAll()
+
                 // Seller APIs
                 .requestMatchers(
                     "/api/sellers/**"
