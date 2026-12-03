@@ -821,9 +821,9 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
         int totalNewProducts = 0;
         int totalDeactivatedExtras = 0;
         LocalDateTime now = LocalDateTime.now();
-        final int perCityLimit = 50;
+        final int perCityLimit = 200;
 
-        // Keep exactly the first 50 catalogue entries per city. Deactivate
+        // Keep exactly the first 200 catalogue entries per city. Deactivate
         // any older generated grocery entries beyond that cap.
         for (City city : CITIES) {
             List<String> retainedSkus = new ArrayList<>(perCityLimit);
