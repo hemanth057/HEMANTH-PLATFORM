@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: hemanthplatform
+    runtime: docker
+    rootDir: websiteproductservice
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /actuator/health/readiness
