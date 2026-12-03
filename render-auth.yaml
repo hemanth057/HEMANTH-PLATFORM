@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: websiteauthservice
+    runtime: docker
+    rootDir: websiteauthservice
+    dockerfilePath: ./Dockerfile
+    plan: 0.5c-512mb
+    region: oregon
+    healthCheckPath: /api/auth/healthz
