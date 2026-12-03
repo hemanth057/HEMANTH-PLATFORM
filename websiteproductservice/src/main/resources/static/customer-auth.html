@@ -1077,7 +1077,7 @@
      * ============================================================
      */
 
-    const AUTH_SERVICE = "https://websiteapigateway.onrender.com";
+    const AUTH_SERVICE = "https://websiteauthservice.onrender.com";
     const AUTH_API = AUTH_SERVICE + "/api/auth";
 
 
@@ -1233,6 +1233,55 @@
 
       }
 
+    }
+
+
+    // Wake the free-tier Auth Service as soon as the sign-in page opens.
+    // The login button stays disabled until its public health endpoint is ready.
+    async function warmAuthService() {
+
+      setButtonBusy("loginButton", true, "Connecting…");
+      showMessage(
+        "loginMessage",
+        "Connecting to the sign-in service. This can take up to a minute after inactivity…",
+        false
+      );
+
+      const deadline = Date.now() + 180000;
+
+      while (Date.now() < deadline) {
+        try {
+          const response = await fetch(
+            AUTH_SERVICE + "/actuator/health",
+            {
+              method: "GET",
+              headers: { "Accept": "application/json" },
+              cache: "no-store"
+            }
+          );
+
+          if (response.ok) {
+            setButtonBusy("loginButton", false);
+            showMessage(
+              "loginMessage",
+              "Sign-in service is ready. Please sign in.",
+              true
+            );
+            return;
+          }
+        } catch (error) {
+          // The service may still be starting; keep checking until the deadline.
+        }
+
+        await new Promise(resolve => window.setTimeout(resolve, 8000));
+      }
+
+      setButtonBusy("loginButton", false);
+      showMessage(
+        "loginMessage",
+        "The sign-in service is still unavailable. Please wait a little and try again.",
+        false
+      );
     }
 
 
@@ -1537,7 +1586,7 @@
 
         // Retry only temporary connection/gateway failures. Invalid
         // credentials are never retried.
-        for (let attempt = 1; attempt <= 3; attempt++) {
+        for (let attempt = 1; attempt <= 4; attempt++) {
           try {
             response = await fetch(
               AUTH_API + "/login",
@@ -1559,8 +1608,8 @@
             responseText = await response.text();
 
             if (response.ok ||
-                ![502, 503, 504, 429].includes(response.status) ||
-                attempt === 3) {
+                ![500, 502, 503, 504, 429].includes(response.status) ||
+                attempt === 4) {
               break;
             }
           } catch (requestError) {
@@ -1823,6 +1872,7 @@
       function () {
 
         showLogin();
+        warmAuthService();
 
       }
     );
