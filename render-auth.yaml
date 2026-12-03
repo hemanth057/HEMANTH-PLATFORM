@@ -4,6 +4,6 @@ services:
     runtime: docker
     rootDir: websiteauthservice
     dockerfilePath: ./Dockerfile
-    plan: 0.5c-512mb
+    plan: free
     region: oregon
     healthCheckPath: /api/auth/healthz
