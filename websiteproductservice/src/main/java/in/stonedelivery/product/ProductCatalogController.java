@@ -162,7 +162,7 @@ public class ProductCatalogController {
         List<Product> products = mongoTemplate.find(
                 dataQuery, Product.class);
 
-        // Brand and subcategory facets are based on genuine seller listings
+        // Keep each response bounded; facets are calculated separately from page data.
         Query facetQuery = new Query();
         facetQuery.addCriteria(
                 Criteria.where("active").is(true)
@@ -177,6 +177,7 @@ public class ProductCatalogController {
                 .stream()
                 .filter(value -> value != null && !value.isBlank())
                 .sorted(String.CASE_INSENSITIVE_ORDER)
+                .limit(100)
                 .toList();
 
         List<String> subcategories = mongoTemplate.query(Product.class)
@@ -187,6 +188,7 @@ public class ProductCatalogController {
                 .stream()
                 .filter(value -> value != null && !value.isBlank())
                 .sorted(String.CASE_INSENSITIVE_ORDER)
+                .limit(100)
                 .toList();
 
         long totalPages = totalElements == 0
