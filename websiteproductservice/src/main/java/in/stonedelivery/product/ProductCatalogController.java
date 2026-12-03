@@ -38,6 +38,8 @@ public class ProductCatalogController {
             @RequestParam(required = false) String subcategory,
             @RequestParam(required = false) String city,
             @RequestParam(required = false) String state,
+            @RequestParam(required = false) String material,
+            @RequestParam(required = false) String room,
             @RequestParam(required = false) Double minPrice,
             @RequestParam(required = false) Double maxPrice,
             @RequestParam(defaultValue = "all") String availability,
@@ -119,6 +121,32 @@ public class ProductCatalogController {
             conditions.add(
                     Criteria.where("state").regex(
                             "^" + escapeRegex(state.trim()) + "$", "i"));
+        }
+
+        if (material != null && !material.isBlank()) {
+            conditions.add(
+                    Criteria.where("material").is(material.trim()));
+        }
+
+        if (room != null && !room.isBlank()) {
+            String[] roomTerms = switch (room.trim().toLowerCase(Locale.ROOT)) {
+                case "living room" -> new String[] {"sofa", "living", "coffee table", "tv unit"};
+                case "bedroom" -> new String[] {"bed", "bedroom", "wardrobe", "mattress"};
+                case "dining room" -> new String[] {"dining", "dining table", "dining chair"};
+                case "kitchen" -> new String[] {"kitchen", "cookware", "kitchen storage"};
+                case "office" -> new String[] {"office", "desk", "office chair"};
+                case "bathroom" -> new String[] {"bathroom", "bath"};
+                case "outdoor" -> new String[] {"outdoor", "garden", "patio"};
+                default -> new String[] {room.trim()};
+            };
+            String roomRegex = java.util.Arrays.stream(roomTerms)
+                    .map(this::escapeRegex)
+                    .collect(java.util.stream.Collectors.joining("|"));
+            conditions.add(new Criteria().orOperator(
+                    Criteria.where("name").regex(roomRegex, "i"),
+                    Criteria.where("description").regex(roomRegex, "i"),
+                    Criteria.where("subcategory").regex(roomRegex, "i"),
+                    Criteria.where("productType").regex(roomRegex, "i")));
         }
 
         if (minPrice != null || maxPrice != null) {
