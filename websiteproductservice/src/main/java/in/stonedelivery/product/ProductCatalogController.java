@@ -169,7 +169,7 @@ public class ProductCatalogController {
                         .and("category").is(category)
                         .and("sellerId").exists(true).ne(null).ne(""));
 
-        Query brandFacetQuery = new Query(facetQuery.getQueryObject());
+        Query brandFacetQuery = Query.query(Criteria.where("active").is(true).and("category").is(category).and("sellerId").exists(true).ne(null).ne(""));
         brandFacetQuery.fields().include("brand").exclude("_id");
         brandFacetQuery.limit(5000);
         List<String> brands = mongoTemplate.find(brandFacetQuery, Product.class)
@@ -181,7 +181,7 @@ public class ProductCatalogController {
                 .limit(100)
                 .toList();
 
-        Query subcategoryFacetQuery = new Query(facetQuery.getQueryObject());
+        Query subcategoryFacetQuery = Query.query(Criteria.where("active").is(true).and("category").is(category).and("sellerId").exists(true).ne(null).ne(""));
         subcategoryFacetQuery.fields().include("subcategory").exclude("_id");
         subcategoryFacetQuery.limit(5000);
         List<String> subcategories = mongoTemplate.find(subcategoryFacetQuery, Product.class)
