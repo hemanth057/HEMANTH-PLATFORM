@@ -1090,7 +1090,10 @@
     const CUSTOMER_TOKEN_KEYS = [
       "hemanth_token",
       "token",
-      "jwt"
+      "jwt",
+      "accessToken",
+      "jwtToken",
+      "authToken"
     ];
 
 
@@ -1706,9 +1709,21 @@
         window.setTimeout(
           function () {
 
-            window.location.assign(
-              "/marketplace.html"
-            );
+            const requested = sessionStorage.getItem("hemanth_return_after_login")
+              || localStorage.getItem("hemanth_return_after_login")
+              || "/marketplace.html";
+
+            // Accept only same-origin relative paths; never redirect to an external URL.
+            const destination = typeof requested === "string"
+              && requested.startsWith("/")
+              && !requested.startsWith("//")
+              && !requested.startsWith("/customer-auth.html")
+                ? requested
+                : "/marketplace.html";
+
+            sessionStorage.removeItem("hemanth_return_after_login");
+            localStorage.removeItem("hemanth_return_after_login");
+            window.location.assign(destination);
 
           },
           700
