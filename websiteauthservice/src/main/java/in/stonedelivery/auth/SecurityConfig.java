@@ -56,7 +56,9 @@ public class SecurityConfig {
                 // Public health endpoints
                 .requestMatchers(
                         "/actuator/health",
-                        "/actuator/info"
+                        "/actuator/health/**",
+                        "/actuator/info",
+                        "/api/auth/healthz"
                 ).permitAll()
 
                 // Public customer registration and login
