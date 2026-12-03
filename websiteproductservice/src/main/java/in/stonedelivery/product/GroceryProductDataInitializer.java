@@ -1226,9 +1226,16 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
         LocalDateTime now = LocalDateTime.now();
         final int perCityLimit = 200;
 
-        // Keep exactly the first 200 catalogue entries per city. Deactivate
-        // any older generated grocery entries beyond that cap.
-        for (City city : CITIES) {
+        // Keep the live starter catalogue small enough for the Render free
+        // instance: one representative city in each supported state. The
+        // catalogue API remains paginated and filters by the stored state.
+        List<City> catalogueCities = CITIES.stream()
+                .filter(city -> Set.of("Vijayawada", "Bengaluru", "Hyderabad")
+                        .contains(city.name()))
+                .toList();
+
+        // Keep exactly the first 200 catalogue entries per representative city.
+        for (City city : catalogueCities) {
             List<String> retainedSkus = new ArrayList<>(perCityLimit);
             for (int i = 0; i < perCityLimit; i++) {
                 retainedSkus.add("HEM-GROC-" + city.code() + "-"
@@ -1334,7 +1341,7 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
 
         System.out.println(
             "Configured catalogue size: "
-            + (CITIES.size() * perCityLimit)
+            + (catalogueCities.size() * perCityLimit)
         );
     }
 }
