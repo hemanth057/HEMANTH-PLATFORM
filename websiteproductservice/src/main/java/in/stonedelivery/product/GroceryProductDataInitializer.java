@@ -1192,6 +1192,44 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
             "photo-1574323347407-f5e1ad6d020b")
     );
 
+    private static final List<Item> CATALOGUE_ITEMS = buildCatalogueItems();
+
+    private static List<Item> buildCatalogueItems() {
+        // Include the full fresh-produce range and representative pantry and
+        // household essentials while keeping the Render seed bounded.
+        Map<String, Integer> departmentLimits = new java.util.LinkedHashMap<>();
+        departmentLimits.put("Vegetables", Integer.MAX_VALUE);
+        departmentLimits.put("Fruits", Integer.MAX_VALUE);
+        departmentLimits.put("Rice", 5);
+        departmentLimits.put("Flour", 5);
+        departmentLimits.put("Dal & Pulses", 5);
+        departmentLimits.put("Cooking Oil", 5);
+        departmentLimits.put("Spices", 5);
+        departmentLimits.put("Dairy", 5);
+        departmentLimits.put("Eggs", 5);
+        departmentLimits.put("Bakery", 5);
+        departmentLimits.put("Breakfast & Cereals", 5);
+        departmentLimits.put("Snacks", 5);
+        departmentLimits.put("Beverages", 5);
+        departmentLimits.put("Tea & Coffee", 5);
+        departmentLimits.put("Personal Care", 5);
+        departmentLimits.put("Oral Care", 5);
+        departmentLimits.put("Laundry", 5);
+        departmentLimits.put("Dishwashing", 5);
+        departmentLimits.put("Household Cleaning", 5);
+        departmentLimits.put("Kitchen Essentials", 5);
+        departmentLimits.put("Essentials", 5);
+
+        List<Item> selected = new ArrayList<>();
+        for (Map.Entry<String, Integer> department : departmentLimits.entrySet()) {
+            ITEMS.stream()
+                    .filter(item -> department.getKey().equals(item.subcategory()))
+                    .limit(department.getValue())
+                    .forEach(selected::add);
+        }
+        return List.copyOf(selected);
+    }
+
     private static Item item(
             String name,
             String subcategory,
@@ -1224,7 +1262,7 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
         int totalNewProducts = 0;
         int totalDeactivatedExtras = 0;
         LocalDateTime now = LocalDateTime.now();
-        final int perCityLimit = 200;
+        final int perCityLimit = CATALOGUE_ITEMS.size();
 
         // Keep the live starter catalogue small enough for the Render free
         // instance: one representative city in each supported state. The
@@ -1242,8 +1280,8 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
                         + String.format("%03d", i + 1));
             }
             List<String> extraSkus = new ArrayList<>(
-                    Math.max(0, ITEMS.size() - perCityLimit));
-            for (int i = perCityLimit; i < ITEMS.size(); i++) {
+                    Math.max(0, CATALOGUE_ITEMS.size() - perCityLimit));
+            for (int i = perCityLimit; i < CATALOGUE_ITEMS.size(); i++) {
                 extraSkus.add("HEM-GROC-" + city.code() + "-"
                         + String.format("%03d", i + 1));
             }
@@ -1271,7 +1309,7 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
             Map<String, Integer> featuredByDepartment = new HashMap<>();
             for (int i = 0; i < perCityLimit; i++) {
 
-                Item item = ITEMS.get(i);
+                Item item = CATALOGUE_ITEMS.get(i);
                 String sku = retainedSkus.get(i);
 
                 Product product = existingBySku.get(sku);
