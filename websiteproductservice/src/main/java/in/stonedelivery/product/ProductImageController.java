@@ -184,16 +184,13 @@ public class ProductImageController {
                                 "Only image files are allowed.");
                 }
 
-                String originalName =
-                        file.getOriginalFilename();
-
-                String extension =
-                        getExtension(originalName);
-
-                String fileName =
-                        UUID.randomUUID()
-                                .toString()
-                                + extension;
+                        String originalName = file.getOriginalFilename();
+                String extension = getExtension(originalName);
+                String fileName = UUID.randomUUID().toString() + extension;
+                if (file.getSize() > 8L * 1024L * 1024L) {
+                    return ResponseEntity.badRequest()
+                            .body("Each product image must be 8 MB or smaller.");
+                }
 
                 Path target =
                         productDirectory
@@ -292,6 +289,19 @@ public class ProductImageController {
         }
 
         product.setImages(images);
+
+        // Remove the corresponding file only when the URL points to this product's own storage path.
+        String prefix = "/api/sellers/" + sellerId + "/products/" + productId + "/images/files/";
+        if (imageUrl.trim().startsWith(prefix)) {
+            String fileName = imageUrl.trim().substring(prefix.length());
+            if (!fileName.contains("/") && !fileName.contains("\\")) {
+                try {
+                    Files.deleteIfExists(uploadDirectory.resolve(productId).resolve(fileName).normalize());
+                } catch (IOException ignored) {
+                    // Metadata removal succeeds even if the old file is already absent.
+                }
+            }
+        }
 
         Product savedProduct =
                 productRepository.save(product);
