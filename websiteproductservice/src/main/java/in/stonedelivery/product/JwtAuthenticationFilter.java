@@ -51,15 +51,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         /*
-         * Public delivery dashboard partner-order list.
-         */
-        if ("GET".equalsIgnoreCase(method)
-                && path.matches(
-                        "/api/local-delivery/marketplace-orders/partner/[^/]+")) {
-            return true;
-        }
-
-        /*
          * Authenticated restaurant checkout must pass through JWT validation.
          * Do not bypass the bearer-token filter for delivery-order creation.
          */
