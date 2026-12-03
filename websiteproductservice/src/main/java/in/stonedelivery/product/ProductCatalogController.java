@@ -107,8 +107,16 @@ public class ProductCatalogController {
         }
 
         if (subcategory != null && !subcategory.isBlank()) {
-            conditions.add(
-                    Criteria.where("subcategory").is(subcategory.trim()));
+            if ("household".equalsIgnoreCase(subcategory.trim())) {
+                conditions.add(Criteria.where("subcategory").in(
+                        "Laundry",
+                        "Dishwashing",
+                        "Household Cleaning",
+                        "Kitchen Essentials"));
+            } else {
+                conditions.add(
+                        Criteria.where("subcategory").is(subcategory.trim()));
+            }
         }
 
         if (city != null && !city.isBlank()) {
