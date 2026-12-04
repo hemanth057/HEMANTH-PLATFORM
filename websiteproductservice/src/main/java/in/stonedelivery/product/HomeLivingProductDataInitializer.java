@@ -135,6 +135,11 @@ public class HomeLivingProductDataInitializer implements CommandLineRunner {
 
         System.out.println("Starting HEMANTH Home & Living catalogue...");
 
+        List<City> catalogueCities = CITIES.stream()
+                .filter(city -> List.of("Vijayawada", "Bengaluru", "Hyderabad")
+                        .contains(city.name))
+                .toList();
+
         // Reuse existing demo records by SKU so restarting the app
         // updates their category and image fields instead of skipping them.
         Map<String, Product> existingBySku = new HashMap<>();
@@ -150,7 +155,7 @@ public class HomeLivingProductDataInitializer implements CommandLineRunner {
         List<Product> productsToSave = new ArrayList<>();
         LocalDateTime now = LocalDateTime.now();
 
-        for (City city : CITIES) {
+        for (City city : catalogueCities) {
             for (int i = 0; i < ITEMS.size(); i++) {
 
                 Item item = ITEMS.get(i);
@@ -238,7 +243,7 @@ public class HomeLivingProductDataInitializer implements CommandLineRunner {
 
         System.out.println(
             "Configured catalogue size: " +
-            (CITIES.size() * ITEMS.size())
+            (catalogueCities.size() * ITEMS.size())
         );
 
         System.out.println(
