@@ -1,4 +1,3 @@
-
 package in.stonedelivery.product;
 
 import java.time.LocalDate;
@@ -30,22 +29,19 @@ public class MovieShowDataInitializer implements CommandLineRunner {
 
     private final MovieRepository movieRepository;
     private final MovieShowRepository movieShowRepository;
-    private final MovieBookingRepository movieBookingRepository;
 
     public MovieShowDataInitializer(
             MovieRepository movieRepository,
-            MovieShowRepository movieShowRepository,
-            MovieBookingRepository movieBookingRepository) {
+            MovieShowRepository movieShowRepository) {
 
         this.movieRepository = movieRepository;
         this.movieShowRepository = movieShowRepository;
-        this.movieBookingRepository = movieBookingRepository;
     }
 
     @Override
     public void run(String... args) {
 
-        // STEP 1: Find the three movies that must be removed.
+        // Keep cleanup limited to the explicitly retired demo movies.
         List<Movie> moviesToDelete = movieRepository.findAll()
                 .stream()
                 .filter(movie -> movie.getTitle() != null)
@@ -53,55 +49,35 @@ public class MovieShowDataInitializer implements CommandLineRunner {
                         movie.getTitle().trim().toLowerCase(Locale.ROOT)))
                 .collect(Collectors.toList());
 
-        // STEP 2: Collect their database IDs.
         Set<String> movieIdsToDelete = moviesToDelete.stream()
                 .map(Movie::getId)
                 .collect(Collectors.toSet());
 
-        // STEP 3: Delete all shows linked to those movies.
-        List<MovieShow> showsToDelete = movieShowRepository.findAll()
-                .stream()
-                .filter(show ->
-                        movieIdsToDelete.contains(show.getMovieId())
-                        || (show.getMovieTitle() != null
-                        && MOVIES_TO_DELETE.contains(
-                                show.getMovieTitle().trim()
-                                        .toLowerCase(Locale.ROOT))))
-                .collect(Collectors.toList());
-
-        if (!showsToDelete.isEmpty()) {
-            movieShowRepository.deleteAll(showsToDelete);
-        }
-
-        // STEP 4: Delete the three movie records.
-        if (!moviesToDelete.isEmpty()) {
+        if (!movieIdsToDelete.isEmpty()) {
+            List<MovieShow> showsToDelete =
+                    movieShowRepository.findByMovieIdIn(movieIdsToDelete);
+            if (!showsToDelete.isEmpty()) {
+                movieShowRepository.deleteAll(showsToDelete);
+            }
             movieRepository.deleteAll(moviesToDelete);
+
+            System.out.println(
+                    "Deleted movies: " + moviesToDelete.size()
+                    + ", associated shows: " + showsToDelete.size()
+            );
+        } else {
+            System.out.println("No retired demo movies found.");
         }
 
-        System.out.println(
-                "Deleted movies: " + moviesToDelete.size()
-                + ", associated shows: " + showsToDelete.size()
-        );
-
-        // STEP 5: Remove expired shows without bookings.
         LocalDate today = LocalDate.now();
 
-        List<MovieShow> existingShows = movieShowRepository.findAll();
+        // Load only current/future shows; old expired shows are not needed
+        // to seed the next seven days and can otherwise grow indefinitely.
+        List<MovieShow> existingShows =
+                movieShowRepository.findByShowDateGreaterThanEqual(today);
 
-        for (MovieShow existing : existingShows) {
-            if (existing.getShowDate() != null
-                    && existing.getShowDate().isBefore(today)
-                    && movieBookingRepository
-                            .findByShowId(existing.getId()).isEmpty()) {
-
-                movieShowRepository.delete(existing);
-            }
-        }
-
-        // STEP 6: Remember existing shows to avoid duplicates.
         Set<String> existingKeys = new HashSet<>();
-
-        for (MovieShow show : movieShowRepository.findAll()) {
+        for (MovieShow show : existingShows) {
             existingKeys.add(createKey(
                     show.getMovieId(),
                     show.getCity(),
@@ -112,35 +88,27 @@ public class MovieShowDataInitializer implements CommandLineRunner {
             ));
         }
 
-        // STEP 7: Generate shows only for the remaining movies.
-        List<Movie> remainingMovies = movieRepository.findAll();
-
+        List<Movie> remainingMovies = movieRepository.findByActiveTrue();
         List<MovieShow> newShows = new ArrayList<>();
 
         for (Movie movie : remainingMovies) {
-
             if (movie == null || movie.getShowTimes() == null) {
                 continue;
             }
 
             for (int day = 0; day < 7; day++) {
-
                 LocalDate showDate = today.plusDays(day);
 
                 for (String timeText : movie.getShowTimes()) {
-
                     if (timeText == null || timeText.isBlank()) {
                         continue;
                     }
 
                     String formattedTime;
-
                     try {
                         LocalTime time = LocalTime.parse(
                                 timeText.trim(), TIME_FORMAT);
-
                         formattedTime = time.format(TIME_FORMAT);
-
                     } catch (Exception e) {
                         System.out.println(
                                 "Invalid showtime skipped: " + timeText);
@@ -161,7 +129,6 @@ public class MovieShowDataInitializer implements CommandLineRunner {
                     }
 
                     MovieShow show = new MovieShow();
-
                     show.setMovieId(movie.getId());
                     show.setMovieTitle(movie.getTitle());
                     show.setCity(movie.getCity());
@@ -169,13 +136,11 @@ public class MovieShowDataInitializer implements CommandLineRunner {
                     show.setScreen(movie.getScreen());
                     show.setShowDate(showDate);
                     show.setShowTime(formattedTime);
-                    show.setTicketPricePaise(
-                            movie.getTicketPricePaise());
+                    show.setTicketPricePaise(movie.getTicketPricePaise());
                     show.setSeatRows(10);
                     show.setSeatsPerRow(10);
                     show.setActive(true);
                     show.setBookedSeats(new ArrayList<>());
-
                     newShows.add(show);
                 }
             }
@@ -187,7 +152,7 @@ public class MovieShowDataInitializer implements CommandLineRunner {
 
         System.out.println(
                 "Movie show initialization completed. "
-                + "Remaining movies: " + remainingMovies.size()
+                + "Active movies: " + remainingMovies.size()
                 + ", new shows created: " + newShows.size()
         );
     }
