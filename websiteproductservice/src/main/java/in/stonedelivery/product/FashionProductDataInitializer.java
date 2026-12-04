@@ -315,10 +315,15 @@ public class FashionProductDataInitializer implements CommandLineRunner {
             }
         });
 
+        List<City> catalogueCities = CITIES.stream()
+                .filter(city -> Set.of("Vijayawada", "Bengaluru", "Hyderabad")
+                        .contains(city.name()))
+                .toList();
+
         List<Product> newProducts = new ArrayList<>();
         LocalDateTime now = LocalDateTime.now();
 
-        for (City city : CITIES) {
+        for (City city : catalogueCities) {
 
             for (int i = 0; i < ITEMS.size(); i++) {
 
@@ -400,7 +405,7 @@ public class FashionProductDataInitializer implements CommandLineRunner {
 
         System.out.println(
                 "Configured Fashion catalogue size: "
-                + (CITIES.size() * ITEMS.size())
+                + (catalogueCities.size() * ITEMS.size())
         );
     }
 }
