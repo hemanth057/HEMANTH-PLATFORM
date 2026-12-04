@@ -14,10 +14,6 @@ public interface MovieShowRepository
 
     List<MovieShow> findByMovieIdIn(java.util.Set<String> movieIds);
 
-    List<MovieShow> findByShowDateGreaterThanEqual(LocalDate showDate);
-
-    List<MovieShow> findByMovieIdIn(java.util.Set<String> movieIds);
-
     List<MovieShow> findByActiveTrueAndMovieId(
             String movieId);
 
