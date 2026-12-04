@@ -284,7 +284,12 @@ public class ElectronicsProductDataInitializer implements CommandLineRunner {
         // product in the database at startup can exhaust the service heap.
         List<String> configuredSkus = new ArrayList<>();
 
-        for (City city : CITIES) {
+        List<City> catalogueCities = CITIES.stream()
+                .filter(city -> Set.of("Vijayawada", "Bengaluru", "Hyderabad")
+                        .contains(city.name()))
+                .toList();
+
+        for (City city : catalogueCities) {
             for (int i = 0; i < ITEMS.size(); i++) {
                 configuredSkus.add("HEM-ELEC-"
                         + city.code()
@@ -304,7 +309,7 @@ public class ElectronicsProductDataInitializer implements CommandLineRunner {
 
         LocalDateTime now = LocalDateTime.now();
 
-        for (City city : CITIES) {
+        for (City city : catalogueCities) {
 
             for (int i = 0; i < ITEMS.size(); i++) {
 
@@ -413,11 +418,11 @@ public class ElectronicsProductDataInitializer implements CommandLineRunner {
 
         System.out.println(
             "Configured catalogue size: "
-            + (CITIES.size() * ITEMS.size())
+            + (catalogueCities.size() * ITEMS.size())
             + " ("
             + ITEMS.size()
             + " products x "
-            + CITIES.size()
+            + catalogueCities.size()
             + " cities)"
         );
     }
