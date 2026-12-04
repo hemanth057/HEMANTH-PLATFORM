@@ -1260,7 +1260,6 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
         System.out.println("Starting HEMANTH grocery catalogue...");
 
         int totalNewProducts = 0;
-        int totalDeactivatedExtras = 0;
         LocalDateTime now = LocalDateTime.now();
         final int perCityLimit = CATALOGUE_ITEMS.size();
 
@@ -1272,32 +1271,13 @@ public class GroceryProductDataInitializer implements CommandLineRunner {
                         .contains(city.name()))
                 .toList();
 
-        // Keep exactly the first 200 catalogue entries per representative city.
+        // Upsert the starter catalogue for the three representative cities.
         for (City city : catalogueCities) {
             List<String> retainedSkus = new ArrayList<>(perCityLimit);
             for (int i = 0; i < perCityLimit; i++) {
                 retainedSkus.add("HEM-GROC-" + city.code() + "-"
                         + String.format("%03d", i + 1));
             }
-            List<String> extraSkus = new ArrayList<>(
-                    Math.max(0, CATALOGUE_ITEMS.size() - perCityLimit));
-            for (int i = perCityLimit; i < CATALOGUE_ITEMS.size(); i++) {
-                extraSkus.add("HEM-GROC-" + city.code() + "-"
-                        + String.format("%03d", i + 1));
-            }
-
-            List<Product> extraProducts = productRepository.findBySkuIn(extraSkus);
-            for (Product extra : extraProducts) {
-                if (extra.isActive()) {
-                    extra.setActive(false);
-                    extra.setUpdatedAt(now);
-                    totalDeactivatedExtras++;
-                }
-            }
-            if (!extraProducts.isEmpty()) {
-                productRepository.saveAll(extraProducts);
-            }
-
             Map<String, Product> existingBySku = new HashMap<>();
             productRepository.findBySkuIn(retainedSkus).forEach(product -> {
                 if (product.getSku() != null) {
