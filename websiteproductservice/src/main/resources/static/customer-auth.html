@@ -1243,20 +1243,30 @@
       setButtonBusy("loginButton", true, "Connecting…");
       showMessage(
         "loginMessage",
-        "Connecting to the sign-in service. This can take up to a minute after inactivity…",
+        "Waking the sign-in service. On the free hosting plan, the first connection can take around 1–2 minutes…",
         false
       );
 
       const deadline = Date.now() + 180000;
 
       while (Date.now() < deadline) {
+        const healthController = new AbortController();
+        const healthTimeout = window.setTimeout(
+          function () { healthController.abort(); },
+          12000
+        );
+
         try {
+          // Use the lightweight public health endpoint. Give every check
+          // its own timeout so one stalled network request cannot hang the
+          // login page forever.
           const response = await fetch(
-            AUTH_SERVICE + "/actuator/health",
+            AUTH_SERVICE + "/api/auth/healthz",
             {
               method: "GET",
               headers: { "Accept": "application/json" },
-              cache: "no-store"
+              cache: "no-store",
+              signal: healthController.signal
             }
           );
 
@@ -1270,16 +1280,19 @@
             return;
           }
         } catch (error) {
-          // The service may still be starting; keep checking until the deadline.
+          // The Auth Service may still be waking, or this health check may
+          // have timed out. Retry until the overall deadline.
+        } finally {
+          window.clearTimeout(healthTimeout);
         }
 
-        await new Promise(resolve => window.setTimeout(resolve, 8000));
+        await new Promise(resolve => window.setTimeout(resolve, 5000));
       }
 
       setButtonBusy("loginButton", false);
       showMessage(
         "loginMessage",
-        "The sign-in service is still unavailable. Please wait a little and try again.",
+        "The sign-in service is taking longer than expected. You can try signing in now or refresh this page in a moment.",
         false
       );
     }
