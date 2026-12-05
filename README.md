@@ -1,136 +1,64 @@
-# HEMANTH PLATFORM
+# HEMANTH ONE: Microservices Marketplace Platform
 
-A multi-service web application that brings marketplace, shopping and booking workflows together in one platform. The repository contains Spring Boot services, browser-based interfaces and deployment configuration.
+A multi-service web platform built with **Spring Boot microservices**. It covers marketplace and shopping pages, order and payment workflows, and event-based notifications, and it is deployed live on Render.
 
-## Project overview
+**Live demo:** https://websiteproductservice.onrender.com/marketplace.html
+*(Hosted on Render's free tier. The first load can take up to a minute while the services wake up.)*
 
-The platform is organised around independently structured backend services:
-
-| Service | Responsibility |
-|---|---|
-| Auth Service | Customer registration, login and JWT authentication |
-| API Gateway | Entry point and routing for backend APIs |
-| Eureka Server | Service registration and discovery |
-| Product Service | Product catalogue, marketplace APIs and static web pages |
-| Order Service | Order and booking-related APIs |
-| Payment Service | Demo payment workflows and Razorpay integration code |
-| Notification Service | Kafka event consumption and optional email notifications |
-
-The repository also contains a separate **Fencing Stone Delivery** Spring Boot application for quotation requests and owner-side quotation management.
-
-## Main application features
-
-- Customer registration and login
+## Features
+- Customer registration and login with JWT authentication
 - Product catalogue and marketplace pages
-- Cart, customer account and seller-related pages
-- Order-related workflows
-- Bus booking and seat-selection pages
-- Movie catalogue and show-booking modules
-- Payment-related APIs, including demo payment flows
-- Kafka-based notification event handling
-- Separate fencing-stone quotation request website
-
-Feature availability depends on the corresponding service and its configuration. Some modules are present in the source code but may not be deployed or connected end to end in the hosted environment.
-
-## Technology stack
-
-**Backend:** Java, Spring Boot, Spring Security, Spring Cloud Gateway, Netflix Eureka, REST APIs
-
-**Data and messaging:** MongoDB, Apache Kafka, optional Redis configuration
-
-**Payment and notifications:** Razorpay integration code, SMTP email support
-
-**Frontend:** HTML, CSS, JavaScript
-
-**Build and deployment:** Maven, Docker, Docker Compose, Render
+- Cart, customer account, and seller pages
+- Order workflows
+- Payment APIs with a demo payment flow (Razorpay integration code)
+- Kafka-based notification events, with optional email notifications
 
 ## Architecture
 
-```text
-Customer Browser
-      |
-      v
-Web pages / API Gateway
-      |
-      +---- Auth Service
-      |
-      +---- Product Service
-      |
-      +---- Order Service
-      |
-      +---- Payment Service
-      |
-      +---- Notification Service
-                ^
-                |
-             Kafka events
-
-Eureka Server supports service discovery for configured clients.
-MongoDB is used by the data-backed services.
+```mermaid
+flowchart LR
+    U[Customer Browser] --> G[API Gateway]
+    G --> A[Auth Service]
+    G --> P[Product Service]
+    G --> O[Order Service]
+    G --> Pay[Payment Service]
+    K[(Apache Kafka)] --> N[Notification Service]
+    A -. registers .-> E[Eureka Server]
+    P -. registers .-> E
+    O -. registers .-> E
+    Pay -. registers .-> E
+    N -. registers .-> E
+    G -. discovers services .-> E
 ```
 
-The diagram is a logical overview; exact routes and service-to-service calls depend on each service's configuration.
+| Service | Folder | Responsibility |
+|---|---|---|
+| Auth Service | `websiteauthservice` | Customer registration, login, and JWT authentication |
+| API Gateway | `websiteapigateway` | Entry point and routing for backend APIs |
+| Eureka Server | `websiteeurekaserver` | Service registration and discovery |
+| Product Service | `websiteproductservice` | Product catalogue, marketplace APIs, and static web pages |
+| Order Service | `websiteorderservice` | Order-related workflows |
+| Payment Service | `websitepaymentservice` | Demo payment workflows and Razorpay integration code |
+| Notification Service | `websitenotificationservice` | Kafka event consumption and optional email notifications |
 
-## Repository structure
+## Other Modules in This Repository
+These are in the source code but are not part of the live demo: bus booking and seat selection, movie catalogue and show booking, and a separate Fencing Stone Delivery application for quotation requests.
 
-```text
-HEMANTH-PLATFORM/
-├── websiteauthservice/
-├── websiteapigateway/
-├── websiteeurekaserver/
-├── websiteproductservice/
-├── websiteorderservice/
-├── websitepaymentservice/
-├── websitenotificationservice/
-├── website-stone-delivery/
-├── render.yaml
-└── render-*.yaml
-```
+## Tech Stack
+- **Backend:** Java, Spring Boot, Spring Security, Spring Cloud Gateway, Netflix Eureka, REST APIs
+- **Data and messaging:** MongoDB, Apache Kafka
+- **Payments and notifications:** Razorpay integration code, SMTP email support
+- **Build and deployment:** Maven, Docker, Docker Compose, Render (one config file per service: `render*.yaml`)
+- **Version control:** Git and GitHub (209 commits)
 
-## Hosted preview
-
-Customer sign-in page:
-
-https://websiteproductservice.onrender.com/customer-auth.html
-
-The project has Render deployment configuration. The services use the Render Free plan, so inactive services may sleep and take time to start on the first request. Check each service's deployment status before relying on a workflow.
-
-## Running locally
-
-Each Spring Boot service has its own Maven project and configuration. In general:
-
-1. Install Java 17 and Maven.
-2. Configure the required environment variables for the service you want to run.
-3. Start required dependencies such as MongoDB and Kafka.
-4. Start the Eureka Server if the selected services use service discovery.
-5. Run the required service from its own directory:
-
-```bash
-mvn spring-boot:run
-```
-
-Do not commit real passwords, database connection strings, JWT secrets, SMTP credentials or payment-provider keys. Use environment variables or a local, untracked environment file.
-
-## Important configuration notes
-
-- The Payment Service contains demo-payment endpoints. A demo confirmation is simulated and does not charge real money.
-- Razorpay-related code is present, but a live payment flow requires valid provider credentials, webhook configuration and end-to-end testing.
-- Email notifications are configurable and may be disabled or run in test mode.
-- Render Free services can have cold starts. A successful code build does not by itself prove that all services and user journeys work together.
-- The separate Fencing Stone Delivery application README documents its own limitations and setup.
-
-## Next improvements
-
-- Add automated unit and integration tests for each service.
-- Add a repeatable end-to-end test for registration, login, browsing, booking and order flows.
-- Add a clear API reference and sample environment file with placeholder values only.
-- Add screenshots or a short demo video.
-- Verify payment webhooks, authorization rules and notification delivery in a test environment.
-- Add centralized logging, request IDs and service health monitoring.
-- Document which services are deployed and which features are demo-only.
+## Run Locally
+1. Install Java and Maven, and start MongoDB and Kafka (for example with Docker Compose).
+2. Start `websiteeurekaserver` first, then the other services, and `websiteapigateway` last.
+3. In each service folder, run:
+   ```bash
+   mvn spring-boot:run
+   ```
+4. Open the web pages served by the Product Service, or call the APIs through the gateway.
 
 ## Author
-
-**Hemanth Kumar B**
-
-GitHub: https://github.com/hemanth057
+**Battula Hemanth Kumar**: [GitHub](https://github.com/hemanth057) | [LinkedIn](https://linkedin.com/in/battula-hemanth-kumar-864132353)
